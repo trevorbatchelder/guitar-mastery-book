@@ -1,0 +1,57 @@
+# Chords · Styles: changes made to the built index.html
+
+These edits were made directly to the **built** `index.html`, because the source on the PC couldn't be reached.
+They need copying into `pwa/src/` before the next `build_book.py` run, which would otherwise overwrite them.
+Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks).
+
+## What it does
+- Chords has a fifth mode, **Styles**, after Anchors. It shows the chords that suit a way of playing:
+  - Travis picking
+  - Bossa nova
+  - Ballad arpeggio
+  - Waltz 3/4
+  - Boom-chick
+- Each style has:
+  - a terse mood line;
+  - its own chord cards, with the bass strings the thumb hops between marked as Travis marks them;
+  - a **Goes with** progression row (▶ plays it in the style's feel);
+  - **Patterns →**, which opens the matching pattern on the existing Right Hand page. The Right Hand page itself is unchanged; only its kept state is set.
+- A tap on a card, or Play on the practice bar, sounds the chords in the style's feel. The first time a style is picked, the bar's tempo and beats are set to the style's own; a tempo you change afterwards stays.
+- **Layout:**
+  - On the iPad (760 px and wider), Styles uses Open's stage-and-panels layout, with the styles list in place of Families.
+  - On the phone, it uses Open's phone layout.
+- **Travis picking has moved:** it is no longer a family of Open. Open now lists the chord families only. A kept `pg.chords.fam` that pointed at Travis falls back to the first family, Major.
+
+## Regions, and where each belongs
+
+| index.html region | belongs in | change |
+|---|---|---|
+| CSS after `.tv-mark.first text` | `pwa/src/styles.css` (new), or next to `.tv-mark` in the Travis CSS | `.st-goes` row (Goes with, ▶, Patterns →) |
+| `CHORD_MODES` | the Chords page source (template's CHORDS section) | adds `['styles', 'Styles']` |
+| Chords `draw()`: the line after `changesView` | same | `if (ui.mode === 'styles') return stylesView(v, tools);` |
+| Chords header comment | same | describes Travis's move to Styles |
+| Open (phone): `const fams = D.families, …` | same | was `D.families.concat(D.travis)` |
+| `function padOpen(v, tools, opt = {})` | `pwa/src/chordspad.js` | takes `opt {fams, key, label}`: the list to show, its state key, and the list's panel label (defaults: `D.families`, `'chords'`, `'Families'`). Open calls it as before. |
+| `travisCard`: step | `pwa/src/travis.js` | `60 / M.bpm / ((c.grid \|\| {}).div \|\| 2)`: a card plays at its own grid |
+| `travisPlay` | `pwa/src/travis.js` | each chord's own `grid {div, per, bar}` (click every `per` steps, accent at `bar`); Travis's own data has no grid, so it keeps exactly its old eighths |
+| block `STYLES, the fifth mode of Chords` (before LEARN) | `pwa/src/styles.js` (new), spliced after `pwa/src/travis.js` | `STYLE_PATTERNS`, `D.styles`, `styleTempo`, `styleOpenRH`, `styleGoes`, `stylesView` |
+
+## Notes for the source
+- `D.styles` is built at runtime from `D.travis`, so it must come after the Travis code:
+  - Travis picking is `D.travis.chords`, plus G/B.
+  - Waltz 3/4 uses `D.travis` shapes by name.
+  - Bossa, Ballad and Boom-chick carry their own shapes in the block.
+  - If you'd rather keep shape data in the export (`pwa/export_travis.py` style), move those three lists into the book data and keep the builders.
+- The feel builders mirror Right Hand · Fingerstyle's step shape (`{notes: [[string, fret]], rh: [...]}` with `grid`):
+  - Travis is "Travis, basic".
+  - Ballad is "Up and back".
+  - Waltz is "Waltz 3/4".
+  - Boom-chick is bass on 1 and 3 with the chord on 2 and 4.
+  - Bossa is the thumb on 1 and 3 with the fingers on the 3-2 bossa clave.
+- "Patterns →" targets, by name:
+  - Travis → Fingerstyle · Travis Picking · Travis, basic
+  - Bossa → Fingerstyle · Going Further · Pinch (Right Hand has no bossa pattern)
+  - Ballad → Fingerstyle · Six Basic Patterns · Up and back
+  - Waltz → Fingerstyle · Six Basic Patterns · Waltz 3/4
+  - Boom-chick → Strumming · Bass & strum · Boom-chick
+- `sw.js`: the cache version was bumped. `build_book.py` sets it on the next build anyway.

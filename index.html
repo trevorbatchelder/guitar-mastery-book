@@ -852,6 +852,11 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .tv-mark text{fill:var(--acc)}
 .tv-mark.first circle{fill:var(--acc)}
 .tv-mark.first text{fill:var(--onacc)}
+/* ================================================================ KOA-SESSION PORT: STYLES row (belongs in pwa/src/styles.css, or with .tv-mark in pwa/src/travis.css) */
+.st-goes{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px}
+.st-goes .pad-label{margin:0 4px 0 0}
+.st-goes .chip{min-height:34px;padding:4px 12px}
+.st-goes .st-rh{margin-left:auto}
 
 /* Learn's base on the shared pad names (pad.css): as the page was drawn, before the shared file gave .pad a grid */
 @media (min-width:760px){ .pad:where(.ln){display:block} :where(.ln) .pad-stage{display:block} :where(.ln) .pad-rail{display:block} :where(.ln) .pad-label{font-size:10.5px} }
@@ -2519,10 +2524,11 @@ function coverTuner() {
    The only sentence on the page is the family's mood line (data). CAGED (pwa/src/caged.js) is the one mode that explains:
    the system in two sentences and five steps, in any key and from any shape. Anchors (pwa/src/changes.js, mode id
    `changes`) is one group of chords that share a finger: its name is the picker, its settings join the practice bar's ⋯.
-   Open's last family is Travis picking (D.travis, pwa/src/travis.js): the same cards with the thumb's strings marked.
+   Travis picking (D.travis, pwa/src/travis.js) is now the first of Styles, the fifth mode (KOA-SESSION PORT, pwa/src/styles.js):
+   the chords that suit a way of playing, the thumb's strings marked; Open holds the chord families alone.
    From 760 px wide (the iPad) Open and Barre are laid out as a stage and panels by pwa/src/chordspad.js, and Anchors
    and CAGED by their own files; what follows here is the phone. */
-const CHORD_MODES = [['open', 'Open'], ['barre', 'Barre'], ['caged', 'CAGED'], ['changes', 'Anchors']];
+const CHORD_MODES = [['open', 'Open'], ['barre', 'Barre'], ['caged', 'CAGED'], ['changes', 'Anchors'], ['styles', 'Styles']];   // KOA-SESSION PORT: Styles (pwa/src/styles.js)
 PAGES.push({id: 'chords', name: 'Chords', acc: 'var(--rust)', draw(v) {
   const ui = state('chordmode', {mode: 'open'});
   if (!CHORD_MODES.some(m => m[0] === ui.mode)) ui.mode = 'open';
@@ -2532,10 +2538,11 @@ PAGES.push({id: 'chords', name: 'Chords', acc: 'var(--rust)', draw(v) {
   v.append(tools);
   if (ui.mode === 'caged') return cagedView(v, tools);
   if (ui.mode === 'changes') return changesView(v, tools);
+  if (ui.mode === 'styles') return stylesView(v, tools);   // KOA-SESSION PORT: Styles (pwa/src/styles.js)
   if (CH_PAD.matches) return (ui.mode === 'barre' ? padBarre : padOpen)(v, tools);
   if (ui.mode === 'open') {
     const st = state('chords', {fam: 0, capo: 0}), set = (k, x) => { st[k] = x; keep('chords', st); redraw(); };
-    const fams = D.families.concat(D.travis), f = fams[st.fam] || fams[0], col = COLOURS[fams.indexOf(f)];
+    const fams = D.families, f = fams[st.fam] || fams[0], col = COLOURS[fams.indexOf(f)];   // KOA-SESSION PORT: Travis moved to Styles
     tools.append(dropdown(f.title, () => ddList(fams.map((g, i) => [i, g.title, g.mood]), fams.indexOf(f), x => { st.sel = 0; set('fam', +x); }, 'two'), {cls: 'famdd'}),
       dropdown(st.capo ? `Capo ${st.capo}` : 'Capo', () => chipRow([0, 1, 2, 3, 4, 5].map(c => [c, c ? String(c) : 'none']), st.capo, x => set('capo', +x)), {cls: 'capodd'}));
     mood.textContent = f.mood;
@@ -6482,9 +6489,9 @@ function chBig(c, {color, sub = ''} = {}) {
 const chFollow = (cards, onNow) => cards.map((el, i) => ({classList: {toggle: (k, on) => { el.classList.toggle(k, on); if (on) onNow(i); }, remove: k => el.classList.remove(k)}}));
 
 /* ---------------------------------------------------------------- Open */
-function padOpen(v, tools) {
-  const st = state('chords', {fam: 0, capo: 0, sel: 0}), save = () => keep('chords', st);
-  const fams = D.families.concat(D.travis), f = fams[st.fam] || fams[0], fi = fams.indexOf(f), col = COLOURS[fi] || 'var(--rust)';
+function padOpen(v, tools, opt = {}) {   // KOA-SESSION PORT: opt {fams, key, label} lets Styles use this layout (pwa/src/chordspad.js)
+  const sk = opt.key || 'chords', st = state(sk, {fam: 0, capo: 0, sel: 0}), save = () => keep(sk, st);
+  const fams = opt.fams || D.families, f = fams[st.fam] || fams[0], fi = fams.indexOf(f), col = COLOURS[fi] || 'var(--rust)';
   if (!f.chords[st.sel]) st.sel = 0;
   const sounds = c => st.capo ? `sounds as ${SH[(c.root + st.capo) % 12]}${chQ(c.name)}` : '';
   tools.append(h('div', {class: 'ch-chips ch-capo'}, h('span', {class: 'pad-label'}, 'Capo'),
@@ -6512,7 +6519,7 @@ function padOpen(v, tools) {
       h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)),
         h('div', {class: 'pcards ch-grid ch-fit', style: `--n:${chCols(cards.length, CH_WIDE.matches ? .85 : 1.3)}`}, cards))),
     h('div', {class: 'pad-rail'},
-      chPanel('ch-fams', 'Families', chList(fams.map((g, i) => [i, g.title, g.mood]), fi, x => { st.fam = +x; st.sel = 0; save(); redraw(); })),
+      chPanel('ch-fams', opt.label || 'Families', chList(fams.map((g, i) => [i, g.title, g.mood]), fi, x => { st.fam = +x; st.sel = 0; save(); redraw(); })),
       h('div', {class: 'pad-panel ch-same'}, sameLab, same),
       h('div', {class: 'pad-panel ch-key'}, keyLab, inkey)));
   v.append(pad);
@@ -6765,7 +6772,7 @@ function changesView(v, tools) {
 const tvNote = (p, t, step) => p.notes.forEach(([s, f]) => playMidi(OPEN_MIDI[s] + f, t, {kind: 'note', gain: .38, dur: step * 1.8, string: s}));
 
 function travisCard(c, {color, sub = ''} = {}) {
-  const b = h('button', {class: 'cbox tv-card', 'data-chord': c.name, on: {click: () => { audio(); const step = 60 / M.bpm / 2, t0 = A.ctx.currentTime + .03;
+  const b = h('button', {class: 'cbox tv-card', 'data-chord': c.name, on: {click: () => { audio(); const step = 60 / M.bpm / ((c.grid || {}).div || 2), t0 = A.ctx.currentTime + .03;   // KOA-SESSION PORT: c.grid
       c.pick.forEach((p, j) => tvNote(p, t0 + j * step, step)); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 220); }}},
     h('span', {class: 'nm'}, c.name), h('div', {html: chordSVG(c, {rootPc: c.root, names: c.names, color})}), h('span', {class: 'sub'}, sub));
   // the marks go under the note names: the drawing grows by one row, each T on its string's own line
@@ -6777,12 +6784,14 @@ function travisCard(c, {color, sub = ''} = {}) {
 }
 
 // Play (the practice bar's button): a bar of the pattern on each chord in turn, the sounding card lit
-function travisPlay(cards, chords) {
-  return (bpm, onStop, onBeat) => { const step = 60 / bpm / 2, ev = [];
-    chords.forEach((c, i) => c.pick.forEach((p, j) => ev.push({at: (i * c.pick.length + j) * step,
-      fn: t => { if (j % 2 === 0) click(t, j === 0); tvNote(p, t, step); },
-      ui: () => { if (j % 2 === 0) onBeat(j / 2); cards.forEach((el, k) => el.classList.toggle('on', k === i)); }})));
-    Seq.run(ev, chords.reduce((n, c) => n + c.pick.length, 0) * step, () => { cards.forEach(el => el.classList.remove('on')); onStop(); }); };
+function travisPlay(cards, chords) {   // KOA-SESSION PORT: each chord's own grid {div, per, bar} (default: Travis's eighths)
+  return (bpm, onStop, onBeat) => { const ev = []; let at0 = 0;
+    chords.forEach((c, i) => { const g = c.grid || {div: 2, per: 2, bar: 8}, step = 60 / bpm / g.div, start = at0;
+      c.pick.forEach((p, j) => ev.push({at: start + j * step,
+        fn: t => { if (j % g.per === 0) click(t, j % g.bar === 0); tvNote(p, t, step); },
+        ui: () => { if (j % g.per === 0) onBeat(j / g.per); cards.forEach((el, k) => el.classList.toggle('on', k === i)); }}));
+      at0 += c.pick.length * step; });
+    Seq.run(ev, at0, () => { cards.forEach(el => el.classList.remove('on')); onStop(); }); };
 }
 
 // Fingerstyle: a pattern that can be re-voiced (P.over) gets a chord drop-down beside the mode switch, and is handed back on the chord chosen
@@ -6791,6 +6800,135 @@ function travisOver(P, st, tools) {
   const o = P.over.find(x => x.name === st.chord) || P.over.find(x => x.chord.join() === P.chord.join());
   tools.append(dropdown(`${o.name} chord`, () => chipRow(P.over.map(x => [x.name, x.name]), o.name, x => { st.chord = x; keep('finger', st); redraw(); }), {cls: 'chorddd'}));
   return {...P, chord: o.chord, steps: o.steps, desc: o.name + P.desc.slice(P.desc.indexOf(' · '))};
+}
+
+/* ================================================================ KOA-SESSION PORT: STYLES, the fifth mode of Chords (belongs in pwa/src/styles.js, new)
+   Chords · Styles: the chords that suit a way of playing. Each style is its voicings (cards drawn as Travis's are, by
+   travisCard: the bass strings the thumb hops between marked under the diagram, the one it starts on filled) and a short
+   progression they go with. Rhythm stays minimal and stays on Right Hand: a tap, or Play, sounds the chords in the
+   style's feel so you hear why they fit, and "Patterns →" opens the matching pattern on the Right Hand page.
+   The feel is built per chord in the step shape of Right Hand · Fingerstyle (D.finger: {notes: [[string, fret]],
+   rh: ['p'|'i'|'m'|'a']}, grid {div, per, bar}) from `thumb`, the bass strings in the order the thumb plays them, and the
+   top three other strings the grip sounds (i m a). Travis picking is D.travis as it was (plus G/B); Waltz 3/4 plays
+   D.travis's own shapes. Picking a style sets the practice bar's tempo and beats to the style's own, once, so a tempo
+   you change afterwards stays. */
+const STYLE_PATTERNS = (() => {
+  const top = c => c.frets.map((f, s) => s).filter(s => c.frets[s] >= 0 && !c.thumb.includes(s)).slice(-3);
+  const n = (c, ss) => ({notes: ss.map(s => [s, c.frets[s]]), rh: ss.map((s, k) => ['i', 'm', 'a'][k + 3 - ss.length])});   // the fingers together, a on the top string
+  const p = (c, s) => ({notes: [[s, c.frets[s]]], rh: ['p']});
+  const both = (c, s, ss) => ({notes: [[s, c.frets[s]], ...ss.map(x => [x, c.frets[x]])], rh: ['p', ...ss.map((x, k) => ['i', 'm', 'a'][k + 3 - ss.length])]});
+  const rest = () => ({notes: [], rh: []});
+  const t2 = c => c.thumb[1] != null ? c.thumb[1] : c.thumb[0];
+  return {
+    // Travis: Right Hand's "Travis, basic": p (first bass), m, p (second bass), i, twice
+    travis: {grid: {div: 2, per: 2, bar: 8}, build: c => { const [i, m] = top(c), f = (s, r) => ({notes: [[s, c.frets[s]]], rh: [r]}), bar = [p(c, c.thumb[0]), f(m, 'm'), p(c, t2(c)), f(i, 'i')];
+      return bar.concat(bar); }},
+    // bossa nova: the thumb on 1 and 3 of each bar (first string, then the second), the fingers together on the bossa clave
+    // (3-2): 1, the & of 2, 4 | 2, the & of 3. Two bars of eighths.
+    bossa: {grid: {div: 2, per: 2, bar: 8}, build: c => { const u = top(c), a = c.thumb[0], b = t2(c), clave = new Set([0, 3, 6, 10, 13]);
+      return Array.from({length: 16}, (_, j) => { const th = j % 4 === 0 ? (j % 8 === 0 ? a : b) : null, f = clave.has(j);
+        return th != null && f ? both(c, th, u) : th != null ? p(c, th) : f ? n(c, u) : rest(); }); }},
+    // the ballad roll: Right Hand's "Up and back" (p i m a m i), the thumb moving to its second string in the second bar
+    ballad: {grid: {div: 2, per: 3, bar: 6}, build: c => { const [i, m, a] = top(c), f = (s, r) => ({notes: [[s, c.frets[s]]], rh: [r]});
+      const seq = b => [p(c, b), f(i, 'i'), f(m, 'm'), f(a, 'a'), f(m, 'm'), f(i, 'i')];
+      return seq(c.thumb[0]).concat(seq(t2(c))); }},
+    // waltz: Right Hand's "Waltz 3/4": the bass on 1, the top three together on 2 and 3; two bars, the thumb alternating
+    waltz: {grid: {div: 1, per: 1, bar: 3}, build: c => { const u = top(c); return [p(c, c.thumb[0]), n(c, u), n(c, u), p(c, t2(c)), n(c, u), n(c, u)]; }},
+    // boom-chick: the alternating bass on 1 and 3, the chord brushed on 2 and 4; two bars
+    boom: {grid: {div: 1, per: 1, bar: 4}, build: c => { const u = top(c), bar = [p(c, c.thumb[0]), n(c, u), p(c, t2(c)), n(c, u)]; return bar.concat(bar); }},
+  };
+})();
+D.styles = (() => {
+  const tv = name => D.travis.chords.find(c => c.name === name);
+  const make = (pat, chords) => chords.map(c => ({...c, grid: STYLE_PATTERNS[pat].grid, pick: STYLE_PATTERNS[pat].build(c)}));
+  // shapes as the book writes them: frets low E to high e (-1 not played), fingers (0 open or not played), the root's
+  // pitch class, how each note is spelled, and the thumb's strings (0 is the 6th)
+  const sh = (name, frets, fingers, root, names, thumb) => ({name, frets, fingers, root, names, thumb});
+  const BOSSA = [
+    sh('Cmaj7', [-1, 3, 5, 4, 5, -1], [0, 1, 3, 2, 4, 0], 0, {0: 'C', 4: 'E', 7: 'G', 11: 'B'}, [1, 2]),
+    sh('C6/9', [-1, 3, 2, 2, 3, 3], [0, 2, 1, 1, 3, 4], 0, {0: 'C', 2: 'D', 4: 'E', 7: 'G', 9: 'A'}, [1, 2]),
+    sh('D9', [-1, 5, 7, 5, 7, 0], [0, 1, 3, 2, 4, 0], 2, {2: 'D', 4: 'E', 6: 'F♯', 9: 'A', 0: 'C'}, [1, 2]),
+    sh('Dm9', [-1, 5, 7, 5, 6, 0], [0, 1, 4, 2, 3, 0], 2, {2: 'D', 4: 'E', 5: 'F', 9: 'A', 0: 'C'}, [1, 2]),
+    sh('G13', [3, 5, 3, 4, 5, 3], [1, 3, 1, 2, 4, 1], 7, {7: 'G', 11: 'B', 2: 'D', 4: 'E', 5: 'F'}, [0, 1]),
+    sh('Cmaj9', [-1, 3, 5, 4, 3, 0], [0, 1, 4, 3, 2, 0], 0, {0: 'C', 2: 'D', 4: 'E', 7: 'G', 11: 'B'}, [1, 2]),
+    sh('Fmaj7', [1, 3, 2, 2, 1, 0], [1, 4, 2, 3, 1, 0], 5, {5: 'F', 9: 'A', 0: 'C', 4: 'E'}, [0, 1]),
+    sh('B♭dim7', [-1, 1, 2, 0, 2, 0], [0, 1, 2, 0, 3, 0], 10, {10: 'B♭', 1: 'D♭', 4: 'E', 7: 'G'}, [1, 2]),
+    sh('Am7', [5, 7, 5, 5, 5, 5], [1, 3, 1, 1, 1, 1], 9, {9: 'A', 0: 'C', 4: 'E', 7: 'G'}, [0, 1]),
+    sh('Dm6', [-1, 5, 7, 4, 6, -1], [0, 2, 4, 1, 3, 0], 2, {2: 'D', 5: 'F', 9: 'A', 11: 'B'}, [1, 2]),
+    sh('Bm7♭5', [-1, 2, 3, 2, 3, -1], [0, 1, 3, 2, 4, 0], 11, {11: 'B', 2: 'D', 5: 'F', 9: 'A'}, [1, 2]),
+    sh('E7♭9', [0, 2, 0, 1, 0, 1], [0, 3, 0, 1, 0, 2], 4, {4: 'E', 8: 'G♯', 11: 'B', 2: 'D', 5: 'F'}, [0, 1]),
+  ];
+  const BOOM = [   // open chords with a bass note to hop to: C goes from the A string to the low G
+    sh('G', [3, 2, 0, 0, 0, 3], [2, 1, 0, 0, 0, 3], 7, {7: 'G', 11: 'B', 2: 'D'}, [0, 2]),
+    sh('C', [3, 3, 2, 0, 1, 0], [4, 3, 2, 0, 1, 0], 0, {0: 'C', 4: 'E', 7: 'G'}, [1, 0]),
+    sh('D', [-1, 0, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2], 2, {2: 'D', 6: 'F♯', 9: 'A'}, [2, 1]),
+    sh('D7', [-1, 0, 0, 2, 1, 2], [0, 0, 0, 2, 1, 3], 2, {2: 'D', 6: 'F♯', 9: 'A', 0: 'C'}, [2, 1]),
+    sh('Em', [0, 2, 2, 0, 0, 0], [0, 2, 3, 0, 0, 0], 4, {4: 'E', 7: 'G', 11: 'B'}, [0, 1]),
+    sh('Am', [0, 0, 2, 2, 1, 0], [0, 0, 2, 3, 1, 0], 9, {9: 'A', 0: 'C', 4: 'E'}, [1, 0]),
+    sh('A', [0, 0, 2, 2, 2, 0], [0, 0, 1, 2, 3, 0], 9, {9: 'A', 1: 'C♯', 4: 'E'}, [1, 0]),
+    sh('E', [0, 2, 2, 1, 0, 0], [0, 2, 3, 1, 0, 0], 4, {4: 'E', 8: 'G♯', 11: 'B'}, [0, 1]),
+  ];
+  const GB = sh('G/B', [-1, 2, 0, 0, 0, 3], [0, 1, 0, 0, 0, 3], 7, {7: 'G', 11: 'B', 2: 'D'}, [1, 2]);   // the bass walks down C – G/B – Am
+  const travis = D.travis.chords.flatMap(c => c.name === 'G' ? [c, make('travis', [GB])[0]] : [c]);
+  const BALLAD = [
+    sh('Cmaj7', [-1, 3, 2, 0, 0, 0], [0, 3, 2, 0, 0, 0], 0, {0: 'C', 4: 'E', 7: 'G', 11: 'B'}, [1, 2]),
+    sh('Am7', [-1, 0, 2, 0, 1, 0], [0, 0, 2, 0, 1, 0], 9, {9: 'A', 0: 'C', 4: 'E', 7: 'G'}, [1, 2]),
+    sh('Fmaj7', [1, 3, 3, 2, 1, 0], [1, 3, 4, 2, 1, 0], 5, {5: 'F', 9: 'A', 0: 'C', 4: 'E'}, [0, 1]),
+    sh('G6', [3, 2, 0, 0, 0, 0], [2, 1, 0, 0, 0, 0], 7, {7: 'G', 11: 'B', 2: 'D', 4: 'E'}, [0, 2]),
+    sh('Cadd9', [-1, 3, 2, 0, 3, 0], [0, 2, 1, 0, 3, 0], 0, {0: 'C', 2: 'D', 4: 'E', 7: 'G'}, [1, 2]),
+    sh('Em7', [0, 2, 2, 0, 3, 0], [0, 1, 2, 0, 3, 0], 4, {4: 'E', 7: 'G', 11: 'B', 2: 'D'}, [0, 1]),
+    sh('Dm7', [-1, 0, 0, 2, 1, 1], [0, 0, 0, 2, 1, 1], 2, {2: 'D', 5: 'F', 9: 'A', 0: 'C'}, [2, 1]),
+    sh('Asus2', [-1, 0, 2, 2, 0, 0], [0, 0, 1, 2, 0, 0], 9, {9: 'A', 11: 'B', 4: 'E'}, [1, 2]),
+  ];
+  return [
+    // goes: a progression the style's chords make; rh: the Right Hand pattern "Patterns →" opens ([mode, set, pattern], by name)
+    {title: 'Travis picking', mood: D.travis.mood, travis: true, bpm: 90, beats: 4, chords: travis,
+      goes: ['C', 'G/B', 'Am', 'F', 'C/G', 'G'], rh: ['finger', 'Travis Picking', 'Travis, basic']},
+    {title: 'Bossa nova', mood: 'soft, swaying · Brazil', travis: true, bpm: 130, beats: 4, chords: make('bossa', BOSSA),
+      goes: ['Cmaj7', 'D9', 'Dm9', 'G13', 'Cmaj9'], rh: ['finger', 'Going Further', 'Pinch']},
+    {title: 'Ballad arpeggio', mood: 'warm, rolling · nylon, ceremonies', travis: true, bpm: 72, beats: 2, chords: make('ballad', BALLAD),
+      goes: ['Cmaj7', 'Am7', 'Fmaj7', 'G6'], rh: ['finger', 'Six Basic Patterns', 'Up and back']},
+    {title: 'Waltz 3/4', mood: 'lilting · one, two, three', travis: true, bpm: 100, beats: 3, chords: make('waltz', ['G', 'Em', 'C', 'D7', 'Am', 'D', 'G7'].map(tv)),
+      goes: ['G', 'Em', 'C', 'D7'], rh: ['finger', 'Six Basic Patterns', 'Waltz 3/4']},
+    {title: 'Boom-chick', mood: 'bass and strum · country, folk', travis: true, bpm: 110, beats: 4, chords: make('boom', BOOM),
+      goes: ['G', 'C', 'G', 'D'], rh: ['strum', 'Bass & strum', 'Boom-chick']},
+  ];
+})();
+// a style chosen sets the practice bar to its tempo and beats, once (st.tempo remembers which style last did)
+function styleTempo(f, st) {
+  const i = D.styles.indexOf(f); if (st.tempo === i) return;
+  st.tempo = i; keep('styles', st); M.bpm = f.bpm; M.beats = f.beats; store.set('metro', {bpm: M.bpm, beats: M.beats});
+}
+// "Patterns →": the style's pattern, opened on the Right Hand page (its own state keys: righthand, then finger or rhythm)
+function styleOpenRH(f) {
+  const [mode, set, name] = f.rh; keep('righthand', {...state('righthand', {}), mode});
+  if (mode === 'finger') { const si = D.finger.findIndex(g => g.title === set), pi = si < 0 ? 0 : D.finger[si].patterns.findIndex(x => x.name === name);
+    keep('finger', {...state('finger', {}), set: Math.max(0, si), pat: Math.max(0, pi)}); }
+  else { const inSet = D.strums.filter(x => x.set === set); keep('rhythm', {...state('rhythm', {}), set, pat: Math.max(0, inSet.findIndex(x => x.name === name))}); }
+  page(pageAt('righthand'));
+}
+// the progression the chords go with: a chip a chord (a tap plays it, as its card does), ▶ plays the row in the style's feel
+function styleGoes(f, cards) {
+  const byName = n => f.chords.findIndex(c => c.name === n);
+  const chips = f.goes.map(n => h('button', {class: 'chip', on: {click: () => { const i = byName(n); if (i >= 0) cards[i].click(); }}}, n));
+  const run = travisPlay(chips, f.goes.map(n => f.chords[byName(n)]).filter(Boolean));
+  const play = h('button', {class: 'chip', 'aria-label': 'play the progression', on: {click: () => { Seq.stop(); audio(); run(M.bpm, () => {}, () => {}); }}}, '▶');
+  return h('div', {class: 'st-goes'}, h('span', {class: 'pad-label'}, 'Goes with'), play, ...chips,
+    h('button', {class: 'chip st-rh', on: {click: () => styleOpenRH(f)}}, 'Patterns →'));
+}
+// the mode: on the iPad the stage and panels of Open (padOpen, with the styles as its list); on the phone the Open layout
+function stylesView(v, tools) {
+  const st = state('styles', {fam: 0, capo: 0, sel: 0}), f = D.styles[st.fam] || D.styles[0];
+  styleTempo(f, st);
+  if (CH_PAD.matches) { padOpen(v, tools, {fams: D.styles, key: 'styles', label: 'Styles'});
+    const head = $('.ch-fam .ch-head', v), cards = $$('.ch-fam .tv-card', v); if (head) head.after(styleGoes(f, cards)); return; }
+  const set = (k, x) => { st[k] = x; keep('styles', st); redraw(); }, col = COLOURS[D.styles.indexOf(f)] || 'var(--rust)';
+  tools.append(dropdown(f.title, () => ddList(D.styles.map((g, i) => [i, g.title, g.mood]), D.styles.indexOf(f), x => { st.sel = 0; set('fam', +x); }, 'two'), {cls: 'famdd'}),
+    dropdown(st.capo ? `Capo ${st.capo}` : 'Capo', () => chipRow([0, 1, 2, 3, 4, 5].map(c => [c, c ? String(c) : 'none']), st.capo, x => set('capo', +x)), {cls: 'capodd'}));
+  const cards = f.chords.map(c => travisCard(c, {color: col, sub: st.capo ? `sounds as ${SH[(c.root + st.capo) % 12]}${chQ(c.name)}` : ''}));
+  v.append(h('p', {class: 'mood'}, f.mood), styleGoes(f, cards), h('div', {class: 'cgrid pcards', style: `--n:${cols(cards.length)};--cw:190px`}, cards));
+  chSamePhone(v, f, cards);
+  setFocus({label: `play ${f.title.toLowerCase()}`, play: travisPlay(cards, f.chords)});
 }
 
 /* ================================================================ LEARN: the teaching portal
