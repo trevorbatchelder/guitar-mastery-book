@@ -55,3 +55,6 @@ Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks
   - Waltz → Fingerstyle · Six Basic Patterns · Waltz 3/4
   - Boom-chick → Strumming · Bass & strum · Boom-chick
 - `sw.js`: the cache version was bumped. `build_book.py` sets it on the next build anyway.
+
+## Round 2
+- `chQ` (Chords page helpers, near `chMinor`): strips a slash bass only when a note follows the slash, so C6/9 keeps "6/9" (capo "sounds as" label). Marked KOA-SESSION PORT.

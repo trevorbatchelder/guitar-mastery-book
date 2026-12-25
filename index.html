@@ -6450,7 +6450,7 @@ function cpCell(c) {
 const CH_PAD = matchMedia('(min-width: 760px)'), CH_WIDE = matchMedia('(min-width: 760px) and (orientation: landscape)');   // the iPad; the iPad on its side
 for (const q of [CH_PAD, CH_WIDE]) q.addEventListener('change', () => { if (PAGES[at] && PAGES[at].id === 'chords') redraw(); });
 
-const chQ = name => name.replace(/^[A-G][♯♭]?/, '').replace(/\/.*/, '');          // a chord's quality: what follows its root, without a slash bass
+const chQ = name => name.replace(/^[A-G][♯♭]?/, '').replace(/\/[A-G][♯♭]?$/, '');   // KOA-SESSION PORT: only a note after the slash is a bass (6/9 keeps its /9)          // a chord's quality: what follows its root, without a slash bass
 const chMinor = name => /^m(?!aj)/.test(chQ(name));
 const chPanel = (cls, label, ...kids) => h('div', {class: 'pad-panel ' + cls}, h('div', {class: 'pad-label', html: label}), ...kids);
 const chList = (items, cur, onPick, cls = '') => h('div', {class: 'ddlist pad-list ' + cls}, ddItems(items, cur, onPick));
