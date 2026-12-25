@@ -28,7 +28,16 @@ Only the built `index.html` was edited. Every new region sits in a block headed
 - **Fingerstyle:**
   - Each named finger plucks its string; a pinch draws a line between p and the finger. p is rust, i navy, m teal and a plum.
   - A dotted ghost shows the next string the thumb goes to.
-  - The plucked string turns gold; the one before keeps ringing in a paler colour.
+  - The current step's strings are drawn thick and gold; the previous step's strings keep ringing, thin and faint. During playback the gold lasts until the next step. When stepping by hand (`at(j, stepS, true)`), it stays lit until the next step replaces it.
+  - A finger that isn't playing rests on the string it last played. Before it has played, it rests on the first string it will play; a finger the pattern never uses rests on its home string (i G, m B, a e).
 - **Finger-to-string pairing:** the data lists `rh` from the top string down (the same order the tab stacks them) and `notes` from the bass up. `rhPairs` sorts the notes high to low before pairing them. I checked this on all 32 multi-note steps, and every one gives a valid p-below-i-below-m-below-a order.
 - **Cues** are 2–3 lines per pattern. They are taken only from existing text (the Learn quiz "why" sentences) and picked by the pattern's features. A pattern with nothing that applies gets no cues.
 - **Step** (‹ ›) plays one step with sound. **Slow** plays at half the bar's tempo, never under 40; its setting is kept in `gm.rh.slow`.
+
+### Verification
+`rhgeo.mjs` (scratchpad) checks the rendered geometry of all 76 fingerstyle pattern/chord combinations, 574 steps, 3,585 checks, 0 failures:
+- Each marker's drawn y equals the drawn row of the string the data names, for playing and resting fingers alike.
+- The gold strings equal the step's strings.
+- The thumb's ghost sits on the next thumb string.
+
+It also samples real-time playback every 15 ms (Pinch, Travis basic, Travis with pinch) and found no frame where the gold strings differ from the label.

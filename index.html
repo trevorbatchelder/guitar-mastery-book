@@ -870,8 +870,8 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .rhv-fnum{font-size:15px;font-weight:700;fill:var(--mute)}
 .rhv-str line{stroke:var(--str);transition:stroke .12s}
 .rhv-str.off line{opacity:.3;stroke-dasharray:6 6}
-.rhv-str.hit line{stroke:var(--gold)}
-.rhv-str.ring line{stroke:var(--wire)}
+.rhv-str.hit line{stroke:var(--gold);stroke-width:4.6px}
+.rhv-str.ring line{stroke:var(--gold);opacity:.38}
 .rhv-str.hit.acc line{stroke:var(--bad)}
 .rhv-str.mute line,.rhv-str.dead line{stroke:var(--mute)}
 .rhv-str.dead line{stroke-dasharray:3 6}
@@ -2967,7 +2967,9 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
     const dirOf = (k, j) => k === 'U' ? 'U' : k === '-' ? (grid.div % 2 === 0 ? (j % 2 ? 'U' : 'D') : (last === 'D' ? 'U' : 'D')) : 'D';
     const place = (y, d) => { pick.setAttribute('transform', `translate(${PICKX} ${y})`); body.setAttribute('transform', d === 'U' ? 'rotate(180)' : ''); };
     place(Y(0) - 30, 'D');
-    return {el: box, at(j, stepS = .3) {
+    // hold: stepping by hand, so the stroke stays lit until the next step replaces it
+    return {el: box, at(j, stepS = .3, hold = false) {
+      const ms = v => hold ? 6e4 : v; strs.forEach(g => g.classList.remove('hit', 'mute', 'dead', 'acc'));
       stopAnims(); if (j < 0) { place(Y(0) - 30, 'D'); pick.classList.remove('air'); palm.setAttribute('opacity', 0); sayIt(''); dots.forEach(d => d.classList.remove('loose')); return; }
       const k = pat[j], d = dirOf(k, j), dur = Math.max(70, Math.min(260, stepS * 1000 * .7));
       const ss = k === 'U' ? sounding.filter(s => s >= 2) : k === 'B' ? sounding.slice(0, 1) : k === '-' ? [] : sounding;
@@ -2978,11 +2980,11 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
       mv(pick, [T(x, a), T(x, b)], dur);
       palm.setAttribute('opacity', k === 'M' ? 1 : 0);
       dots.forEach(el => el.classList.toggle('loose', k === 'x'));
-      if (k === 'x') { hit(ss, 'dead', 260); sayIt('✕ chuck · fingers loosen', 'mute'); }
-      else if (k === 'M') { hit(ss, 'mute', 200); sayIt('M palm mute', 'mute'); }
-      else if (k === 'B') { hit(ss, 'hit', 420); sayIt('B bass note'); }
+      if (k === 'x') { hit(ss, 'dead', ms(260)); sayIt('✕ chuck · fingers loosen', 'mute'); }
+      else if (k === 'M') { hit(ss, 'mute', ms(200)); sayIt('M palm mute', 'mute'); }
+      else if (k === 'B') { hit(ss, 'hit', ms(420)); sayIt('B bass note'); }
       else if (k === '-') sayIt(`${d === 'U' ? '↑' : '↓'} swing past`, 'air');
-      else { hit(ss, k === 'X' ? 'hit acc' : 'hit', 380); sayIt(k === 'U' ? '↑ up' : k === 'X' ? '> accent, down' : '↓ down', k === 'X' ? 'acc' : ''); }
+      else { hit(ss, k === 'X' ? 'hit acc' : 'hit', ms(380)); sayIt(k === 'U' ? '↑ up' : k === 'X' ? '> accent, down' : '↓ down', k === 'X' ? 'acc' : ''); }
       if (k !== '-') last = d;
     }};
   }
@@ -2995,9 +2997,9 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   rest();
   const ghost = $('.rhv-ghost', svg), pinch = $('.rhv-pinch', svg);
   const nextThumb = j => { for (let k = 1; k <= n; k++) { const q = rhPairs(steps[(j + k) % n]).find(q => q[2] === 'p'); if (q) return q[0]; } return null; };
-  return {el: box, at(j, stepS = .3) {
+  return {el: box, at(j, stepS = .3, hold = false) {
     stopAnims(); dots.forEach(d => d.classList.remove('lit'));
-    if (j < 0) { rest(); sayIt(''); ghost.setAttribute('opacity', 0); pinch.setAttribute('opacity', 0); return; }
+    if (j < 0) { rest(); sayIt(''); strs.forEach(g => g.classList.remove('hit', 'ring')); ghost.setAttribute('opacity', 0); pinch.setAttribute('opacity', 0); return; }
     const x = steps[j], pr = rhPairs(x), dur = Math.max(80, Math.min(240, stepS * 1000 * .75));
     pr.forEach(([s, , r]) => { if (!r || !F[r]) return; const from = Y(at[r]) + off(r), y = Y(s);
       at[r] = s; mv(F[r], [T(FX[r], from), T(FX[r], y - dir(r) * 9), T(FX[r], y + dir(r) * 15), T(FX[r], y)], dur * 1.3);
@@ -3005,7 +3007,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
     for (const r of 'pima') if (!x.rh.includes(r)) F[r].setAttribute('transform', `translate(${FX[r]} ${Y(at[r]) + off(r)})`);
     // what was plucked a step ago keeps ringing, paler; what is plucked now is gold
     strs.forEach(g => { if (g.classList.contains('hit')) { g.classList.remove('hit'); g.classList.add('ring'); clearTimeout(g._r); g._r = setTimeout(() => g.classList.remove('ring'), stepS * 1000 * 1.5); } });
-    hit(pr.map(([s]) => s), 'hit', Math.max(200, stepS * 1000 * .9));
+    hit(pr.map(([s]) => s), 'hit', hold ? 6e4 : Math.max(200, stepS * 1000 * 1.02));   // gold holds until the next step takes over
     const pq = pr.find(q => q[2] === 'p'), oq = pr.filter(q => q[2] && q[2] !== 'p'), others = oq.map(q => q[2]), pi = pq ? 0 : -1;
     if (pq && oq.length) { const s2 = oq[0][0];
       pinch.firstChild.setAttribute('d', `M${FX.p} ${Y(pq[0])} L${FX[others[0]]} ${Y(s2)}`); pinch.setAttribute('opacity', 1); clearTimeout(pinch._t); pinch._t = setTimeout(() => pinch.setAttribute('opacity', 0), Math.max(200, stepS * 900)); }
@@ -3020,7 +3022,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
 function rhControls(view, n, grid, {play, lite, cues}) {
   let j = -1;
   const go = d => { if ($('#pbar .go.play.on')) Seq.stop();
-    audio(); j = (j + d + n) % n; const stepS = 60 / rhvTempo(M.bpm) / grid.div; play(j); lite(j); view.at(j, Math.max(stepS, .32)); };
+    audio(); j = (j + d + n) % n; const stepS = 60 / rhvTempo(M.bpm) / grid.div; play(j); lite(j); view.at(j, Math.max(stepS, .32), true); };
   const slow = h('button', {class: 'chip rhv-slow', type: 'button', 'aria-pressed': RHV.slow ? 'true' : 'false', title: 'half the tempo, never under 40',
     on: {click: () => { const playing = !!$('#pbar .go.play.on'); RHV.slow = !RHV.slow; store.set('rh.slow', RHV.slow);
       slow.setAttribute('aria-pressed', RHV.slow ? 'true' : 'false'); slow.lastChild.textContent = RHV.slow ? ` ${rhvTempo(M.bpm)}` : '';
