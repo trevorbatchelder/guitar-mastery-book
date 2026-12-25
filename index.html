@@ -857,6 +857,106 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .st-goes .pad-label{margin:0 4px 0 0}
 .st-goes .chip{min-height:34px;padding:4px 12px}
 .st-goes .st-rh{margin-left:auto}
+/* ================================================================ KOA-SESSION PORT: RIGHT HAND · how it moves (belongs in pwa/src/righthand.css) */
+.rhv{width:100%;min-height:0;display:flex;justify-content:center;flex:none}
+.rhv svg{display:block;width:100%;height:auto;max-height:100%}
+.rhv-top{fill:var(--panel)}
+.rhv-hole{fill:var(--panel2);stroke:var(--wire);stroke-width:7}
+.rhv-bridge{fill:var(--ink2)}
+.rhv-wood{fill:var(--panel2)}
+.rhv-nut{stroke:var(--ink);stroke-width:7}
+.rhv-fret{stroke:var(--wire);stroke-width:2.5}
+.rhv-inlay{fill:var(--wire)}
+.rhv-fnum{font-size:15px;font-weight:700;fill:var(--mute)}
+.rhv-str line{stroke:var(--str);transition:stroke .12s}
+.rhv-str.off line{opacity:.3;stroke-dasharray:6 6}
+.rhv-str.hit line{stroke:var(--gold)}
+.rhv-str.ring line{stroke:var(--wire)}
+.rhv-str.hit.acc line{stroke:var(--bad)}
+.rhv-str.mute line,.rhv-str.dead line{stroke:var(--mute)}
+.rhv-str.dead line{stroke-dasharray:3 6}
+@keyframes rhvbuzz{0%{transform:none}20%{transform:translateY(-2px)}40%{transform:translateY(1.7px)}60%{transform:translateY(-1.1px)}80%{transform:translateY(.6px)}100%{transform:none}}
+.rhv-str.hit{animation:rhvbuzz .14s linear 3}
+.rhv-sname{font-size:19px;font-weight:900;fill:var(--ink)}
+.rhv-x{font-size:24px;font-weight:900;fill:var(--bad)}
+.rhv-dot circle{fill:var(--ink);transition:fill .1s,opacity .12s}
+.rhv-dot text{fill:var(--onacc);font-size:16px;font-weight:900}
+.rhv-dot.open{fill:var(--panel);stroke:var(--ink);stroke-width:2.5}
+.rhv-dot.lit circle,.rhv-dot.open.lit{fill:var(--gold)}
+.rhv-dot.loose{opacity:.28}
+.rhv-say{font-size:21px;font-weight:900;fill:var(--ink)}
+.rhv-say.acc{fill:var(--bad)}
+.rhv-say.mute,.rhv-say.air{fill:var(--mute)}
+.rhv-say.air{font-style:italic}
+.rhv-look{font-size:15px;font-weight:700;fill:var(--mute);letter-spacing:.04em}
+.rhv-pick path{fill:var(--rust);stroke:var(--dark);stroke-width:2}
+.rhv-pick.air{opacity:.32}
+.rhv-palm rect{fill:var(--plum);opacity:.3}
+.rhv-palm text{font-size:13px;font-weight:800;fill:var(--plum)}
+.rhv-palm{transition:opacity .1s}
+.rhv-f circle{stroke:var(--bg);stroke-width:2.5}
+.rhv-f text{fill:var(--onacc);font-size:17px;font-weight:900}
+.rhv-f .stem{stroke:var(--ink2);stroke-width:10;stroke-linecap:round;opacity:.16}
+.rhv-f.idle{opacity:.22}
+.rhv-path{stroke:var(--rust);stroke-width:3;stroke-dasharray:4 6;opacity:.45}
+.rhv-pathdot{fill:none;stroke:var(--rust);stroke-width:2;opacity:.6}
+.rhv-ghost circle{fill:none;stroke:var(--rust);stroke-width:2.5;stroke-dasharray:4 4}
+.rhv-ghost{transition:opacity .1s}
+.rhv-pinch path{stroke:var(--gold);stroke-width:6;stroke-linecap:round;opacity:.75}
+.rhv-fl{fill:var(--onacc);font-size:14px;font-weight:900}
+.rhv-lw{font-size:17px;font-weight:700;fill:var(--ink2)}
+.rhv-ctl{display:flex;align-items:center;gap:6px 18px;width:100%;flex-wrap:wrap;justify-content:center;flex:none}
+.rhv-step{display:flex;align-items:center;gap:8px;flex:none}
+.rhv-step .arrow{width:38px;height:38px;font-size:24px;line-height:1;padding-bottom:3px;box-sizing:border-box}
+.rhv-step .pad-label{font-size:10.5px}
+.rhv-slow{min-height:36px;padding:4px 13px}
+.rhv-slow[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rhv-cues{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.3;color:var(--ink2);flex:1 1 320px;min-width:0;max-width:62ch}
+.rhv-cues li::marker{color:var(--acc)}
+.rhv-cues li+li{margin-top:1px}
+/* the iPad: the view takes the stage's spare height; the grid under it is a count line, the tab a strip */
+.pad.rh .rh-play{justify-content:flex-start;gap:6px}
+.pad.rh .rhv{flex:1 1 0;min-height:130px}
+.pad.rh .rhv svg{width:auto;height:100%;max-width:100%}
+.pad.rh .rh-play .sgrid{margin-top:2px}
+.pad.rh .rh-play .sgrid .ct{font-size:15px;line-height:1.1}
+.pad.rh .rh-play .sgrid .ct.b{font-size:19px}
+.pad.rh .rh-play .sgrid .st{height:clamp(44px,6.5vh,60px);font-size:min(34px,calc(60cqw / var(--n)))}
+.pad.rh .rh-play .rh-key{margin-top:2px}
+.pad.rh.rh-finger .rh-play .rh-tabrow{flex:none;height:auto;min-height:clamp(124px,19vh,180px);max-height:none;margin-top:0;gap:18px;align-items:stretch}
+.pad.rh.rh-finger .rh-tabrow .fingertab{flex:1 1 52%}
+.pad.rh.rh-finger .rh-tabrow .rhv-ctl{flex:1 1 48%;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.pad.rh.rh-finger .rh-tabrow .rhv-cues{flex:none;font-size:13.5px}
+.pad.rh .rh-title{font-size:30px}
+.pad.rh .mood.mid{font-size:16px}
+/* strumming: the view over its controls; the view takes the height the stage has left */
+.pad.rh.rh-strum .rhv-row{flex:1 1 0;min-height:150px;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.pad.rh.rh-strum .rhv-row .rhv{flex:1 1 0;min-height:0}
+.pad.rh.rh-strum .rhv-row .rhv-ctl{flex:none}
+.pad.rh.rh-strum .rhv-row .rhv-cues{font-size:13.5px}
+@media (orientation: landscape){
+  .pad.rh.rh-strum .rh-chordrow{flex-direction:row;align-items:center;gap:10px}
+  .pad.rh.rh-strum .rh-chips{flex:none;display:grid;grid-template-columns:repeat(3,42px)}
+  .pad.rh.rh-strum .rh-chips .chip{min-height:32px;padding:3px 6px}
+  .pad.rh.rh-strum .rh-diagram{flex:none;--cw:88px;width:88px;order:-1;margin-inline:0 auto}
+  .pad.rh.rh-strum .rh-groove{flex:1 1 17px;min-height:15px;max-height:19px;font-size:13px}
+  .pad.rh.rh-strum .rh-groove .rng{font-size:11.5px}
+}
+@media (orientation: portrait){
+  .pad.rh.rh-finger{grid-template-rows:auto auto minmax(0,1fr)}
+  .pad.rh.rh-finger .rh-libp{flex:1 1 auto;min-height:0}
+  .pad.rh.rh-finger .rh-lib{min-height:0;max-height:100%;overflow-y:auto}
+  .pad.rh.rh-finger .rh-play .rh-tabrow{height:212px}
+  .pad.rh.rh-finger .pad-stage{min-height:598px}
+  .pad.rh .rhv{flex:none;height:clamp(180px,19vh,230px)}
+  .pad.rh.rh-strum .rhv-row{flex:none;flex-direction:column;gap:6px}
+  .pad.rh.rh-strum .rhv-row .rhv{flex:none;height:clamp(180px,19vh,230px);width:100%}
+  .pad.rh.rh-strum .rhv-row .rhv-ctl{flex:none;flex-direction:row;align-items:center;gap:6px 18px}
+  .pad.rh.rh-strum .rhv-row .rhv-cues{flex:1 1 320px}
+  .pad.rh.rh-strum .rh-chordrow{flex-direction:row;align-items:center;gap:10px}
+  .pad.rh.rh-strum .rh-chips{flex:none;display:grid;grid-template-columns:repeat(3,44px)}
+  .pad.rh.rh-strum .rh-diagram{flex:none;--cw:104px;width:104px;order:-1;margin-inline:0 auto}
+}
 
 /* Learn's base on the shared pad names (pad.css): as the page was drawn, before the shared file gave .pad a grid */
 @media (min-width:760px){ .pad:where(.ln){display:block} :where(.ln) .pad-stage{display:block} :where(.ln) .pad-rail{display:block} :where(.ln) .pad-label{font-size:10.5px} }
@@ -2753,6 +2853,189 @@ function cagedNeckSVG(K, on, ring = []) {
   return o.join('') + '</svg>';
 }
 
+/* ================================================================ KOA-SESSION PORT: RIGHT HAND · how it moves (belongs in pwa/src/righthand.js, a new section; styles in pwa/src/righthand.css)
+   Over the strum grid or the tab: the strings as you see them looking down at the guitar (low E on top, so a downstroke
+   moves down the picture), the chord's shape on a short neck, and the picking hand over the soundhole.
+     Strumming    the pick sweeps the strings each stroke really covers, as strum() plays them: D and X every string the
+                  chord sounds, U the top four of them (D G B e), B the lowest sounding string, M with the palm on the
+                  bridge, x a chuck (the fretting fingers loosen, the strings go dead). On a gap the hand swings past in
+                  the air: on even grids down on the numbers and up between, else against the stroke before.
+     Fingerstyle  p i m a in the tab's colours, each resting by its string. The finger a step names plucks the string
+                  the step names (a pinch: thumb and finger together); the thumb's strings are marked and a ghost shows
+                  where it goes next.
+   Under it: ‹ Step › (one step at a time, with its sound), Slow (half the bar's tempo, never under 40) and up to three
+   cues, which are the book's own sentences from Learn (RH_CUE), chosen by what the pattern holds. Nothing here is music:
+   the pattern, the chord and the counts are the page's. */
+const RHV_COL = {p: 'var(--rust)', i: 'var(--navy)', m: 'var(--teal)', a: 'var(--plum)'};
+// a step's [string, fret, finger]s: the export lists the fingers from the top string down (as the tab stacks them) and the notes from the bass up
+const rhPairs = st => [...st.notes].sort((a, b) => b[0] - a[0]).map((n, q) => [n[0], n[1], st.rh[q]]);
+const RHV = {slow: store.get('rh.slow', false)};
+const rhvTempo = bpm => RHV.slow ? Math.max(40, Math.round(bpm / 2)) : bpm;
+// the sentences, from Learn's right-hand questions (strumcount, strumfeel, fingerstyle, travis), cut at their first clause
+const RH_CUE = {
+  swing: 'Downstrokes land on the numbers and upstrokes on the &s.',
+  gap: 'The hand never stops: on a gap you swing past without touching the strings.',
+  bass: 'The thumb or pick takes a bass string on the beat; the strum answers between.',
+  palm: 'The side of the picking hand lightly damps the strings at the bridge.',
+  chuck: 'Loosen the fretting fingers so the strings go dead and strum: a percussive chuck.',
+  backbeat: 'Rock and pop put the snare — and the strummer’s accent — on 2 and 4: the backbeat.',
+  skank: 'The skank is a short, damped stab on each &.',
+  shuffle: 'Each beat splits into three; you play the first and third parts, so the pair goes long-short.',
+  pinch: 'A pinch strikes a bass note and a melody note together — it marks the beat.',
+  thumb: 'The thumb keeps a steady quarter-note bass; the fingers fill the &s between.',
+  drill: 'The bass has to run without thought; add one finger at a time on top of it.',
+  home: 'p takes the bass strings; i, m and a take the G, B and high e — one finger per string.',
+  hold: 'Hold the full shape so every picked note rings into the next.'};
+function rhCues(P, finger, set) {
+  const c = [];
+  if (!finger) {
+    const pat = P.pat, per = P.grid.per, div = P.grid.div;
+    if (pat.includes('M')) c.push('palm');
+    if (pat.includes('x')) c.push('chuck');
+    if (pat.includes('B')) c.push('bass');
+    if (/skank/i.test(P.name)) c.push('skank');
+    if (/shuffle/i.test(P.name)) c.push('shuffle');
+    if (div === 2 && pat.some((k, j) => k === 'X' && j % per === 0 && (j / per) % 2 === 1)) c.push('backbeat');
+    if (pat.includes('-') && !/skank/i.test(P.name)) c.push('gap');
+    if (div === 2 && !/shuffle/i.test(P.name)) c.push('swing');
+  } else {
+    const st = P.steps, per = (P.grid || {per: 2}).per;
+    const pS = new Set(), fS = {};
+    st.forEach(x => rhPairs(x).forEach(([s, , r]) => { if (r === 'p') pS.add(s); else if (r) (fS[r] = fS[r] || new Set()).add(s); }));
+    if (st.some(x => x.rh.length > 1 && x.rh.includes('p'))) c.push('pinch');
+    if (pS.size > 1 && st.every((x, j) => j % per || x.rh.includes('p')) && per > 1) c.push('thumb');
+    if (set === 'Right-Hand Drills' && pS.size) c.push('drill');
+    const home = {i: 3, m: 4, a: 5};
+    if (pS.size && Object.keys(fS).length && Object.entries(fS).every(([r, ss]) => ss.size === 1 && ss.has(home[r])) && [...pS].every(s => s <= 2)) c.push('home');
+    if (P.chord && P.chord.filter(f => f > 0).length) c.push('hold');
+  }
+  return [...new Set(c)].slice(0, 3).map(k => RH_CUE[k]);
+}
+
+function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, per: 2}}) {
+  const finger = !!steps, n = finger ? steps.length : pat.length;
+  const W = 1000, H = finger ? 262 : 236, Y0 = 50, SG = 30, Y = s => Y0 + s * SG;
+  const NUT = 70, NECK = 470, played = frets.filter(f => f > 0), maxf = played.length ? Math.max(...played) : 0, minf = played.length ? Math.min(...played) : 0;
+  const lo = maxf <= 5 ? 0 : minf - 1, FR = Math.max(5, maxf - lo + 1), fx = f => NUT + (f - lo) * (NECK - NUT) / FR, mid = f => (fx(f - 1) + fx(f)) / 2;
+  const PICKX = 720, FX = {p: 640, i: 742, m: 800, a: 858}, BRIDGE = 952;
+  const sounding = frets.map((f, s) => f >= 0 ? s : -1).filter(s => s >= 0);
+  const o = [`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="the strings as you look down at the guitar, the chord's shape and the picking hand">`];
+  o.push(`<rect class="rhv-top" x="${NECK + 22}" y="${Y(0) - 34}" width="${W - NECK - 22}" height="${Y(5) - Y(0) + 68}" rx="18"/>`);
+  o.push(`<circle class="rhv-hole" cx="${NECK + 140}" cy="${(Y(0) + Y(5)) / 2}" r="${(Y(5) - Y(0)) / 2 + 12}"/>`);
+  o.push(`<rect class="rhv-bridge" x="${BRIDGE - 5}" y="${Y(0) - 16}" width="10" height="${Y(5) - Y(0) + 32}" rx="3"/>`);
+  o.push(`<rect class="rhv-wood" x="${NUT}" y="${Y(0) - 16}" width="${NECK - NUT}" height="${Y(5) - Y(0) + 32}" rx="3"/>`);
+  for (let f = lo; f <= lo + FR; f++) o.push(`<line class="${f === 0 ? 'rhv-nut' : 'rhv-fret'}" x1="${fx(f)}" x2="${fx(f)}" y1="${Y(0) - 16}" y2="${Y(5) + 16}"/>`);
+  for (let f = lo + 1; f <= lo + FR; f++) { if ([3, 5, 7, 9, 15].includes(f)) o.push(`<circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(2) + Y(3)) / 2}" r="6"/>`);
+    if (f === 12) o.push(`<circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(1) + Y(2)) / 2}" r="6"/><circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(3) + Y(4)) / 2}" r="6"/>`);
+    o.push(`<text class="rhv-fnum" x="${mid(f)}" y="${Y(5) + 33}" text-anchor="middle">${f}</text>`); }
+  // the thumb's strings, faint, before the strings so the strings draw over them
+  const pS = finger ? [...new Set(steps.flatMap(x => rhPairs(x).filter(q => q[2] === 'p').map(([s]) => s)))].sort((a, b) => a - b) : [];
+  if (pS.length > 1) o.push(`<line class="rhv-path" x1="${FX.p}" x2="${FX.p}" y1="${Y(pS[0])}" y2="${Y(pS.at(-1))}"/>` + pS.map(s => `<circle class="rhv-pathdot" cx="${FX.p}" cy="${Y(s)}" r="6"/>`).join(''));
+  for (let s = 0; s < 6; s++) {
+    o.push(`<g class="rhv-str${frets[s] < 0 ? ' off' : ''}" data-s="${s}"><line x1="${NUT - 8}" x2="${W}" y1="${Y(s)}" y2="${Y(s)}" stroke-width="${3.2 - s * .38}"/></g>`);
+    o.push(`<text class="rhv-sname" x="22" y="${Y(s) + 6}" text-anchor="middle">${'EADGBe'[s]}</text>`);
+    if (frets[s] < 0) o.push(`<text class="rhv-x" x="${NUT - 26}" y="${Y(s) + 7}" text-anchor="middle">×</text>`);
+  }
+  o.push(`<g class="rhv-lh">`);
+  frets.forEach((f, s) => { if (f === 0) o.push(`<circle class="rhv-dot open" data-s="${s}" cx="${NUT - 26}" cy="${Y(s)}" r="10"/>`);
+    else if (f > 0) o.push(`<g class="rhv-dot" data-s="${s}"><circle cx="${mid(f)}" cy="${Y(s)}" r="14"/>${fingers[s] ? `<text x="${mid(f)}" y="${Y(s) + 5.5}" text-anchor="middle">${fingers[s]}</text>` : ''}</g>`); });
+  o.push(`</g>`);
+  o.push(`<text class="rhv-say" x="${W - 18}" y="${finger ? 26 : 22}" text-anchor="end"></text>`);
+  o.push(`<text class="rhv-look" x="${NUT - 52}" y="${Y(0) - 24}">as you see it, looking down</text>`);
+  if (finger) {
+    o.push(`<g class="rhv-legend">` + Object.entries({p: 'thumb', i: 'index', m: 'middle', a: 'ring'}).map(([r, w], k) =>
+      `<g transform="translate(${NUT + 10 + k * 104} ${H - 10})"><circle r="11" fill="${RHV_COL[r]}"/><text x="0" y="5" text-anchor="middle" class="rhv-fl">${r}</text><text x="17" y="6" class="rhv-lw">${w}</text></g>`).join('') + `</g>`);
+    o.push(`<g class="rhv-pinch" opacity="0"><path d=""/></g><g class="rhv-ghost" opacity="0"><circle r="15"/></g>`);
+    for (const r of 'pima') o.push(`<g class="rhv-f" data-r="${r}"><line class="stem" x1="0" y1="0" x2="0" y2="${r === 'p' ? -60 : 60}"/><circle r="15" fill="${RHV_COL[r]}"/><text y="5.6" text-anchor="middle">${r}</text></g>`);
+  } else {
+    o.push(`<g class="rhv-palm" opacity="0"><rect x="${BRIDGE - 58}" y="${Y(0) - 26}" width="92" height="${Y(5) - Y(0) + 52}" rx="40"/></g>`);
+    o.push(`<g class="rhv-pick"><g class="rhv-pickbody"><path d="M0 -22 C 18 -22 24 -7 16 7 L 0 30 L -16 7 C -24 -7 -18 -22 0 -22 Z"/></g></g>`);
+  }
+  const box = h('div', {class: 'rhv' + (finger ? ' rhv-fing' : ' rhv-strum'), html: o.join('') + '</svg>'});
+  const svg = box.firstChild, say = $('.rhv-say', svg), strs = $$('.rhv-str', svg), dots = $$('.rhv-dot', svg);
+  const hit = (ss, cls = 'hit', ms = 320) => { ss.forEach(s => { const g = strs[s]; g.classList.remove('hit', 'mute', 'dead', 'acc', 'ring'); g.getBoundingClientRect(); g.classList.add(...cls.split(' ')); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove(...cls.split(' ')), ms); }); };
+  const sayIt = (txt, cls = '') => { say.textContent = txt; say.setAttribute('class', 'rhv-say ' + cls); };
+  let anim = [];
+  const stopAnims = () => { anim.forEach(a => { try { a.cancel(); } catch (e) {} }); anim = []; };
+  const mv = (el, frames, dur) => { if (!el.animate) { const f = frames.at(-1); el.setAttribute('transform', f.transform.replace(/px/g, '').replace(',', ' ')); return; }
+    const a = el.animate(frames, {duration: dur, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards'}); anim.push(a); return a; };
+  const T = (x, y) => ({transform: `translate(${x}px, ${y}px)`});
+
+  if (!finger) {
+    const pick = $('.rhv-pick', svg), body = $('.rhv-pickbody', svg), palm = $('.rhv-palm', svg);
+    let last = 'D';
+    const dirOf = (k, j) => k === 'U' ? 'U' : k === '-' ? (grid.div % 2 === 0 ? (j % 2 ? 'U' : 'D') : (last === 'D' ? 'U' : 'D')) : 'D';
+    const place = (y, d) => { pick.setAttribute('transform', `translate(${PICKX} ${y})`); body.setAttribute('transform', d === 'U' ? 'rotate(180)' : ''); };
+    place(Y(0) - 30, 'D');
+    return {el: box, at(j, stepS = .3) {
+      stopAnims(); if (j < 0) { place(Y(0) - 30, 'D'); pick.classList.remove('air'); palm.setAttribute('opacity', 0); sayIt(''); dots.forEach(d => d.classList.remove('loose')); return; }
+      const k = pat[j], d = dirOf(k, j), dur = Math.max(70, Math.min(260, stepS * 1000 * .7));
+      const ss = k === 'U' ? sounding.filter(s => s >= 2) : k === 'B' ? sounding.slice(0, 1) : k === '-' ? [] : sounding;
+      const top = k === '-' ? Y(0) - 26 : Y(Math.min(...ss)) - 26, bot = k === '-' ? Y(5) + 26 : Y(Math.max(...ss)) + 26, [a, b] = d === 'U' ? [bot, top] : [top, bot];
+      body.setAttribute('transform', d === 'U' ? 'rotate(180)' : '');
+      pick.classList.toggle('air', k === '-');
+      const x = k === '-' ? PICKX + 70 : PICKX;
+      mv(pick, [T(x, a), T(x, b)], dur);
+      palm.setAttribute('opacity', k === 'M' ? 1 : 0);
+      dots.forEach(el => el.classList.toggle('loose', k === 'x'));
+      if (k === 'x') { hit(ss, 'dead', 260); sayIt('✕ chuck · fingers loosen', 'mute'); }
+      else if (k === 'M') { hit(ss, 'mute', 200); sayIt('M palm mute', 'mute'); }
+      else if (k === 'B') { hit(ss, 'hit', 420); sayIt('B bass note'); }
+      else if (k === '-') sayIt(`${d === 'U' ? '↑' : '↓'} swing past`, 'air');
+      else { hit(ss, k === 'X' ? 'hit acc' : 'hit', 380); sayIt(k === 'U' ? '↑ up' : k === 'X' ? '> accent, down' : '↓ down', k === 'X' ? 'acc' : ''); }
+      if (k !== '-') last = d;
+    }};
+  }
+
+  // fingerstyle: each finger rests by the first string it plays; the thumb above its string, the fingers below theirs
+  const F = {}, at = {}, off = () => 0, dir = r => r === 'p' ? 1 : -1;   // the thumb pushes down through its string, the fingers pull up: both toward the palm
+  for (const r of 'pima') { F[r] = $(`.rhv-f[data-r="${r}"]`, svg); const s0 = (steps.flatMap(x => rhPairs(x).filter(q => q[2] === r).map(([s]) => s)))[0];
+    at[r] = s0 != null ? s0 : {p: sounding[0] || 0, i: 3, m: 4, a: 5}[r]; F[r].classList.toggle('idle', s0 == null); }
+  const rest = () => { for (const r of 'pima') F[r].setAttribute('transform', `translate(${FX[r]} ${Y(at[r]) + off(r)})`); };
+  rest();
+  const ghost = $('.rhv-ghost', svg), pinch = $('.rhv-pinch', svg);
+  const nextThumb = j => { for (let k = 1; k <= n; k++) { const q = rhPairs(steps[(j + k) % n]).find(q => q[2] === 'p'); if (q) return q[0]; } return null; };
+  return {el: box, at(j, stepS = .3) {
+    stopAnims(); dots.forEach(d => d.classList.remove('lit'));
+    if (j < 0) { rest(); sayIt(''); ghost.setAttribute('opacity', 0); pinch.setAttribute('opacity', 0); return; }
+    const x = steps[j], pr = rhPairs(x), dur = Math.max(80, Math.min(240, stepS * 1000 * .75));
+    pr.forEach(([s, , r]) => { if (!r || !F[r]) return; const from = Y(at[r]) + off(r), y = Y(s);
+      at[r] = s; mv(F[r], [T(FX[r], from), T(FX[r], y - dir(r) * 9), T(FX[r], y + dir(r) * 15), T(FX[r], y)], dur * 1.3);
+      const dot = dots.find(d => +d.dataset.s === s); if (dot) dot.classList.add('lit'); });
+    for (const r of 'pima') if (!x.rh.includes(r)) F[r].setAttribute('transform', `translate(${FX[r]} ${Y(at[r]) + off(r)})`);
+    // what was plucked a step ago keeps ringing, paler; what is plucked now is gold
+    strs.forEach(g => { if (g.classList.contains('hit')) { g.classList.remove('hit'); g.classList.add('ring'); clearTimeout(g._r); g._r = setTimeout(() => g.classList.remove('ring'), stepS * 1000 * 1.5); } });
+    hit(pr.map(([s]) => s), 'hit', Math.max(200, stepS * 1000 * .9));
+    const pq = pr.find(q => q[2] === 'p'), oq = pr.filter(q => q[2] && q[2] !== 'p'), others = oq.map(q => q[2]), pi = pq ? 0 : -1;
+    if (pq && oq.length) { const s2 = oq[0][0];
+      pinch.firstChild.setAttribute('d', `M${FX.p} ${Y(pq[0])} L${FX[others[0]]} ${Y(s2)}`); pinch.setAttribute('opacity', 1); clearTimeout(pinch._t); pinch._t = setTimeout(() => pinch.setAttribute('opacity', 0), Math.max(200, stepS * 900)); }
+    else pinch.setAttribute('opacity', 0);
+    sayIt(pr.length ? [...pr].reverse().map(([s, , r]) => `${r} on ${'EADGBe'[s]}`).join(' + ') + (pi >= 0 && others.length ? ' · pinch' : '') : 'rest');
+    const nt = pS.length > 1 ? nextThumb(j) : null;
+    if (nt != null) { ghost.setAttribute('transform', `translate(${FX.p} ${Y(nt)})`); ghost.setAttribute('opacity', 1); } else ghost.setAttribute('opacity', 0);
+  }};
+}
+
+/* ‹ Step › Slow and the cues. play(j): sounds step j now; lite(j): lights it in the grid or the tab; view.at(j) moves the hands. */
+function rhControls(view, n, grid, {play, lite, cues}) {
+  let j = -1;
+  const go = d => { if ($('#pbar .go.play.on')) Seq.stop();
+    audio(); j = (j + d + n) % n; const stepS = 60 / rhvTempo(M.bpm) / grid.div; play(j); lite(j); view.at(j, Math.max(stepS, .32)); };
+  const slow = h('button', {class: 'chip rhv-slow', type: 'button', 'aria-pressed': RHV.slow ? 'true' : 'false', title: 'half the tempo, never under 40',
+    on: {click: () => { const playing = !!$('#pbar .go.play.on'); RHV.slow = !RHV.slow; store.set('rh.slow', RHV.slow);
+      slow.setAttribute('aria-pressed', RHV.slow ? 'true' : 'false'); slow.lastChild.textContent = RHV.slow ? ` ${rhvTempo(M.bpm)}` : '';
+      if (playing) { Seq.stop(); $('#pbar .go.play').click(); } }}}, 'Slow', h('span', {class: 'n'}, RHV.slow ? ` ${rhvTempo(M.bpm)}` : ''));
+  return h('div', {class: 'rhv-ctl'},
+    h('div', {class: 'rhv-step'},
+      h('button', {class: 'arrow', type: 'button', 'aria-label': 'previous step', on: {click: () => go(-1)}}, '‹'),
+      h('span', {class: 'pad-label'}, 'Step'),
+      h('button', {class: 'arrow', type: 'button', 'aria-label': 'next step', on: {click: () => go(1)}}, '›'), slow),
+    cues.length ? h('ul', {class: 'rhv-cues'}, cues.map(c => h('li', {}, c))) : null);
+}
+// the Slow chip shows the tempo it plays at; the bar redraws its number when the tempo changes
+new MutationObserver(() => $$('.rhv-slow .n').forEach(el => el.textContent = RHV.slow ? ` ${rhvTempo(M.bpm)}` : '')).observe($('#pbar'), {childList: true, subtree: true, characterData: true});
+
+
 /* ================================================================ RIGHT HAND (Strumming · Fingerstyle)
    A playing page with one pattern on it. The pattern's title is the picker, grouped by set, and ‹ › step through every
    pattern in order. The only sentence is the pattern's own line (data). The chord a strum is played on is a setting.
@@ -2784,14 +3067,18 @@ PAGES.push({id: 'righthand', name: 'Right Hand', acc: 'var(--rust)', draw(v) {
       ...pat.slice(a, a + per).map(k => h('div', {class: 'st' + (k === 'X' ? ' acc' : k === 'x' || k === 'M' ? ' mute' : k === 'B' ? ' bass' : '')}, k === 'B' ? h('span', {}, 'B') : SYM[k])));
     const groups = sets.map(s => [s, inSet(s).map((p, i) => [s + '|' + i, p.name])]), open = ([s, i]) => { st.set = s; st.pat = +i; keep('rhythm', st); redraw(); };
     const title = titleRow(P.name, all, here, groups, open), mood = h('p', {class: 'mood mid', html: P.desc});
-    if (pad) rhStrumPad(v, {tools, title, mood, grid, groups, cur: all[here].join('|'), open, P, ch, chordOpts, setChord: x => { st.chord = x; keep('rhythm', st); redraw(); }});
-    else v.append(tools, title, mood, grid);
+    // KOA-SESSION PORT: how it moves (the strings, the pick, ‹ Step › Slow and the cues) over the grid
+    const rhv = rhView({frets: ch.frets, fingers: ch.fingers || [], pat, grid: P.grid});
+    const rhc = rhControls(rhv, n, P.grid, {play: j => { if (pat[j] !== '-') strum(ch.frets, pat[j], audio().currentTime + .02); },
+      lite: j => $$('.st', grid).forEach((el, i) => el.classList.toggle('now', i === j)), cues: rhCues(P, false)});
+    if (pad) rhStrumPad(v, {tools, title, mood, grid, groups, cur: all[here].join('|'), open, P, ch, chordOpts, setChord: x => { st.chord = x; keep('rhythm', st); redraw(); }, view: rhv.el, ctl: rhc});
+    else v.append(tools, title, mood, rhv.el, rhc, grid);
     const perBeat = P.grid.per;
-    setFocus({label: `${P.name} on ${ch.name}`, play: (bpm, onStop, onBeat) => { const step = 60 / bpm / P.grid.div, ev = [];
-      pat.forEach((k, j) => { ev.push({at: j * step, ui: () => $$('.st', grid).forEach((el, i) => el.classList.toggle('now', i === j))}); if (k !== '-') ev.push({at: j * step, fn: t => strum(ch.frets, k, t)});
+    setFocus({label: `${P.name} on ${ch.name}`, play: (bpm, onStop, onBeat) => { bpm = rhvTempo(bpm); const step = 60 / bpm / P.grid.div, ev = [];   // KOA-SESSION PORT: Slow halves it
+      pat.forEach((k, j) => { ev.push({at: j * step, ui: () => { $$('.st', grid).forEach((el, i) => el.classList.toggle('now', i === j)); rhv.at(j, step); }}); if (k !== '-') ev.push({at: j * step, fn: t => strum(ch.frets, k, t)});
         if (j % perBeat === 0) ev.push({at: j * step, fn: t => click(t, j === 0), ui: () => onBeat(j / perBeat)}); });
       counted(ev, P.say, step, P.grid);
-      Seq.run(ev, n * step, () => { $$('.st', grid).forEach(el => el.classList.remove('now')); onStop(); }); }});
+      Seq.run(ev, n * step, () => { $$('.st', grid).forEach(el => el.classList.remove('now')); rhv.at(-1); onStop(); }); }});
   } else {
     const st = state('finger', {set: 0, pat: 0});
     const S = D.finger[st.set] || D.finger[0], P0 = S.patterns[st.pat] || S.patterns[0], si = D.finger.indexOf(S);
@@ -2802,10 +3089,16 @@ PAGES.push({id: 'righthand', name: 'Right Hand', acc: 'var(--rust)', draw(v) {
     const ch = {frets: P.chord, fingers: known && known.frets.join() === P.chord.join() ? known.fingers : [], name: cname};
     const groups = D.finger.map((f, s) => [f.title, f.patterns.map((p, i) => [s + '|' + i, p.name])]), open = ([s, i]) => { st.set = +s; st.pat = +i; keep('finger', st); redraw(); };
     const title = titleRow(S.song && !pad ? `${S.title} · ${P.name}` : P.name, all, here, groups, open), mood = h('p', {class: 'mood mid', html: P.desc});
-    if (pad) rhFingerPad(v, {tools, title, mood, tab, groups, cur: all[here].join('|'), open, S, P0, P, ch, known, setChord: x => { st.chord = x; keep('finger', st); redraw(); }});
-    else v.append(tools, title, mood,
+    // KOA-SESSION PORT: how it moves (the strings, p i m a, ‹ Step › Slow and the cues) over the tab
+    const tvf = !(ch.fingers && ch.fingers.length) && D.travis.chords.find(c => c.name === ch.name && c.frets.join() === P.chord.join());
+    const grd = P.grid || {div: 2, per: 2}, rhv = rhView({frets: P.chord, fingers: (ch.fingers && ch.fingers.length ? ch.fingers : tvf ? tvf.fingers : []), steps: P.steps, grid: grd});
+    const rhc = rhControls(rhv, P.steps.length, grd, {play: j => { const t = audio().currentTime + .02; P.steps[j].notes.forEach(([s, f]) => playMidi(OPEN_MIDI[s] + f, t, {kind: 'note', gain: .38, dur: .7, string: s})); },
+      lite: j => draw(j), cues: rhCues(P, true, S.title)});
+    if (pad) rhFingerPad(v, {tools, title, mood, tab, groups, cur: all[here].join('|'), open, S, P0, P, ch, known, setChord: x => { st.chord = x; keep('finger', st); redraw(); }, view: rhv.el, ctl: rhc});
+    else v.append(tools, title, mood, rhv.el, rhc,
       h('div', {class: 'fingerrow'}, h('div', {class: 'fingerchord'}, h('b', {}, cname), h('div', {html: chordSVG(ch, {rootPc: known ? known.root : null, names: known ? known.names : null, color: 'var(--plum)'})})), tab));
-    setFocus({label: P.name, play: tabPlay(P.steps, draw, P.grid, P.say)});
+    setFocus({label: P.name, play: (bpm, onStop, onBeat) => { bpm = rhvTempo(bpm); const step = 60 / bpm / grd.div;   // KOA-SESSION PORT: Slow, and the hands move with the tab
+      return tabPlay(P.steps, lit => { draw(lit); rhv.at(lit, step); }, P.grid, P.say)(bpm, onStop, onBeat); }});
   }
 }});
 
@@ -8649,12 +8942,12 @@ function rhBeats(grid, n, per) {
   [...grid.children].forEach((el, k) => { const j = k % n; el.style.gridColumn = String(j + Math.floor(j / per) + 1); el.style.gridRow = String(Math.floor(k / n) + 1); });
 }
 
-function rhStrumPad(v, {tools, title, mood, grid, groups, cur, open, P, ch, chordOpts, setChord}) {
+function rhStrumPad(v, {tools, title, mood, grid, groups, cur, open, P, ch, chordOpts, setChord, view, ctl}) {   // KOA-SESSION PORT: view, ctl
   tools.append(rhCount());
   rhBeats(grid, P.pat.length, P.grid.per);
   const lib = rhLibrary(groups, cur, open, 2);
   v.append(h('div', {class: 'pad rh rh-strum'},
-    h('div', {class: 'pad-stage'}, tools, h('div', {class: 'rh-play'}, rhSet(cur.split('|')[0]), title, mood, grid, rhMarks(P.pat))),
+    h('div', {class: 'pad-stage'}, tools, h('div', {class: 'rh-play'}, rhSet(cur.split('|')[0]), title, mood, h('div', {class: 'rhv-row'}, view, ctl), grid, rhMarks(P.pat))),   // KOA-SESSION PORT: view, ctl
     h('div', {class: 'pad-rail'}, rhPanel('Patterns', 'rh-libp', lib)),
     h('div', {class: 'rh-under'},
       rhPanel('Chord', 'rh-chordp', h('div', {class: 'rh-chordrow'}, chipRow(chordOpts.map(c => [c, c]), ch.name, setChord, 'rh-chips'), h('div', {class: 'rh-diagram'}, chordCard(ch, {color: 'var(--rust)'})))),
@@ -8683,7 +8976,7 @@ function rhHand(takes) {
 
 // a strip of chord chips: one row upright, two when the iPad is on its side
 const rhChips = (items, cur, onPick) => { const row = chipRow(items, cur, onPick, 'rh-chips'); row.style.setProperty('--n', items.length); row.style.setProperty('--half', items.length > 8 ? Math.ceil(items.length / 2) : items.length); return row; };
-function rhFingerPad(v, {tools, title, mood, tab, groups, cur, open, S, P0, P, ch, known, setChord}) {
+function rhFingerPad(v, {tools, title, mood, tab, groups, cur, open, S, P0, P, ch, known, setChord, view, ctl}) {   // KOA-SESSION PORT: view, ctl
   tools.append(rhCount());
   const wide = RH_WIDE.matches, takes = rhTakes(P.steps), lib = rhLibrary(groups, cur, open, wide ? 2 : 4);
   // a chord of the Travis family that Open's own families do not hold (C/G, D/F♯) still gets its fingering, from the Travis data
@@ -8699,8 +8992,8 @@ function rhFingerPad(v, {tools, title, mood, tab, groups, cur, open, S, P0, P, c
     $$('.rh-fing', hand).forEach(el => el.classList.toggle('now', !!st && st.rh.includes(el.dataset.rh)));
     $$('.rh-take', left).forEach(el => el.classList.toggle('now', !!st && st.notes.some(([s2], j) => String(s2) === el.dataset.string && st.rh[j] === el.dataset.rh))); }).observe(tab, {childList: true});
   v.append(h('div', {class: 'pad rh rh-finger' + (chords ? '' : ' rh-nochords')},
-    h('div', {class: 'pad-stage'}, tools, h('div', {class: 'rh-play'}, rhSet(S.title, S.line), title, mood,
-      h('div', {class: 'rh-tabrow'}, left, tab), hand)),
+    h('div', {class: 'pad-stage'}, tools, h('div', {class: 'rh-play'}, rhSet(S.title, S.line), title, mood, view,   // KOA-SESSION PORT: the view takes the chord's and the hand's place
+      h('div', {class: 'rh-tabrow'}, tab, ctl))),
     h('div', {class: 'pad-rail'}, rhPanel('Patterns', 'rh-libp', lib)),
     h('div', {class: 'rh-under'}, chords)));
   rhShow(lib);
