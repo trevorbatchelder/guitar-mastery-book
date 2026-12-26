@@ -124,3 +124,8 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   1–3 turquoise once (`quest.chests`), pops "+n ✦" and updates the bar.
 - Stacked maps (phone, upright iPad): a "▲/▼ Back to your quest" pill appears when your place is off screen.
 - Upright iPad lands are at most 86% wide, so sea shows at the sides. Night frame toned down.
+- Lesson-kind badges on the stones (`lessonKind`, `KIND_ICON`, `.wkind`): listening, tap the neck, read the staff,
+  name the chord shape, final challenge (★, except on the open stone, which already shows ★). Plain question
+  battles have no badge. Each badged stone's title/aria-label names its kind.
+- Phone: the map has 46px of side room, smaller coast reach (×0.3, pad 3) and slimmer labels, so sea shows on both
+  sides.
