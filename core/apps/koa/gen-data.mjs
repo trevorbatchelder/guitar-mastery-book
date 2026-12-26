@@ -233,6 +233,21 @@ const staff = G.staff.map(L => { const ws = L.notes.filter(n => n.wmidi != null 
   const cap = Object.fromEntries(Object.entries(L.captions).map(([a, t]) => [a, t.replace(/the six strings, high E on top/g, 'the four strings, A on top').replace(/six open strings, low to high: E A D G B E\.?/g, 'four open strings: g C E A — the g is higher than the C.')
     .replace(/Guitar is written an octave above where it sounds\.?/g, 'The ukulele is written where it sounds.').replace(/six/g, 'four').replace(/guitar/gi, 'ukulele')]));
   return {...L, notes, captions: cap, blurb: L.blurb.replace(/six/g, 'four')}; }).filter(Boolean);
+// two lessons of the ukulele's own in place of the guitar's low ones: its open strings, and its first-position naturals
+const BEATS = {w: 4, h: 2, q: 1, e: .5};
+const lesson = (id, title, blurb, captions, seq, bpm = 66) => { let t = 0; const notes = seq.map(([m, dur, s], col) => { const p = s != null ? {s, f: m - OPEN[s]} : place(m), pc = m % 12, letter = SH[pc][0], oct = Math.floor(m / 12) - 1, step = stepOf(letter, oct);
+    const bar = Math.floor(t / 4), beat = t - bar * 4, n = {s: p.s, f: p.f, dur, beats: BEATS[dur], midi: m, wmidi: m, name: SH[pc], letter, acc: '', oct, step, below: step <= -2 ? Math.floor(-step / 2) : 0, above: step >= 10 ? Math.floor((step - 8) / 2) : 0, show: '', bar, count: Number.isInteger(beat) ? String(beat + 1) : '&', col}; t += BEATS[dur]; return n; });
+  return {id, title, key: 'C', ts: [4, 4], bpm, blurb, captions: {...G.staff[0].captions, ...captions}, sig: {}, keysig: [], beatsPerBar: 4, notes, nbars: Math.ceil(t / 4)}; };
+const capT = {tab: 'You already read this. Each number is a fret; the lines are the four strings, A on top.'};
+staff.unshift(
+  lesson('open', 'The staff & open strings', 'where the four open strings live on the staff', {...capT,
+    names: 'Your four open strings, as they sit on the neck: g C E A. The g is higher than the C — that is the re-entrant tuning.',
+    staff: 'Lines bottom to top: E G B D F. Spaces: F A C E. Middle C, the open C string, sits on one ledger line below; the open A is the second space.'},
+    [[67, 'h', 0], [60, 'h', 1], [64, 'h', 2], [69, 'h', 3], [60, 'h', 1], [64, 'h', 2], [67, 'h', 0], [69, 'h', 3]]),
+  lesson('naturals', 'First-position naturals', 'frets 0–3 · C to C, each note on the staff and the neck at once', {...capT,
+    names: 'Every note here is natural — no sharps or flats: the key of C, from the open C string up to C on the A string.',
+    staff: 'Higher on the staff = higher pitch. The ukulele is written where it sounds: middle C is the open C string.'},
+    [[60, 'q', 1], [62, 'q', 1], [64, 'q', 2], [65, 'q', 2], [67, 'q', 0], [69, 'q', 3], [71, 'q', 3], [72, 'q', 3], [72, 'q', 3], [71, 'q', 3], [69, 'q', 3], [67, 'q', 0], [65, 'q', 2], [64, 'q', 2], [62, 'q', 1], [60, 'q', 1]], 72));
 const staffNotes = []; for (let s = 0; s < NS; s++) for (let f = 0; f <= 5; f++) { const m = OPEN[s] + f, pc = m % 12; if (SH[pc].length > 1) continue;
   const oct = Math.floor(m / 12) - 1, step = stepOf(SH[pc], oct); if (staffNotes.some(n => n.midi === m)) continue;
   staffNotes.push({s, f, midi: m, name: SH[pc], step, acc: '', below: step <= -2 ? Math.floor(-step / 2) : 0, above: step >= 10 ? Math.floor((step - 8) / 2) : 0, show: ''}); }

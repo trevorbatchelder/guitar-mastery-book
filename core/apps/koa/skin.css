@@ -1,0 +1,22 @@
+/* Koa's look (from the first Koa): sand by day, deep teal by night; coral and sun-gold for accents; rounded type.
+   Only the theme's variables and the brand change: the layout is the core's. */
+:root{
+  --bg:#f7ecd9; --panel:#efe0c6; --panel2:#e4d0ae; --ink:#1d2e2c; --ink2:#34504c; --mute:#6f7f78; --rule:#d6c3a0;
+  --rust:#d9534a; --gold:#c98a1e; --wire:#c4ae86; --str:#34504c; --onacc:#fff6ea; --dark:#14302e; --ondark:#fff6ea;
+  --p1:#1f6f6a; --p2:#6f8a37; --p3:#d9534a; --p4:#8a4a2a; --p5:#3c5e7b;
+  --teal:#1f6f6a; --sage:#6f8a37; --plum:#8a4a5a; --navy:#2f5a78;
+  --ok:#3d8a5a; --warn:#c98a1e; --bad:#c2443a; --acc:var(--rust);
+  --display:ui-rounded,'SF Pro Rounded','Nunito','Avenir Next Rounded',system-ui,sans-serif;
+  --body:'Avenir Next','Avenir',system-ui,-apple-system,sans-serif;
+  --title:ui-rounded,'SF Pro Rounded','Avenir Next Rounded',system-ui,sans-serif;
+}
+:root[data-theme="moon"]{
+  --bg:#0f1f1e; --panel:#16292a; --panel2:#1d3434; --ink:#fff1de; --ink2:#e4cfb6; --mute:#9fb0a8; --rule:#27403f;
+  --rust:#ff7a6b; --gold:#ffc857; --wire:#2f4a49; --str:#e9dcc8; --onacc:#0f1f1e; --dark:#071312; --ondark:#fff1de;
+  --p1:#5fb3a8; --p2:#a6c36a; --p3:#ff7a6b; --p4:#d89a6a; --p5:#7aa6d0;
+  --teal:#5fb3a8; --sage:#a6c36a; --plum:#d891a0; --navy:#7aa6d0;
+  --ok:#7cc89a; --warn:#ffc857; --bad:#ff7a6b; --acc:#ff7a6b;
+  --title:ui-rounded,'SF Pro Rounded','Avenir Next Rounded',system-ui,sans-serif; color-scheme:dark;
+}
+.brand b{font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:-.01em;text-transform:none}
+.brand .mk{width:15px}

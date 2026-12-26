@@ -8,11 +8,11 @@ import fs from 'fs'; import path from 'path'; import vm from 'vm'; import url fr
 const here = path.dirname(url.fileURLToPath(import.meta.url)), [app, out] = process.argv.slice(2);
 if (!app || !out) { console.error('usage: node core/build.mjs <app> <out-dir>'); process.exit(1); }
 const dir = path.join(here, 'apps', app); let s = fs.readFileSync(path.join(here, '..', 'index.html'), 'utf8');
-// the app's profile must name everything the core's does
-const keysOf = t => new Set([...t.matchAll(/^\s+(\w+):|[{,]\s*(\w+):/gm)].map(m => m[1] || m[2]));
+// the app's profile must name everything the core's does (both are run, with an empty localStorage)
+const appOf = t => vm.runInNewContext(t + ';APP', {localStorage: {getItem: () => null}});
 const prof = path.join(dir, 'profile.js');
-if (fs.existsSync(prof)) { const core = /\/\*@core:profile\*\/\n([\s\S]*?)\/\*@end:profile\*\//.exec(s)[1], want = keysOf(/const APP = \{([\s\S]*?)\n\};/.exec(core)[1]), got = keysOf(fs.readFileSync(prof, 'utf8'));
-  const miss = [...want].filter(k => !got.has(k)); if (miss.length) { console.error(`${app}/profile.js lacks: ${miss.join(', ')}`); process.exit(1); } }
+if (fs.existsSync(prof)) { const want = Object.keys(appOf(/\/\*@core:profile\*\/\n([\s\S]*?)\/\*@end:profile\*\//.exec(s)[1])), got = appOf(fs.readFileSync(prof, 'utf8'));
+  const miss = want.filter(k => !(k in got)); if (miss.length) { console.error(`${app}/profile.js lacks: ${miss.join(', ')}`); process.exit(1); } }
 const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [], used = [];
 s = s.replace(/\/\*@core:(\w+)\*\/\n([\s\S]*?)\/\*@end:\1\*\//g, (all, name, body) => {
   const f = files.find(x => x.replace(/\.[^.]+$/, '') === name), after = files.find(x => x.replace(/\.after\.[^.]+$/, '') === name && /\.after\./.test(x));

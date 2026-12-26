@@ -12,6 +12,23 @@ each app at its own URL.
    with him. Before rebuilding it, research how the ukulele is taught and played from freely available lessons, in all
    its styles, so Koa follows the ukulele's own way (not guitar logic on four strings). Then octave mandolin, banjo, metal edition, bass.
 
+## How the core works now (built 2026-12-26)
+- The core is this repo's `index.html` (Fretloom). Instrument facts live in one profile, `APP` (name, store prefix,
+  tuning, string names, inlays, capos, samples, reader range, picking-hand homes, Chords sides); `NC` is the string
+  count and everything is drawn from it. `LOW_S` and `stringOf` rank strings by pitch, so re-entrant tunings work.
+- App-specific parts are marked regions: `/*@core:name*/ … /*@end:name*/` (profile, data, mark, modules, quest, qz,
+  refs, boss, story, skin). `node core/build.mjs <app> <out-dir>` builds an app from `core/apps/<app>/`: `name.js|css`
+  replaces a region, `name.after.js` keeps the core's and adds after it. Fretloom builds to itself byte for byte. The
+  build checks that an app's profile names every key the core's does, and that the result parses.
+- An app without recordings borrows Fretloom's (`samples.borrow`): each note plays the guitar string and fret at that
+  pitch, from `../guitar-mastery-book/samples`, cached in the shared `guitar-samples-v1`.
+- Koa (`core/apps/koa/`): `gen-data.mjs` makes its D (chords by Koa's voicing search, scale shapes on four strings,
+  strums, picking, tunings, staff lessons); the Quest's instrument chapters are replaced and new ones added; the
+  shared theory banks drop any question that names guitar strings.
+- Not yet on the core: Sunburst (a fork from before the core; its regions would be its curriculum, data, skin and
+  course voice). The CAGED, Anchors and "Find the root" tools are guitar-only; an app hides them (`chordModes`).
+- After changing the core: rebuild every app (`node core/build.mjs koa ~/ukulele-mastery-book`), bump each sw.js.
+
 ## What the core must handle (by instrument)
 - Ukulele: re-entrant tuning (high g: the 4th string is not the lowest note), four strings, low-G option.
 - Banjo: a short 5th string that starts at fret 5, re-entrant; rolls and clawhammer.

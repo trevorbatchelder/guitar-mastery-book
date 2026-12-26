@@ -2860,11 +2860,11 @@ function chordSVG(c, {rootPc = null, names = null, color = 'var(--rust)', anchor
   const OP = tuning || OPEN_PC;
   const fr = c.frets, fi = c.fingers || [], played = fr.filter(f => f > 0);
   const maxf = played.length ? Math.max(...played) : 0, minf = played.length ? Math.min(...played) : 0;
-  const base = maxf <= 5 ? 1 : minf, L = base > 1 ? 34 : 20, T = 30, dx = 22, dy = 26, W = L + dx * 5 + 18;
+  const base = maxf <= 5 ? 1 : minf, L = base > 1 ? 34 : 20, T = 30, dx = 22, dy = 26, W = L + dx * (NC - 1) + 18;
   const o = [`<svg viewBox="0 0 ${W} ${T + dy * 5 + 30}" xmlns="${NS}" role="img" aria-label="chord diagram">`];
   for (let i = 0; i < NC; i++) o.push(`<line x1="${L + i * dx}" y1="${T}" x2="${L + i * dx}" y2="${T + dy * 5}" stroke="var(--str)" stroke-width="${1.6 - i * .1}"/>`);
-  for (let j = 0; j <= 5; j++) o.push(`<line x1="${L}" y1="${T + j * dy}" x2="${L + dx * 5}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
-  if (base === 1) o.push(`<rect x="${L - 1.5}" y="${T - 5}" width="${dx * 5 + 3}" height="6" fill="var(--ink)"/>`);
+  for (let j = 0; j <= 5; j++) o.push(`<line x1="${L}" y1="${T + j * dy}" x2="${L + dx * (NC - 1)}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
+  if (base === 1) o.push(`<rect x="${L - 1.5}" y="${T - 5}" width="${dx * (NC - 1) + 3}" height="6" fill="var(--ink)"/>`);
   else o.push(`<text x="${L - 9}" y="${T + dy / 2 + 5}" font-size="14" font-weight="800" text-anchor="end" fill="var(--ink)">${base}</text>`);
   // barres: one finger flat across 2+ strings at the same fret
   const bars = {};
@@ -9074,10 +9074,10 @@ function cgCard(c, strings) {
 
 // the fingers that stay down, alone on a first-position diagram (the cards' own geometry): what the hand never lets go of
 function cgHeldSVG(g) {
-  const L = 20, T = 30, dx = 22, dy = 26, W = L + dx * 5 + 18, o = [`<svg viewBox="0 0 ${W} ${T + dy * 4 + 12}" xmlns="${NS}" role="img" aria-label="${g.held}">`];
+  const L = 20, T = 30, dx = 22, dy = 26, W = L + dx * (NC - 1) + 18, o = [`<svg viewBox="0 0 ${W} ${T + dy * 4 + 12}" xmlns="${NS}" role="img" aria-label="${g.held}">`];
   for (let i = 0; i < NC; i++) o.push(`<line x1="${L + i * dx}" y1="${T}" x2="${L + i * dx}" y2="${T + dy * 4}" stroke="var(--str)" stroke-width="${1.6 - i * .1}"/>`);
-  for (let j = 0; j <= 4; j++) o.push(`<line x1="${L}" y1="${T + j * dy}" x2="${L + dx * 5}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
-  o.push(`<rect x="${L - 1.5}" y="${T - 5}" width="${dx * 5 + 3}" height="6" fill="var(--ink)"/>`);
+  for (let j = 0; j <= 4; j++) o.push(`<line x1="${L}" y1="${T + j * dy}" x2="${L + dx * (NC - 1)}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
+  o.push(`<rect x="${L - 1.5}" y="${T - 5}" width="${dx * (NC - 1) + 3}" height="6" fill="var(--ink)"/>`);
   g.anchors.forEach(([s, f, n]) => { const x = L + s * dx, y = T + (f - .5) * dy;
     o.push(`<circle class="cg-anchor" cx="${x}" cy="${y}" r="10"/><text class="cg-anchor-n" x="${x}" y="${y + 5}" font-size="13" font-weight="800" text-anchor="middle">${n}</text>`); });
   return o.join('') + '</svg>';
