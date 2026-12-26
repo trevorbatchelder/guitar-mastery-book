@@ -654,6 +654,46 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .tr-acts{display:flex;gap:8px;flex-wrap:wrap}
 .tr-old{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
 .cr-tab{margin:4px 0 10px}
+/* bosses: a name banner and a bigger HP bar */
+.arena-bossname{position:absolute;left:10px;top:34px;font-weight:900;font-size:11px;letter-spacing:.14em;background:#7a1e12;color:#fff3d8;padding:3px 9px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.arena.final .arena-bossname{background:#14101c;color:#f0c040;box-shadow:0 0 0 2px #f0c040}
+.arena.boss .arena-hp{width:150%;margin-left:-25%;height:9px}
+.arena.final .foe{filter:drop-shadow(0 0 6px rgba(240,192,64,.55))}
+/* the strike and the parry */
+.atk,.atk-charge{position:absolute;bottom:calc(9 / 42 * 100% + 30px);transform:translate(-50%,50%);pointer-events:none;z-index:3}
+.arena.short .atk,.arena.short .atk-charge{bottom:calc(9 / 30 * 100% + 22px)}
+.atk-charge{left:66%;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #14101c;animation:atkcharge var(--d) steps(8) forwards}
+@keyframes atkcharge{from{transform:translate(-50%,50%) scale(.3);opacity:.4}to{transform:translate(-50%,50%) scale(1.6);opacity:1}}
+.atk.ball{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--c) 20%);box-shadow:0 0 0 2px var(--l)}
+.atk.bubble{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 15%,transparent 18%),color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 0 2px var(--l)}
+.atk.spike{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:20px solid var(--c);filter:drop-shadow(0 0 0 var(--l)) drop-shadow(1px 1px 0 #14101c)}
+.atk.leaf{width:18px;height:10px;border-radius:0 100% 0 100%;background:var(--c);box-shadow:0 0 0 2px var(--l);animation:atkspin .5s steps(4) infinite}
+.atk.bolt{width:20px;height:16px;background:#f0c040;clip-path:polygon(0 40%,45% 40%,35% 0,100% 60%,55% 60%,65% 100%);filter:drop-shadow(0 0 3px #fff3b0)}
+.atk.ice{width:16px;height:16px;background:#d8f4ff;transform:translate(-50%,50%) rotate(45deg);box-shadow:0 0 0 2px #3a8ab0}
+.atk.gear{width:18px;height:18px;border-radius:50%;border:4px dashed var(--c);box-shadow:inset 0 0 0 3px var(--l);animation:atkspin .4s steps(4) infinite}
+.atk.wave{width:14px;height:26px;border:4px solid var(--c);border-right:0;border-radius:50% 0 0 50%;opacity:.9}
+.atk.web{width:22px;height:22px;background:repeating-conic-gradient(#fff 0 6deg,transparent 6deg 45deg),radial-gradient(circle,transparent 0 30%,#fff 31% 36%,transparent 37% 60%,#fff 61% 66%,transparent 67%);border-radius:50%}
+.atk.fire{width:20px;height:14px;border-radius:50% 10% 10% 50%;background:radial-gradient(circle at 30% 50%,#fff3b0 0 25%,#f0a030 30%,#d8402a 70%)}
+.atk.note{width:16px;height:22px;font:900 22px/22px system-ui;color:var(--c);text-shadow:0 0 0 #14101c,1px 1px 0 #14101c,-1px -1px 0 #14101c,1px -1px 0 #14101c,-1px 1px 0 #14101c}
+.atk.note::before{content:'♪'}
+.atk.laser{height:6px;background:linear-gradient(#fff,var(--c),#fff);box-shadow:0 0 8px var(--c),0 0 0 2px var(--l);transform:translateY(50%)}
+.atk.arc{animation:atkhop .35s steps(4) infinite alternate}
+.atk.back{filter:brightness(1.6)}
+@keyframes atkspin{to{rotate:360deg}}
+@keyframes atkhop{from{margin-bottom:0}to{margin-bottom:22px}}
+.parry-btn{position:absolute;left:11%;bottom:8px;transform:translateX(-50%);z-index:4;font:900 14px/1 system-ui;letter-spacing:.12em;padding:9px 16px;border-radius:10px;border:2px solid #14101c;background:#f0c040;color:#14101c;box-shadow:0 3px 0 #14101c;cursor:pointer;touch-action:manipulation}
+.parry-btn.hit{animation:parrybtn .2s steps(3)}
+@keyframes parrybtn{50%{transform:translateX(-50%) translateY(3px);box-shadow:0 0 0 #14101c}}
+.arena.parrying{cursor:pointer}
+.arena-sage.guard::after{content:'';position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #9fe8ff;box-shadow:0 0 12px #9fe8ff;animation:guard .45s steps(5) forwards;pointer-events:none}
+@keyframes guard{from{transform:scale(.6);opacity:1}to{transform:scale(1.25);opacity:0}}
+.arena-pop.parry{font-size:22px;color:#9fe8ff;animation:popcrit 1.1s steps(10) forwards}
+.arena-pop.early{font-size:13px;color:#ffd0c0;animation:popcrit .9s steps(8) forwards}
+.qz-parry-say{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:15px;color:var(--rust)}
+.qz-parry-say span{color:var(--ink2);font-weight:700;font-size:14px}
+.parry-big{margin-top:6px;font:900 18px/1 system-ui;letter-spacing:.12em;padding:14px 34px;border-radius:14px;border:3px solid #14101c;background:#f0c040;color:#14101c;box-shadow:0 4px 0 #14101c;cursor:pointer;touch-action:manipulation}
+.parry-big:active{transform:translateY(3px);box-shadow:0 1px 0 #14101c}
+@media (max-width:600px){ .parry-btn{font-size:10px;padding:4px 8px;left:50%;bottom:4px;box-shadow:0 2px 0 #14101c} .arena-bossname{font-size:8.5px;padding:2px 6px;top:26px;left:8px} }
 </style><style>
 /* ================================================================ THE IPAD LAYOUT SYSTEM (from 760 px wide)
    A page is a stage and panels. The stage is what you play from, large. The panels hold, open and always visible, what
@@ -5649,12 +5689,128 @@ const FOES = {
   blob: ['....oooo....', '..oohhoooo..', '.oohooooooo.', 'oohooooooooo', 'oowkoooowkoo', 'oowkoooowkoo', 'oooooooooooo', 'oooooooooooo', '.oooooooooo.', '..oooooooo..'],
   ghost: ['...oooooo...', '.oohhoooooo.', 'oohooooooooo', 'oooooooooooo', 'oowkoooowkoo', 'oowkoooowkoo', 'oooooooooooo', 'ooookkkkoooo', 'oooooooooooo', 'o.oo.oo.oo.o'],
 };
+/* ---- more foes: three to a world, taking turns stone by stone, and a boss at each world's last stone (and its Test out).
+   The Final Challenge is fought against the Fretloom mark itself. */
+// o body · h highlight · w white · k black · a gold · r red · d the outline colour (drawn inside)
+const FOES_MORE = {
+  // World 1 · The Meadow
+  bunny: ['..o......o..', '..oo....oo..', '..oho..oho..', '...oo..oo...', '..oooooooo..', '.oowkoowkoo.', '.oooooooooo.', '.ooooookoooo', '..oooooooo..', '.oo.oooo.oo.'],
+  shroom: ['...oooooo...', '.oowwoooooo.', 'oowwooowwooo', 'oooooooowwoo', 'oooooooooooo', '...hhhhhh...', '..hwkhhwkh..', '..hhhhhhhh..', '..hhhkkhhh..', '...hhhhhh...'],
+  // World 2 · Sunbaked Dunes
+  snake: ['.......oooo.', '......ohoooo', '......owkooo', '.......oooor', '...oooo.oo..', '..oohhoooo..', '.oo....oo...', '.oo...oo....', '..oooooo....', '...oooo.....'],
+  cactus: ['....oooo....', '...oohhoo...', '.o.oooooo.o.', '.o.owkowko.o', '.oooooooooo.', '...ookkoo...', '...oooooo...', '...oooooo...', '..aaaaaaaa..', '.aaaaaaaaaa.'],
+  // World 3 · Giant's Garden
+  bee: ['..ww....ww..', '.wwww..wwww.', '..wwwwwwww..', '...oooooo...', '..owkoowko..', '.oooooooooo.', '.okkokkokko.', '.oooooooooo.', '..okkokkokk.', '...oooooo...'],
+  snail: ['.....oooo...', '....ohhhoo..', '...ohoooooo.', '...ohohhooo.', 'w..ohooohoo.', 'wk.ooohhoo..', 'hh..oooooo..', 'hhhhhhhhhhh.', '.hhhhhhhhhhh'],
+  // World 4 · The Shoals
+  puffer: ['...o.o.o....', '..oooooooo..', '.oohhoooooo.', 'oohwkooooooo', 'oooooooooo.o', 'ooookkoooooo', '.oooooooooo.', '..o.o.o.o...'],
+  jelly: ['...oooooo...', '..oohhoooo..', '.oohoooooooo', '.oowkoowkoo.', '.oooooooooo.', '.o.o.o.o.o..', '.o..o.o..o..', '..o.o..o.o..', '.o..o.o..o..'],
+  // World 5 · Cloudtops
+  bird: ['....oooo....', '...oowkoaa..', '...ooooo....', 'o..oooooo..o', 'oo.ohhhhoo.o', 'ooooohhhoooo', '.oooooooooo.', '...oooooo...', '....a..a....', '...aa.aa....'],
+  spark: ['.....aa.....', '....aaa.....', '...aaa..a...', '..aaaaaaa...', '.aawkawkaa..', '...aaaaaa...', '....aaa.....', '...aaa......', '..aa........', '.a..........'],
+  // World 6 · Frostfall
+  penguin: ['....kkkk....', '...kkkkkk...', '..kkwkwkkk..', '..kkkaakkk..', '.kkwwwwwwkk.', '.kkwwwwwwkk.', 'kk.wwwwww.kk', '...wwwwww...', '...aa..aa...'],
+  wisp: ['.....h......', '....hh..h...', '...hhhhhh...', '..hhwwwwhh..', '.hhwwkwkwhh.', '.hwwwwwwwwh.', '.hhwwwwwwhh.', '..hhwwwwhh..', '...hh..hh...', '....h..h....'],
+  // World 7 · Copperworks
+  gear: ['....o..o....', '..oooooooo..', '.oooooooooo.', 'oooookkooooo', '.oowkkkkwko.', '.ookkwwkkoo.', 'oooookkooooo', '.oooooooooo.', '..oooooooo..', '....o..o....'],
+  drone: ['kkkk....kkkk', '..k......k..', '..kkkkkkkk..', '.oooooooooo.', '.oohhhhhhoo.', '.owwkoowwko.', '.oooooooooo.', '..oorrrroo..', '...oooooo...', '....k..k....'],
+  // World 8 · Twilight Grove
+  owl: ['.o........o.', '.oo......oo.', '.oooooooooo.', 'oowwooooowwo', 'owkwooooowkw', 'oowwoaaoowwo', '.oooooaooo..', '.ohhhhhhhho.', '..oohhhhoo..', '...aa..aa...'],
+  shade: ['....oooo....', '...oooooo...', '..oowkkwoo..', '..oooooooo..', '.oooooooooo.', '.oohhoooooo.', 'oooooooooooo', 'o.oooooooo.o', '..o.o..o.o..', '.o...o...o..'],
+  // World 9 · Shadow Keep
+  armor: ['....kkkk....', '...hhhhhh...', '...hkkkkh...', '...hhhhhh...', '.hh.hhhh.hh.', 'hhhhhhhhhhhh', 'h.hhhrrhhh.h', '..hhhhhhhh..', '..hhh..hhh..', '.kkk....kkk.'],
+  spider: ['o....oo....o', '.o.oooooo.o.', '..oowkkwoo..', 'oooooooooooo', '..oohhhhoo..', '.o.oooooo.o.', 'o...oooo...o', 'o....oo....o'],
+};
+const BOSSES = [
+  // World 1 · The Meadow: a toad as big as a haystack, crowned with clover
+  {key: 'toad', name: 'The Clover Toad', col: ['#1e5a24', '#4aa846', '#a8e07a'], rows: [
+    '......aaaa......', '.....a.aa.a.....', '....aaaaaaaa....', '..oooooooooooo..', '.owwooooooooowwo', 'owkkwoooooowkkwo', 'owkkwoooooowkkwo', 'oowwoooooooowwoo',
+    'oooooooooooooooo', 'ookkkkkkkkkkkkoo', 'oooorrrrrrrroooo', '.oooooooooooooo.', 'ohhhhhhhhhhhhhho', 'ohh.hhhhhhhh.hho', 'oo..oo....oo..oo']},
+  // World 2 · Sunbaked Dunes: a sand wyrm rising out of the dune
+  {key: 'wyrm', name: 'The Sand Wyrm', col: ['#6a3a12', '#d8903a', '#ffd890'], rows: [
+    '.....oooooo.....', '...oooooooooo...', '..oowwooooowwo..', '.oowkkwoooowkkwo', '.oowwoooooooowwo', 'oooooooooooooooo', 'ooww.ww.ww.ww.oo', 'oo............oo',
+    'ooww.ww.ww.ww.oo', '.oooooooooooooo.', '..oohhhhhhhhoo..', '...oohhhhhhoo...', '..aaaaaaaaaaaa..', '.aaaaaaaaaaaaaa.', 'aaaaaaaaaaaaaaaa']},
+  // World 3 · Giant's Garden: a snapping flytrap on a coiled stem
+  {key: 'snapper', name: 'The Great Snapper', col: ['#5a1430', '#d84a7a', '#ffb0d0'], rows: [
+    '.o.o.o.o.o.o.o..', 'oooooooooooooooo', 'ooowkoooooowkooo', 'oooooooooooooooo', 'ow.w.w.w.w.w.w.o', 'o..............o', 'ow.w.w.w.w.w.w.o', 'oooooooooooooooo',
+    '.oohhhhhhhhhhoo.', '......hhhh......', '.hhh..hhhh..hhh.', 'hhhhh.hhhh.hhhhh', '.hhhhhhhhhhhhhh.', '......hhhh......', '....aaaaaaaa....']},
+  // World 4 · The Shoals: an octopus that plays every string at once
+  {key: 'octo', name: 'The Eightfold Octopus', col: ['#3a0e3a', '#a83aa8', '#f0a8f0'], rows: [
+    '....oooooooo....', '..oooohhoooooo..', '.ooohhoooooooooo', '.oohoooooooooooo', 'oowwwooooooowwwo', 'owwkkwoooooowkkw', 'oowwwooooooowwwo', 'oooooookkooooooo',
+    '.oooooooooooooo.', 'o.oo.oo.oo.oo.oo', 'o.oo.oo.oo.oo.o.', '.oo.oo..oo.oo.o.', 'oo.oo..oo..oo.oo', 'o..o...o....o..o']},
+  // World 5 · Cloudtops: a thunderhead with a face, lightning for a beard
+  {key: 'thunder', name: 'The Thunderhead', col: ['#1a1e38', '#6a7098', '#c8ccea'], rows: [
+    '....oooo..ooo...', '..ooohhoooohhoo.', '.oohhooooooooooo', 'oohoooooooooooooo'.slice(0, 16), 'oowwwwoooowwwwoo', 'owkkkwoooowkkkwo', 'oowwwwoooowwwwoo', 'oooooooooooooooo',
+    'ooookkkkkkkkoooo', '.oooooooooooooo.', '..a..oooooo..a..', '..aa...aa...aa..', '...aa.aa.a.aa...', '....aa...aa.....', '.....a....a.....']},
+  // World 6 · Frostfall: the yeti of the high pass
+  {key: 'yeti', name: 'The Frost Yeti', col: ['#3a6a8a', '#e8f4ff', '#ffffff'], rows: [
+    '....oooooooo....', '...oooooooooo...', '..oohhhhhhhhoo..', '..ohkkhhhhkkho..', '..ohhhhhhhhhho..', '..oohwwwwwwhoo..', '.oooohkkkkhoooo.', 'oooooooooooooooo',
+    'oo.oooooooooo.oo', 'oo.oooooooooo.oo', 'hh.oooooooooo.hh', '...oooooooooo...', '...oooo..oooo...', '..hhhhh..hhhhh..']},
+  // World 7 · Copperworks: a clockwork metronome with a pendulum arm
+  {key: 'metro', name: 'The Metronome Engine', col: ['#4a2410', '#c87a3a', '#ffd0a0'], rows: [
+    '.......kk.......', '.......aa.......', '......oooo......', '.....oo.aoo.....', '....ooowkaoo....', '....ooo.aooo....', '...owkooaowko...', '...oooo.aoooo...',
+    '..ooooo.aooooo..', '..oooo..a.oooo..', '.ooooo.aaa.ooooo', '.oohhhhhhhhhhhoo', 'oooooooooooooooo', 'okkkkkkkkkkkkkko', 'oooooooooooooooo']},
+  // World 8 · Twilight Grove: the oak that has listened for a thousand years
+  {key: 'oak', name: 'The Old Hollow Oak', col: ['#14361e', '#4a9a5a', '#a8e8b8'], rows: [
+    '...oo.oooo.oo...', '.oooooooooooooo.', 'oooohhoooohhoooo', 'oooooooooooooooo', '.oooooooooooooo.', '....hhhhhhhh....', '....hkkhhkkhh...', '....hkahhkahh...',
+    '....hhhhhhhhh...', '....hhkkkkhhh...', '....hhhhhhhhh...', '...hhhhhhhhhhh..', '..hhh.hhhhh.hhh.', '.hh...hh.hh...hh']},
+  // World 9 · Shadow Keep (Test out): a gargoyle with a conductor's baton
+  {key: 'gargoyle', name: 'The Gargoyle Maestro', col: ['#24143a', '#6a4a9a', '#c8b0f0'], rows: [
+    'o..............o', 'oo....oooo....oo', 'ooo..oooooo..ooo', 'oooooowkwkoooooo', 'ooooooooooooooo.'.padEnd(16, '.'), '.oo.oowwwwoo.oo.', '....oookkooo....', '...oooooooooo..a',
+    '..oohhhhhhhhooa.', '..oohhhhhhhhoa..', '..oooooooooooo..', '...oooo..oooo...', '...kkk....kkk...']},
+];
+// The final boss: the Fretloom mark itself — the headstock, the neck with its frets, the stepped body, the gold bridge, the rust heart
+// The final boss: the Fretloom mark itself — the headstock and its pegs, the gold nut, the fretted neck, the stepped body
+// with its soundhole for one rust eye, the gold bridge for a grin. Drawn in the mark's ink, outlined in gold.
+const FRETLOOM_BOSS = {key: 'fretloom', name: 'Fretloom', col: ['#f0c040', '#2a1e14', '#8a6a4a'], rows: ['........oo........', '.......oooo.......', '......oooooo......', '....aaooooooaa....', '......oooooo......', '...aaooooooooaa...', '.....oooooooo.....', '..aaooooooooooaa..', '......aaaaaa......', '.......oooo.......', '.......hhhh.......', '.......oooo.......', '.......oooo.......', '.......hhhh.......', '........oo........', '.......oooo.......', '......ooccoo......', '.....oocrrcoo.....', '....oocrkkrcoo....', '.....oocrrcoo.....', '......ooccoo......', '.......oooo.......', '......oooooo......', '.....ohoooooo.....', '....ohoooooooo....', '...ohoooooooooo...', '..ohoooooooooooo..', '.ohoooooooooooooo.', 'ohoooooooooooooooo', '.oaoaoaoaoaoaoaoa.', '..oooooooooooooo..', '...oooooooooooo...', '....oooooooooo....', '.....oooooooo.....', '......oooooo......', '.......oooo.......', '........oo........']};
+Object.assign(FOES, FOES_MORE);
+// the world's own colours suit most of its foes; these wear their own
+const FOE_COL = {bee: ['#6a4a10', '#f0c040', '#fff0a0'], cactus: ['#1e5a24', '#4aa846', '#a8e07a'], spark: ['#6a4a10', '#f0c040', '#fff0a0'],
+  penguin: ['#1a2a3a', '#2a3a4a', '#4a5a6a'], wisp: ['#3a8ab0', '#d8f4ff', '#ffffff'], armor: ['#2a2a3a', '#8a8aa0', '#c8c8dc']};
+const ROSTER = [['blob', 'bunny', 'shroom'], ['scorp', 'snake', 'cactus'], ['thorn', 'bee', 'snail'], ['crab', 'puffer', 'jelly'], ['storm', 'bird', 'spark'],
+  ['golem', 'penguin', 'wisp'], ['bot', 'gear', 'drone'], ['ghost', 'owl', 'shade'], ['bat', 'armor', 'spider']];
+const FOE_NAME = {blob: 'Meadow Blob', bunny: 'Horned Hare', shroom: 'Cap Shroom', scorp: 'Dune Scorpion', snake: 'Sand Viper', cactus: 'Grumpy Cactus',
+  thorn: 'Thorn Sprite', bee: 'Bumble Drone', snail: 'Garden Snail', crab: 'Shoal Crab', puffer: 'Puffer', jelly: 'Drift Jelly', storm: 'Storm Puff', bird: 'Sky Pecker',
+  spark: 'Spark', golem: 'Ice Golem', penguin: 'Frost Penguin', wisp: 'Snow Wisp', bot: 'Copper Bot', gear: 'Cog Eye', drone: 'Rotor Drone', ghost: 'Grove Ghost',
+  owl: 'Night Owl', shade: 'Shade', bat: 'Keep Bat', armor: 'Hollow Armor', spider: 'Web Weaver'};
+BOSSES.forEach(b => { FOES[b.key] = b.rows; }); FOES.fretloom = FRETLOOM_BOSS.rows;
+// who you fight at a stone: the Final Challenge, Fretloom; a world's last stone or its Test out, the world's boss; else its foes in turn
+function foeFor(ch, idx) {
+  const wi = Math.max(0, Math.min(ARENAS.length - 1, ch.mod || 0)), M = MODULES[wi];
+  if (ch.exam) return {kind: 'fretloom', col: FRETLOOM_BOSS.col, name: FRETLOOM_BOSS.name, boss: 'final'};
+  const pos = idx - LESSONS.findIndex(l => l.mod === wi), last = M && (pos === M.lessons.length - 1 || (pos === M.lessons.length - 2 && M.lessons[M.lessons.length - 1].exam));
+  if (ch.challenge || last) { const B = BOSSES[wi]; return {kind: B.key, col: B.col, name: B.name, boss: 'world'}; }
+  const kind = ROSTER[wi][Math.max(0, pos) % 3];
+  return {kind, col: FOE_COL[kind] || ARENAS[wi].foeCol, name: FOE_NAME[kind] || 'foe', boss: null};
+}
+/* ---- a foe's strike, for the parry. shot: what flies · wind: the wind-up before it leaves (ms) · fly: its flight (ms)
+   · win: how long before it lands a parry counts (ms) · feint: a pause halfway (ms) · n, gap: a volley (each one parried
+   or the heart is lost) · arc: it bounces. A laser charges through its wind-up and then crosses almost at once. */
+const STRIKE = {
+  blob: {shot: 'ball', wind: 600, fly: 1300, win: 340}, bunny: {shot: 'ball', wind: 400, fly: 950, win: 300, arc: true}, shroom: {shot: 'bubble', wind: 700, fly: 1600, win: 360},
+  scorp: {shot: 'spike', wind: 450, fly: 700, win: 280}, snake: {shot: 'spike', wind: 500, fly: 900, win: 280, feint: 450}, cactus: {shot: 'spike', wind: 500, fly: 800, win: 280, n: 2, gap: 420},
+  thorn: {shot: 'leaf', wind: 500, fly: 1100, win: 320}, bee: {shot: 'spike', wind: 300, fly: 600, win: 260}, snail: {shot: 'bubble', wind: 900, fly: 1900, win: 380},
+  crab: {shot: 'bubble', wind: 500, fly: 1000, win: 320}, puffer: {shot: 'spike', wind: 600, fly: 900, win: 300, feint: 350}, jelly: {shot: 'bolt', wind: 500, fly: 800, win: 300},
+  storm: {shot: 'bolt', wind: 500, fly: 650, win: 280}, bird: {shot: 'leaf', wind: 400, fly: 850, win: 300, arc: true}, spark: {shot: 'bolt', wind: 300, fly: 520, win: 260},
+  golem: {shot: 'ice', wind: 800, fly: 1300, win: 340}, penguin: {shot: 'ice', wind: 500, fly: 1000, win: 320, arc: true}, wisp: {shot: 'bubble', wind: 600, fly: 1200, win: 320, feint: 500},
+  bot: {shot: 'laser', wind: 1000, fly: 150, win: 280}, gear: {shot: 'gear', wind: 500, fly: 900, win: 300}, drone: {shot: 'laser', wind: 800, fly: 140, win: 270, n: 2, gap: 650},
+  ghost: {shot: 'ball', wind: 600, fly: 1100, win: 300, feint: 600}, owl: {shot: 'leaf', wind: 500, fly: 900, win: 300}, shade: {shot: 'wave', wind: 600, fly: 1000, win: 300},
+  bat: {shot: 'wave', wind: 400, fly: 750, win: 280}, armor: {shot: 'spike', wind: 700, fly: 750, win: 280}, spider: {shot: 'web', wind: 600, fly: 1100, win: 320},
+  // bosses: volleys and feints
+  toad: {shot: 'bubble', wind: 700, fly: 1200, win: 320, n: 2, gap: 600}, wyrm: {shot: 'fire', wind: 600, fly: 900, win: 290, n: 2, gap: 500, feint: 350},
+  snapper: {shot: 'leaf', wind: 500, fly: 850, win: 290, n: 3, gap: 420}, octo: {shot: 'ball', wind: 600, fly: 1000, win: 300, n: 3, gap: 380},
+  thunder: {shot: 'bolt', wind: 600, fly: 550, win: 270, n: 2, gap: 700}, yeti: {shot: 'ice', wind: 900, fly: 1300, win: 320, feint: 650},
+  metro: {shot: 'note', wind: 600, fly: 900, win: 290, n: 4, gap: 500},   // a strict beat: four notes, one every half second
+  oak: {shot: 'leaf', wind: 700, fly: 1100, win: 300, n: 3, gap: 520}, gargoyle: {shot: 'laser', wind: 900, fly: 140, win: 260, n: 2, gap: 800},
+  fretloom: {shot: 'note', wind: 700, fly: 950, win: 270, n: 4, gaps: [500, 250, 750]},   // a rhythm, not a beat: long, short, long
+};
+const strikeOf = kind => STRIKE[kind] || STRIKE.blob;
 // a small sprite from a character bitmap, outlined automatically like the title card
 function foeSprite(kind, [line, body, lit], px) {
   const rows = FOES[kind], w = rows[0].length + 2, hh = rows.length + 2, cv = h('canvas', {width: w, height: hh, class: 'foe', style: `width:${w * px}px;height:${hh * px}px`});
   const g = cv.getContext('2d'), at = (x, y) => rows[y] && rows[y][x] && rows[y][x] !== '.';
   for (let y = -1; y <= rows.length; y++) for (let x = -1; x <= rows[0].length; x++) {
-    if (at(x, y)) { const c = rows[y][x]; g.fillStyle = c === 'h' ? lit : c === 'w' ? '#ffffff' : c === 'k' ? '#14101c' : body; g.fillRect(x + 1, y + 1, 1, 1); }
+    if (at(x, y)) { const c = rows[y][x]; g.fillStyle = {h: lit, w: '#ffffff', k: '#14101c', a: '#f0c040', r: '#d8402a', c: '#f3e4c4', d: line}[c] || body; g.fillRect(x + 1, y + 1, 1, 1); }
     else if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => at(x + a, y + b))) { g.fillStyle = line; g.fillRect(x + 1, y + 1, 1, 1); }
   }
   return cv;
@@ -5741,13 +5897,19 @@ function paintArena(cv, scene, night) {
   }
 }
 // the arena element: the painted world, its name, the wizard (the quiz's existing sage holder) and the critter
-function arena(mod, sage, {short = false} = {}) {
+function arena(mod, sage, {short = false, foe: F = null} = {}) {
   const wi = Math.max(0, Math.min(ARENAS.length - 1, mod)), A = ARENAS[wi], night = isMoon();
+  F = F || {kind: A.foe, col: A.foeCol, name: '', boss: null};
   const cv = h('canvas', {width: 180, height: short ? 30 : 42, class: 'arena-bg', 'aria-hidden': 'true'});
   paintArena(cv, A.scene, night);
-  const foe = foeSprite(A.foe, night ? A.foeCol.map(c => nightOf(c, .25)) : A.foeCol, short ? 3 : 4);
-  const el = h('div', {class: 'arena' + (short ? ' short' : ''), role: 'img', 'aria-label': `World ${wi + 1}: ${A.name}`}, cv,
-    h('div', {class: 'arena-name'}, `WORLD ${wi + 1} · ${A.name.toUpperCase()}`), h('div', {class: 'arena-foe'}, foe));
+  // a boss is sized to the arena (its width a share of the arena's), so it stands as tall on a phone as on the iPad
+  const foe = foeSprite(F.kind, night && F.boss !== 'final' ? F.col.map(c => nightOf(c, .25)) : F.col, short ? 3 : 4);
+  if (F.boss) { foe.style.width = '100%'; foe.style.height = 'auto'; }
+  const el = h('div', {class: 'arena' + (short ? ' short' : '') + (F.boss ? ' boss ' + F.boss : ''), role: 'img', 'aria-label': `World ${wi + 1}: ${A.name}` + (F.name ? ` · ${F.boss ? 'boss: ' : ''}${F.name}` : '')}, cv,
+    h('div', {class: 'arena-name'}, `WORLD ${wi + 1} · ${A.name.toUpperCase()}`),
+    F.boss ? h('div', {class: 'arena-bossname'}, F.boss === 'final' ? 'FINAL BOSS · FRETLOOM' : `BOSS · ${F.name.toUpperCase()}`) : '',
+    h('div', {class: 'arena-foe', style: F.boss === 'final' ? 'width:6.5%' : F.boss ? 'width:11%' : ''}, foe));
+  el.foe = F;
   if (sage) { sage.classList.add('arena-sage'); el.append(sage); }
   // the battle HUD: your hearts top right, the critter's HP bar over its head
   const hearts = h('div', {class: 'arena-hearts', 'aria-label': 'hearts'}), hp = h('div', {class: 'arena-hp', 'aria-hidden': 'true'}, h('i'));
@@ -5775,6 +5937,54 @@ function arena(mod, sage, {short = false} = {}) {
   // its attack: the critter lunges, a purple curse flies back, the wizard is struck
   el.foeAttack = after => { Music.fx('foe'); const w = el.querySelector('.arena-sage'), f = el.querySelector('.foe');
     play(f, 'lunge'); flyer('curse', 68, 29, () => { play(w, 'hurt'); pop(el, '♥', 26); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); after && after(); }); };
+  /* the foe strikes back and you may parry: done(parried) once every shot has landed or been turned away. A press counts
+     inside the shot's window before it lands; earlier, it is spent on that shot (no mashing). Space, P, the Parry button
+     or a tap on the arena. */
+  el.strike = (spec, done) => {
+    const f = el.querySelector('.foe'), w = el.querySelector('.arena-sage'), n = spec.n || 1, gaps = spec.gaps || Array(n).fill(spec.gap || 0);
+    const col = el.foe && el.foe.boss === 'final' ? ['#14101c', '#f0c040', '#fff3b0'] : (el.foe && el.foe.col) || ['#14101c', '#c84a2a', '#ffb0a0'], shots = [];   // Fretloom's notes are gold
+    let t = spec.wind; for (let k = 0; k < n; k++) { shots.push({land: t + spec.fly + (spec.feint || 0), pressed: false, parried: null}); t += gaps[k] || 0; }
+    const t0 = performance.now(); let over = false, missed = false;
+    const btn = h('button', {class: 'parry-btn', type: 'button', 'aria-label': 'Parry'}, 'PARRY');
+    const press = e => { if (over) return; if (e) { e.preventDefault(); e.stopPropagation(); }
+      const now = performance.now() - t0, s = shots.find(x => x.parried === null && !x.pressed); if (!s) return;
+      s.pressed = true; btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
+      if (now <= s.land && s.land - now <= spec.win) { s.parried = true; s.at = now; }
+      else { Music.fx('whiff'); pop(el, 'too soon', 34, 'early'); } };
+    const onKey = e => { if (e.key === ' ' || e.key === 'p' || e.key === 'P') press(e); };
+    btn.addEventListener('pointerdown', press); el.addEventListener('pointerdown', press); addEventListener('keydown', onKey, true);
+    el.append(btn); el.classList.add('parrying');
+    Music.fx('foe'); play(f, 'lunge');
+    const end = () => { over = true; btn.remove(); el.classList.remove('parrying'); el.removeEventListener('pointerdown', press); removeEventListener('keydown', onKey, true); done(!missed); };
+    let left = n;
+    shots.forEach((s, k) => {
+      const start = (s.land - spec.fly - (spec.feint || 0)) - spec.wind;   // when this shot's wind-up begins
+      setTimeout(() => {
+        if (over) return;
+        const charge = h('span', {class: 'atk-charge', style: `--c:${col[1]};--d:${spec.wind}ms`}); el.append(charge);
+        if (k) play(f, 'lunge');
+        setTimeout(() => { charge.remove(); if (over) return;
+          const a = h('span', {class: `atk ${spec.shot}` + (spec.arc ? ' arc' : ''), style: `--c:${col[1]};--l:${col[0]}`}); el.append(a);
+          const from = 66, to = 31, mid = (from + to) / 2, fl = spec.fly, fe = spec.feint || 0, tot = fl + fe;
+          const frames = spec.shot === 'laser' ? [{left: to + '%', width: '0%', marginLeft: (from - to) + '%'}, {left: to + '%', width: (from - to) + '%', marginLeft: '0%'}]
+            : fe ? [{left: from + '%', offset: 0}, {left: mid + '%', offset: fl / 2 / tot}, {left: mid + '%', offset: (fl / 2 + fe) / tot}, {left: to + '%', offset: 1}]
+            : [{left: from + '%'}, {left: to + '%'}];
+          a.animate(frames, {duration: tot, easing: spec.shot === 'laser' ? 'linear' : 'steps(' + Math.max(6, Math.round(tot / 60)) + ')', fill: 'forwards'});
+          setTimeout(() => {
+            if (over) { a.remove(); return; }
+            if (s.parried) { Music.fx('parry'); pop(el, 'PARRY!', 30, 'parry'); w.classList.remove('guard'); void w.offsetWidth; w.classList.add('guard');
+              a.getAnimations().forEach(x => x.cancel()); a.classList.add('back');
+              a.animate([{left: to + '%', opacity: 1}, {left: (to + 14) + '%', opacity: 0}], {duration: 260, easing: 'steps(5)', fill: 'forwards'}).finished.then(() => a.remove(), () => a.remove());
+              if (--left === 0) setTimeout(end, 300); }
+            else { a.remove(); s.parried = false; missed = true;
+              play(w, 'hurt'); pop(el, '♥', 26); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+              setTimeout(end, 350); }   // one shot through costs the heart; the rest of the volley is called off
+          }, tot);
+        }, spec.wind);
+      }, start);
+    });
+    return {press};
+  };
   el.beaten = won => { if (won) el.querySelector('.foe').classList.add('beaten'); else { el.querySelector('.arena-sage').classList.add('fallen'); el.querySelector('.foe').classList.add('taunt'); } };
   return el;
 }
@@ -5865,14 +6075,14 @@ function quizView(v, ch, idx) {
   const hintRow = h('div', {style: 'text-align:center;min-height:1.6em'});
   const bookBtn = h('button', {class: 'btn small qz-book', style: 'align-self:center', on: {click: () => showBook(current())}}, '📖 Open the book');
   const fb = h('div', {class: 'qz-fb', 'aria-live': 'polite', style: 'min-height:40px;text-align:center'});
-  const ar = arena(ch.mod, sage);
+  const ar = arena(ch.mod, sage, {foe: foeFor(ch, idx)});
   const showPts = (gain = 0) => { GAME_GAIN = gain; drawBar(); };
   hintRow.classList.add('qz-hint');
   /* KOA-SESSION PORT: the quick-cast gauge (after the ATB bars of the SNES role-playing games). It drains while you
      think; answer right before it empties for a critical hit (bonus points, a bigger spell). No penalty when it runs
      out: it is still an open-book battle. Three or more right in a row is a combo. Keys 1–4 answer, Enter goes on. */
   const atb = h('div', {class: 'qz-atb', 'aria-hidden': 'true'}, h('span', {}, 'QUICK'), h('div', {class: 'qz-atb-bar'}, h('i')));
-  let atbT0 = 0, atbDur = 9000;
+  let atbT0 = 0, atbDur = 18000;
   /* KOA-SESSION PORT: the quick reference for the question, open on the page under the answers (it was behind a Chart
      icon). Tabs for each chart that bears on this topic; it follows the question's topic as the battle moves on. */
   const refTabs = h('div', {class: 'qz-ref-tabs'}), refBody = h('div', {class: 'qz-ref-body'});
@@ -5900,7 +6110,7 @@ function quizView(v, ch, idx) {
     if (early.length) { const src = early[rnd(early.length)], facs = QBANK[src.topic];
       for (let g = 0; g < 25 && !bonusQ; g++) { const Q = facs[rnd(facs.length)](); if (Q && !qs.some(x => x.q === Q.q)) bonusQ = Object.assign(Q, {bonus: true, from: src.modName, topic: src.topic}); } } }
   const foeMax = qs.length - (HEARTS - 1);   // enough right answers to win even after taking every hit but the last
-  let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false, quicks = 0, bestCombo = 0;   // KOA-SESSION PORT: quicks and bestCombo for stars and the victory window
+  let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false, quicks = 0, bestCombo = 0, parries = 0;   // KOA-SESSION PORT: quicks and bestCombo for stars and the victory window
   ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax);
   const current = () => inBonus ? bonusQ : qs[i];
   let hintShown = false, finished = false;
@@ -5924,7 +6134,7 @@ function quizView(v, ch, idx) {
     if (Q.tap) opts.replaceChildren(qNeck(Q.tap, (s, f) => pick({s, f}, Q)));
     else opts.replaceChildren(...Q.opts.map(o => h('button', {class: 'btn', style: 'font-size:16px;min-height:52px;padding:8px 18px;white-space:normal;max-width:320px', on: {click: () => pick(o, Q)}}, String(o))));
     hintRow.replaceChildren(); hintShown = false; bookBtn.style.visibility = '';
-    atbDur = (Q.tap || Q.listen || Q.pic) ? 14000 : 9000; atbT0 = performance.now(); refShow(Q);
+    atbDur = (Q.tap || Q.listen || Q.pic) ? 26000 : 18000;   // the quick-cast window: long enough to read and think, not a race (it was 9 s and 14 s) atbT0 = performance.now(); refShow(Q);
     const bar = atb.querySelector('i'); atb.classList.remove('spent', 'used', 'gone'); atb.classList.toggle('gone', !!Q.bonus);
     bar.getAnimations().forEach(a => a.cancel());
     if (!REDUCED.matches) bar.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(0)'}], {duration: atbDur, easing: 'linear', fill: 'forwards'}).finished.then(() => { if (!answered) atb.classList.add('spent'); }, () => {});
@@ -5939,12 +6149,20 @@ function quizView(v, ch, idx) {
     if (Q.bonus) { if (ok) { store.set('course.gems', gems() + 1); addPoints(PTS_BONUS); gain = PTS_BONUS; } Music.fx(ok ? 'coin' : 'bump'); }
     else if (ok) { right++; streak++; bestCombo = Math.max(bestCombo, streak); if (quick) quicks++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); addPoints(gain); showPts(gain);
       sage.replaceChildren(mageTile(2, 72)); ar.attack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax), {crit: quick, combo: streak}); }
-    else { hits++; streak = 0; sage.replaceChildren(mageTile(0, 72)); ar.foeAttack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax)); }
+    else { streak = 0; sage.replaceChildren(mageTile(0, 72));
+      const big = h('button', {class: 'parry-big', type: 'button'}, '🛡 PARRY');
+      fb.classList.remove('gm-right', 'gm-wrong'); fb.replaceChildren(h('div', {class: 'qz-parry-say'}, h('b', {}, `✗ The ${ar.foe.boss ? 'boss' : 'foe'} strikes back!`), h('span', {}, 'Parry just before it hits: tap PARRY, the arena, or Space.'), big));
+      const st = ar.strike(strikeOf(ar.foe.kind), parried => { if (parried) parries++; else hits++; ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax); tell(ok, gain, quick, parried); });
+      big.addEventListener('pointerdown', e => st.press(e));
+      return; }
+    tell(ok, gain, quick, false); }
+  function tell(ok, gain, quick, parried) { const Q = current();
     const over = !Q.bonus && (right >= foeMax || hits >= HEARTS);
     fb.classList.remove('gm-right', 'gm-wrong'); void fb.offsetWidth; fb.classList.add(ok ? 'gm-right' : 'gm-wrong');
     fb.replaceChildren(
       h('div', {style: `font-weight:800;font-size:16px;color:var(--${ok ? 'sage' : 'rust'})`, html: Q.bonus ? (ok ? '✓ Remembered! <b>+1 turquoise ✦</b>' : `✗ No turquoise this time — it was <b>${Q.a}</b>.`)
-        : ok ? `✓ ${quick ? 'Critical hit! Quick cast' : 'Right! Your spell hits'}${streak > 2 ? ` · ${streak}-hit combo` : ''}${gain ? ` · <b>+${gain} ◆</b>` : ''}` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < HEARTS ? ` ${HEARTS - hits} heart${HEARTS - hits === 1 ? '' : 's'} left.` : ''}`}),
+        : ok ? `✓ ${quick ? 'Critical hit! Quick cast' : 'Right! Your spell hits'}${streak > 2 ? ` · ${streak}-hit combo` : ''}${gain ? ` · <b>+${gain} ◆</b>` : ''}`
+        : parried ? `🛡 Parried! No heart lost — the answer is <b>${Q.a}</b>.` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < HEARTS ? ` ${HEARTS - hits} heart${HEARTS - hits === 1 ? '' : 's'} left.` : ''}`}),
       Q.why ? h('div', {class: 'lede', style: 'font-size:14px;margin:6px auto 0;max-width:54ch'}, Q.why) : '',
       h('button', {class: 'btn acc', style: 'margin-top:12px', on: {click: () => next(Q, over)}}, Q.bonus || over ? 'See result' : 'Next')); if (!gain) drawBar();
     requestAnimationFrame(() => fb.scrollIntoView({block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'})); }
@@ -5969,10 +6187,10 @@ function quizView(v, ch, idx) {
     const stat = (n, l) => h('div', {class: 'qv-stat'}, h('b', {}, String(n)), h('span', {}, l));
     fb.replaceChildren(h('div', {class: 'qv'},
       starRow,
-      h('div', {class: 'qv-grid'}, stat(right, right === 1 ? 'spell landed' : 'spells landed'), stat(hits, hits === 1 ? 'hit taken' : 'hits taken'), stat(quicks, quicks === 1 ? 'quick cast' : 'quick casts'), stat(bestCombo, 'best combo')),
+      h('div', {class: 'qv-grid'}, stat(right, right === 1 ? 'spell landed' : 'spells landed'), stat(hits, hits === 1 ? 'hit taken' : 'hits taken'), stat(quicks, quicks === 1 ? 'quick cast' : 'quick casts'), stat(bestCombo, 'best combo'), parries ? stat(parries, parries === 1 ? 'parry' : 'parries') : ''),
       h('div', {class: 'qv-say', html: won
         ? `<b>+${bonus} ◆</b> · ${ch.challenge ? `all of ${MODULES[ch.mod].name} is open, and everything it unlocks` : 'the next stone is open'}.${stars < 3 ? ` <span class="qv-tip">${stars === 1 ? 'Win without a hit for 2 stars.' : 'Answer quickly too for 3 stars.'}</span>` : ''}`
-        : `The ${ARENAS[Math.min(ARENAS.length - 1, ch.mod)].name.replace(/^The /, '').toLowerCase()} foe got you after ${right} hit${right === 1 ? '' : 's'}. Read the explanations and try again.`}),
+        : `${ar.foe.boss ? ar.foe.name.replace(/^The /, 'The ') : 'The ' + ar.foe.name.toLowerCase()} got you after ${right} hit${right === 1 ? '' : 's'}. Read the explanations and try again.`}),
       day && day.first ? h('div', {class: 'qz-day'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, `${day.n}-day streak`), day.gems ? h('span', {}, `${day.mile} days in a row · +${day.gems} turquoise ✦`) : h('span', {}, 'Today counts')) : '',
       h('div', {class: 'qv-btns'},
         h('button', {class: 'btn', on: {click: again}}, 'Try again'),
@@ -6745,6 +6963,8 @@ const Music = (() => {
       burst(t + .33, .22, 380, .4, 'lowpass'); sweep(t + .33, .16, 140, 45, {type: 'triangle', gain: .3}); },                  // the thud
     coin: t => { sweep(t, .07, note(83), note(83), {duty: .25, gain: .1}); sweep(t + .07, .3, note(88), note(88), {duty: .25, gain: .1}); },
     bump: t => { sweep(t, .16, 196, 120, {duty: .5, gain: .1}); },
+    parry: t => { sweep(t, .05, 1900, 1400, {duty: .125, gain: .09}); sweep(t + .03, .22, note(91), note(96), {duty: .25, gain: .08}); sweep(t, .12, 520, 260, {type: 'triangle', gain: .14}); },   // the clang, ringing up
+    whiff: t => { sweep(t, .12, 700, 300, {type: 'triangle', gain: .08}); },
     win: t => { [72, 76, 79, 84].forEach((m, k) => sweep(t + k * .09, .1, note(m), note(m), {duty: .25, gain: .1}));
       sweep(t + .36, .55, note(88), note(88), {duty: .25, gain: .11}); sweep(t + .36, .55, note(48), note(48), {type: 'triangle', gain: .25}); },
     lose: t => { [67, 66, 65, 64].forEach((m, k) => sweep(t + k * .16, .15, note(m), note(m), {duty: .5, gain: .09}));
