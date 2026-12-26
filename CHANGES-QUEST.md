@@ -34,3 +34,24 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   home", Tunings "Each fret is a semitone"; moved "Tab and staff together" and "Guitar sounds an octave low" from
   Rhythm to Notes & intervals. Port by editing the learn data instead.
 - The game's Reading Music world (the reading chapters) is unchanged.
+
+## Home (1.0)
+- The game page is **Home**: first in `TABS` (`['game', 'chords', 'scales', 'righthand', 'create', 'learn']`), named Home.
+- Start-up opens Home unless the URL names a page, and resets `course.open/challenge` so it lands on the map.
+- `homeHead()` (pwa/src/home.js) heads the map:
+  - first visit (`store 'home.welcomed'` unset): a welcome, three first steps (Chords, first battle, Create), "Got it";
+  - afterwards: a greeting by time of day, "Back to" the last section used (`store 'home.last'`, set in `page()`),
+    and the last Learn item (`lnLast()`);
+  - the streak card (`qc-home`), five section tiles (`HOME_SECS`), and "The Quest · n of 51 battles won".
+- The map only scrolls to the wizard when it is out of sight, and never on the first visit.
+- CSS "Home" block (`hm-*`).
+
+## Learn topics pass
+- The ideas that follow the open one are no longer repeated under it (`lnFit` no longer shows `.ln-ahead`).
+- How chords move: the two-column list stays inside its pane.
+- Trimmed (runtime, after `LN_SUB`):
+  - Keys: dropped "Chords in a key" (the tool shows it), "Neighbors are friends", "The top and bottom" (13 → 10);
+  - Chords: dropped "CAGED 2 · Move one up the neck" and "CAGED 4 · Each one joins the next"; the rest renumber as
+    CAGED 1–3 (9 → 7);
+  - The neck: the "The fretboard" tool is removed (its ideas draw the same fretboard), and Find the root no longer
+    shows the fretboard under itself (`also` removed).

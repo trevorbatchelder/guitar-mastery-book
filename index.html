@@ -1305,6 +1305,7 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ln.pad .ln-col.solo{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .ln-col.solo .ln-trylist{min-height:0}
   .ln-col.solo .ln-list{position:static;display:block;columns:2;column-gap:10px;overflow:visible}
+  .ln-col.solo .ln-list{overflow-x:hidden} .ln-col.solo .ln-list .kicker{white-space:normal;letter-spacing:.06em} .ln-col.solo .ln-list .ddlist button{min-width:0;max-width:100%;overflow-wrap:anywhere}   /* KOA-SESSION PORT: the two columns stay inside */
   .ln-col.solo .ddlist{break-inside:avoid;margin-bottom:5px}
   .ln-col.solo .kicker{letter-spacing:.08em;white-space:nowrap}
   .ln-col.solo .ddlist button{min-height:30px;padding:3px 9px;font-size:14px}.ln-col.solo .ddlist button small{font-size:11.5px}
@@ -2062,6 +2063,32 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .ln-ts-card b{font-size:22px;font-weight:900}.ln-ts-card span{font-size:12.5px;color:var(--mute);font-weight:700}
 .ln-ts-lay{flex-wrap:wrap}
 .ln-ts-neck{overflow-x:auto}
+/* ================================================================ KOA-SESSION PORT: Home (pwa/src/home.css) */
+.hm{max-width:1100px;width:100%;margin:0 auto 14px;display:flex;flex-direction:column;gap:12px}
+.hm-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.hm-k{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hm-k span{letter-spacing:.04em;text-transform:none;font-weight:800}
+.hm-hello{background:var(--panel);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--ink)}
+.hm-hello h1{font-family:var(--display);font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:26px;line-height:1.1;margin:0}
+.hm-hello p{margin:0;font-size:15px;line-height:1.45;color:var(--ink2);max-width:62ch}
+.hm-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.hm-step{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center;text-align:left;border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.hm-step i{grid-row:1/3;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--rust);color:var(--onacc);display:grid;place-items:center;font-weight:900}
+.hm-step b{font-size:14.5px}.hm-step span{font-size:12px;color:var(--mute);font-weight:700}
+.hm-ok{align-self:flex-start;border:0;background:none;color:var(--mute);font-weight:800;text-decoration:underline;padding:2px 0;cursor:pointer}
+.hm-conts{display:flex;flex-wrap:wrap;gap:8px}
+.hm-cont{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.hm-cont span{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}.hm-cont b{font-size:15px}
+.qc.qc-home{grid-template-columns:1fr;align-content:center;gap:10px}
+.qc-home .qc-week,.qc-home .qc-say,.qc-home .qc-go{grid-column:auto;grid-row:auto}
+.qc-home .qc-go{max-width:none;width:100%}
+.hm-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hm-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;border-top:3px solid var(--c);background:var(--panel);border-radius:12px;padding:10px 12px 12px;cursor:pointer;color:var(--ink)}
+.hm-tile b{font-family:var(--display);font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:16px}
+.hm-tile span{font-size:12.5px;line-height:1.3;color:var(--ink2);font-weight:600}
+.hm-mapk{margin:6px 2px -4px}
+@media (min-width:760px) and (max-aspect-ratio:1/1){ .hm-row{grid-template-columns:1fr} .hm-tiles{grid-template-columns:repeat(3,minmax(0,1fr))} .qc.qc-home{grid-template-columns:auto 1fr auto} .qc-home .qc-week{grid-column:1;grid-row:2} .qc-home .qc-say{grid-column:2;grid-row:1/3} .qc-home .qc-go{grid-column:3;grid-row:1/3;max-width:260px} }
+@media (max-width:759px){ .hm-row{grid-template-columns:1fr} .hm-steps{grid-template-columns:1fr} .hm-tiles{grid-template-columns:1fr 1fr} .hm-tiles .hm-tile:last-child{grid-column:1/-1} .hm-hello{padding:14px 16px} .hm-hello h1{font-size:21px} .hm-hello p{font-size:14px} }
 /* ================================================================ KOA-SESSION PORT: Quest (pwa/src/quest.css)
    the streak card, the new kinds of question, and the battle laid out for the iPad */
 .qc{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;align-items:center;background:var(--panel);border:1.5px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:12px 16px;box-sizing:border-box}
@@ -2678,7 +2705,7 @@ const keep = (k, v) => store.set('pg.' + k, v);
 /* ---------------- the frame (1.0): five tabs and a header (the mark, Fretloom, the tuner, day or night). No cover:
    the book opens on the page used last. Chords, Scales and Right Hand are the playing pages: what you play from and one
    mood line, with every picker and setting in a drop-down. Everything that is read lives in Learn (pwa/src/learn.js). */
-const TABS = ['chords', 'scales', 'righthand', 'create', 'learn', 'game'];   // KOA-SESSION PORT: the game is the Quest tab
+const TABS = ['game', 'chords', 'scales', 'righthand', 'create', 'learn'];   // KOA-SESSION PORT: the game is Home, the first tab
 const PLAYING = new Set(['chords', 'scales', 'righthand']);
 // pages the book used to have, and where Learn holds each now: [subject, 'tool' | 'idea' | 'col' | 'term', its id].
 // The game's doors (DOORS) still name the old pages and set the old pages' own settings to say which part they mean;
@@ -2762,7 +2789,7 @@ function safeDraw(p, v) { try { p.draw(v); placePills(v); } catch (err) { consol
 function page(i, back = false, game = false) {
   Seq.stop(); if (tunerStop) tunerStop(); clearInterval(timer60); ddClose();
   at = (i + PAGES.length) % PAGES.length; focus = null;
-  const p = PAGES[at]; store.set('page', p.id); const v = view(); v.className = 'pg' + (back ? ' back' : ''); void v.offsetWidth; v.innerHTML = '';   // fit() manages the frame's 'scrollable' class
+  const p = PAGES[at]; store.set('page', p.id); if (p.id !== 'game') store.set('home.last', p.id); const v = view(); v.className = 'pg' + (back ? ' back' : ''); void v.offsetWidth; v.innerHTML = '';   // fit() manages the frame's 'scrollable' class
   $$('#nav button').forEach(b => { const on = b.dataset.id === p.id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   document.documentElement.style.setProperty('--acc', p.acc || 'var(--rust)');
   pageScroll = false; safeDraw(p, v); materialize(v); $('#page').scrollTop = 0; drawBar(); fitSoon(); Music.sync(); battleChip();
@@ -4854,6 +4881,45 @@ function buildQuiz(primary, review, n) {
    The game is its own tab now. A day counts when a battle is won; days in a row are the streak, and a streak that
    reaches 3, 7, 14, 30, 60 or 100 days pays turquoise once. The card (on the map and in Learn's tenth place) shows the
    streak, the last seven days, whether today is done, and the next battle one tap away. */
+/* ---- KOA-SESSION PORT: Home (pwa/src/home.js). The game's map is the app's front page: above it, a welcome the first
+   time (what this is and three first steps), after that a greeting with the way back to what was open; the five
+   sections one tap away; and the streak card. */
+const HOME_SECS = [
+  ['chords', 'Chords', 'Open, barre and CAGED shapes, changes and styles', 'var(--rust)'],
+  ['scales', 'Scales', 'Every scale as shapes up the neck, and how two join', 'var(--navy)'],
+  ['righthand', 'Right Hand', 'Strumming and fingerstyle patterns to play along with', 'var(--plum)'],
+  ['create', 'Create', 'Record an idea, see the key and chords in it, build songs', 'var(--teal)'],
+  ['learn', 'Learn', 'Nine topics: the neck, notes, chords, keys, rhythm and more', 'var(--sage)']];
+function homeHead() {
+  const welcome = !store.get('home.welcomed', false), go = id => () => { store.set('home.welcomed', true); page(pageAt(id)); };
+  const hr = new Date().getHours(), hello = hr < 5 ? 'Late night practice' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  const nextAt = questNextAt(), nx = nextAt >= 0 ? LESSONS[nextAt] : null;
+  const tiles = h('div', {class: 'hm-tiles'}, HOME_SECS.map(([id, name, line, c]) => h('button', {class: 'hm-tile', type: 'button', style: `--c:${c}`, on: {click: go(id)}},
+    h('b', {}, name), h('span', {}, line))));
+  let top;
+  if (welcome) {
+    const step = (n, t, d, fn) => h('button', {class: 'hm-step', type: 'button', on: {click: fn}}, h('i', {}, String(n)), h('b', {}, t), h('span', {}, d));
+    top = h('div', {class: 'hm-hello hm-welcome'},
+      h('div', {class: 'hm-k'}, 'Welcome'),
+      h('h1', {}, 'A guitar book you can play'),
+      h('p', {}, 'Every chord and scale on the neck, the patterns of the picking hand and the ideas behind them, all playable at the tempo on the bar below. Record your own ideas in Create. Below is the Quest: short battles that teach it all, and one won a day keeps your streak.'),
+      h('div', {class: 'hm-steps'},
+        step(1, 'Play your first chords', 'Chords · tap a box to hear it', go('chords')),
+        step(2, 'Win your first battle', nx ? nx.name : 'The Quest map, below', () => { store.set('home.welcomed', true); nx ? questGo(nextAt) : redraw(); }),
+        step(3, 'Record an idea', 'Create · hum, sing or play', go('create'))),
+      h('button', {class: 'hm-ok', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Got it'));
+  } else {
+    if (!LS) lnLoad();
+    const last = lnLast(), lp = store.get('home.last', '');
+    const conts = [];
+    if (lp && lp !== 'learn' && lp !== 'game') { const P = PAGES.find(p => p.id === lp); if (P) conts.push(h('button', {class: 'hm-cont', type: 'button', on: {click: () => page(pageAt(lp))}}, h('span', {}, 'Back to'), h('b', {}, P.name))); }
+    if (last) conts.push(h('button', {class: 'hm-cont', type: 'button', on: {click: () => { page(pageAt('learn')); lnOpen(last.S.id, last.at); }}}, h('span', {}, `Learn · ${last.S.name}`), h('b', {}, last.title)));
+    top = h('div', {class: 'hm-hello'}, h('div', {class: 'hm-k'}, hello), h('h1', {}, questToday() ? 'Today’s battle is won.' : questStreak() ? 'Keep the streak going.' : 'Pick up where you left off.'),
+      conts.length ? h('div', {class: 'hm-conts'}, conts) : h('p', {}, 'Choose a section below, or take on the next battle on the map.'));
+  }
+  return h('div', {class: 'hm' + (welcome ? ' first' : '')}, h('div', {class: 'hm-row'}, top, questCard('qc-home')), tiles,
+    h('div', {class: 'hm-k hm-mapk'}, 'The Quest · ', h('span', {}, `${LESSONS.filter(l => courseGot()[chapKey(l)]).length} of ${LESSONS.length} battles won`)));
+}
 const QUEST_MILES = [[3, 1], [7, 2], [14, 3], [30, 5], [60, 8], [100, 12]];
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const questDays = () => store.get('quest.days', {});
@@ -5609,7 +5675,7 @@ function roadView(v) {
   const colL = h('div', {class: 'wcol wcol-l'}), colR = h('div', {class: 'wcol wcol-r'});
   const map = h('div', {class: 'wmap' + (narrow ? ' one' : '')}, narrow ? colR : colL, narrow ? '' : colR);
   scene.append(pixelTitle(night), cv, map);
-  v.append(questCard('qc-map'), scene);   // KOA-SESSION PORT: Quest streaks
+  v.append(homeHead(), scene);   // KOA-SESSION PORT: Home
   let gi = 0, wizHolder = null;
   const nodeEls = [], nodeSts = [], isles = [];
   MODULES.forEach((m, mi) => {
@@ -5679,7 +5745,7 @@ function roadView(v) {
       if ((innerWidth < 820) !== narrow) { ro.disconnect(); redraw(); return; }   // turned past the one/two-column width: lay the map out again
       const now = scene.offsetWidth + 'x' + scene.offsetHeight; if (now === size) return; size = now; clearTimeout(t); t = setTimeout(paint, 120); });
     ro.observe(scene); }
-  setTimeout(() => { const pg = $('#page'); if (pg && wizHolder) { const r = wizHolder.getBoundingClientRect(), pr = pg.getBoundingClientRect(); pg.scrollTop += (r.top - pr.top) - pr.height * 0.4; } }, 60);
+  setTimeout(() => { const pg = $('#page'); if (pg && wizHolder && store.get('home.welcomed', false)) { const r = wizHolder.getBoundingClientRect(), pr = pg.getBoundingClientRect(); const d = r.bottom - pr.bottom + 40; if (d > 0) pg.scrollTop += d; } }, 60);   // KOA-SESSION PORT: Home stays at the top unless the wizard is out of sight
 }
 // the sea and the lands: each land is a rounded blob with a ragged coast, its own ground and its own shore —
 // a cloud bank floats (puffy edge, shadow on the water), the reef lagoon is water within a sand-and-coral ring,
@@ -5717,7 +5783,7 @@ function paintWorld(ctx, W, H, lands, night) {
 }
 
 // the Learn page: the course road (with the Index still reachable until it moves to the cover)
-PAGES.push({id: 'game', no: '🎮', name: 'Quest', blurb: 'the course · a world of lessons', acc: 'var(--navy)', draw(v) {
+PAGES.push({id: 'game', no: '🎮', name: 'Home', blurb: 'the course · a world of lessons', acc: 'var(--navy)', draw(v) {
   pageScroll = false;
   Music.sync();   // a day/night flip or a new world swaps the song
   const s = state('course', {open: -1});
@@ -8118,6 +8184,13 @@ if (LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.n
 // twice, the capo said "each fret is a semitone" twice; the two reading ideas move beside the Tab to staff diagram.
 (() => { const drop = (sub, t) => { const S = LN_SUB[sub]; if (S) S.ideas = S.ideas.filter(d => d.t !== t); };
   drop('rhythm', 'The strumming hand'); drop('moves', 'The V wants to go home'); drop('tunings', 'Each fret is a semitone');
+  // Keys: the Chords in a key tool shows that idea; Neighbors is I–IV–V on the circle again; the top and bottom is the tool's own picture
+  drop('keys', 'Chords in a key'); drop('keys', 'Neighbors are friends'); drop('keys', 'The top and bottom');
+  // Chords: CAGED in three steps here (the Chords page's CAGED mode walks the rest); "move one up" was Open chords, moved up again
+  drop('chords', 'CAGED 2 · Move one up the neck'); drop('chords', 'CAGED 4 · Each one joins the next');
+  (LN_SUB.chords ? LN_SUB.chords.ideas : []).forEach(d => { d.t = d.t.replace(/^CAGED 3 · /, 'CAGED 2 · ').replace(/^CAGED 5 · /, 'CAGED 3 · '); });
+  // The neck: its ideas already draw the whole fretboard; the tool beside them was the same picture (Find the root still opens it)
+  if (LN_SUB.neck) LN_SUB.neck.tools = LN_SUB.neck.tools.filter(t => t.id !== 'fretboard');
   const R = LN_SUB.rhythm, N = LN_SUB.notes; if (R && N) ['Tab and staff together', 'Guitar sounds an octave low'].forEach(t => { const d = R.ideas.find(x => x.t === t); if (d) { R.ideas = R.ideas.filter(x => x !== d); N.ideas.push(d); } }); })();
 const LN_C = Object.fromEntries((D.concepts || []).map(c => [c.id, c]));
 const LN_HOME = {}; LN.subjects.forEach(s => s.terms.forEach(t => { LN_HOME[t] = s.id; }));
@@ -8192,7 +8265,8 @@ const LN_TOOLS = {
     t.append(h('tr', {}, h('th', {}), Array.from({length: 13}, (_, f) => h('th', {}, String(f)))));
     [[0, '6th'], [1, '5th']].forEach(([s, nm]) => t.append(h('tr', {}, h('td', {class: 'k'}, nm), Array.from({length: 13}, (_, f) => { const pc = (OPEN_PC[s] + f) % 12;
       return h('td', {class: SH[pc].length === 1 ? 'nat s' + s : 'acc'}, h('button', {type: 'button', on: {click: () => playMidi(OPEN_MIDI[s] + f, lnNow(), {kind: 'note', gain: .4})}}, SH[pc])); }))));
-    return {grow: 'x1.7', also: 'fretboard', body: t, line: 'count up to your key · E-shape on the 6th, A-shape on the 5th', go: {page: 'chords', mode: 'barre', set: {fam: 0}}};
+    return {grow: 'x1.7', body: t,   /* KOA-SESSION PORT: no second fretboard under it: the neck's ideas draw one */
+      line: 'count up to your key · E-shape on the 6th, A-shape on the 5th', go: {page: 'chords', mode: 'barre', set: {fam: 0}}};
   },
   intervals() {
     return {grow: 'x1.35', body: h('div', {class: 'ln-ivs'}, D.intervals.map(([n, nm, d]) => h('button', {class: 'ln-iv', type: 'button', 'aria-label': `Hear a ${nm}`,
@@ -8489,9 +8563,7 @@ function lnFit() {
       g.style.setProperty('--n', best ? best[0] : n0); if (best) g.style.setProperty('--cmax', best[1] + 'px'); else g.style.removeProperty('--cmax'); };
     pad.querySelectorAll('.ln-also').forEach(el => { if (col.contains(el)) { el.hidden = false; if (!fits()) el.hidden = true; } });
     grows.filter(el => el !== path).forEach(grow); cards.filter(g => g.closest('.ln-sec-bench')).forEach(widen); cards.filter(g => g.closest('.ln-read')).forEach(widen);
-    if (col.contains(ahead)) { ahead.hidden = false;
-      for (const b of peeks) { b.hidden = false; if (!fits()) { b.hidden = true; break; } }
-      ahead.hidden = peeks.every(b => b.hidden); }
+    // KOA-SESSION PORT: the ideas that follow are no longer repeated under the open one: the path above lists them
     if (!path.classList.contains('compact')) grow(path);
     // the open term then takes its room back from below the open idea: the ideas that follow, then what the bench was given
     if (def && col.contains(def)) { def.hidden = false;
@@ -10095,9 +10167,10 @@ function rhFingerPad(v, {tools, title, mood, tab, groups, cur, open, S, P0, P, c
 const PAGE_ORDER = [...TABS];
 PAGES.sort((a, b) => PAGE_ORDER.indexOf(a.id) - PAGE_ORDER.indexOf(b.id));
 buildTop();
-// open on the #page asked for (old names still work), else the page used last, else Chords
+// open on the #page asked for (old names still work), else Home. KOA-SESSION PORT: the app opens on Home, on the map
 const start = (location.hash || '').slice(1);
-page(Math.max(0, pageAt(knownPage(start) ? start : store.get('page', 'chords'))));
+if (!knownPage(start) || start === 'game') { const s0 = state('course', {}); s0.open = -1; s0.challenge = -1; keep('course', s0); }
+page(Math.max(0, pageAt(knownPage(start) ? start : 'game')));
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!knownPage(id)) return; const i = pageAt(id); if (i !== at || MOVED[id]) page(i); });
 matchMedia('(max-width:600px)').addEventListener('change', () => { if (PAGES[at].id === 'righthand') redraw(); });   // the strum grid is laid out by width
 RH_PAD.addEventListener('change', () => { if (PAGES[at].id === 'righthand') redraw(); });   // Right Hand: the phone's page or the iPad's (pwa/src/righthand.js)
