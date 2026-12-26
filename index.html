@@ -2125,6 +2125,34 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 @media (max-width:1100px) and (min-width:760px){ .hb-cod{padding-left:10px} .hb-cod-t b{font-size:18px} .hb-cod-pic{width:56px} }
 @media (min-width:760px) and (max-aspect-ratio:1/1){ .hm-bar{grid-template-columns:minmax(0,1fr) auto} .hb-next{grid-column:1/-1} }
 @media (max-width:759px){ .hb-cod{border-left:0;border-top:1.5px dashed var(--rule);padding:10px 0 0} .hm-bar{grid-template-columns:1fr} }
+/* KOA-SESSION PORT: battle action — the quick-cast gauge, criticals, combos, the hit shake, each foe's own idle */
+.qz-atb{display:flex;align-items:center;gap:10px;max-width:420px;width:100%;margin:-4px auto 0;font-weight:900;font-size:11px;letter-spacing:.16em;color:var(--mute);transition:opacity .3s}
+.qz-atb-bar{flex:1;height:10px;border-radius:3px;background:#1a1e40;border:2px solid #eef0ff;box-shadow:0 0 0 2px #0a0e30;overflow:hidden}
+.qz-atb-bar i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(180deg,#fff6b0,#f6c836 50%,#c88a10)}
+.qz-atb.spent{opacity:.35}.qz-atb.spent span::after{content:" · take your time"}
+.qz-atb.used{opacity:.55}.qz-atb.gone{visibility:hidden}
+.qz .qz-opts>.btn[data-key]::after{content:attr(data-key);position:absolute;right:10px;top:8px;font-size:11px;font-weight:900;opacity:.45}
+@media (hover:none){.qz .qz-opts>.btn[data-key]::after{display:none}}
+.spell.big{transform-origin:center;filter:drop-shadow(0 0 8px currentColor) brightness(1.2);scale:1.7}
+.arena-pop.crit{font-size:24px;color:#fff3b0;letter-spacing:.04em;animation:popcrit 1.1s steps(10) forwards}
+.arena-pop.combo{font-size:16px;color:#9fe8ff;animation:popcrit 1.1s steps(10) forwards}
+@keyframes popcrit{0%{transform:translateX(-50%) scale(.6)}20%{transform:translateX(-50%) scale(1.25)}100%{transform:translateX(-50%) translateY(-30px) scale(1);opacity:0}}
+.arena.flash::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;animation:arflash .35s steps(3) forwards;z-index:5}
+@keyframes arflash{from{opacity:.75}to{opacity:0}}
+.arena.shake{animation:arshake .4s steps(6)}
+@keyframes arshake{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,0)}}
+.arena.shake::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px rgba(224,64,58,.8),inset 0 0 40px rgba(224,64,58,.5);pointer-events:none;animation:arflash .5s steps(4) forwards;z-index:5}
+.arena-foe.low .foe:not(.beaten){animation:foelow .3s steps(2) infinite}
+@keyframes foelow{50%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.arena.shake,.arena-foe.low .foe{animation:none}}
+/* upright iPad: the lands stack and wind left and right */
+.wmap.one.tall{padding:22px 40px 36px}
+.wmap.tall .wcol{gap:64px;align-items:flex-start}
+.wmap.tall .isle{min-width:0;padding:12px 18px 54px}
+.wmap.tall .isle{max-width:100%;box-sizing:border-box}
+.wmap.tall .isle-row.wave .wcell{width:auto;flex:1 1 0;min-width:0;max-width:110px}
+.wmap.tall .isle:nth-child(even){align-self:flex-end}
+.wmap.tall .isle.fog{width:min(520px,80%);min-height:220px;align-self:center}
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
    hard shadow. The map is framed the same way. */
@@ -2139,6 +2167,7 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .wmap.row .isle{flex:none;padding:12px 18px 50px;min-width:330px}
 .wmap.row .isle:nth-child(even){margin-top:46px}
 .isle-row.wave{justify-content:flex-start;gap:6px;padding-top:4px}
+.isle:has(.isle-row.wave){padding-bottom:70px!important}
 .isle-row.wave .wcell{flex:none;width:104px;max-width:none}
 .isle-row.wave .wcell:nth-child(even){margin-top:58px}
 .isle-row.wave .wlabel{max-width:104px}
@@ -2173,6 +2202,8 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .qz .qz-opts>.btn:not(:disabled):hover,.qz .qz-opts>.btn:focus-visible{background:linear-gradient(180deg,#5a74e0,#2a389a)}
 .qz .qz-opts>.btn:not(:disabled):hover::before,.qz .qz-opts>.btn:focus-visible::before{content:"▶";position:absolute;left:-4px;top:50%;transform:translate(-100%,-50%);color:#fff3b0;text-shadow:1px 1px 0 #0a0c2a;font-size:.8em}
 .qz .qz-opts>.btn.acc{background:linear-gradient(180deg,#58c87a,#1e6a3c);color:#fff}
+.qz .qz-opts>.btn:disabled{opacity:1;filter:saturate(.35) brightness(.75)}
+.qz .qz-opts>.btn.acc:disabled{filter:none;box-shadow:0 0 0 2px #0a0e30,0 0 0 5px rgba(120,230,150,.45),0 4px 0 rgba(0,0,0,.25)}
 .qz .qz-count{font-variant-numeric:tabular-nums}
 @media (max-width:759px){ .qz .qz-q{padding:10px 14px} }
 /* ================================================================ KOA-SESSION PORT: Quest (pwa/src/quest.css)
@@ -5150,6 +5181,37 @@ function paintZones(ctx, W, H, bands, night) {   // bands: [{scene, y0, y1}] in 
     }
   }
 }
+
+// KOA-SESSION PORT: each land's landmark (about 26 x 30 art pixels, standing on (x, y))
+const LANDMARK = {
+  meadow(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a windmill
+    R(9, -18, 8, 18, '#e8dcc0'); R(9, -18, 2, 18, '#fff6e0'); R(15, -18, 2, 18, '#b8a888'); R(7, -22, 12, 4, '#b8402a'); R(9, -24, 8, 2, '#d85a3a'); R(11, -7, 4, 7, '#5a3a22');
+    for (let k = 0; k < 9; k++) { R(13 + k, -16 - k, 2, 2, '#8a6440'); R(13 - k, -16 + k, 2, 2, '#8a6440'); R(13 + k, -16 + k, 2, 2, '#a87e52'); R(13 - k, -16 - k, 2, 2, '#a87e52'); } },
+  dunes(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a step pyramid with a door
+    for (let s = 0; s < 11; s++) { R(s, -s * 2 - 2, 26 - s * 2, 2, s % 2 ? '#d89848' : '#e8b060'); R(13, -s * 2 - 2, 13 - s, 2, '#b87a34'); } R(11, -5, 4, 5, '#4a2a10'); },
+  giant(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a beanstalk into the clouds
+    for (let k = 0; k < 30; k++) { const o = Math.round(3 * Math.sin(k / 3)); R(11 + o, -k, 4, 1, '#3f9a3a'); R(11 + o, -k, 1, 1, '#73c257'); if (k % 6 === 3) { R(15 + o, -k, 4, 2, '#4fb84a'); R(7 + o, -k - 3, 4, 2, '#4fb84a'); } }
+    DISC(g, x + 13, y - 31, 4, d('#ffffff')); DISC(g, x + 8, y - 30, 3, d('#ffffff')); DISC(g, x + 18, y - 30, 3, d('#eef4ff')); },
+  shoals(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a lighthouse on a rock
+    DISC(g, x + 13, y - 2, 7, d('#6a5a4a')); for (let k = 0; k < 22; k++) { const w = 6 - Math.floor(k / 8); R(13 - w, -6 - k, w * 2, 1, Math.floor(k / 4) % 2 ? '#c83a2a' : '#ffffff'); }
+    R(9, -32, 8, 4, '#3a3a4a'); R(10, -31, 6, 2, '#ffe066'); R(8, -34, 10, 2, '#c83a2a'); g.fillStyle = 'rgba(255,230,100,.35)'; g.fillRect(x + 17, y - 31, 9, 1); g.fillRect(x, y - 31, 9, 1); },
+  sky(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a little castle in the air
+    R(5, -14, 16, 12, '#f4f8ff'); R(3, -20, 5, 18, '#e4ecfa'); R(18, -20, 5, 18, '#e4ecfa'); R(3, -22, 5, 2, '#8a9ac8'); R(18, -22, 5, 2, '#8a9ac8'); R(11, -26, 4, 12, '#e4ecfa'); R(10, -28, 6, 2, '#8a9ac8');
+    R(12, -7, 3, 5, '#8a9ac8'); R(5, -11, 2, 2, '#8a9ac8'); R(19, -11, 2, 2, '#8a9ac8'); R(12, -34, 1, 6, '#6a6a7a'); R(13, -34, 4, 2, '#ff8ac0'); },
+  frost(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // ice spires
+    [[6, 18, 3], [13, 30, 4], [20, 22, 3]].forEach(([cx, hh, w]) => { for (let k = 0; k < hh; k++) { const ww = Math.max(0, Math.round(w * (1 - k / hh))); R(cx - ww, -k, ww * 2 + 1, 1, '#9fe0f0'); R(cx - ww, -k, 1, 1, '#ffffff'); R(cx + ww, -k, 1, 1, '#4fa8c8'); } }); },
+  pipes(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a works with a smokestack and a cog
+    R(2, -12, 18, 12, '#4a4652'); R(2, -12, 18, 2, '#6a6672'); for (let k = 0; k < 3; k++) R(4 + k * 6, -9, 3, 3, '#ffd040'); R(16, -30, 5, 18, '#5a3a2a'); R(15, -31, 7, 2, '#3a2418');
+    [[18, -35, 3], [21, -39, 4], [17, -43, 3]].forEach(([a, b, r]) => DISC(g, x + a, y + b, r, d('#c8c0b8')));
+    DISC(g, x + 4, y - 16, 5, d('#b8704a')); DISC(g, x + 4, y - 16, 2, d('#5a3a2a')); for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4; R(4 + Math.round(6 * Math.cos(t)), -16 + Math.round(6 * Math.sin(t)), 1, 1, '#b8704a'); } },
+  grove(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // the old hollow tree, a lamp in its door
+    R(9, -16, 9, 16, '#4a3020'); R(9, -16, 2, 16, '#6a4830'); R(12, -7, 4, 7, '#1a1008'); R(13, -5, 2, 2, '#ffd040');
+    DISC(g, x + 13, y - 22, 10, d('#1e3a24')); DISC(g, x + 7, y - 19, 6, d('#264a2a')); DISC(g, x + 19, y - 19, 6, d('#264a2a')); DISC(g, x + 12, y - 25, 6, d('#3f6a44'));
+    [[4, -26], [22, -14], [6, -10]].forEach(([a, b]) => { g.fillStyle = '#e8ff8a'; g.fillRect(x + a, y + b, 1, 1); }); },
+  keep(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = c; g.fillRect(x + a, y + b, w, hh); };   // the dark tower
+    R(8, -30, 10, 30, '#24141c'); R(8, -30, 2, 30, '#3a2430'); R(6, -33, 14, 3, '#1a0c14'); for (let k = 0; k < 4; k++) R(6 + k * 4, -35, 2, 2, '#1a0c14');
+    R(12, -24, 2, 3, '#ff6a20'); R(12, -14, 2, 3, '#ff6a20'); R(11, -6, 4, 6, '#ff3a10'); R(12, -5, 2, 5, '#ffb040'); },
+};
 // props for each world, drawn in art pixels standing on (x, y)
 const PROPS = {
   meadow: (g, x, y, k, d) => k % 2 ? drawBush(g, x, y) : (DISC(g, x + 4, y + 6, 1, d('#ff6a6a')), DISC(g, x + 9, y + 4, 1, d('#f4d03f')), DISC(g, x + 13, y + 7, 1, d('#ffffff'))),
@@ -5347,16 +5409,23 @@ function showReference(Q) {
    flinches when you answer right and is beaten when you pass. Night dims every world and lights its stars. */
 const ARENAS = [
   {name: 'The Meadow', scene: 'meadow', foe: 'blob', foeCol: ['#2f8a3a', '#5fcf5a', '#bff0a0']},
-  {name: 'Sunbaked Dunes', scene: 'dunes', foe: 'blob', foeCol: ['#a8642a', '#e6a84e', '#ffe0a0']},
-  {name: 'Giant’s Garden', scene: 'giant', foe: 'blob', foeCol: ['#b8457a', '#ff8ac0', '#ffe0f0']},
-  {name: 'The Shoals', scene: 'shoals', foe: 'blob', foeCol: ['#2a5fb0', '#5aa8f0', '#c8ecff']},
-  {name: 'Cloudtops', scene: 'sky', foe: 'blob', foeCol: ['#8aa0c8', '#f4f8ff', '#ffffff']},
-  {name: 'Frostfall', scene: 'frost', foe: 'blob', foeCol: ['#3a8ab0', '#9fe0f0', '#f0ffff']},
-  {name: 'Copperworks', scene: 'pipes', foe: 'blob', foeCol: ['#6a3a1a', '#d8843a', '#ffd0a0']},
+  {name: 'Sunbaked Dunes', scene: 'dunes', foe: 'scorp', foeCol: ['#a8642a', '#e6a84e', '#ffe0a0']},
+  {name: 'Giant’s Garden', scene: 'giant', foe: 'thorn', foeCol: ['#b8457a', '#ff8ac0', '#ffe0f0']},
+  {name: 'The Shoals', scene: 'shoals', foe: 'crab', foeCol: ['#7a1e12', '#e8503a', '#ffb8a0']},
+  {name: 'Cloudtops', scene: 'sky', foe: 'storm', foeCol: ['#2a2e48', '#7a80a0', '#b8bcd4']},
+  {name: 'Frostfall', scene: 'frost', foe: 'golem', foeCol: ['#3a8ab0', '#9fe0f0', '#f0ffff']},
+  {name: 'Copperworks', scene: 'pipes', foe: 'bot', foeCol: ['#6a3a1a', '#d8843a', '#ffd0a0']},
   {name: 'Twilight Grove', scene: 'grove', foe: 'ghost', foeCol: ['#1e4a34', '#6ad08e', '#d8ffe8']},
-  {name: 'Shadow Keep', scene: 'keep', foe: 'ghost', foeCol: ['#4a2a6a', '#9a6ad0', '#e0c8ff']},
+  {name: 'Shadow Keep', scene: 'keep', foe: 'bat', foeCol: ['#4a2a6a', '#9a6ad0', '#e0c8ff']},
 ];
 const FOES = {
+  scorp: ['oo..........', 'o.o.........', '..oo........', '...o..oooo..', '...oooohhoo.', '..oowkoowko.', '.ooooooooooo', 'o.o.o.o.o..o'],
+  thorn: ['..h.oooo.h..', '.ohoooooohoo', 'ohwkoooowkho', 'oookkkkkkooo', '.oookwwkooo.', '..oooooooo..', '....hh.hh...', '..hhhh.hhhh.', '....hh.hh...'],
+  crab: ['oo........oo', 'ooo......ooo', '.oo.w..w.oo.', '..o.k..k.o..', '..oohhoooo..', '.oooooooooo.', 'oooooooooooo', '.o.o.oo.o.o.'],
+  storm: ['...oooo.....', '.oohhoooooo.', 'oohooooooooo', 'oowwkooowwko', 'oooooooooooo', '.oooooooooo.', '...k..k..k..', '..k..k..k...'],
+  golem: ['...wwwwww...', '..wwkwwkww..', '..wwwwwwww..', '...wwkkww...', '..oooooooo..', '.oohhoooooo.', 'oooowwwwoooo', '.oooooooooo.', '..oo....oo..'],
+  bot: ['.....k......', '....ohh.....', '.oooooooooo.', '.ohwkoowkho.', '.oooooooooo.', '.ookkkkkkoo.', 'oooooooooooo', 'o.oohhoooo.o', '..oo....oo..'],
+  bat: ['o..........o', 'oo...oo...oo', 'ooo.oooo.ooo', 'oooowkwkoooo', '.ooooooooo..', '..oo.kk.oo..', '...o....o...'],
   blob: ['....oooo....', '..oohhoooo..', '.oohooooooo.', 'oohooooooooo', 'oowkoooowkoo', 'oowkoooowkoo', 'oooooooooooo', 'oooooooooooo', '.oooooooooo.', '..oooooooo..'],
   ghost: ['...oooooo...', '.oohhoooooo.', 'oohooooooooo', 'oooooooooooo', 'oowkoooowkoo', 'oowkoooowkoo', 'oooooooooooo', 'ooookkkkoooo', 'oooooooooooo', 'o.oo.oo.oo.o'],
 };
@@ -5470,24 +5539,28 @@ function arena(mod, sage, {short = false} = {}) {
     hearts.setAttribute('aria-label', `${left} of ${max} hearts`);
     hp.firstChild.style.width = Math.max(0, foeLeft / foeMax * 100) + '%'; hp.classList.toggle('low', foeLeft / foeMax <= .34);
   };
-  const flyer = (kind, from, to, done) => {   // a spell crossing the arena; reduced motion skips the flight, not the result
+  const flyer = (kind, from, to, done, size = '') => {   // a spell crossing the arena; reduced motion skips the flight, not the result
     if (REDUCED.matches) { setTimeout(done, 60); return; }
-    const s = spellSprite(kind); el.append(s);
+    const s = spellSprite(kind); if (size) s.classList.add(size); el.append(s);
     s.animate([{left: from + '%', transform: 'translateX(-50%) scale(.6)'}, {left: to + '%', transform: 'translateX(-50%) scale(1)'}], {duration: 330, easing: 'steps(9)', fill: 'forwards'})
       .finished.then(() => { s.remove(); done(); }, () => { s.remove(); done(); });
   };
   const play = (node, cls) => { node.classList.remove('hit', 'taunt', 'cast', 'hurt', 'lunge'); void node.offsetWidth; node.classList.add(cls); };
   // your attack: the wizard casts, a gold bolt flies, the critter flashes as it lands
-  el.attack = after => { Music.fx('attack'); const w = el.querySelector('.arena-sage'), f = el.querySelector('.foe');
-    play(w, 'cast'); flyer('zap', 30, 69, () => { play(f, 'hit'); pop(el, '-1', 72); after && after(); }); };
+  el.attack = (after, {crit = false, combo = 0} = {}) => { Music.fx('attack'); const w = el.querySelector('.arena-sage'), f = el.querySelector('.foe');
+    play(w, 'cast'); flyer('zap', 30, 69, () => { play(f, 'hit');
+      if (crit) { pop(el, 'CRITICAL!', 72, 'crit'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); Music.fx('coin'); } else pop(el, '-1', 72);
+      if (combo > 2) setTimeout(() => pop(el, `COMBO ×${combo}`, 50, 'combo'), 180);
+      after && after(); f.closest('.arena-foe').classList.toggle('low', el.querySelector('.arena-hp').classList.contains('low')); }, crit || combo > 2 ? 'big' : ''); };
   // its attack: the critter lunges, a purple curse flies back, the wizard is struck
   el.foeAttack = after => { Music.fx('foe'); const w = el.querySelector('.arena-sage'), f = el.querySelector('.foe');
-    play(f, 'lunge'); flyer('curse', 68, 29, () => { play(w, 'hurt'); pop(el, '♥', 26); after && after(); }); };
+    play(f, 'lunge'); flyer('curse', 68, 29, () => { play(w, 'hurt'); pop(el, '♥', 26); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); after && after(); }); };
   el.beaten = won => { if (won) el.querySelector('.foe').classList.add('beaten'); else { el.querySelector('.arena-sage').classList.add('fallen'); el.querySelector('.foe').classList.add('taunt'); } };
   return el;
 }
 const HEARTS = 2;   // two hits and the battle is lost
 // a lesson pays ~350–450: about seven hints, or two heals and a hint; a test-out pays a lot more
+const PTS_QUICK = 10;   // KOA-SESSION PORT: a quick cast's bonus
 const HINT_COST = 50, HEAL_COST = 150, PTS_RIGHT = 15, PTS_STREAK = 5, PTS_STREAK_MAX = 20, PTS_WIN = 60, PTS_FLAWLESS = 40, PTS_START = 100, PTS_TESTOUT = 150, PTS_BONUS = 25, PTS_READING = 60;
 const points = () => store.get('course.points', PTS_START);
 const addPoints = n => store.set('course.points', Math.max(0, points() + n));
@@ -5501,7 +5574,7 @@ const HEART = ['.oo.oo.', 'ohhoooo', 'ohooooo', 'ooooooo', '.ooooo.', '..ooo..',
 const heartSprite = (full, breaking) => bitSprite(HEART, full ? {o: '#e0403a', h: '#ffb0a8'} : {o: '#3a2a30', h: '#3a2a30'}, 3, 'heart' + (full ? ' full' : '') + (breaking ? ' breaking' : ''));
 const SPELL = ['..o..', '.owo.', 'owwwo', '.owo.', '..o..'];
 const spellSprite = kind => bitSprite(SPELL, kind === 'zap' ? {o: '#ffb020', w: '#fff6c0'} : {o: '#8a3ad0', w: '#f0c0ff'}, 5, 'spell ' + kind);
-function pop(el, text, leftPct) { const p = h('div', {class: 'arena-pop', style: `left:${leftPct}%`}, text); el.append(p); setTimeout(() => p.remove(), 800); }
+function pop(el, text, leftPct, cls = '') { const p = h('div', {class: 'arena-pop ' + cls, style: `left:${leftPct}%`}, text); el.append(p); setTimeout(() => p.remove(), cls ? 1100 : 800); }
 /* ---- open book: a battle can send you into the book's own pages to look the answer up. DOORS are places in the book
    (a page plus the toggles that open the right part of it); BOOK_FOR lists the doors that help with each question topic.
    The live battle is kept (LIVE: its DOM holds all its state) while you read, and a "Back to battle" button on every
@@ -5575,7 +5648,17 @@ function quizView(v, ch, idx) {
   const ar = arena(ch.mod, sage);
   const showPts = (gain = 0) => { GAME_GAIN = gain; drawBar(); };
   hintRow.classList.add('qz-hint');
-  wrap.append(ar, counter, qh, vis, opts, bookBtn, hintRow, fb);
+  /* KOA-SESSION PORT: the quick-cast gauge (after the ATB bars of the SNES role-playing games). It drains while you
+     think; answer right before it empties for a critical hit (bonus points, a bigger spell). No penalty when it runs
+     out: it is still an open-book battle. Three or more right in a row is a combo. Keys 1–4 answer, Enter goes on. */
+  const atb = h('div', {class: 'qz-atb', 'aria-hidden': 'true'}, h('span', {}, 'QUICK'), h('div', {class: 'qz-atb-bar'}, h('i')));
+  let atbT0 = 0, atbDur = 9000;
+  wrap.append(ar, counter, atb, qh, vis, opts, bookBtn, hintRow, fb);
+  const onKey = e => { if (!document.body.contains(wrap)) { removeEventListener('keydown', onKey); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (!answered && /^[1-6]$/.test(e.key)) { const b = opts.querySelectorAll(':scope > .btn')[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } }
+    else if (answered && (e.key === 'Enter' || e.key === ' ')) { const b = fb.querySelector('.btn.acc'); if (b) { e.preventDefault(); b.click(); } } };
+  addEventListener('keydown', onKey);
 
   const qs = buildQuiz(primary, review, ch.exam ? 16 : 12);
   // the recall bonus: every chapter past Module 1 ends (once the critter is beaten) with one question pulled back from
@@ -5612,21 +5695,27 @@ function quizView(v, ch, idx) {
     if (Q.tap) opts.replaceChildren(qNeck(Q.tap, (s, f) => pick({s, f}, Q)));
     else opts.replaceChildren(...Q.opts.map(o => h('button', {class: 'btn', style: 'font-size:16px;min-height:52px;padding:8px 18px;white-space:normal;max-width:320px', on: {click: () => pick(o, Q)}}, String(o))));
     hintRow.replaceChildren(); hintShown = false; bookBtn.style.visibility = '';
+    atbDur = (Q.tap || Q.listen || Q.pic) ? 14000 : 9000; atbT0 = performance.now();
+    const bar = atb.querySelector('i'); atb.classList.remove('spent', 'used', 'gone'); atb.classList.toggle('gone', !!Q.bonus);
+    bar.getAnimations().forEach(a => a.cancel());
+    if (!REDUCED.matches) bar.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(0)'}], {duration: atbDur, easing: 'linear', fill: 'forwards'}).finished.then(() => { if (!answered) atb.classList.add('spent'); }, () => {});
+    opts.querySelectorAll(':scope > .btn').forEach((b, k) => k < 6 && b.setAttribute('data-key', k + 1));
     fb.textContent = ''; drawBar(); }
   function pick(o, Q) { if (answered) return; answered = true; bookBtn.style.visibility = 'hidden';
     const ok = Q.tap ? Q.tap.good(o.s, o.f) : String(o) === String(Q.a);
     if (Q.tap) opts.firstChild.reveal(o.s, o.f, ok); else [...opts.children].forEach(btn => { btn.disabled = true; if (btn.textContent === String(Q.a)) btn.classList.add('acc'); else if (btn.textContent === String(o) && !ok) btn.style.opacity = '.45'; });
     hintRow.replaceChildren();
-    let gain = 0;
+    let gain = 0; const quick = !Q.bonus && ok && performance.now() - atbT0 < atbDur;
+    atb.classList.add('used'); atb.querySelector('i').getAnimations().forEach(a => a.pause());
     if (Q.bonus) { if (ok) { store.set('course.gems', gems() + 1); addPoints(PTS_BONUS); gain = PTS_BONUS; } Music.fx(ok ? 'coin' : 'bump'); }
-    else if (ok) { right++; streak++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)); addPoints(gain); showPts(gain);
-      sage.replaceChildren(mageTile(2, 72)); ar.attack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax)); }
+    else if (ok) { right++; streak++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); addPoints(gain); showPts(gain);
+      sage.replaceChildren(mageTile(2, 72)); ar.attack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax), {crit: quick, combo: streak}); }
     else { hits++; streak = 0; sage.replaceChildren(mageTile(0, 72)); ar.foeAttack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax)); }
     const over = !Q.bonus && (right >= foeMax || hits >= HEARTS);
     fb.classList.remove('gm-right', 'gm-wrong'); void fb.offsetWidth; fb.classList.add(ok ? 'gm-right' : 'gm-wrong');
     fb.replaceChildren(
       h('div', {style: `font-weight:800;font-size:16px;color:var(--${ok ? 'sage' : 'rust'})`, html: Q.bonus ? (ok ? '✓ Remembered! <b>+1 turquoise ✦</b>' : `✗ No turquoise this time — it was <b>${Q.a}</b>.`)
-        : ok ? `✓ Right! Your spell hits${gain ? ` · <b>+${gain} ◆</b>` : ''}` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < HEARTS ? ` ${HEARTS - hits} heart${HEARTS - hits === 1 ? '' : 's'} left.` : ''}`}),
+        : ok ? `✓ ${quick ? 'Critical hit! Quick cast' : 'Right! Your spell hits'}${streak > 2 ? ` · ${streak}-hit combo` : ''}${gain ? ` · <b>+${gain} ◆</b>` : ''}` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < HEARTS ? ` ${HEARTS - hits} heart${HEARTS - hits === 1 ? '' : 's'} left.` : ''}`}),
       Q.why ? h('div', {class: 'lede', style: 'font-size:14px;margin:6px auto 0;max-width:54ch'}, Q.why) : '',
       h('button', {class: 'btn acc', style: 'margin-top:12px', on: {click: () => next(Q, over)}}, Q.bonus || over ? 'See result' : 'Next')); if (!gain) drawBar();
     requestAnimationFrame(() => fb.scrollIntoView({block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'})); }
@@ -5767,7 +5856,7 @@ function roadView(v) {
   if (mageTimer) { clearInterval(mageTimer); mageTimer = null; }
   const cleared = courseGot();
   const foIdx = LESSONS.findIndex(l => !cleared[chapKey(l)]), firstOpen = foIdx < 0 ? LESSONS.length - 1 : foIdx;
-  const night = resolveTheme() === 'moon', narrow = innerWidth < 760;
+  const night = resolveTheme() === 'moon', phone = innerWidth < 760, tall = !phone && innerHeight > innerWidth, narrow = phone || tall;   // KOA-SESSION PORT: upright iPad stacks too
   /* KOA-SESSION PORT: the map shows what you have reached. Worlds cleared and the one you are in are drawn; the next
      lies under cloud with its name hidden; the rest are not drawn at all. On the iPad the lands run left to right as one
      trail at a height that fits the screen, scrolled to where you are; on a phone they stack. */
@@ -5777,7 +5866,7 @@ function roadView(v) {
   const inner = h('div', {class: 'w-inner'});
   const cv = h('canvas', {style: 'position:absolute;left:0;top:0;z-index:0;image-rendering:pixelated;pointer-events:none'});
   const colL = h('div', {class: 'wcol wcol-l'}), colR = h('div', {class: 'wcol wcol-r'});
-  const map = h('div', {class: 'wmap' + (narrow ? ' one' : ' row')}, colR);
+  const map = h('div', {class: 'wmap' + (phone ? ' one' : tall ? ' one tall' : ' row')}, colR);
   inner.append(cv, map); scene.append(inner);
   const frame = h('div', {class: 'w-frame'}, scene);
   v.append(homeHead(), frame);
@@ -5813,9 +5902,9 @@ function roadView(v) {
           on: {click: e => { e.stopPropagation(); const s = state('course', {}); s.challenge = mi; s.open = -1; keep('course', s); redraw(); }}}, '⚔ Test out') : '',
         h('span', {}, `${mDone}/${m.lessons.length}`))));
     // lessons snake across the land three to a row
-    const per = narrow ? 3 : 99, rows = Math.ceil(m.lessons.length / per), lastRev = false;   // the trail runs left to right: every land's last row heads right
+    const per = phone ? 3 : 99, rows = Math.ceil(m.lessons.length / per), lastRev = false;   // the trail runs left to right: every land's last row heads right
     for (let r = 0; r * per < m.lessons.length; r++) {
-      const row = h('div', {class: 'isle-row' + (narrow ? (((rows - 1 - r) % 2 === 0) === lastRev ? ' rev' : '') : ' wave')});   // iPad: one winding row
+      const row = h('div', {class: 'isle-row' + (phone ? (((rows - 1 - r) % 2 === 0) === lastRev ? ' rev' : '') : ' wave')});   // iPad: one winding row
       m.lessons.slice(r * per, r * per + per).forEach(l => {
         const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock';
         const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
@@ -5853,13 +5942,17 @@ function roadView(v) {
     for (let k = 0; k + 1 < pts.length; k++) { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 6));
       for (let t = 1; t < n; t++) ctx.fillRect(Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), 1, 1); }
     // props on each land, kept off the nodes, labels and the land's banner
-    const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle')].map(el => { const b = box(el); return {x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 6}; });
+    const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle')].map(el => { const b = box(el); return {x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4}; });
     const free = (x, y) => !busy.some(b => x + 16 > b.x && x < b.x + b.w && y + 14 > b.y && y < b.y + b.h);
     const d = c => night ? nightOf(c, .45) : c;
     const shade = (x, y) => { ctx.fillStyle = 'rgba(16,10,30,.22)'; ctx.fillRect(x + 3, y + 13, 12, 1); ctx.fillRect(x + 5, y + 14, 8, 1); };   // KOA-SESSION PORT: each prop stands on its shadow
     lands.forEach((L, li) => { let k = li; if (L.fog) return;
+      // KOA-SESSION PORT: the land's landmark, in the first clear 26x34 spot from the right
+      if (LANDMARK[L.scene]) { const fits = (x, y) => !busy.some(b => x + 24 > b.x && x + 2 < b.x + b.w && y > b.y && y - 30 < b.y + b.h);
+        search: for (let y = Math.floor(L.y + L.h - 2); y > L.y + 30; y -= 2) for (let x = Math.floor(L.x + L.w - 28); x > L.x + 2; x -= 2) if (fits(x, y)) {
+          ctx.fillStyle = 'rgba(16,10,30,.22)'; ctx.fillRect(x + 2, y, 24, 2); LANDMARK[L.scene](ctx, x, y, d); busy.push({x, y: y - 36, w: 26, h: 38}); break search; } }
       // a row of props along the land's bottom edge (its own strip), then a few more wherever the ground is clear
-      for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 19) { const y = Math.floor(L.y + L.h - 14);
+      for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 19) { const y = Math.floor(L.y + L.h - 14); if (WHASH(x, li) % 3 === 0) continue;   // KOA-SESSION PORT: gaps, not a fence
         if (free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } }
       for (let y = Math.round(L.y + 4); y < L.y + L.h - 30; y += 7) for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 9) {
         const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
@@ -5870,7 +5963,7 @@ function roadView(v) {
   setTimeout(paint, 40);
   if (window.ResizeObserver) { let size = '', t = 0;
     const ro = new ResizeObserver(() => { if (!document.body.contains(scene)) { ro.disconnect(); return; }
-      if ((innerWidth < 760) !== narrow) { ro.disconnect(); redraw(); return; }   // turned past the one/two-column width: lay the map out again
+      if (((innerWidth < 760) || innerHeight > innerWidth) !== narrow) { ro.disconnect(); redraw(); return; }   // turned past the one/two-column width: lay the map out again
       const now = scene.offsetWidth + 'x' + scene.offsetHeight; if (now === size) return; size = now; clearTimeout(t); t = setTimeout(paint, 120); });
     ro.observe(scene); }
   // the trail opens on the land you are in
@@ -5942,6 +6035,11 @@ function paintWorld(ctx, W, H, lands, night) {
       else if (L.scene === 'pipes') { const row = Math.floor(y / 4), off = (row % 2) * 6; c = (y % 4 === 3 || (x + off) % 12 === 11) ? Z.b : (y % 4 === 0 ? Z.a : Z.bg); if (!inside(x, y, -4) && (x + y) % 6 === 0) c = '#c0c8d0'; }
       else if (L.scene === 'shoals') c = (y % 6 === 0 && (x + y * 3) % 13 < 3) ? '#8ad0f8' : n % 9 === 0 ? '#2a6fb0' : '#2f7fc8';   // underwater: a deeper lagoon with light ripples
       else if (L.scene === 'sky') c = n % 9 === 0 ? '#e4eef8' : '#f6faff';
+      else if (L.scene === 'dunes') { const rip = Math.sin(x / 2.6 + Math.sin(y / 7) * 2.2 + y / 3); c = rip > .86 ? Z.b : rip < -.9 ? Z.a : n % 29 === 0 ? Z.c : Z.bg; }   // KOA-SESSION PORT: wind ripples
+      else if (L.scene === 'meadow') c = (Math.floor((x + y) / 6) % 2 ? (n % 11 === 0 ? Z.a : Z.bg) : (n % 7 === 0 ? Z.bg : Z.b)) ;   // mown stripes
+      else if (L.scene === 'frost') c = n % 61 === 0 ? '#9fe0f0' : (x * 3 + y * 7) % 47 === 0 ? '#a8c0e0' : n % 9 === 0 ? Z.a : Z.bg;   // ice glints, crevasse dashes
+      else if (L.scene === 'grove') c = n % 97 === 0 ? '#e8ff8a' : n % 7 === 0 ? Z.a : n % 11 === 0 ? Z.b : Z.bg;   // dark canopy, fireflies
+      else if (L.scene === 'giant') c = ((Math.floor(x / 5) + Math.floor(y / 5)) % 2 ? Z.bg : Z.b) === Z.b && n % 3 ? Z.b : n % 13 === 0 ? Z.a : Z.bg;   // clover patches
       else c = n % 13 === 0 ? Z.a : n % 23 === 1 ? Z.b : Z.bg;
       if (L.scene === 'keep' && core && n % 157 === 3) { ctx.fillStyle = '#ff6a20'; ctx.fillRect(x, y, 3, 1); continue; }
       ctx.fillStyle = (L.scene === 'keep' && !core) || (c === '#ff6a20') ? c : dim(c); ctx.fillRect(x, y, 1, 1);

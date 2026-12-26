@@ -89,3 +89,15 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   to 1.45× to use the height, capped so one land never overflows the width. ◀ ▶ window-style arrows step a land at
   a time and fade at either end. Scrolling uses screen rects (zoom-safe).
 - Sea dressing: a few rocks with foam away from the lands. Fewer props inside each land (n % 5).
+
+## Worlds of their own, upright map, battle action
+- Upright iPad stacks the lands top to bottom (`phone || tall` = narrow); each land is one winding row, lands alternate
+  left and right (`.wmap.one.tall`). No open-sea filler.
+- Each world has its own foe (FOES: scorp, thorn, crab, storm, golem, bot, bat; meadow blob, grove ghost) and its own
+  landmark on the map (`LANDMARK`: windmill, step pyramid, beanstalk, lighthouse, sky castle, ice spires, works with
+  smokestack and cog, hollow tree, dark tower), placed in the first clear spot. Ground detail per world: mown stripes,
+  wind ripples, clover patches, ice glints, fireflies. Prop rows have gaps.
+- Battle: the quick-cast gauge (`.qz-atb`, 9 s, 14 s for listen/picture/tap questions; answer right before it empties
+  = critical: +PTS_QUICK, big spell, white flash, CRITICAL! pop; no penalty when it runs out). Three or more right in a
+  row pops COMBO ×n. A hit shakes the arena with a red edge. A foe at low HP trembles. Keys 1–6 answer (numbers
+  shown on hover devices), Enter/Space goes on. Answered buttons dim; the right one glows.
