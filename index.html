@@ -1331,7 +1331,7 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ln-az button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:8px 8px 0 0}
   .ln-home.pad .ln-results{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-content:start;flex:1 1 0;min-height:0;overflow-y:auto}
   .ln-home.pad .ln-results .ln-p{grid-column:1 / -1}
-  .ln-home.pad .ln-grid{flex:1 1 0;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr)) auto;gap:12px}
+  .ln-home.pad .ln-grid{flex:1 1 0;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
   .ln-home.pad .ln-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0;text-align:left;overflow:hidden}
   .ln-card-go{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 11px;align-items:center;border:0;background:none;padding:11px 14px 9px;text-align:left;color:var(--ink)}
   .ln-card-go .ln-emb{grid-row:1 / span 2;width:38px;height:38px}
@@ -1366,7 +1366,8 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ln-read .ln-p{font-size:16.5px}.ln-read .ln-idea:not(.pic) .ln-p{font-size:19px}
   .ln.pad .ln-wheel{width:min(var(--h,230px),calc(100% - 230px))}
   .ln.pad .ln-answer{flex-basis:260px}
-  .ln-home.pad .ln-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+  .ln-home.pad .ln-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}   /* KOA-SESSION PORT: nine, three by three */
+  .ln-home.pad .ln-card-all{display:none} .ln-home.pad .ln-inside{align-content:start;padding-top:5px} .ln-home.pad .ln-jump{min-height:23px;padding-block:0} .ln-home.pad .ln-inside .ln-k{padding-top:6px}
   .ln-home.pad .ln-courses{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:8px}
   .ln-home.pad .ln-courses>.ln-k{align-self:start;padding-top:4px}
   .ln-jump{min-height:26px}.ln-home.pad .ln-card-go .ln-line{font-size:12px}.ln-home.pad .ln-card-go{padding-block:9px 7px}
@@ -2254,6 +2255,80 @@ button.brand:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .qz.over .qz-ref{display:none}
 .qz .qz-hint:empty,.qz .qz-fb:empty{display:none}
 @media (min-width:760px) and (min-aspect-ratio:1/1){ .qz .arena{max-width:640px!important} .qz .qz-opts>.btn{min-height:62px!important;font-size:20px!important} .qz{gap:10px!important} .qz-ref-body{max-height:260px} }
+/* KOA-SESSION PORT: Home, top half (.hm2) and the one-world quest window (.qp) and the full-screen World map (.wmap-ov) */
+.hm2{max-width:1100px;width:100%;margin:0 auto 16px;display:flex;flex-direction:column;gap:14px}
+.h2-hero{display:flex;align-items:flex-end;gap:20px;padding:4px 4px 0}
+.h2-hi{flex:1 1 auto;min-width:0}
+.h2-k{display:block;font-size:11.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+.h2-hi h1{margin:4px 0 4px;font-family:var(--display);font-weight:400;font-size:clamp(30px,4.2vw,44px);letter-spacing:.03em;line-height:1.05;color:var(--ink)}
+.h2-hi p{margin:0;font-size:16px;font-weight:600;color:var(--ink2);max-width:52ch}
+.h2-streak{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.h2-sn{display:flex;align-items:center;gap:6px}.h2-sn .qc-flame{width:26px;height:26px}.h2-sn b{font-size:28px;font-weight:900;line-height:1}
+.h2-sn span:last-child{font-size:13px;font-weight:800;color:var(--mute)}
+.h2-hero.zero .h2-sn .qc-flame{filter:grayscale(1);opacity:.45}
+.h2-streak small{font-size:12px;font-weight:700;color:var(--mute)}
+.hm2 .h2-week{display:flex;gap:4px;margin:0}.hm2 .h2-week i{width:22px;height:22px;font-size:10px}
+.h2-skip{flex:none;border:0;background:none;font-weight:800;font-size:15px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px}
+.h2-cards{display:grid;grid-template-columns:1.25fr 1fr 1.15fr 1fr;gap:12px;grid-auto-flow:dense}
+.h2-card{position:relative;box-sizing:border-box;min-width:0;background:var(--panel);border-radius:16px;padding:13px 15px 14px;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink);font:inherit;border:0;
+  box-shadow:inset 0 0 0 1.5px var(--rule)}
+.h2-card .h2-k{font-size:10.5px}
+.h2-next{cursor:pointer;color:#fff;text-shadow:1px 1px 0 #0a0c2a;background:linear-gradient(180deg,#4a6ad8 0%,#2c40a8 45%,#18226e 100%);box-shadow:0 0 0 2px #10143a,inset 0 0 0 2px #eef0ff,0 5px 0 rgba(0,0,0,.18)}
+.h2-next .h2-k{color:#fff3b0}
+.h2-next:hover{filter:brightness(1.08)}.h2-next:active{transform:translateY(2px)}
+.h2-nt{font-size:22px;font-weight:900;line-height:1.15}
+.h2-ns{font-size:13px;font-weight:700;color:#c8d0ff}
+.h2-bar{display:block;height:7px;border-radius:9px;background:#0e1446;box-shadow:inset 0 0 0 1px #8494ec;overflow:hidden;margin-top:2px}.h2-bar i{display:block;height:100%;background:linear-gradient(90deg,#f6c836,#ffe680)}
+.h2-play{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(180deg,#ffe680,#f6c836 55%,#d89a1a);color:#2a1a00;text-shadow:none;font-weight:900;font-size:15px;box-shadow:0 0 0 2px #10143a}
+.h2-play i{width:24px;height:24px;border-radius:50%;background:#2a1a00;color:#ffe680;display:grid;place-items:center;font-style:normal;font-size:11px;padding-left:2px;box-sizing:border-box}
+.h2-next.done{cursor:default}
+.h2-cod{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;align-items:center}
+.h2-cod .h2-k{grid-column:1/-1}
+.h2-pic{width:92px;border:0;background:#fff8ea;border-radius:10px;padding:4px;cursor:pointer;line-height:0;box-shadow:inset 0 0 0 1.5px var(--rule)}.h2-pic svg{width:100%;height:auto}
+.h2-pic.ring{animation:codring .5s ease-out}
+.h2-ct b{display:block;font-size:30px;font-weight:900;line-height:1.05}
+.h2-link{border:0;background:none;padding:2px 0;font:inherit;font-weight:800;font-size:13.5px;color:var(--rust);cursor:pointer;text-align:left}
+.h2-rt{font-size:19px;font-weight:900;line-height:1.1}.h2-rs{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:-3px}
+.h2-pat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:2px 0}
+.h2-st{font-style:normal;display:flex;flex-direction:column;align-items:center;border-radius:6px;background:var(--bg);padding:3px 0 2px;box-shadow:inset 0 0 0 1px var(--rule);transition:background .08s}
+.h2-st b{font-size:17px;line-height:1.1}.h2-st small{font-size:10px;font-weight:800;color:var(--mute)}
+.h2-st.gap b{color:var(--mute)}.h2-st.acc b{color:var(--rust)}
+.h2-st.now{background:#f6c836;box-shadow:inset 0 0 0 1.5px #10143a}
+.h2-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}
+.h2-btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:6px 13px 6px 7px;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.h2-btn i{width:20px;height:20px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:9px;padding-left:2px;box-sizing:border-box}
+.h2-prog{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;align-items:center}
+.h2-prog .h2-k{grid-column:1/-1}
+.h2-ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--sage,#4a8a5a) var(--p),var(--rule) 0);display:grid;place-items:center;position:relative}
+.h2-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--panel)}.h2-ring b{position:relative;font-size:17px;font-weight:900}
+.h2-stats{margin:0;display:grid;gap:3px}.h2-stats div{display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.h2-stats dt{font-weight:700;color:var(--mute)}.h2-stats dd{margin:0;font-weight:900}
+@media (min-width:760px) and (orientation:portrait){ .h2-cards{grid-template-columns:1fr 1fr} .h2-hi p{font-size:17px} }
+@media (min-width:760px) and (orientation:landscape){ .hm2{gap:10px;margin-bottom:12px} .h2-hi h1{font-size:34px} .h2-hi p{font-size:14.5px} .h2-card{padding:11px 13px 12px} .h2-pic{width:78px} .h2-nt{font-size:19px} }
+@media (max-width:759px){ .h2-hero{flex-direction:column;align-items:flex-start;gap:10px} .h2-streak{align-items:flex-start} .h2-cards{grid-template-columns:1fr 1fr} .h2-next,.h2-rhy{grid-column:1/-1}
+  .h2-hi h1{font-size:30px} .h2-hi p{font-size:15px} .h2-pic{width:70px} .h2-ct b{font-size:24px} .h2-prog{grid-template-columns:1fr} .h2-ring{width:58px;height:58px} .h2-cod{grid-template-columns:1fr} }
+.w-frame.qp{margin-bottom:8px}
+.w-frame.qp>.scene.world.solo{overflow:hidden}
+.scene.world.solo .w-inner{display:flex;flex-direction:column;justify-content:center}
+.wmap.solo{padding:10px 16px!important;display:flex;justify-content:center}
+.wmap.solo .wcol{width:auto!important;padding:0!important;gap:0!important;align-items:center}
+.wmap.solo .isle{margin:0 auto!important}
+.wmap.one.solo .isle{padding-left:8px;padding-right:8px}
+.wh-w{font:inherit;font-size:12px;font-weight:900;padding:0;cursor:default}
+button.wh-w{cursor:pointer}button.wh-w:hover{filter:brightness(1.15)}
+.wh-w.sel{outline:2px solid #fff;outline-offset:2px}
+.wh-map{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:6px 14px 6px 10px;cursor:pointer;font:inherit;font-weight:900;font-size:13.5px;color:#2a1a00;text-shadow:none;
+  background:linear-gradient(180deg,#ffe680,#f6c836 55%,#d89a1a);box-shadow:0 0 0 2px #10143a}
+.wh-map span{width:18px;height:18px;line-height:0}.wh-map svg{width:100%;height:100%}
+.qp .wh-worlds{margin-left:auto}
+.wmap-ov{position:fixed;inset:0;z-index:60;background:rgba(10,12,40,.72);display:flex;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.wmap-box{flex:1 1 auto;max-width:none!important;align-self:stretch!important;display:flex;flex-direction:column;min-height:0}
+.wmap-box>.scene.world{flex:1 1 0;min-height:0}
+.wmap-box>.scene.world.boxed{overflow-y:auto}
+.wmap-box>.scene.world.trail{overflow-x:auto;overflow-y:hidden}
+.wh-x{flex:none;margin-left:8px;width:38px;height:38px;border-radius:10px;border:2px solid #eef0ff;background:#10164a;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.wmap-box .wh-n{margin-left:auto}
+@media (max-width:759px){ .qp .w-arrow{display:none} .qp .w-head{flex-wrap:wrap} .qp .wh-worlds{order:3;flex-basis:100%;margin-left:0;justify-content:space-between} .wh-map{margin-left:auto} }
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
    hard shadow. The map is framed the same way. */
@@ -3007,7 +3082,7 @@ function safeDraw(p, v) { try { p.draw(v); placePills(v); } catch (err) { consol
   v.append(h('div', {style: 'padding:40px 8px;max-width:60ch'}, h('h2', {class: 'lede', style: 'font-weight:800;font-size:18px;color:var(--rust)'}, 'This page hit a snag.'),
     h('p', {class: 'lede'}, 'Pick another tab. The rest of the book is fine.'))); } }
 function page(i, back = false, game = false) {
-  document.querySelectorAll('.wprev-ov').forEach(x => x.remove());   // KOA-SESSION PORT: a stone's preview never outlives its page
+  document.querySelectorAll('.wprev-ov, .wmap-ov').forEach(x => x.remove());   // KOA-SESSION PORT: a stone's preview, and the World map, never outlive their page
   Seq.stop(); if (tunerStop) tunerStop(); clearInterval(timer60); ddClose();
   at = (i + PAGES.length) % PAGES.length; focus = null;
   const p = PAGES[at]; store.set('page', p.id); if (p.id !== 'game') store.set('home.last', p.id); const v = view(); v.className = 'pg' + (back ? ' back' : ''); void v.offsetWidth; v.innerHTML = '';   // fit() manages the frame's 'scrollable' class
@@ -5112,42 +5187,71 @@ const HOME_SECS = [
   ['create', 'Create', 'Record an idea, see the key and chords in it, build songs', 'var(--teal)'],
   ['learn', 'Learn', 'Nine topics: the neck, notes, chords, keys, rhythm and more', 'var(--sage)']];
 function homeHead() {
-  const welcome = !store.get('home.welcomed', false), go = id => () => { store.set('home.welcomed', true); page(pageAt(id)); };
+  /* KOA-SESSION PORT: the top half of Home, a home page: a hello that knows how your practice is going, then four cards:
+     carry on (the next battle), the chord of the day, the rhythm of the day, and how far you have come. */
+  const welcome = !store.get('home.welcomed', false);
   const hr = new Date().getHours(), hello = hr < 5 ? 'Late night practice' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  const nextAt = questNextAt(), nx = nextAt >= 0 ? LESSONS[nextAt] : null;
-  let top;
-  if (welcome) {   // KOA-SESSION PORT: the first visit in one slim line: what this is, and the first stone
-    top = h('div', {class: 'hm-bar hm-first'},
-      h('div', {class: 'hb-l'}, h('span', {class: 'hm-k'}, 'Welcome to Fretloom'), h('b', {class: 'hf-t'}, 'A guitar book you can play.'),
-        h('span', {class: 'hf-s'}, 'Every chord, scale and pattern, playable. The map below is your quest: short battles that teach it all.')),
-      h('div', {class: 'hf-btns'},
-        nx ? h('button', {class: 'hb-next', type: 'button', on: {click: () => { store.set('home.welcomed', true); questGo(nextAt); }}}, h('span', {class: 'hb-k'}, 'Start here'), h('b', {}, nx.name), h('i', {'aria-hidden': 'true'}, '▶')) : '',
-        h('button', {class: 'hm-ok', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Look around first')));
-  } else {
-    /* KOA-SESSION PORT: one slim bar above the map: hello and the streak on the left, the one Up Next card on the right.
-       The next battle is named only there (and lit on the map), so the map keeps most of the screen. */
-    const won = LESSONS.filter(l => courseGot()[chapKey(l)]).length, n = questStreak(), today = questToday(), mile = QUEST_MILES.find(([d]) => d > n);
-    const say = today ? `Today’s battle is won${today > 1 ? ` · ${today} today` : ''}. See you tomorrow.` : n ? (hr >= 18 ? `Win one tonight to keep your ${n}-day streak.` : `Win one today to keep your ${n}-day streak.`) : won ? 'Win a battle today to start a streak.' : 'Your quest begins. Win a battle to start a streak.';
-    // KOA-SESSION PORT: a chord of the day, a new one each day from the Styles families: hear it, or open its style
-    const all = []; D.styles.forEach((F, fi) => F.chords.forEach((c, ci) => all.push([fi, ci, c])));
-    const dn = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), [fi, ci, cod] = all[(dn * 37) % all.length];
-    const codBox = h('div', {class: 'hb-cod'},
-      h('button', {class: 'hb-cod-pic', type: 'button', 'aria-label': `Play ${cod.name}`, html: chordSVG(cod, {rootPc: cod.root, names: cod.names}),
-        on: {click: e => { playChord(cod.frets); const b = e.currentTarget; b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }}}),
-      h('div', {class: 'hb-cod-t'}, h('span', {class: 'hm-k'}, 'Chord of the day'), h('b', {}, cod.name),
-        h('button', {class: 'hb-cod-go', type: 'button', on: {click: () => { keep('chordmode', {mode: 'styles'}); keep('styles', Object.assign(state('styles', {}), {fam: fi, sel: ci})); page(pageAt('chords')); }}},
-          `${D.styles[fi].title} ›`)));
-    return h('div', {class: 'hm hm-slim'}, h('div', {class: 'hm-bar' + (today ? ' done' : '') + (n ? '' : ' zero')},
-      h('div', {class: 'hb-l'},
-        h('div', {class: 'hb-hi'}, h('span', {class: 'hm-k'}, hello), h('span', {class: 'hb-won'}, `${won} of ${LESSONS.length} battles won`)),
-        h('div', {class: 'hb-streak'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, String(n)),
-          h('div', {class: 'hb-say'}, h('span', {}, say), mile ? h('small', {}, `${mile[0]} days in a row earns ${mile[1]} ✦`) : ''),
-          h('div', {class: 'qc-week hb-week', 'aria-label': 'The last seven days'}, questWeek().map(d => h('i', {class: (d.done ? 'on' : '') + (d.today ? ' today' : '')}, d.l))))),
-      codBox,
-      nx ? h('button', {class: 'hb-next', type: 'button', on: {click: () => questGo(nextAt)}},
-          h('span', {class: 'hb-k'}, `Up next · World ${nx.mod + 1}`), h('b', {}, nx.name), h('i', {'aria-hidden': 'true'}, '▶'))
-        : h('div', {class: 'hb-next done'}, h('span', {class: 'hb-k'}, 'Every world cleared'), h('b', {}, 'Replay any battle on the map'))));
-  }  return h('div', {class: 'hm hm-slim first'}, top);   // the first visit: the welcome alone (its step 2 is the first battle)
+  const nextAt = questNextAt(), nx = nextAt >= 0 ? LESSONS[nextAt] : null, got = courseGot();
+  const won = LESSONS.filter(l => got[chapKey(l)]).length, n = questStreak(), today = questToday(), mile = QUEST_MILES.find(([d]) => d > n);
+  const days = Object.keys(questDays()).sort(), last = days[days.length - 1], away = last ? Math.round((new Date(dayKey()) - new Date(last)) / 864e5) : 0;
+  const title = welcome ? 'A guitar book you can play.' : today ? 'Nice work today.' : away >= 3 ? 'Welcome back.' : won ? 'Ready to play?' : 'Let’s pick up a guitar.';
+  const say = welcome ? 'Every chord, scale and pattern here is playable. The quest below turns it into short battles: start with the first one.'
+    : today ? `Today’s battle is won${today > 1 ? ` (${today} so far)` : ''}. Play anything you like, or come back tomorrow.`
+    : n ? `Win one battle ${hr >= 18 ? 'tonight' : 'today'} to keep your ${n}-day streak.`
+    : away >= 3 ? `It’s been ${away} days. One short battle gets you going again.` : won ? 'Win a battle today to start a streak.' : 'Your quest begins with one short battle.';
+  const dn = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  // carry on: the next battle, in its world's colours
+  const kind = nx ? lessonKind(nx) : null, mod = nx ? MODULES[nx.mod] : null, mDone = mod ? mod.lessons.filter(l => got[chapKey(l)]).length : 0;
+  const goNext = () => { store.set('home.welcomed', true); questGo(nextAt); };
+  const cont = nx ? h('button', {class: 'h2-card h2-next', type: 'button', on: {click: goNext}},
+      h('span', {class: 'h2-k'}, welcome ? 'Start here' : 'Up next'),
+      h('b', {class: 'h2-nt'}, nx.name),
+      h('span', {class: 'h2-ns'}, `World ${nx.mod + 1} · ${ARENAS[Math.min(ARENAS.length - 1, nx.mod)].name}${kind ? ' · ' + KIND_ICON[kind][0] : ''}`),
+      h('span', {class: 'h2-bar', 'aria-hidden': 'true'}, h('i', {style: `width:${Math.round(mDone / mod.lessons.length * 100)}%`})),
+      h('span', {class: 'h2-play'}, h('i', {'aria-hidden': 'true'}, '▶'), welcome ? 'Start the first battle' : 'Play'))
+    : h('div', {class: 'h2-card h2-next done'}, h('span', {class: 'h2-k'}, 'Every world cleared'), h('b', {class: 'h2-nt'}, 'The quest is won'), h('span', {class: 'h2-ns'}, 'Replay any battle for three stars.'));
+  // the chord of the day, from the Styles families: hear it, or open its style
+  const all = []; D.styles.forEach((F, fi) => F.chords.forEach((c, ci) => all.push([fi, ci, c])));
+  const [fi, ci, cod] = all[(dn * 37) % all.length];
+  const ring = e => { const b = e.currentTarget; b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); };
+  const codCard = h('div', {class: 'h2-card h2-cod'},
+    h('span', {class: 'h2-k'}, 'Chord of the day'),
+    h('button', {class: 'h2-pic', type: 'button', 'aria-label': `Play ${cod.name}`, html: chordSVG(cod, {rootPc: cod.root, names: cod.names}), on: {click: e => { playChord(cod.frets); ring(e); }}}),
+    h('div', {class: 'h2-ct'}, h('b', {}, cod.name), h('button', {class: 'h2-link', type: 'button', on: {click: () => { keep('chordmode', {mode: 'styles'}); keep('styles', Object.assign(state('styles', {}), {fam: fi, sel: ci})); page(pageAt('chords')); }}}, `In ${D.styles[fi].title} ›`)));
+  // the rhythm of the day: a strum pattern, played on the chord of the day
+  const sp = _strums[(dn * 13 + 5) % _strums.length], ARW = {D: '↓', U: '↑', '-': '·', X: '↓', M: '✕', x: '✕', B: 'B'};
+  const boxes = sp.pat.map((k, j) => h('i', {class: 'h2-st' + (k === '-' ? ' gap' : '') + (k === 'X' ? ' acc' : '')}, h('b', {}, ARW[k] || k), h('small', {}, sp.count[j])));
+  let playing = 0;
+  const playSp = () => { if (playing) return; const c = audio(), step = 60 / 84 / 2, t0 = c.currentTime + .06; playing = 1;
+    for (let bar = 0; bar < 2; bar++) sp.pat.forEach((k, j) => { const at = (bar * 8 + j) * step; if (k !== '-') strum(cod.frets, k, t0 + at);
+      setTimeout(() => boxes.forEach((el, q) => el.classList.toggle('now', q === j)), (at + .06) * 1000); });
+    setTimeout(() => { boxes.forEach(el => el.classList.remove('now')); playing = 0; }, (16 * step + .2) * 1000); };
+  const rhyCard = h('div', {class: 'h2-card h2-rhy'},
+    h('span', {class: 'h2-k'}, 'Rhythm of the day'),
+    h('b', {class: 'h2-rt'}, sp.name), h('span', {class: 'h2-rs'}, unent(sp.desc || '')),
+    h('div', {class: 'h2-pat'}, boxes),
+    h('div', {class: 'h2-row'}, h('button', {class: 'h2-btn', type: 'button', on: {click: playSp}}, h('i', {'aria-hidden': 'true'}, '▶'), `Hear it on ${cod.name}`),
+      h('button', {class: 'h2-link', type: 'button', on: {click: () => styleOpenRH({rh: ['strum', sp.set, sp.name]})}}, 'Practise ›')));
+  // how far you have come
+  const stars = Object.values(store.get('course.stars', {})).reduce((t, x) => t + x, 0) + LESSONS.filter(l => got[chapKey(l)] && !l.reading && !store.get('course.stars', {})[chapKey(l)]).length;
+  const worlds = MODULES.filter(m => m.lessons.every(l => got[chapKey(l)])).length, best = store.get('quest.best', 0);
+  const pct = Math.round(won / LESSONS.length * 100);
+  const progCard = h('div', {class: 'h2-card h2-prog'},
+    h('span', {class: 'h2-k'}, 'Your journey'),
+    h('div', {class: 'h2-ring', style: `--p:${pct}%`, 'aria-label': `${pct}% of the quest`}, h('b', {}, `${pct}%`)),
+    h('dl', {class: 'h2-stats'},
+      h('div', {}, h('dt', {}, 'Battles won'), h('dd', {}, `${won}/${LESSONS.length}`)),
+      h('div', {}, h('dt', {}, 'Stars'), h('dd', {}, `★ ${stars}`)),
+      h('div', {}, h('dt', {}, 'Worlds cleared'), h('dd', {}, `${worlds}/${MODULES.length}`)),
+      h('div', {}, h('dt', {}, 'Best streak'), h('dd', {}, `${best} day${best === 1 ? '' : 's'}`))));
+  const hero = h('div', {class: 'h2-hero' + (today ? ' done' : '') + (n ? '' : ' zero')},
+    h('div', {class: 'h2-hi'}, h('span', {class: 'h2-k'}, welcome ? 'Welcome to Fretloom' : hello), h('h1', {}, title), h('p', {}, say)),
+    welcome ? h('button', {class: 'h2-skip', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Look around first')
+      : h('div', {class: 'h2-streak'},
+        h('div', {class: 'h2-sn'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, String(n)), h('span', {}, n === 1 ? 'day streak' : 'day streak')),
+        h('div', {class: 'qc-week h2-week', 'aria-label': 'The last seven days'}, questWeek().map(d => h('i', {class: (d.done ? 'on' : '') + (d.today ? ' today' : '')}, d.l))),
+        mile ? h('small', {}, `${mile[0]} days in a row earns ${mile[1]} ✦`) : ''));
+  return h('div', {class: 'hm2' + (welcome ? ' first' : '')}, hero, h('div', {class: 'h2-cards'}, cont, codCard, rhyCard, progCard));
 }
 const QUEST_MILES = [[3, 1], [7, 2], [14, 3], [30, 5], [60, 8], [100, 12]];
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -6025,52 +6129,91 @@ function roadView(v) {
   pageScroll = true; document.querySelectorAll('.wprev-ov').forEach(x => x.remove());
   GAME = {kind: 'road'};
   if (mageTimer) { clearInterval(mageTimer); mageTimer = null; }
+  document.querySelectorAll('.wmap-ov').forEach(x => x.remove());
+  /* KOA-SESSION PORT: Home is a home page first: the welcome and today's things on top, and the quest below in a window
+     no taller than half the page, showing one world at a time. The whole map opens full screen from its World map button. */
+  v.append(homeHead(), questPanel());
+}
+let HOME_W = null, HOME_AT = -1;   // the world the Home quest window shows, chosen while you were in world HOME_AT
+function questWhere() { const got = courseGot(), fo = LESSONS.findIndex(l => !got[chapKey(l)]), allDone = fo < 0, curMod = allDone ? MODULES.length - 1 : LESSONS[fo].mod;
+  return {got, allDone, curMod, maxSeen: allDone ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1), fogMod: allDone || curMod + 1 >= MODULES.length ? -1 : curMod + 1}; }
+function questPanel() {
+  const Wh = questWhere(), {got, curMod, maxSeen, fogMod} = Wh;
+  if (HOME_W == null || HOME_W > maxSeen || walkAnim || HOME_AT !== curMod) { HOME_W = curMod; HOME_AT = curMod; }
+  const mi = HOME_W, A = ARENAS[Math.min(ARENAS.length - 1, mi)];
+  const go = k => { HOME_W = Math.max(0, Math.min(maxSeen, k)); const np = questPanel(); frame.replaceWith(np); };
+  const tiles = h('div', {class: 'wh-worlds', role: 'group', 'aria-label': 'Worlds'}, MODULES.map((m, k) => { const n = m.lessons.filter(l => got[chapKey(l)]).length, all = m.lessons.length;
+    const stt = n === all ? 'done' : k === curMod ? 'here' : k === fogMod ? 'fog' : k > curMod ? 'dark' : 'part', seen = k <= maxSeen;
+    return h(seen ? 'button' : 'i', {class: 'wh-w ' + stt + (k === mi ? ' sel' : ''), type: seen ? 'button' : null, 'aria-pressed': seen ? String(k === mi) : null,
+      title: stt === 'dark' || stt === 'fog' ? `World ${k + 1} · ???` : `World ${k + 1} · ${m.name} · ${n}/${all}`, style: stt === 'here' ? `--p:${Math.round(n / all * 100)}%` : '',
+      on: seen ? {click: () => go(k)} : {}}, String(k + 1)); }));
+  const head = h('div', {class: 'w-head'},
+    h('div', {class: 'wh-t'}, h('b', {}, 'The Quest'), h('span', {}, mi === fogMod ? `World ${mi + 1} · beyond the clouds` : `World ${mi + 1} · ${A.name}`)),
+    tiles,
+    h('button', {class: 'wh-map', type: 'button', on: {click: () => openWorldMap()}}, h('span', {'aria-hidden': 'true', html: MAP_ICON}), 'World map'));
+  const frame = h('section', {class: 'w-frame qp', 'aria-label': 'Your quest'}, head);
+  const scene = mapScene({solo: mi, frame, relayout: () => go(mi)});
+  const pg = $('#page'), room = pg ? pg.clientHeight : innerHeight * .8, ph = innerWidth < 760;
+  scene.style.height = Math.round(ph ? Math.max(300, Math.min(420, room * .55)) : Math.max(300, room * .5 - 62)) + 'px';
+  if (mi > 0) frame.append(h('button', {class: 'w-arrow l', type: 'button', 'aria-label': 'Previous world', on: {click: () => go(mi - 1)}}, '◀'));
+  if (mi < maxSeen) frame.append(h('button', {class: 'w-arrow r', type: 'button', 'aria-label': 'Next world', on: {click: () => go(mi + 1)}}, '▶'));
+  return frame;
+}
+const MAP_ICON = '<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M1 3h4v1h1v1h4V4h1V3h4v10h-4v1h-1v-1H6v1H5v-1H1zm1 1v8h3V5H2zm4 1v7h4V5H6zm5-1v8h3V4z"/></svg>';
+function openWorldMap() {
+  document.querySelectorAll('.wmap-ov').forEach(x => x.remove());
+  const opener = document.activeElement, Wh = questWhere(), wonN = LESSONS.filter(l => Wh.got[chapKey(l)]).length;
+  const close = () => { ov.remove(); removeEventListener('keydown', onKey); removeEventListener('hashchange', close); if (opener && document.body.contains(opener)) opener.focus({preventScroll: true}); };
+  const onKey = e => { if (e.key === 'Escape' && !$('.wprev')) close(); };
+  const head = h('div', {class: 'w-head'},
+    h('div', {class: 'wh-t'}, h('b', {}, 'World map'), h('span', {}, Wh.allDone ? 'Every world cleared' : `World ${Wh.curMod + 1} of ${MODULES.length} · ${ARENAS[Math.min(ARENAS.length - 1, Wh.curMod)].name}`)),
+    h('div', {class: 'wh-n'}, h('b', {}, String(wonN)), h('span', {}, `/ ${LESSONS.length} battles won`)),
+    h('button', {class: 'wh-x', type: 'button', 'aria-label': 'Close the map', on: {click: close}}, '×'));
+  const frame = h('div', {class: 'w-frame wmap-box'}, head);
+  const ov = h('div', {class: 'wmap-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'World map'}, frame);
+  document.body.append(ov);
+  mapScene({full: true, frame, relayout: openWorldMap});
+  addEventListener('keydown', onKey); addEventListener('hashchange', close);
+  setTimeout(() => { const b = head.querySelector('.wh-x'); if (b) b.focus({preventScroll: true}); }, 30);
+}
+function mapScene(o) {
+  const solo = o.solo == null ? null : o.solo, frame = o.frame;
   const cleared = courseGot();
   const foIdx = LESSONS.findIndex(l => !cleared[chapKey(l)]), firstOpen = foIdx < 0 ? LESSONS.length - 1 : foIdx;
-  const night = resolveTheme() === 'moon', phone = innerWidth < 760, tall = !phone && innerHeight > innerWidth, narrow = phone || tall;   // KOA-SESSION PORT: upright iPad stacks too
+  const night = resolveTheme() === 'moon', phone = innerWidth < 760, tall = !phone && innerHeight > innerWidth, narrow = phone || tall, stack = solo == null && narrow;   // KOA-SESSION PORT: upright iPad stacks too
   /* KOA-SESSION PORT: the map shows what you have reached. Worlds cleared and the one you are in are drawn; the next
      lies under cloud with its name hidden; the rest are not drawn at all. On the iPad the lands run left to right as one
      trail at a height that fits the screen, scrolled to where you are; on a phone they stack. */
   const curMod = LESSONS[firstOpen].mod, allDone = foIdx < 0, lastShown = allDone ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1);
   const fogMod = allDone || curMod + 1 >= MODULES.length ? -1 : curMod + 1, hidden = MODULES.length - 1 - lastShown;
-  const scene = h('div', {class: 'scene world' + (narrow ? (tall ? ' boxed' : '') : ' trail')});   // KOA-SESSION PORT: upright iPad: the map scrolls inside its own window
+  const scene = h('div', {class: 'scene world' + (solo != null ? ' solo' : stack ? ' boxed' : ' trail')});
   const inner = h('div', {class: 'w-inner'});
   const cv = h('canvas', {style: 'position:absolute;left:0;top:0;z-index:0;image-rendering:pixelated;pointer-events:none'});
   const colL = h('div', {class: 'wcol wcol-l'}), colR = h('div', {class: 'wcol wcol-r'});
-  const map = h('div', {class: 'wmap' + (phone ? ' one' : tall ? ' one tall' : ' row')}, colR);
-  inner.append(cv, map); scene.append(inner);
-  // KOA-SESSION PORT: the quest window's title bar: where you are, and every world's progress at a glance
-  const wonN = LESSONS.filter(l => cleared[chapKey(l)]).length;
-  const head = h('div', {class: 'w-head'},
-    h('div', {class: 'wh-t'}, h('b', {}, 'The Quest'), h('span', {}, allDone ? 'Every world cleared' : `World ${curMod + 1} of ${MODULES.length} · ${ARENAS[Math.min(ARENAS.length - 1, curMod)].name}`)),
-    h('div', {class: 'wh-worlds', 'aria-label': `${wonN} of ${LESSONS.length} battles won`}, MODULES.map((m, mi) => { const n = m.lessons.filter(l => cleared[chapKey(l)]).length, all = m.lessons.length;
-      const stt = n === all ? 'done' : mi === curMod ? 'here' : mi === fogMod ? 'fog' : mi > curMod ? 'dark' : 'part';
-      return h('i', {class: 'wh-w ' + stt, title: stt === 'dark' || stt === 'fog' ? `World ${mi + 1} · ???` : `World ${mi + 1} · ${m.name} · ${n}/${all}`, style: stt === 'here' ? `--p:${Math.round(n / all * 100)}%` : ''}, String(mi + 1)); })),
-    h('div', {class: 'wh-n'}, h('b', {}, String(wonN)), h('span', {}, `/ ${LESSONS.length}`)));
-  const frame = h('div', {class: 'w-frame'}, head, scene);
-  v.append(homeHead(), frame);
-  if (tall) {   // fit the window to the page below the bar; the lands scroll inside it
-    const fitT = () => { const pg = $('#page'); if (!pg || !document.body.contains(frame)) return; const room = pg.getBoundingClientRect().bottom - scene.getBoundingClientRect().top - 22;
-      scene.style.height = Math.max(420, Math.floor(room)) + 'px'; };
-    setTimeout(fitT, 0); addEventListener('resize', () => setTimeout(fitT, 60)); }
-  if (!narrow) {   // KOA-SESSION PORT: step a land at a time; the arrows hide at either end
+  const map = h('div', {class: 'wmap' + (solo != null ? (phone ? ' one solo' : ' row solo') : stack ? (phone ? ' one' : ' one tall') : ' row')}, colR);
+  inner.append(cv, map); scene.append(inner); frame.append(scene);
+  // KOA-SESSION PORT: one world: zoomed to fit its window and centred in it
+  const fitS = () => { if (solo == null || !document.body.contains(scene)) return; map.style.zoom = ''; inner.style.minHeight = '';
+    const H = scene.clientHeight, W = scene.clientWidth, isle = isles[0]; if (!H || !W || !isle) return;
+    const nh = map.offsetHeight, nw = isle.offsetWidth + (phone ? 24 : 48), zm = Math.max(.5, Math.min(1.3, (H - 6) / nh, (W - 6) / nw));
+    map.style.zoom = zm.toFixed(3); inner.style.minHeight = H + 'px'; };
+  if (solo == null && !stack) {   // KOA-SESSION PORT: step a land at a time; the arrows hide at either end
     const step = d => { const sr = scene.getBoundingClientRect(), xs = isles.map(el => { const r = el.getBoundingClientRect(); return r.left - sr.left + scene.scrollLeft + r.width / 2 - scene.clientWidth / 2; }), x = scene.scrollLeft;
       const to = d > 0 ? xs.find(v => v > x + 8) : [...xs].reverse().find(v => v < x - 8); scene.scrollTo({left: to == null ? (d > 0 ? 1e6 : 0) : Math.max(0, to), behavior: 'smooth'}); };
     const L = h('button', {class: 'w-arrow l', type: 'button', 'aria-label': 'Previous world', on: {click: () => step(-1)}}, '◀');
     const R = h('button', {class: 'w-arrow r', type: 'button', 'aria-label': 'Next world', on: {click: () => step(1)}}, '▶');
     const ends = () => { L.classList.toggle('off', scene.scrollLeft < 8); R.classList.toggle('off', scene.scrollLeft > scene.scrollWidth - scene.clientWidth - 8); };
     scene.addEventListener('scroll', ends, {passive: true}); frame.append(L, R); setTimeout(ends, 120);
-    // fill the page below the bar, so the sea runs to the bottom and the trail sits in the middle of it
-    const fit = () => { const pg = $('#page'); if (!pg || !document.body.contains(frame)) return; const room = pg.getBoundingClientRect().bottom - scene.getBoundingClientRect().top - 18;   // below the title bar
+    // fill the window's height, so the sea runs to the bottom and the trail sits in the middle of it
+    const fit = () => { if (!document.body.contains(frame)) return; const room = scene.clientHeight;
       map.style.zoom = ''; const nat = map.offsetHeight, wide = Math.max(...isles.map(el => el.offsetWidth)) + 120;
-      const zm = Math.max(1, Math.min(1.45, (room - 20) / nat, scene.clientWidth / wide));   // never so big that one land overflows the screen
-      map.style.zoom = zm.toFixed(3);   // the trail grows to use the height it has (the canvas paints from screen rects, so it follows)
-      inner.style.minHeight = Math.max(380, Math.floor(room - 6)) + 'px'; };
-    frame._fit = fit; setTimeout(fit, 0); setTimeout(fit, 30); addEventListener('resize', () => setTimeout(fit, 60)); }
+      const zm = Math.max(1, Math.min(1.45, (room - 20) / nat, scene.clientWidth / wide));
+      map.style.zoom = zm.toFixed(3); inner.style.minHeight = Math.max(380, Math.floor(room - 6)) + 'px'; };
+    setTimeout(fit, 0); setTimeout(fit, 30); }
   let gi = 0, wizHolder = null;
-  const nodeEls = [], nodeSts = [], isles = [];
+  const nodeEls = [], nodeSts = [], isles = [], nodeBy = {};
   MODULES.forEach((m, mi) => {
-    if (mi > lastShown) { gi += m.lessons.length; return; }
+    if (mi > lastShown || (solo != null && mi !== solo)) { gi += m.lessons.length; return; }
     const A = ARENAS[Math.min(ARENAS.length - 1, mi)], mDone = m.lessons.filter(l => cleared[chapKey(l)]).length;
     if (mi === fogMod) {   // under cloud: the land's shape, no names, no nodes
       const fog = h('div', {class: 'isle fog', 'data-scene': A.scene, 'data-fog': '1', 'data-seed': mi},
@@ -6080,7 +6223,7 @@ function roadView(v) {
       isles.push(fog); colR.append(fog); gi += m.lessons.length; return; }
     const isle = h('div', {class: 'isle' + (mi === curMod && !allDone ? ' here' : ''), 'data-scene': A.scene, 'data-seed': mi});
     // KOA-SESSION PORT: no two lands the same size or at the same height: room round the lessons and the trail's rise and fall vary
-    if (!phone) { const P = [[0, 30, 70], [56, 14, 40], [12, 40, 96], [76, 22, 54], [26, 34, 84], [64, 18, 36], [6, 44, 90], [48, 26, 60], [20, 36, 76]][mi % 9];
+    if (!phone && solo == null) { const P = [[0, 30, 70], [56, 14, 40], [12, 40, 96], [76, 22, 54], [26, 34, 84], [64, 18, 36], [6, 44, 90], [48, 26, 60], [20, 36, 76]][mi % 9];
       if (tall) isle.style.cssText = `margin-left:${[0, 9, 3, 12, 6, 10, 1, 8, 4][mi % 9]}%;padding-left:${P[1]}px;padding-right:${P[1] + 6}px;padding-bottom:${P[2]}px!important`;
       else isle.style.cssText = `margin-top:${P[0]}px;padding-left:${P[1]}px;padding-right:${P[1]}px;margin-right:${40 + P[1] * 2}px`; }
     isle.append(h('div', {class: 'isle-hd', style: `--acc:${m.acc}`},
@@ -6089,9 +6232,9 @@ function roadView(v) {
           on: {click: e => { e.stopPropagation(); const s = state('course', {}); s.challenge = mi; s.open = -1; keep('course', s); redraw(); }}}, '⚔ Test out') : '',
         h('span', {}, `${mDone}/${m.lessons.length}`))));
     // lessons snake across the land three to a row
-    const per = phone ? 3 : 99, rows = Math.ceil(m.lessons.length / per), lastRev = false;   // the trail runs left to right: every land's last row heads right
+    const per = phone ? (solo != null ? 4 : 3) : 99, rows = Math.ceil(m.lessons.length / per), lastRev = false;   // the trail runs left to right: every land's last row heads right
     for (let r = 0; r * per < m.lessons.length; r++) {
-      const row = h('div', {class: 'isle-row' + (phone ? (((rows - 1 - r) % 2 === 0) === lastRev ? ' rev' : '') : ' wave')});   // iPad: one winding row
+      const row = h('div', {class: 'isle-row' + (phone ? ((solo != null ? r % 2 === 1 : ((rows - 1 - r) % 2 === 0) === lastRev) ? ' rev' : '') : ' wave')});   // one world: it starts top left   // iPad: one winding row
       m.lessons.slice(r * per, r * per + per).forEach(l => {
         const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock';
         const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
@@ -6099,7 +6242,7 @@ function roadView(v) {
           st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');
         const kind = lessonKind(l);
         if (kind && !(kind === 'exam' && st === 'open')) { node.append(h('i', {class: 'wkind k-' + kind, 'aria-hidden': 'true', html: KIND_ICON[kind][1]})); node.title = `${l.name} · ${KIND_ICON[kind][0]}`; node.setAttribute('aria-label', `${l.name}, ${KIND_ICON[kind][0]}`); }
-        nodeEls.push(node); nodeSts.push(st);
+        nodeEls.push(node); nodeSts.push(st); nodeBy[idx] = node;
         const nStars = st === 'done' && !l.reading ? (store.get('course.stars', {})[chapKey(l)] || 1) : 0;
         const cell = h('div', {class: 'wcell'}, node, nStars ? h('div', {class: 'wstars', 'aria-label': `${nStars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= nStars ? 'on' : ''}, '★'))) : '',
           h('div', {class: 'wlabel' + (unlocked ? '' : ' lock')}, l.name));
@@ -6113,23 +6256,23 @@ function roadView(v) {
     colR.append(isle);
   });
   // KOA-SESSION PORT: just won? the wizard walks from the stone you cleared to the one that opened
-  if (wizHolder && walkAnim && walkAnim.to === firstOpen && nodeEls[walkAnim.from] && !REDUCED.matches) { const from = nodeEls[walkAnim.from], to = nodeEls[firstOpen]; walkAnim = null;
+  if (solo != null && wizHolder && walkAnim && walkAnim.to === firstOpen && nodeBy[walkAnim.from] && !REDUCED.matches) { const from = nodeBy[walkAnim.from], to = nodeBy[firstOpen]; walkAnim = null;
     wizHolder.style.visibility = 'hidden';
     setTimeout(() => { const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), z = (wizHolder.offsetWidth ? wizHolder.getBoundingClientRect().width / wizHolder.offsetWidth : 1) || 1;
       const dx = (a.left - b.left) / z, dy = (a.top - b.top) / z; wizHolder.style.visibility = '';
       wizHolder.animate([{transform: `translate(calc(-50% + ${dx}px), ${dy}px)`}, {transform: 'translate(-50%, 0)'}], {duration: Math.min(1600, 500 + Math.hypot(dx, dy) * 2.2), easing: 'steps(14)', fill: 'backwards'})
         .finished.then(() => { Music.fx('coin'); to.classList.add('arrive'); setTimeout(() => to.classList.remove('arrive'), 700); }, () => {}); }, 450); }
-  else walkAnim = null;
+  else if (solo != null) walkAnim = null;
   // KOA-SESSION PORT: arrow keys move between open stones, Enter opens one
   { const live = nodeEls.filter((n, k) => nodeSts[k] !== 'lock'); const onKey = e => { if (!document.body.contains(scene)) { removeEventListener('keydown', onKey, true); return; }
-      if ($('.wprev') || (e.target.closest && e.target.closest('input,textarea,select'))) return;
+      if ($('.wprev') || (solo != null && $('.wmap-ov')) || (e.target.closest && e.target.closest('input,textarea,select'))) return;
       const k = live.indexOf(document.activeElement), fwd = e.key === 'ArrowRight' || e.key === 'ArrowDown', bk = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
-      if (!fwd && !bk) return; if (k < 0 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;   // not on a stone: ← → still turn the page
+      if (!fwd && !bk) return; if (k < 0 && (solo != null || e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;   // not on a stone: ← → still turn the page
       e.preventDefault(); e.stopPropagation();
-      const next = k < 0 ? (nodeEls[firstOpen] || live[live.length - 1]) : live[Math.max(0, Math.min(live.length - 1, k + (fwd ? 1 : -1)))];
+      const next = k < 0 ? (nodeBy[firstOpen] || live[live.length - 1]) : live[Math.max(0, Math.min(live.length - 1, k + (fwd ? 1 : -1)))];
       next.focus({preventScroll: true}); next.scrollIntoView({block: 'nearest', inline: 'center', behavior: REDUCED.matches ? 'auto' : 'smooth'}); };
     addEventListener('keydown', onKey, true); }   // capture: ahead of the page-turning arrows
-  if (wizHolder) { let f = 0; mageTimer = setInterval(() => { if (!document.body.contains(wizHolder)) { clearInterval(mageTimer); mageTimer = null; return; } f = (f + 1) % 4; wizHolder.replaceChildren(mageTile(f, 34)); }, 240); }
+  if (wizHolder) { let f = 0; const tm = setInterval(() => { if (!document.body.contains(wizHolder)) { clearInterval(tm); return; } f = (f + 1) % 4; wizHolder.replaceChildren(mageTile(f, 34)); }, 240); }
   // painted in the scene's own layout pixels (a page zoom scales screen rects, not layout), and painted again whenever
   // the scene changes size — an iPad turned on its side, the window resized — so the lands always sit under the banners
   const paint = () => {
@@ -6167,28 +6310,30 @@ function roadView(v) {
       for (let y = Math.round(L.y + 4); y < L.y + L.h - 30; y += 7) for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 9) {
         const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
         if (n % 5 === 0 && free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } } });
-    if (lastShown === MODULES.length - 1 && !fogL) { const last = pts[pts.length - 1]; if (last) drawCastle(ctx, Math.round(last[0]) - 18, Math.round(last[1]) + 4, nodeSts[nodeSts.length - 1]); }
+    if (lastShown === MODULES.length - 1 && !fogL && (solo == null || solo === MODULES.length - 1)) { const last = pts[pts.length - 1]; if (last) drawCastle(ctx, Math.round(last[0]) - 18, Math.round(last[1]) + 4, nodeSts[nodeSts.length - 1]); }
     lands.filter(L => L.fog).forEach(L => paintFog(ctx, L, night));   // the cloud goes over the land and the end of the road
   };
-  setTimeout(paint, 40);
+  setTimeout(fitS, 0); setTimeout(paint, 40);
   if (window.ResizeObserver) { let size = '', t = 0;
     const ro = new ResizeObserver(() => { if (!document.body.contains(scene)) { ro.disconnect(); return; }
-      if (((innerWidth < 760) || innerHeight > innerWidth) !== narrow) { ro.disconnect(); redraw(); return; }   // turned past the one/two-column width: lay the map out again
+      if ((solo != null ? innerWidth < 760 : (innerWidth < 760 || innerHeight > innerWidth)) !== (solo != null ? phone : narrow)) { ro.disconnect(); (o.relayout || redraw)(); return; }
+      fitS();   // turned past the one/two-column width: lay the map out again
       const now = scene.offsetWidth + 'x' + scene.offsetHeight; if (now === size) return; size = now; clearTimeout(t); t = setTimeout(paint, 120); });
     ro.observe(scene); }
   // the trail opens on the land you are in
-  if (!narrow) setTimeout(() => { const here = scene.querySelector('.isle.here') || isles[isles.length - 1]; if (!here) return; const r = here.getBoundingClientRect(), sr = scene.getBoundingClientRect();
+  if (solo == null && !stack) setTimeout(() => { const here = scene.querySelector('.isle.here') || isles[isles.length - 1]; if (!here) return; const r = here.getBoundingClientRect(), sr = scene.getBoundingClientRect();
     scene.scrollLeft = Math.max(0, r.left - sr.left + scene.scrollLeft - (scene.clientWidth - r.width) / 2); }, 60);
   // KOA-SESSION PORT: scrolled away from where you are on a stacked map? a pill takes you back
-  if (narrow && wizHolder) { const pill = h('button', {class: 'w-back' + (tall ? ' inframe' : ''), type: 'button', hidden: true}, h('span', {}, ''), 'Back to your quest');
-    (tall ? frame : v).append(pill);
-    const pg = () => tall ? scene : $('#page');
+  if (stack && wizHolder) { const pill = h('button', {class: 'w-back inframe', type: 'button', hidden: true}, h('span', {}, ''), 'Back to your quest');
+    frame.append(pill);
+    const pg = () => scene;
     const check = () => { const P = pg(); if (!P || !document.body.contains(wizHolder)) { P && P.removeEventListener('scroll', check); pill.remove(); return; }
       const r = wizHolder.getBoundingClientRect(), pr = P.getBoundingClientRect(), off = r.bottom < pr.top + 40 ? 'up' : r.top > pr.bottom - 60 ? 'down' : '';
       pill.hidden = !off; pill.firstChild.textContent = off === 'up' ? '▲' : '▼'; };
     pill.addEventListener('click', () => { const P = pg(), r = wizHolder.getBoundingClientRect(), pr = P.getBoundingClientRect(); P.scrollBy({top: r.top - pr.top - pr.height / 2, behavior: REDUCED.matches ? 'auto' : 'smooth'}); });
     setTimeout(() => { const P = pg(); if (P) { P.addEventListener('scroll', check, {passive: true}); check(); } }, 200); }
-  setTimeout(() => { const pg = tall ? scene : $('#page'); if (pg && wizHolder && store.get('home.welcomed', false)) { const r = wizHolder.getBoundingClientRect(), pr = pg.getBoundingClientRect(); const d = r.bottom - pr.bottom + 40; if (d > 0) pg.scrollTop += d; } }, 60);   // KOA-SESSION PORT: Home stays at the top unless the wizard is out of sight
+  if (stack && wizHolder) setTimeout(() => { const r = wizHolder.getBoundingClientRect(), pr = scene.getBoundingClientRect(); scene.scrollTop += r.top - pr.top - pr.height / 2; }, 60);
+  return scene;
 }
 // the sea and the lands: each land is a rounded blob with a ragged coast, its own ground and its own shore —
 // a cloud bank floats (puffy edge, shadow on the water), the reef lagoon is water within a sand-and-coral ring,
@@ -9236,7 +9381,7 @@ function lnHome() {
       s.cols.length ? [h('span', {class: 'ln-k'}, 'Try'), h('div', {}, s.cols.map((c, i) => jump(s, 'col', i, h('span', {}, c.name), h('small', {}, String(LN.counts[c.id])))))] : null); };
   const grid = lnWide ? h('div', {class: 'ln-grid'}, LN.subjects.map(s => h('div', {class: 'ln-card', 'data-sub': s.id},
       h('button', {class: 'ln-card-go', type: 'button', on: {click: () => lnOpen(s.id)}}, h('span', {class: 'ln-emb', html: s.emblem}), h('b', {}, s.name), h('span', {class: 'ln-line'}, s.line)),
-      inside(s), h('button', {class: 'ln-card-all', type: 'button', on: {click: () => lnOpen(s.id)}}, `${s.ideas.length} ideas · ${s.terms.length} terms`))), questCard('qc-learn'))   // KOA-SESSION PORT: Quest in the tenth place
+      inside(s), h('button', {class: 'ln-card-all', type: 'button', on: {click: () => lnOpen(s.id)}}, `${s.ideas.length} ideas · ${s.terms.length} terms`))))   // KOA-SESSION PORT: nine subjects, no Quest card (Quest lives on Home)
     : h('div', {class: 'ln-grid'}, LN.subjects.map(s => h('button', {class: 'ln-card', type: 'button', 'data-sub': s.id, on: {click: () => lnOpen(s.id)}},
     h('span', {class: 'ln-emb', html: s.emblem}), h('b', {}, s.name), h('span', {class: 'ln-line'}, s.line))));
   const results = h('div', {class: 'ln-results', hidden: true});
@@ -9253,8 +9398,7 @@ function lnHome() {
     return h('div', {class: 'ln ln-home pad'}, h('div', {class: 'ln-top'}, box,
         last ? h('button', {class: 'ln-cont', type: 'button', on: {click: () => lnOpen(last.S.id, last.at)}}, h('span', {class: 'ln-k'}, 'Continue'), h('span', {class: 'ln-emb', html: last.S.emblem}), h('b', {}, last.title), h('small', {}, `${last.S.name} · ${last.kind}`)) : null),
       az, results, grid); }
-  return h('div', {class: 'ln ln-home'}, h('div', {class: 'ln-top'}, box), results, grid,
-    questCard('qc-learn qc-phone'));
+  return h('div', {class: 'ln ln-home'}, h('div', {class: 'ln-top'}, box), results, grid);
 }
 
 /* ---------------------------------------------------------------- drawing */

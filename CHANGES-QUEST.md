@@ -157,3 +157,20 @@ All edits in index.html are marked `KOA-SESSION PORT`.
 ## The logo goes Home
 - `.brand` in the top bar is now a button: it clears any open battle (`course.open/challenge = -1`, `LIVE = null`)
   and goes to Home. Hover underlines the name; focus ring for keyboards.
+
+## Home is a home page; the quest shows one world; the World map opens full screen
+- `roadView` now appends `homeHead()` + `questPanel()`. The map renderer is `mapScene({solo|full, frame, relayout})`:
+  `solo: mi` draws one land, zoomed to fit (`fitS`) and centred; `full: true` draws the whole map (trail sideways,
+  stacked and scrolling inside the window upright and on a phone). Node lookups use `nodeBy[globalIdx]`; the wizard's
+  frame timer is per scene; the walk after a win plays only in the Home window.
+- `questPanel()`: title bar (THE QUEST, world name, world tiles that switch worlds, gold World map button), ◀ ▶ step
+  through the worlds you have seen (hidden on phones; tiles do it). Window height = half the page minus its bar on
+  the iPad (300 min), ~55% on phones. `HOME_W`/`HOME_AT` keep the chosen world until you move on.
+- `openWorldMap()`: fixed overlay `.wmap-ov` (Esc, ×, any page change closes it; `page()` removes it).
+- `homeHead()` rewritten (`.hm2`): hello + headline that reads your state (Ready to play? / Nice work today. /
+  Welcome back. after 3+ days away), streak and week on the right; four cards: Up next (blue, world progress bar,
+  Play), Chord of the day, Rhythm of the day (a `_strums` pattern by date, played twice on the day's chord at 84 bpm
+  with the boxes lighting, Practise › opens it on Right Hand), Your journey (ring, battles, stars, worlds, best
+  streak). First visit uses the same layout (Start here, Look around first).
+- Learn: the Quest card is gone; nine subjects three by three in both orientations (landscape hides the
+  "ideas · terms" footer so the lines fit).
