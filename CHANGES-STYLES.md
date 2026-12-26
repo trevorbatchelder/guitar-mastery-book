@@ -81,3 +81,10 @@ Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks
   "Chug, then ring"), Funk (E9 A9 E7♯9 Em7 D9 B7 · 16ths with chucks · "Funk chucks"), Reggae (top-three-string triads
   Am D G C F Em · offbeat chops · "Reggae skank"), Celtic (D Dsus2 Dsus4 Asus4 G Bm · 6/8 · "6/8 roll").
 - Patterns added: shuffle, rock, funk, reggae, jig. Fourteen styles in all; the iPad style bar is 7 across × 2 rows.
+
+## Bluegrass + real muted hits
+- "Boom-chick" style is titled **Bluegrass** (mood: "boom-chick · the bass on 1 and 3, the strum on 2 and 4"). The Right
+  Hand pattern keeps its name Boom-chick.
+- `tvNote`: an X step plays `chuck()` (Right Hand's scratch); a d step plays each string with `kind: 'mute'` (the
+  book's palm-muted sound) instead of a shortened ringing note, which the electric amp's drive and echo smeared into a
+  continuous wash. Strum stagger 8 ms.

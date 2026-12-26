@@ -8002,7 +8002,9 @@ function changesView(v, tools) {
    starts on is filled), a tap plays the chord's bar, and Play goes round the family a bar a chord.
    travisOver() is the link the other way: a Travis pattern of Right Hand · Fingerstyle played over any of these chords. */
 const tvNote = (p, t, step) => { const d = p.dir, ns = d === 'U' ? [...p.notes].reverse() : p.notes;   // KOA-SESSION PORT: p.dir (a strum) and p.mute (a damped hit's length)
-  ns.forEach(([s, f], k) => playMidi(OPEN_MIDI[s] + f, t + (d ? k * .012 : 0), {kind: 'note', gain: p.mute ? .26 : d ? (d === 'U' ? .24 : .32) : .38, dur: p.mute || step * 1.8, string: s})); };
+  if (p.mute && p.mute < .1) { chuck(t, .3); return; }   // X: a chuck, the scratch Right Hand uses
+  ns.forEach(([s, f], k) => playMidi(OPEN_MIDI[s] + f, t + (d ? k * .008 : 0), p.mute ? {kind: 'mute', gain: .42, string: s}   // d: palm-muted, the book's muted sound
+    : {kind: 'note', gain: d ? (d === 'U' ? .24 : .32) : .38, dur: step * 1.8, string: s})); };
 
 function travisCard(c, {color, sub = ''} = {}) {
   const b = h('button', {class: 'cbox tv-card', 'data-chord': c.name, on: {click: () => { audio(); const step = 60 / M.bpm / ((c.grid || {}).div || 2), t0 = A.ctx.currentTime + .03;   // KOA-SESSION PORT: c.grid
@@ -8168,7 +8170,7 @@ D.styles = (() => {
       goes: ['Cmaj7', 'Am7', 'Fmaj7', 'G6'], rh: ['finger', 'Six Basic Patterns', 'Up and back']},
     {title: 'Waltz 3/4', mood: 'lilting · one, two, three', travis: true, bpm: 100, beats: 3, chords: make('waltz', ['G', 'Em', 'C', 'D7', 'Am', 'D', 'G7'].map(tv)),
       goes: ['G', 'Em', 'C', 'D7'], rh: ['finger', 'Six Basic Patterns', 'Waltz 3/4']},
-    {title: 'Boom-chick', mood: 'bass and strum · country, folk', travis: true, bpm: 110, beats: 4, chords: make('boom', BOOM),
+    {title: 'Bluegrass', mood: 'boom-chick · the bass on 1 and 3, the strum on 2 and 4', travis: true, bpm: 110, beats: 4, chords: make('boom', BOOM),
       goes: ['G', 'C', 'G', 'D'], rh: ['strum', 'Bass & strum', 'Boom-chick']},
     // KOA-SESSION PORT: genre styles
     {title: 'Metal', mood: 'heavy, galloping · palm-muted power chords low on the neck', travis: true, bpm: 150, beats: 4, chords: make('metal', METAL),
