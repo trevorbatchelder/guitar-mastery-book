@@ -41,3 +41,16 @@ Only the built `index.html` was edited. Every new region sits in a block headed
 - The thumb's ghost sits on the next thumb string.
 
 It also samples real-time playback every 15 ms (Pinch, Travis basic, Travis with pinch) and found no frame where the gold strings differ from the label.
+
+## A real guitar behind the strings (pwa/src/righthand.js and righthand.css)
+- New `rhvGuitar({W, H, Y, NUT, NECK, BRIDGE})`, placed just before `rhView`. It returns a `<g class="rhv-real">` containing:
+  - a rosewood board (gradient and grain) with cream binding;
+  - the spruce top, clipped to the curve of the body where it meets the neck, with grain running along the strings;
+  - the soundhole with a herringbone rosette;
+  - the bridge with a bone saddle and 6 pins.
+  Ids get a per-drawing suffix (`rhvN`) so several drawings can share a page.
+- `rhView`: the four flat shapes (`.rhv-top`, `.rhv-hole`, `.rhv-bridge`, `.rhv-wood`) are replaced by `rhvGuitar(...)`.
+  Strings get class `wd` (E, A, D: bronze, with a `.wind` dashed line drawn over) or `pl` (G, B, e: steel), and now stop at the bridge pins (`W - 34`).
+  The cue text moves left of the bridge (`x = BRIDGE - 48`).
+- CSS: the old `.rhv-top/-hole/-bridge/-wood` rules are removed. Nut is bone, frets nickel, inlays pearl. `.rhv-real` part colours, `.rhv-str.wd/.pl`,
+  the winding hidden whenever the string is lit or muted, and a cream ring on the left-hand dots. In the moon theme `.rhv-real` gets `filter:brightness(.62) saturate(.8)`.

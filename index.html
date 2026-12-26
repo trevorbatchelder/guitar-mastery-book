@@ -942,13 +942,20 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 /* ================================================================ KOA-SESSION PORT: RIGHT HAND · how it moves (belongs in pwa/src/righthand.css) */
 .rhv{width:100%;min-height:0;display:flex;justify-content:center;flex:none}
 .rhv svg{display:block;width:100%;height:auto;max-height:100%}
-.rhv-top{fill:var(--panel)}
-.rhv-hole{fill:var(--panel2);stroke:var(--wire);stroke-width:7}
-.rhv-bridge{fill:var(--ink2)}
-.rhv-wood{fill:var(--panel2)}
-.rhv-nut{stroke:var(--ink);stroke-width:7}
-.rhv-fret{stroke:var(--wire);stroke-width:2.5}
-.rhv-inlay{fill:var(--wire)}
+.rhv-nut{stroke:#f1e8d2;stroke-width:9}
+.rhv-fret{stroke:#d9dde0;stroke-width:3.2}
+.rhv-inlay{fill:#efe9dc;stroke:#c9bfae;stroke-width:1}
+/* KOA-SESSION PORT: the guitar (rhvGuitar) */
+.rhv-real .grain path{fill:none;stroke:#a87a3e} .rhv-real .rgrain path{fill:none;stroke:#2a160c}
+.rhv-real .ring-d{fill:none;stroke:#3a2414} .rhv-real .ring-l{fill:none;stroke:#f6e7c6}
+.rhv-real .bridge{fill:#4a2c1b;stroke:#2c180d;stroke-width:1.2} .rhv-real .saddle{fill:#efe6d0;stroke:#b6a58a;stroke-width:.8}
+.rhv-real .pin{fill:#f3ecdc;stroke:#6b5540;stroke-width:1} .rhv-real .pinc{fill:#3b2a1c}
+.rhv-real .edge{fill:none;stroke:#2c180d;stroke-width:3} .rhv-real .binding{fill:none;stroke:#efe2c4;stroke-width:2}
+:root[data-theme="moon"] .rhv-real{filter:brightness(.62) saturate(.8)}
+:root[data-theme="moon"] .rhv-fret,:root[data-theme="moon"] .rhv-nut,:root[data-theme="moon"] .rhv-inlay{opacity:.7}
+.rhv-str.wd line{stroke:#b88a4a;filter:drop-shadow(0 1.5px .6px rgba(30,15,5,.45))} .rhv-str.wd .wind{stroke:#7a5527;stroke-dasharray:1.2 1.6;filter:none}
+.rhv-str.pl line{stroke:#cfd4d8;filter:drop-shadow(0 1.5px .6px rgba(30,15,5,.45))}
+.rhv-str:is(.hit,.ring,.mute,.dead,.off) .wind{opacity:0}
 .rhv-fnum{font-size:15px;font-weight:700;fill:var(--mute)}
 .rhv-str line{stroke:var(--str);transition:stroke .12s}
 .rhv-str.off line{opacity:.3;stroke-dasharray:6 6}
@@ -961,7 +968,7 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .rhv-str.hit{animation:rhvbuzz .14s linear 3}
 .rhv-sname{font-size:19px;font-weight:900;fill:var(--ink)}
 .rhv-x{font-size:24px;font-weight:900;fill:var(--bad)}
-.rhv-dot circle{fill:var(--ink);transition:fill .1s,opacity .12s}
+.rhv-dot circle{fill:var(--ink);stroke:#f6ecd6;stroke-width:2.5;transition:fill .1s,opacity .12s}
 .rhv-dot text{fill:var(--onacc);font-size:16px;font-weight:900}
 .rhv-dot.open{fill:var(--panel);stroke:var(--ink);stroke-width:2.5}
 .rhv-dot.lit circle,.rhv-dot.open.lit{fill:var(--gold)}
@@ -3059,6 +3066,34 @@ function rhCues(P, finger, set) {
   return [...new Set(c)].slice(0, 3).map(k => RH_CUE[k]);
 }
 
+/* KOA-SESSION PORT: the guitar behind the right hand's strings, as it looks from above (belongs in pwa/src/righthand.js):
+   a rosewood fretboard with cream binding, the spruce top with its grain running with the strings, the edge of the body where
+   it meets the neck, the soundhole and its rosette, and the bridge with its bone saddle and six pins. Frets, nut and dots are the
+   view's own (styled nickel, bone and pearl). Night mode dims it (.rhv-real in the moon theme). Ids are made unique per drawing. */
+let rhvN = 0;
+function rhvGuitar({W, H, Y, NUT, NECK, BRIDGE}) {
+  const id = 'rg' + (++rhvN), cy = (Y(0) + Y(5)) / 2, cx = NECK + 140, r = 84, B = Y(0) - 16, Bh = Y(5) - Y(0) + 32;
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280, f1 = x => x.toFixed(1);
+  let spruce = ''; for (let y = -4; y < H + 4; y += 3 + rnd() * 5) spruce += `<path d="M470 ${f1(y)} C 650 ${f1(y + rnd() * 3 - 1.5)} 820 ${f1(y + rnd() * 3 - 1.5)} ${W} ${f1(y + rnd() * 2 - 1)}" stroke-opacity="${(.05 + rnd() * .12).toFixed(2)}" stroke-width="${f1(.6 + rnd() * 1.2)}"/>`;
+  let rose = ''; for (let y = B; y < B + Bh; y += 2 + rnd() * 3) rose += `<path d="M${NUT} ${f1(y)} C 200 ${f1(y + rnd() * 2 - 1)} 330 ${f1(y + rnd() * 2 - 1)} ${NECK + 30} ${f1(y)}" stroke-opacity="${(.15 + rnd() * .3).toFixed(2)}" stroke-width="${f1(.5 + rnd())}"/>`;
+  let herring = ''; for (let a = 0; a < 360; a += 4) { const t = a * Math.PI / 180; herring += `M${f1(cx + (r + 6) * Math.cos(t))} ${f1(cy + (r + 6) * Math.sin(t))}L${f1(cx + (r + 13) * Math.cos(t + .05))} ${f1(cy + (r + 13) * Math.sin(t + .05))}`; }
+  const pins = [0, 1, 2, 3, 4, 5].map(s => `<circle class="pin" cx="${BRIDGE + 14}" cy="${Y(s)}" r="5.2"/><circle class="pinc" cx="${BRIDGE + 14}" cy="${Y(s)}" r="1.6"/>`).join('');
+  const edge = `M478 ${Y(0) - 44} C 478 ${Y(0) - 70} 520 -30 600 -40 L ${W + 10} -40 L ${W + 10} ${H + 40} L 600 ${H + 40} C 520 ${H + 30} 478 ${Y(5) + 70} 478 ${Y(5) + 44} Z`;
+  return `<g class="rhv-real" aria-hidden="true"><defs>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c58c"/><stop offset=".5" stop-color="#f0d39f"/><stop offset="1" stop-color="#e0b97c"/></linearGradient>
+    <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e2f1d"/><stop offset=".5" stop-color="#5f3a24"/><stop offset="1" stop-color="#4a2c1b"/></linearGradient>
+    <radialGradient id="${id}h" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#2b1a0f"/><stop offset=".7" stop-color="#1a0f08"/><stop offset="1" stop-color="#0f0804"/></radialGradient>
+    <clipPath id="${id}c"><path d="${edge}"/></clipPath></defs>
+    <g clip-path="url(#${id}c)"><rect x="470" y="-40" width="${W - 440}" height="${H + 80}" fill="url(#${id}s)"/><g class="grain">${spruce}</g>
+      <circle class="ring-d" cx="${cx}" cy="${cy}" r="${r + 20}" stroke-width="1.5"/><circle class="ring-l" cx="${cx}" cy="${cy}" r="${r + 16}" stroke-width="2.5"/>
+      <path class="ring-d" d="${herring}" stroke-width="2"/><circle class="ring-d" cx="${cx}" cy="${cy}" r="${r + 4}" stroke-width="2"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}h)"/><ellipse cx="${cx + 6}" cy="${cy + 10}" rx="${r * .75}" ry="${r * .55}" fill="#3a2516" opacity=".35"/>
+      <path class="bridge" d="M${BRIDGE - 34} ${Y(0) - 36} h80 a8 8 0 0 1 8 8 v${Y(5) - Y(0) + 56} a8 8 0 0 1 -8 8 h-80 a14 14 0 0 1 -14 -14 v${Y(5) - Y(0) + 44} a14 14 0 0 1 14 -14z"/>
+      <rect class="saddle" x="${BRIDGE - 6}" y="${Y(0) - 18}" width="7" height="${Y(5) - Y(0) + 36}" rx="2.5"/>${pins}</g>
+    <path class="edge" d="M478 ${Y(0) - 44} C 478 ${Y(0) - 70} 520 -30 600 -40 M478 ${Y(5) + 44} C 478 ${Y(5) + 70} 520 ${H + 30} 600 ${H + 40}"/>
+    <rect x="${NUT}" y="${B}" width="${NECK + 30 - NUT}" height="${Bh}" rx="2" fill="url(#${id}r)"/><g class="rgrain">${rose}</g>
+    <path class="binding" d="M${NUT} ${B}H${NECK + 30}M${NUT} ${B + Bh}H${NECK + 30}"/></g>`;
+}
 function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, per: 2}}) {
   const finger = !!steps, n = finger ? steps.length : pat.length;
   const W = 1000, H = finger ? 262 : 236, Y0 = 50, SG = 30, Y = s => Y0 + s * SG;
@@ -3067,10 +3102,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   const PICKX = 720, FX = {p: 640, i: 742, m: 800, a: 858}, BRIDGE = 952;
   const sounding = frets.map((f, s) => f >= 0 ? s : -1).filter(s => s >= 0);
   const o = [`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="the strings as you look down at the guitar, the chord's shape and the picking hand">`];
-  o.push(`<rect class="rhv-top" x="${NECK + 22}" y="${Y(0) - 34}" width="${W - NECK - 22}" height="${Y(5) - Y(0) + 68}" rx="18"/>`);
-  o.push(`<circle class="rhv-hole" cx="${NECK + 140}" cy="${(Y(0) + Y(5)) / 2}" r="${(Y(5) - Y(0)) / 2 + 12}"/>`);
-  o.push(`<rect class="rhv-bridge" x="${BRIDGE - 5}" y="${Y(0) - 16}" width="10" height="${Y(5) - Y(0) + 32}" rx="3"/>`);
-  o.push(`<rect class="rhv-wood" x="${NUT}" y="${Y(0) - 16}" width="${NECK - NUT}" height="${Y(5) - Y(0) + 32}" rx="3"/>`);
+  o.push(rhvGuitar({W, H, Y, NUT, NECK, BRIDGE}));   // KOA-SESSION PORT: the guitar itself behind the strings
   for (let f = lo; f <= lo + FR; f++) o.push(`<line class="${f === 0 ? 'rhv-nut' : 'rhv-fret'}" x1="${fx(f)}" x2="${fx(f)}" y1="${Y(0) - 16}" y2="${Y(5) + 16}"/>`);
   for (let f = lo + 1; f <= lo + FR; f++) { if ([3, 5, 7, 9, 15].includes(f)) o.push(`<circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(2) + Y(3)) / 2}" r="6"/>`);
     if (f === 12) o.push(`<circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(1) + Y(2)) / 2}" r="6"/><circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(3) + Y(4)) / 2}" r="6"/>`);
@@ -3079,7 +3111,8 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   const pS = finger ? [...new Set(steps.flatMap(x => rhPairs(x).filter(q => q[2] === 'p').map(([s]) => s)))].sort((a, b) => a - b) : [];
   if (pS.length > 1) o.push(`<line class="rhv-path" x1="${FX.p}" x2="${FX.p}" y1="${Y(pS[0])}" y2="${Y(pS.at(-1))}"/>` + pS.map(s => `<circle class="rhv-pathdot" cx="${FX.p}" cy="${Y(s)}" r="6"/>`).join(''));
   for (let s = 0; s < 6; s++) {
-    o.push(`<g class="rhv-str${frets[s] < 0 ? ' off' : ''}" data-s="${s}"><line x1="${NUT - 8}" x2="${W}" y1="${Y(s)}" y2="${Y(s)}" stroke-width="${3.2 - s * .38}"/></g>`);
+    const sw = 3.2 - s * .38;   // KOA-SESSION PORT: E, A and D are wound (bronze, a winding drawn over), G, B and e plain steel
+    o.push(`<g class="rhv-str ${s < 3 ? 'wd' : 'pl'}${frets[s] < 0 ? ' off' : ''}" data-s="${s}"><line x1="${NUT - 8}" x2="${W - 34}" y1="${Y(s)}" y2="${Y(s)}" stroke-width="${sw}"/>${s < 3 ? `<line class="wind" x1="${NUT - 8}" x2="${W - 34}" y1="${Y(s)}" y2="${Y(s)}" stroke-width="${(sw * .6).toFixed(2)}"/>` : ''}</g>`);
     o.push(`<text class="rhv-sname" x="22" y="${Y(s) + 6}" text-anchor="middle">${'EADGBe'[s]}</text>`);
     if (frets[s] < 0) o.push(`<text class="rhv-x" x="${NUT - 26}" y="${Y(s) + 7}" text-anchor="middle">×</text>`);
   }
@@ -3087,7 +3120,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   frets.forEach((f, s) => { if (f === 0) o.push(`<circle class="rhv-dot open" data-s="${s}" cx="${NUT - 26}" cy="${Y(s)}" r="10"/>`);
     else if (f > 0) o.push(`<g class="rhv-dot" data-s="${s}"><circle cx="${mid(f)}" cy="${Y(s)}" r="14"/>${fingers[s] ? `<text x="${mid(f)}" y="${Y(s) + 5.5}" text-anchor="middle">${fingers[s]}</text>` : ''}</g>`); });
   o.push(`</g>`);
-  o.push(`<text class="rhv-say" x="${W - 18}" y="${finger ? 26 : 22}" text-anchor="end"></text>`);
+  o.push(`<text class="rhv-say" x="${BRIDGE - 48}" y="${finger ? 26 : 22}" text-anchor="end"></text>`);
   o.push(`<text class="rhv-look" x="${NUT - 52}" y="${Y(0) - 24}">as you see it, looking down</text>`);
   if (finger) {
     o.push(`<g class="rhv-legend">` + Object.entries({p: 'thumb', i: 'index', m: 'middle', a: 'ring'}).map(([r, w], k) =>
