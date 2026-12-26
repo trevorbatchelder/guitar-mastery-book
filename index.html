@@ -1797,6 +1797,37 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .rh-finger .rh-col{grid-template-rows:repeat(var(--rows),minmax(26px,1fr))}
   .rh-finger .rh-lib{max-height:calc(var(--rows) * 40px);gap:0 10px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))} .rh-finger .rh-col button{font-size:14px;padding:0 8px} .rh-finger .rh-col .kicker{padding-inline:8px;letter-spacing:.07em;overflow:visible}
 }
+
+/* KOA-SESSION PORT: PHONE PASS (under 760 px only: nothing here reaches the iPad) */
+@media (max-width:759px){
+  /* the Chords mode switch fits its five modes in the width */
+  .tools .modeseg{max-width:100%}
+  .tools .modeseg button{padding:5px 9px;font-size:14px;min-width:0}
+  /* CAGED's four ways in, one row */
+  .cg-modes{width:100%}
+  .cg-modes .chips{display:flex;flex-wrap:nowrap;gap:5px;width:100%}
+  .cg-modes .chip{min-height:38px;padding:4px 8px;font-size:13.5px;white-space:nowrap;min-width:0}
+  /* the practice panels: a label, and lists that read as rows */
+  :is(.cg-list,.caged-shapes).pad-panel{display:flex;flex-direction:column;gap:6px;margin-top:10px;border-top:1.5px solid var(--rule);padding-top:8px}
+  :is(.cg-list,.caged-shapes).pad-panel>.pad-label{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .cg-list .pad-list{display:grid;gap:2px}
+  .cg-list .pad-list button{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:5px 10px}
+  .cg-list .pad-list i{flex:none;width:1.1em;font-style:normal;font-family:var(--display);font-size:20px;line-height:1;text-align:center}
+  .cg-list .pad-list span{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .cg-list .pad-list small{font-weight:500;font-size:12.5px;color:var(--mute)}
+  .cg-list .pad-list button.on small{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+  /* Solo over it: the five grips as one row of thumbnails */
+  .caged-shapes .ch-minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .caged-shapes .ch-minis .cbox{padding:3px 0 2px;min-width:0}
+  .caged-shapes .ch-minis .cbox .nm{font-family:var(--display);font-weight:400;font-size:20px}
+  .caged-shapes .ch-minis .cbox svg{max-width:100%;height:auto}
+  .caged-shapes .ch-minis .cbox .sub{font-size:10.5px}
+  /* Climb it: the grip at a phone's size */
+  .cg-big .cbox{display:flex;margin:0 auto;max-width:230px} .cg-big .cbox svg{max-width:190px}
+  .cg-cover{min-height:180px;max-width:240px}
+  .cg-note{margin:0;font-size:13px;line-height:1.35;font-weight:600;color:var(--mute)}
+  .rhv-cut{fill:var(--bg);opacity:.92} .rhv-cutname{font-size:17px}
+}
 </style>
 </head><body><div class="book">
   <header class="top" id="top"></header>
@@ -3094,6 +3125,7 @@ function rhvGuitar({W, H, Y, NUT, NECK, BRIDGE}) {
     <rect x="${NUT}" y="${B}" width="${NECK + 30 - NUT}" height="${Bh}" rx="2" fill="url(#${id}r)"/><g class="rgrain">${rose}</g>
     <path class="binding" d="M${NUT} ${B}H${NECK + 30}M${NUT} ${B + Bh}H${NECK + 30}"/></g>`;
 }
+const RHV_PHONE = matchMedia('(max-width: 759px)');   // KOA-SESSION PORT: the phone's crop
 function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, per: 2}}) {
   const finger = !!steps, n = finger ? steps.length : pat.length;
   const W = 1000, H = finger ? 262 : 236, Y0 = 50, SG = 30, Y = s => Y0 + s * SG;
@@ -3131,6 +3163,9 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
     o.push(`<g class="rhv-palm" opacity="0"><rect x="${BRIDGE - 58}" y="${Y(0) - 26}" width="92" height="${Y(5) - Y(0) + 52}" rx="40"/></g>`);
     o.push(`<g class="rhv-pick"><g class="rhv-pickbody"><path d="M0 -22 C 18 -22 24 -7 16 7 L 0 30 L -16 7 C -24 -7 -18 -22 0 -22 Z"/></g></g>`);
   }
+  // KOA-SESSION PORT: on a phone the drawing would be a sliver: show from the 4th fret to the bridge, with the string names at the cut
+  if (RHV_PHONE.matches) { const vx = 300; o[0] = o[0].replace(`viewBox="0 0 ${W} ${H}"`, `viewBox="${vx} 0 ${W - vx} ${H}"`);
+    o.push(`<rect class="rhv-cut" x="${vx}" y="${Y(0) - 18}" width="34" height="${Y(5) - Y(0) + 36}" rx="6"/>` + [0, 1, 2, 3, 4, 5].map(s => `<text class="rhv-sname rhv-cutname" x="${vx + 17}" y="${Y(s) + 6}" text-anchor="middle">${'EADGBe'[s]}</text>`).join('')); }
   const box = h('div', {class: 'rhv' + (finger ? ' rhv-fing' : ' rhv-strum'), html: o.join('') + '</svg>'});
   const svg = box.firstChild, say = $('.rhv-say', svg), strs = $$('.rhv-str', svg), dots = $$('.rhv-dot', svg);
   const hit = (ss, cls = 'hit', ms = 320) => { ss.forEach(s => { const g = strs[s]; g.classList.remove('hit', 'mute', 'dead', 'acc', 'ring'); g.getBoundingClientRect(); g.classList.add(...cls.split(' ')); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove(...cls.split(' ')), ms); }); };
