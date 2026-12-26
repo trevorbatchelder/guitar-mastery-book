@@ -75,3 +75,9 @@ Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks
   damped hit.
 - `travisCard` draws no thumb row when `c.thumb` is empty.
 - All voicings are checked: the sounded pitch classes equal the named notes (E7♯9 dropped with the funk set).
+
+## Five more (same pass)
+- Blues shuffle (A7 D7 E7 B7 A9 E9 · triplet shuffle · "Shuffle feel"), Rock (E5 G5 A5 C5 D5 B5 · chug then ring ·
+  "Chug, then ring"), Funk (E9 A9 E7♯9 Em7 D9 B7 · 16ths with chucks · "Funk chucks"), Reggae (top-three-string triads
+  Am D G C F Em · offbeat chops · "Reggae skank"), Celtic (D Dsus2 Dsus4 Asus4 G Bm · 6/8 · "6/8 roll").
+- Patterns added: shuffle, rock, funk, reggae, jig. Fourteen styles in all; the iPad style bar is 7 across × 2 rows.
