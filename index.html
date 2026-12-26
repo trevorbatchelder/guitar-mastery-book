@@ -7708,7 +7708,7 @@ function padBarre(v, tools) {
    colours their scale shapes have on the Scales page (shapeCol).
    On the phone: mode switch, key and shape drop-downs, the sentences, ‹ the step ›, its picture, the neck. From 760 px
    (pwa/src/pad.css) the picture is the stage and the five steps, the keys, the five grips and the neck are open panels. */
-const CAGED_WHAT = 'One chord can be played in five places up the neck. Each place is shaped like one of the open chords C, A, G, E and D, always in that order, and each shares notes with the next.';
+const CAGED_WHAT = 'One chord can be played in five places up the neck. Each place is shaped like one of the open chords C, A, G, E and D, always in that order.';
 // how each grip is held once it has left the nut
 const CAGED_HOLD = {E: 'This is the six-string barre chord.', A: 'This is the five-string barre chord: the 6th string stays silent.',
   D: 'It uses only the top four strings, so the barre is small.', C: 'The whole grip is a stretch, so it is often held on three or four strings.',
@@ -7721,7 +7721,9 @@ const CAGED_HOLD = {E: 'This is the six-string barre chord.', A: 'This is the fi
    Solo over it — the scale shape around a grip with the chord's own notes ringed, so a line can land on them.
    All of it is looked up: grips from D.caged, minor grips from the E, A and D-shape barres (D.barre) slid to the root, plus the
    open Am, Em and Dm; the scale shapes are Scales' own, matched by their CAGED letter (all 120 grips checked to sit inside). */
-const CG_MODES = [['learn', 'Learn'], ['climb', 'Climb it'], ['stay', 'Stay put'], ['solo', 'Solo over it']];
+// KOA-SESSION PORT: CAGED is just CAGED: learn the five grips, then climb them. Stay put (progressions in one window) and
+// Solo over it (scales around a grip) were other subjects; their code is kept in cagedPractise but no mode opens it.
+const CG_MODES = [['learn', 'Learn'], ['climb', 'Climb it']];
 const CG_PROGS = [['I–IV–V–I', 'the three-chord song', [0, 3, 4, 0]], ['I–V–vi–IV', 'the pop progression', [0, 4, 5, 3]],
   ['I–vi–IV–V', 'fifties doo-wop', [0, 5, 3, 4]], ['vi–IV–I–V', 'the same four, minor first', [5, 3, 0, 4]], ['ii–V–I', 'the jazz turnaround', [1, 4, 0]]];
 const CG_ROMAN = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], CG_STEP = [0, 2, 4, 5, 7, 9, 11];
@@ -7844,6 +7846,7 @@ function cagedView(v, tools) {
   const st = state('caged', {k: 0, g: 1, step: 0}), set = (k, x) => { st[k] = x; keep('caged', st); redraw(); };
   // KOA-SESSION PORT: four ways in; Learn is the five steps below, the other three are cagedPractise
   const modes = h('div', {class: 'ch-chips cg-modes'}, chipRow(CG_MODES, st.mode || 'learn', x => set('mode', x)));
+  if (st.mode && !CG_MODES.some(m => m[0] === st.mode)) st.mode = 'learn';   // a stored Stay put / Solo over it opens Learn
   if (st.mode && st.mode !== 'learn') return cagedPractise(v, tools, st, set, modes);
   const K = D.caged[st.k] || D.caged[0], ki = D.caged.indexOf(K), gi = Math.min(Math.max(+st.g || 0, 0), 4), g = K.grips[gi], nx = K.grips[g.to];
   const col = shapeCol(g.num), ncol = shapeCol(nx.num), tint = (x, c) => `<b style="color:${c}">${x}</b>`;
@@ -7856,11 +7859,7 @@ function cagedView(v, tools) {
       g.at ? `Slide the open ${tint(g.letter, col)} chord up ${frets(g.at)}. Your first finger lies across fret ${g.at}, doing the job the nut did, and the chord is now ${K.key}. ${CAGED_HOLD[g.letter]}`
         : `In ${K.key} the ${tint(g.letter, col)} shape has not moved: it is the open chord. Choose another shape to see one slide up and take a barre.`],
     ['One chord, five places', `${K.key}: ${K.grips.map(x => x.letter).join(' ')}`,
-      `${K.key} with all five grips, low to high. They always come in the order of the word CAGED, whichever letter it starts on, and after the last the first comes round again twelve frets higher.`],
-    ['Each one joins the next', `${g.letter} shape into ${nx.letter} shape`,
-      `The ${tint(g.letter, col)} shape and the ${tint(nx.letter, ncol)} shape share ${g.shared.length === 1 ? 'one note' : g.shared.length + ' notes'}, ringed on the neck. Where one grip ends the next begins, so the five cover the neck with no gaps.`],
-    ['The scale lives around it', `the ${g.letter}-shape major scale`,
-      `Fill in the notes between the notes of the chord, ringed here, and you have a scale shape. That is why Scales names its shapes C, A, G, E and D.`],
+      `${K.key} with all five grips, low to high. They always come in the order of the word CAGED, whichever letter it starts on: where one grip ends the next begins, and after the last the first comes round again twelve frets higher.`],
   ];
   st.step = Math.min(Math.max(+st.step || 0, 0), steps.length - 1);
   const [title, , how] = steps[st.step], go = d => set('step', (st.step + d + steps.length) % steps.length);
@@ -7884,6 +7883,7 @@ function cagedView(v, tools) {
   const link = (text, fn) => h('button', {type: 'button', class: 'cagedgo', on: {click: fn}}, text, h('span', {'aria-hidden': 'true'}, ' ›'));
   const barreFam = D.barre.findIndex(b => b.title === g.letter + '-Shape');
   const toScales = st.step === 4 ? link(`${K.key} major, shape ${g.num}, in Scales`, () => { keep('scales2', {...state('scales2', {}), scale: 'Major Scale', k: ki, shape: g.num, view: 'one', step: 0}); page(pageAt('scales')); })
+    : st.step === 2 ? link(`Now climb ${K.key} up the neck`, () => set('mode', 'climb'))
     : st.step === 1 && barreFam >= 0 ? link(`${g.letter}-shape barre chords`, () => { keep('chordmode', {mode: 'barre'}); keep('barre', {fam: barreFam, move: 0, sel: 0}); redraw(); }) : null;
 
   const what = h('div', {class: 'cagedtext cagedwhat'}, h('p', {}, CAGED_WHAT));
@@ -7906,7 +7906,7 @@ function cagedView(v, tools) {
       h('div', {class: 'pad-stage'}, what, stepRow, say, h('div', {class: 'cagedpic'}, pic)),
       chPanel('caged-neck', `<b>${K.key} major</b> on the whole neck`, neck),
       h('div', {class: 'pad-rail'},
-        chPanel('caged-steps', 'Five steps', h('div', {class: 'ddlist pad-list'}, steps.map(([t, s], i) => h('button', {type: 'button', 'data-v': i, class: i === st.step ? 'on' : '', on: {click: () => set('step', i)}},
+        chPanel('caged-steps', 'Three steps', h('div', {class: 'ddlist pad-list'}, steps.map(([t, s], i) => h('button', {type: 'button', 'data-v': i, class: i === st.step ? 'on' : '', on: {click: () => set('step', i)}},
           h('i', {}, String(i + 1)), h('span', {}, t, h('small', {}, s)))))),
         chPanel('caged-keys', 'Key', keys()),
         chPanel('caged-shapes', 'Shape', h('div', {class: 'ch-minis ch-fit', style: '--n:5'}, thumbs)))));

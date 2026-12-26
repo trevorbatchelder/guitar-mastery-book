@@ -55,3 +55,10 @@ All edits in index.html are marked `KOA-SESSION PORT`.
     CAGED 1–3 (9 → 7);
   - The neck: the "The fretboard" tool is removed (its ideas draw the same fretboard), and Find the root no longer
     shows the fretboard under itself (`also` removed).
+
+## CAGED, focused
+- `CG_MODES` is Learn and Climb it. Stay put and Solo over it are no longer offered (their code stays in
+  `cagedPractise`); a stored mode that no longer exists opens Learn.
+- Learn has three steps: Five open chords · Move one up the neck · One chord, five places. "Each one joins the next"
+  folds into step 3's text; "The scale lives around it" is left to Scales and to Learn's CAGED 3 idea.
+- Step 3 ends with "Now climb {key} up the neck ›" (opens Climb it). `CAGED_WHAT` drops "each shares notes with the next".
