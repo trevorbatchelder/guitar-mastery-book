@@ -144,3 +144,12 @@ All edits in index.html are marked `KOA-SESSION PORT`.
 7. Map keys: on a stone, arrows move between open stones (capture phase, ahead of the page-turning arrows), Enter
    opens the preview; off a stone, ← → still turn the page. Focus ring on stones.
 8. Debug hooks removed (`scene._lands`, `paintMs`).
+
+## Reference on the battle page; the quest window
+- Battles show the quick reference under the answers (`.qz-ref`, `refShow(Q)`): tabs for each REFS chart in
+  REF_FOR[topic], following the question's topic; hidden on the result. The 📋 Chart item is gone from the bar.
+  Empty hint/feedback rows collapse; sideways, a shorter scene and answer buttons leave room for it.
+- The map has a title bar (`.w-head`): THE QUEST, "World n of 9 · name", nine world tiles (cleared green, current
+  gold ring filling with progress, next misty, the rest dark; ??? titles stay hidden), and battles won.
+- Upright iPad: the map is a contained window (`.scene.world.boxed`) sized to the page below the bar; the lands
+  scroll inside it, as does the Back to your quest pill. Sideways fit measures from below the title bar.
