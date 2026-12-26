@@ -9256,7 +9256,7 @@ const Create = (() => {
           onDone: () => { rows().forEach(r => r.classList.remove('playing')); playAll.classList.remove('on'); playAll.textContent = 'Play all'; }});
       }}}, 'Play all');
       const looseOnes = memos.filter(m => !m.song || !songs.some(s => s.id === m.song)).sort((a, b) => b.created - a.created);
-      const add = looseOnes.length ? drop('Add a memo', close => h('div', {class: 'ddlist'}, looseOnes.map(m => h('button', {'data-v': m.id, on: {click: async () => {
+      const add = looseOnes.length ? drop('Add an idea', close => h('div', {class: 'ddlist'}, looseOnes.map(m => h('button', {'data-v': m.id, on: {click: async () => {
         close(); addTo(song, m.id); await DB.saveSong(song); draw(); }}}, `${labelOf(m)} · ${len(m.secs)}`))),
         {cls: 'cr-dd cr-addloose'}) : '';
       dragOrder(list, async order => { song.order = order; await DB.saveSong(song); parts.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); });
@@ -9291,7 +9291,7 @@ const Create = (() => {
       const capoEl = h('span', {class: 'cr-capotag'}, !song && capo ? `capo ${capo}` : '');
       const more = h('div', {class: 'cr-more', hidden: true});
       const row = h('div', {class: 'cr-memo', 'data-id': m.id});
-      const dots = h('button', {class: 'cr-dots', 'aria-label': 'Memo options', on: {click: () => { more.hidden = !more.hidden; row.classList.toggle('open', !more.hidden); if (!more.childNodes.length) fill(); }}}, '⋯');
+      const dots = h('button', {class: 'cr-dots', 'aria-label': 'Idea options', on: {click: () => { more.hidden = !more.hidden; row.classList.toggle('open', !more.hidden); if (!more.childNodes.length) fill(); }}}, '⋯');
       let heard = readingLine(m, capo);
       const mid = h('div', {class: 'cr-mid'}, label, h('div', {class: 'cr-sub'}, h('span', {class: 'cr-len'}, len(m.secs)), tagLine, capoEl, noteEl), heard);
       row.append(h('div', {class: 'cr-row'}, song && !song.sections ? h('span', {class: 'cr-grip', 'aria-label': 'Drag to reorder'}, '≡') : '', play, mid, dots), more);
@@ -9432,8 +9432,8 @@ const Create = (() => {
         row.addEventListener('click', () => { if (!row.dataset.dragged) pickMemo(x.id); });
         row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickMemo(x.id); } });
         draggable(row, {memo: x.id}, ghostOf(x)); return row; }));
-      if (!memos.length) memoList.append(h('p', {class: 'cx-empty'}, 'Your ideas land here. Record a riff, a strum, a hummed line: anything.'));
-      memoP.append(h('div', {class: 'cx-phead'}, h('span', {class: 'pad-label'}, 'Memos'), h('span', {class: 'cx-count'}, memos.length ? String(memos.length) : '')), memoList);
+      if (!memos.length) memoList.append(h('p', {class: 'cx-empty'}, 'Your ideas land here. Record a riff, a strum, a sung or hummed line: anything.'));
+      memoP.append(h('div', {class: 'cx-phead'}, h('span', {class: 'pad-label'}, 'Ideas'), h('span', {class: 'cx-count'}, memos.length ? String(memos.length) : '')), memoList);
 
       const newSong = h('button', {class: 'cx-new', type: 'button', on: {click: async () => {
         const s = {id: newId(), name: `Song ${songs.length + 1}`, created: Date.now(), capo: 0, sections: [{id: newId(), kind: 'verse', ideas: []}, {id: newId(), kind: 'chorus', ideas: []}]};
@@ -9445,14 +9445,14 @@ const Create = (() => {
         row.addEventListener('click', () => pickSong(s.id));
         row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSong(s.id); } });
         return row; }));
-      if (!songs.length) songList.append(h('p', {class: 'cx-empty'}, 'Start a song, then drag memos into its verse, chorus and bridge.'));
+      if (!songs.length) songList.append(h('p', {class: 'cx-empty'}, 'Start a song, then drag ideas into its verse, chorus and bridge.'));
       songP.append(h('div', {class: 'cx-phead'}, h('span', {class: 'pad-label'}, 'Songs'), newSong), songList);
 
       /* ---- the stage: a memo */
       function memoStage() {
         if (!m) { stage.className = 'pad-stage cx-stage cx-blank';
           stage.append(h('div', {class: 'cx-hello'}, h('div', {class: 'cx-tree', html: TREE}), h('h2', {}, 'A blank page'),
-            h('p', {}, 'Record an idea. Fretloom listens for its key, its chords and its notes, and keeps it in Memos. Drag memos into a song to give it a verse, a chorus, a bridge.'))); return; }
+            h('p', {}, 'Record an idea. Fretloom listens for its key, its chords and its notes, and keeps it in Ideas. Drag ideas into a song to give it a verse, a chorus, a bridge.'))); return; }
         const r = m.read && !m.read.failed ? m.read : null, k = r && r.key ? (sel.alt && r.key.alt ? r.key.alt : r.key) : null, K = k ? keyOf(k) : null, capo = m.capo || 0;
         stage.className = 'pad-stage cx-stage cx-mstage'; stage.dataset.id = m.id;
         // the recording
@@ -9480,7 +9480,7 @@ const Create = (() => {
             h('button', {on: {click: async () => { close(); const c = {...m, id: newId(), created: Date.now(), name: (m.name || when(m.created)) + ' (copy)'};
               if (await DB.saveMemo(c)) { sel.memo = c.id; draw(); } else toast('Could not save.'); }}}, 'Copy'),
             h('button', {on: {click: () => { close(); share(filesOf([m]), labelOf(m)); }}}, 'Save to Files'), del);
-        }, {cls: 'cr-dd cx-more', caret: false, aria: 'Memo options'});
+        }, {cls: 'cr-dd cx-more', caret: false, aria: 'Idea options'});
         const left = h('div', {class: 'cx-rec-side'},
           h('div', {class: 'cx-mhead'}, play, h('div', {class: 'cx-mtitle'}, nameIn, h('span', {class: 'cx-when'}, `${when(m.created)} · ${len(m.secs)}`)), more),
           wave,
@@ -9562,7 +9562,7 @@ const Create = (() => {
               h('button', {class: 'cx-x', type: 'button', 'aria-label': 'Take out', on: {click: async e => { e.stopPropagation(); c.ideas.splice(i, 1); await saveSong(song); draw(); }}}, '×'));
             t.addEventListener('click', () => { if (!t.dataset.dragged) pickMemo(x.id); });
             draggable(t, {memo: x.id, from: {song: song.id, sec: c.id, i}}, ghostOf(x)); return t; }),
-            c.ideas.length ? '' : h('span', {class: 'cx-drophint'}, 'Drop a memo here'));
+            c.ideas.length ? '' : h('span', {class: 'cx-drophint'}, 'Drop an idea here'));
           list.append(h('div', {class: 'cx-sec', 'data-drop': 'sec', 'data-sec': c.id, style: `--c:${col}`},
             h('div', {class: 'cx-slab'}, h('span', {class: 'cx-sgrip', 'aria-label': 'Drag to move the section'}, '≡'), kindDd, h('span', {class: 'cx-slen'}, secs ? len(secs) : '')), tiles, secMore));
         });
@@ -9570,7 +9570,7 @@ const Create = (() => {
         const adds = h('div', {class: 'cx-adds'}, h('span', {class: 'pad-label'}, 'Add a section'), ...Object.entries(SEC).map(([kk, [n2, c2]]) => h('button', {class: 'cx-add', type: 'button', 'data-drop': 'newsec', 'data-kind': kk, style: `--c:${c2}`,
           on: {click: async () => { song.sections.push({id: newId(), kind: kk, ideas: []}); await saveSong(song); draw(); }}}, '+ ' + n2)));
         stage.append(head, h('div', {class: 'cx-formwrap'}, formBar(song, byId, false)), list, adds,
-          all.length ? '' : h('p', {class: 'cx-songhint'}, 'Drag memos from the list on the right into a section. Each section plays in order, top to bottom.'));
+          all.length ? '' : h('p', {class: 'cx-songhint'}, 'Drag ideas from the list into a section. Each section plays in order, top to bottom.'));
       }
 
       // what sounds is lit wherever it shows
@@ -9600,7 +9600,7 @@ const Create = (() => {
       const time = h('span', {class: 'cr-time cx-rtime'}, mine ? len((performance.now() - take.t0) / 1000) : '');
       const btn = h('button', {class: 'cr-rec cx-recbtn' + (mine ? ' on' : ''), type: 'button', 'aria-pressed': mine ? 'true' : 'false'},
         h('span', {class: 'cx-ring'}, h('i', {class: 'cr-dot'})),
-        h('span', {class: 'cx-rlab'}, h('b', {}, mine ? 'Recording' : 'Record an idea'), h('small', {}, mine ? 'tap to stop and keep it' : 'Fretloom listens for the key, chords and notes')),
+        h('span', {class: 'cx-rlab'}, h('b', {}, mine ? 'Recording' : 'Record an idea'), h('small', {}, mine ? 'tap to stop and keep it' : 'play or sing: Fretloom hears the key, chords and notes')),
         time);
       const meterEl = h('canvas', {class: 'cx-meter', 'aria-hidden': 'true'}), msg = h('span', {class: 'cr-msg'});
       btn.addEventListener('click', async () => {

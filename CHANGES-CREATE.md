@@ -33,3 +33,6 @@
   - "Add a memo" and the Song picker place the memo in the song's last section;
   - deleting a memo takes it out of every song (`dropEverywhere`);
   - a song made of sections shows no reorder grips on the phone.
+
+## Wording: "Ideas", not "Memos"
+- Every label you see now says idea/ideas (the Ideas panel, "Add an idea", "Drop an idea here", "Idea options", the hints). Record's line reads "play or sing: Fretloom hears the key, chords and notes". The code and stored data keep the name memo.
