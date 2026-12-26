@@ -1,24 +1,23 @@
-# Open chords on the iPad: Families as a drop-down
+# Open chords on the iPad: capo drop-down, narrow families rail, cards with a minimum size
 
-Built file only (index.html). Copy these into the source when back at the PC. Each spot is marked `KOA-SESSION PORT`.
+Built file only (index.html). Copy into the source at the PC. Each spot is marked `KOA-SESSION PORT`.
+(Replaces the earlier "Families as a drop-down" round: the families rail is back.)
 
 ## pwa/src/chordspad.js — `padOpen()`
-- The families list panel (`chPanel('ch-fams', …)`) is removed from `.pad-rail`. The rail now holds only Same root and In the key of.
-- A drop-down goes into `tools` before the capo: `.ch-chips.ch-famdd` with the label "Family" ("Style" on the Styles tab) and
-  `dropdown(f.title, () => ddList(fams…, fi, pick, 'two'), {cls: 'ch-famsel'})`, a two-column list with each family's mood line.
-- New helper `cols(el, n, guess)`: measures the box (`getBoundingClientRect`) and calls `chCols(n, width / height)`,
-  using `guess` while the box is not yet on the page. Same root, the key and the family's own grid (after `v.append(pad)`) use it,
-  so the cards take the biggest size that fits.
+- Capo: the labelled chip row (`.ch-chips.ch-capo`) is replaced by
+  `dropdown(st.capo ? `Capo ${st.capo}` : 'Capo: none', () => chipRow([0..5], st.capo, pick), {cls: 'ch-capodd'})`,
+  appended to `tools` right after the mode switch.
+- Families rail unchanged in content (`chPanel('ch-fams', …)` first in `.pad-rail`).
+- New `fit(el, n, guess)` for Same root and In the key of: measures the box and takes the `chCols` layout if its cards are at
+  least `MIN = 100` px wide. Otherwise it fits as many 100 px columns as the width allows; if that still needs more than one row, the
+  box gets class `ch-scroll` with fixed row height `--rh` (clamped 140–175 px) and scrolls.
+- `cols(el, n, guess)` (measured `chCols`) also sizes the family's own grid after `v.append(pad)`.
 
-## pwa/src/chords.css (or wherever the `.pad-open` rules live)
-- Upright: `.pad-open .pad-rail{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}` (was three columns).
-- New: `.ch-famdd .ddbtn{min-width:120px}`.
-- Sideways: `.pad-open{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:minmax(0,1fr) 186px;grid-template-areas:"stage same" "key same"}`,
-  and `.pad-open .ch-fams{grid-area:fams}` removed.
-- New block before the sideways media query: upright, `.tools:has(>.ch-famdd)` becomes a grid so the mode switch has the
-  first row and Family and Capo share the second.
-
-## Result (iPad 11")
-- Same root cards on their side: 85×193 → 141×193 px. Upright: 95×165 → 133×156 px, in 3 columns instead of 2.
-- In the key of, upright: 3 columns at 0.75 of the box instead of 0.6.
-- Barre is unchanged (it keeps its Shapes list).
+## pwa/src/chords.css (`.pad-open` rules)
+- Upright: `.pad-open .pad-rail{grid-template-columns:150px minmax(0,1.15fr) minmax(0,1fr)}`.
+- Families rail: rows `minmax(38px,auto)`, a single `minmax(0,1fr)` column, button font 14.5px with padding 4px 8px, mood line 11px on one line
+  ending in "…".
+- `.ch-fit.ch-scroll{grid-auto-rows:var(--rh);overflow-y:auto;…}` with a soft fade at the bottom (mask-image) so it is clear there is more to scroll to.
+- `.ch-capodd .ddbtn{min-width:118px}`.
+- Sideways: `.pad-open{grid-template-columns:minmax(0,1fr) 350px 160px;grid-template-rows:minmax(0,1fr) 186px;grid-template-areas:"stage same fams" "key key fams"}`
+  (the key row now runs under the stage and Same root together, so all seven fit in one row).

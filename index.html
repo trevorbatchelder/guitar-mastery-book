@@ -714,8 +714,14 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .pad-list button{min-height:40px;padding:4px 10px}
   /* Open, upright: the stage, then families, same root, the key */
   .pad-open{grid-template-rows:minmax(0,.8fr) minmax(0,1fr)}
-  .pad-open .pad-rail{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}   /* KOA-SESSION PORT: two panels now the families are a drop-down */
-  .ch-famdd .ddbtn{min-width:120px}
+  /* KOA-SESSION PORT: a narrow families rail; Same root and the key scroll rather than shrink (.ch-scroll, set by padOpen's fit) */
+  .pad-open .pad-rail{grid-template-columns:150px minmax(0,1.15fr) minmax(0,1fr)}
+  .pad-open .ch-fams .pad-list{grid-auto-rows:minmax(38px,auto);grid-template-columns:minmax(0,1fr);min-width:0;gap:1px} .pad-open .ch-fams .pad-list button{min-width:0}
+  .pad-open .ch-fams .pad-list button{padding:4px 8px;font-size:14.5px;line-height:1.15}
+  .pad-open .ch-fams .pad-list button small{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .ch-fit.ch-scroll{grid-auto-rows:var(--rh);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:2px;
+    mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+  .ch-capodd .ddbtn{min-width:118px}
   .ch-same .ch-mini .nm{font-size:13.5px;white-space:nowrap;letter-spacing:0} .ch-same .ch-mini .sub{font-size:9.5px;white-space:nowrap}
   /* Barre, upright: the stage, then shapes and slide it to, then the root strings across the foot */
   .pad-barre{grid-template-rows:minmax(0,1fr) auto auto}
@@ -728,17 +734,12 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ch-slides .chip:disabled{opacity:.3}
   .ch-rootneck svg{display:block;width:100%;height:auto}
 }
-/* KOA-SESSION PORT: upright, the mode switch has the first row; Family and Capo share the second */
-@media (min-width:760px) and (orientation:portrait){
-  .tools:has(>.ch-famdd){display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 14px}
-  .tools:has(>.ch-famdd)>.modeseg{grid-column:1/-1;justify-self:start}
-}
 /* sideways: the families are the rail; the companions sit beside and under the stage they describe */
 @media (min-width:760px) and (orientation:landscape){
-  .pad-open{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:minmax(0,1fr) 186px;grid-template-areas:"stage same" "key same"}   /* KOA-SESSION PORT */
+  .pad-open{grid-template-columns:minmax(0,1fr) 350px 160px;grid-template-rows:minmax(0,1fr) 186px;grid-template-areas:"stage same fams" "key key fams"}   /* KOA-SESSION PORT */
   .pad-open .pad-rail,.pad-barre .pad-rail{display:contents}
-  .pad-open .pad-stage{grid-area:stage} .pad-open .ch-same{grid-area:same} .pad-open .ch-key{grid-area:key}
-  .pad-open .pad-list button{font-size:15px} .pad-open .pad-list button small{font-size:11.5px}
+  .pad-open .pad-stage{grid-area:stage} .pad-open .ch-fams{grid-area:fams} .pad-open .ch-same{grid-area:same} .pad-open .ch-key{grid-area:key}
+  .pad-open .pad-list button{font-size:14.5px}
   .pad-barre{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"stage fams" "stage slide" "roots slide"}
   .pad-barre .pad-stage{grid-area:stage} .pad-barre .ch-fams{grid-area:fams} .pad-barre .ch-slide{grid-area:slide} .pad-barre .ch-roots{grid-area:roots}
   .pad-open .ch-big{flex-basis:36%}
@@ -6851,25 +6852,32 @@ function padOpen(v, tools, opt = {}) {   // KOA-SESSION PORT: opt {fams, key, la
   const fams = opt.fams || D.families, f = fams[st.fam] || fams[0], fi = fams.indexOf(f), col = COLOURS[fi] || 'var(--rust)';
   if (!f.chords[st.sel]) st.sel = 0;
   const sounds = c => st.capo ? `sounds as ${SH[(c.root + st.capo) % 12]}${chQ(c.name)}` : '';
-  // KOA-SESSION PORT: the families are a drop-down beside the mode switch, so Same root and the key get the room the list took
-  tools.append(h('div', {class: 'ch-chips ch-famdd'}, h('span', {class: 'pad-label'}, opt.label === 'Styles' ? 'Style' : 'Family'),
-    dropdown(f.title, () => ddList(fams.map((g, i) => [i, g.title, g.mood]), fi, x => { st.fam = +x; st.sel = 0; save(); redraw(); }, 'two'), {cls: 'ch-famsel'})));
-  tools.append(h('div', {class: 'ch-chips ch-capo'}, h('span', {class: 'pad-label'}, 'Capo'),
-    chipRow([0, 1, 2, 3, 4, 5].map(c => [c, c ? String(c) : 'none']), st.capo, x => { st.capo = +x; save(); redraw(); })));
+  // KOA-SESSION PORT: the capo is a drop-down beside the mode switch
+  tools.append(dropdown(st.capo ? `Capo ${st.capo}` : 'Capo: none', () => chipRow([0, 1, 2, 3, 4, 5].map(c => [c, c ? String(c) : 'none']), st.capo, x => { st.capo = +x; save(); redraw(); }), {cls: 'ch-capodd'}));
   const big = h('div', {class: 'ch-big'}), same = h('div', {class: 'ch-minis ch-fit'}), inkey = h('div', {class: 'ch-minis ch-fit'});
   const sameLab = h('div', {class: 'pad-label'}), keyLab = h('div', {class: 'pad-label'});
   let cur = null, key = null;
   const cols = (el, n, guess) => { const r = el.getBoundingClientRect(); return chCols(n, r.width > 20 && r.height > 20 ? r.width / r.height : guess); };   // KOA-SESSION PORT
+  // KOA-SESSION PORT: Same root and the key never draw a card under MIN px wide: past that the box keeps the size and scrolls
+  const MIN = 100, fit = (el, n, guess) => {
+    const r = el.getBoundingClientRect(), w = r.width, ht = r.height; el.classList.remove('ch-scroll'); el.style.removeProperty('--rh');
+    if (!(w > 20 && ht > 20)) return el.style.setProperty('--n', chCols(n, guess));
+    let c = chCols(n, w / ht); const rows = Math.ceil(n / c), cw = (w - (c - 1) * 8) / c, rh = (ht - (rows - 1) * 6) / rows;
+    if (Math.min(cw, rh * .62) >= MIN) return el.style.setProperty('--n', c);
+    c = Math.max(1, Math.min(n, Math.floor((w + 8) / (MIN + 8)))); const cw2 = (w - (c - 1) * 8) / c;
+    if (Math.ceil(n / c) === 1) return el.style.setProperty('--n', c);   // one row: it fits as it is
+    el.style.setProperty('--n', c); el.style.setProperty('--rh', Math.round(Math.min(Math.max(140, cw2 / .62), 175, Math.max(ht, 120))) + 'px'); el.classList.add('ch-scroll'); el.scrollTop = 0;
+  };
   const light = name => $$('[data-name]', pad).forEach(el => el.classList.toggle('cur', el.dataset.name === name));
   const stage = c => { big.replaceChildren(...chBig(c, {color: col, sub: sounds(c)})); light(c.name); };
   // a chord chosen anywhere goes onto the stage; the key stays put while you move about inside it
   function choose(c, from) {
     cur = c;
     if (from !== 'key') { key = chKey(c.root, chMinor(c.name));
-      keyLab.innerHTML = `In the key of <b>${key.name}</b>`; inkey.style.setProperty('--n', cols(inkey, key.chords.length, CH_WIDE.matches ? 4 : .75));
+      keyLab.innerHTML = `In the key of <b>${key.name}</b>`; fit(inkey, key.chords.length, CH_WIDE.matches ? 5 : .75);
       inkey.replaceChildren(...key.chords.map(k => { const b = chMini(k, {color: 'var(--navy)', sub: k.num}); b.addEventListener('click', () => choose(k, 'key')); return b; })); }
     if (from !== 'same') { const all = chSameRoot(c.root);
-      sameLab.innerHTML = `Same root <b>${SH[c.root]}</b>`; same.style.setProperty('--n', cols(same, all.length, CH_WIDE.matches ? .8 : .85));
+      sameLab.innerHTML = `Same root <b>${SH[c.root]}</b>`; fit(same, all.length, CH_WIDE.matches ? .8 : .85);
       same.replaceChildren(...all.map(k => { const b = chMini(k, {color: 'var(--gold)', sub: k.fam}); b.addEventListener('click', () => choose(k, 'same')); return b; })); }
     stage(c);
   }
@@ -6880,6 +6888,7 @@ function padOpen(v, tools, opt = {}) {   // KOA-SESSION PORT: opt {fams, key, la
       h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)),
         h('div', {class: 'pcards ch-grid ch-fit', style: `--n:${chCols(cards.length, CH_WIDE.matches ? .85 : 1.3)}`}, cards))),
     h('div', {class: 'pad-rail'},
+      chPanel('ch-fams', opt.label || 'Families', chList(fams.map((g, i) => [i, g.title, g.mood]), fi, x => { st.fam = +x; st.sel = 0; save(); redraw(); })),
       h('div', {class: 'pad-panel ch-same'}, sameLab, same),
       h('div', {class: 'pad-panel ch-key'}, keyLab, inkey)));
   v.append(pad);
