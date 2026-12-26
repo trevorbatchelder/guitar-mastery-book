@@ -112,3 +112,6 @@ All edits in index.html are marked `KOA-SESSION PORT`.
 - Islets off each coast in the world's own ground. Cliffs run under every south-facing coast, headlands included.
 - Layout varies land by land: sideways, each land has its own rise or fall, side padding and gap; upright, its own
   indent and depth. Gaps between stacked lands widened (upright iPad 120px, phone 150px) so the sea shows.
+- Lands never meet: a coast only reaches points at least GAP (14 art px) closer to its own land's base shape than to
+  any neighbour's (`L.nb`, `dOf`). Measured narrowest sea between neighbours, all 9 worlds shown: iPad sideways
+  88–146px, iPad upright 60px, phone 72–84px. `scene._lands` is kept for that check.

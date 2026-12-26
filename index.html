@@ -5933,7 +5933,8 @@ function roadView(v) {
     cv.width = W; cv.height = H; cv.style.width = lw + 'px'; cv.style.height = lh + 'px';
     const ctx = cv.getContext('2d'), box = el => { const r = el.getBoundingClientRect(); return {x: (r.left - r0.left) / z / S, y: (r.top - r0.top) / z / S, w: r.width / z / S, h: r.height / z / S}; };
     const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene, fog: !!el.dataset.fog, seed: +el.dataset.seed * 11 + 3, ampK: phone ? .45 : 1}));
-    paintWorld(ctx, W, H, lands, night);
+    lands.forEach(L => { L.nb = lands.filter(M => M !== L); });   // each coast knows its neighbours
+    paintWorld(ctx, W, H, lands, night); scene._lands = lands;   // kept for checks (do any two coasts touch?)
     const pts = nodeEls.map(el => { const b = box(el); return [b.x + b.w / 2, b.y + b.h / 2]; });
     const fogL = lands.find(L => L.fog); if (fogL) pts.push([fogL.x + 26, fogL.y + fogL.h * .55]);   // the road runs on into the cloud
     // the road: a dark edge, a light fill, gold guide dots — over land and across the water between lands
@@ -6004,11 +6005,18 @@ function landInside(L) {
     if (inG && cache[i] >= 0) return cache[i];
     const big = fbm(x / 34, y / 34, seed, 3), fine = vnoise(x / 5, y / 5, seed + 9), v = Math.max(0, big - .38) * 1.6 * amp + (fine - .5) * 3 + (sky ? 0 : 0);
     if (inG) cache[i] = v + 50; return v + 50; };
+  // how far outside a land's base shape a point is (negative inside)
+  const dOf = (M, x, y) => { const mx = M.x + M.w / 2, my = M.y + M.h / 2, mw = M.w / 2 + pad, mh = M.h / 2 + pad;
+    return (Math.pow((Math.abs(x - mx) / mw) ** 8 + (Math.abs(y - my) / mh) ** 8, 1 / 8) - 1) * Math.min(mw, mh); };
+  const near = (L.nb || []).filter(M => M.x < L.x + L.w + 120 && M.x + M.w > L.x - 120 && M.y < L.y + L.h + 120 && M.y + M.h > L.y - 120);
+  const GAP = 14;   // KOA-SESSION PORT: a coast only reaches where it is GAP closer to its own land than to any neighbour, so two lands never meet
   return (L._in = (x, y, grow = 0) => {
     x = Math.round(x); y = Math.round(y);
-    const u = Math.abs(x - cx) / hw, v = Math.abs(y - cy) / hh, r = Math.pow(u ** 8 + v ** 8, 1 / 8), d = (r - 1) * m;
+    const d = dOf(L, x, y);
+    if (d < -6) return true;
+    for (const M of near) if (d > dOf(M, x, y) - GAP) return false;
     if (pipes) return Math.max(Math.abs(x - cx) - hw, Math.abs(y - cy) - hh) <= grow;   // the works: walled, square
-    if (d > amp + 8 + grow) return false; if (d < -6) return true;
+    if (d > amp + 8 + grow) return false;
     return d <= grow + noise(x, y) - 50 - 1; });
 }
 // KOA-SESSION PORT: the next world, under cloud: soft layered puffs, lit from above, with a shadow on the sea
