@@ -153,3 +153,7 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   gold ring filling with progress, next misty, the rest dark; ??? titles stay hidden), and battles won.
 - Upright iPad: the map is a contained window (`.scene.world.boxed`) sized to the page below the bar; the lands
   scroll inside it, as does the Back to your quest pill. Sideways fit measures from below the title bar.
+
+## The logo goes Home
+- `.brand` in the top bar is now a button: it clears any open battle (`course.open/challenge = -1`, `LIVE = null`)
+  and goes to Home. Hover underlines the name; focus ring for keyboards.

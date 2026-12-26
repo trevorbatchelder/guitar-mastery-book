@@ -2153,6 +2153,9 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .wmap.tall .isle-row.wave .wcell{width:auto;flex:1 1 0;min-width:0;max-width:110px}
 .wmap.tall .isle.fog{width:min(520px,80%);min-height:220px;align-self:center}
 /* KOA-SESSION PORT: chests, the back-to-quest pill, narrower stacked lands */
+button.brand{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:8px}
+button.brand:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button.brand:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .wnode{position:relative}
 .wkind{position:absolute;right:-7px;bottom:-5px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#4a6ad8,#18226e);border:1.5px solid #eef0ff;box-shadow:0 0 0 1.5px #0a0e30;line-height:0}
 .wkind svg{width:11px;height:11px;display:block}
@@ -2943,7 +2946,9 @@ function pageAt(id) {
 }
 const IC_TUNER = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.5 2v6a3.5 3.5 0 0 0 7 0V2M10 11.5V18"/></svg>';
 function buildTop() {
-  $('#top').append(h('div', {class: 'brand'}, h('span', {class: 'mk', html: MARK, 'aria-hidden': 'true'}), h('b', {}, 'Fretloom')),
+  $('#top').append(h('button', {class: 'brand', type: 'button', 'aria-label': 'Fretloom: go to Home', title: 'Home',   // KOA-SESSION PORT: the logo goes Home (and back to the map from a battle)
+    on: {click: () => { const c = state('course', {}); if (c.open >= 0 || c.challenge >= 0) { LIVE = null; c.open = -1; c.challenge = -1; keep('course', c); } page(pageAt('game')); }}},
+    h('span', {class: 'mk', html: MARK, 'aria-hidden': 'true'}), h('b', {}, 'Fretloom')),
     h('nav', {class: 'nav', id: 'nav', 'aria-label': 'Sections'}, TABS.map(id => h('button', {'data-id': id, on: {click: () => page(pageAt(id))}}, PAGES.find(p => p.id === id).name))),
     h('button', {class: 'icon', id: 'tunerbtn', 'aria-label': 'Tuner', html: IC_TUNER, on: {click: openTuner}}),
     h('button', {class: 'icon', id: 'themebtn', 'aria-label': 'Day or night', on: {click: () => setTheme(resolveTheme() === 'moon' ? 'sun' : 'moon')}}));
