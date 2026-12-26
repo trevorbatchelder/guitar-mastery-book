@@ -2574,8 +2574,11 @@ const APP = {
   name: 'Fretloom', id: 'fretloom', instrument: 'guitar', book: 'guitar-mastery', store: 'gm.',
   tuning: [40, 45, 50, 55, 59, 64], names: ['E', 'A', 'D', 'G', 'B', 'e'],
   inlays: [3, 5, 7, 9, 12, 15], frets: 15, capos: [0, 1, 2, 3, 4, 5],
-  samples: {dir: 'samples', sets: ['steel', 'nylon'], map: null},   // map: a note to [set's string, fret] when the recordings are borrowed
+  samples: {dir: 'samples', sets: ['steel', 'nylon'], borrow: false, what: 'guitar'},   // borrow: play the guitar's recordings at this instrument's pitches
   range: null,                                                     // the reader's note range (null: from the tuning)
+  said: ['low E', 'A', 'D', 'G', 'B', 'high e'],                    // the strings' names in a sentence
+  chordModes: null,                                                // the Chords page's sides ({open: 'Open', …}; null: all)
+  pima: {home: {i: 3, m: 4, a: 5}, thumb: 2, say: 'p takes the bass strings; i, m and a take the G, B and high e — one finger per string.'},   // the picking hand's home strings
 };
 /*@end:profile*/
 const OPEN_MIDI = APP.tuning, OPEN_PC = OPEN_MIDI.map(m => m % 12), NC = OPEN_MIDI.length;   // NC: strings (courses); everything drawn from it
@@ -2720,23 +2723,26 @@ function pluck2(midi, kind, s, el = false) {   // KOA-SESSION PORT: el = an elec
    Steel-string and nylon recordings (samples/, CC0, Meta Open Sound): every string, frets 0–17, two strengths.
    A note plays the recording of its own string at its own fret; a missing fret borrows the nearest one, retuned.
    Until a set has loaded, the synthesised strings above play instead; Electric plays them through the amp in audio(). */
-const SM_SETS = {steel: 'Steel', nylon: 'Nylon', electric: 'Electric'};   // KOA-SESSION PORT: Electric replaces Synth (played by pluck2 through the amp)
+const SM_SETS = Object.fromEntries([...APP.samples.sets, ...(APP.samples.electric === false ? [] : ['electric'])].map(k => [k, {steel: 'Steel', nylon: 'Nylon', electric: 'Electric'}[k]]));
+// borrowed recordings (an instrument with none of its own plays the guitar's): the guitar string and fret a note is on
+const SM_TUNE = APP.samples.borrow ? [40, 45, 50, 55, 59, 64] : OPEN_MIDI;
+const smString = (midi, s) => { if (!APP.samples.borrow) return s; let g = 0; for (let i = 1; i < 6; i++) if (midi >= SM_TUNE[i] && midi - SM_TUNE[i - 1] > 4) g = i; return g; };   // KOA-SESSION PORT: Electric replaces Synth (played by pluck2 through the amp)
 if (store.get('voice', '') === 'synth') store.set('voice', 'electric');
-const SM = {voice: SM_SETS[store.get('voice', 'steel')] ? store.get('voice', 'steel') : 'steel', bufs: new Map(), loading: new Set(), done: new Set(), got: {}, err: {}};   // got/err: per set, for the status line in ⋯
+const SM = {voice: SM_SETS[store.get('voice', APP.samples.sets[0])] ? store.get('voice', APP.samples.sets[0]) : APP.samples.sets[0], bufs: new Map(), loading: new Set(), done: new Set(), got: {}, err: {}};   // got/err: per set, for the status line in ⋯
 function smLoad(v) {
   if (v === 'electric' || !A.ctx || SM.done.has(v) || SM.loading.has(v)) return;
   SM.loading.add(v);
-  const jobs = []; for (let s = 0; s < 6; s++) for (let f = 0; f <= 17; f++) for (const l of 'sh') jobs.push([s, f, l]);
+  const jobs = []; for (let s = 0; s < 6; s++) for (let f = 0; f <= 17; f++) for (const l of 'sh') if (!APP.samples.borrow || SM_TUNE[s] + f >= Math.min(...OPEN_MIDI) - 1) jobs.push([s, f, l]);
   const decode = ab => new Promise((ok, no) => { const p = A.ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
-  SM.got[v] = 0; SM.err[v] = '';
+  SM.got[v] = 0; SM.err[v] = ''; SM.total = SM.total || {}; SM.total[v] = jobs.length;
   let i = 0; const worker = async () => { while (i < jobs.length) { const [s, f, l] = jobs[i++];
-    try { const res = await fetch(`samples/${v}/${s}-${String(f).padStart(2, '0')}-${l}.m4a`); if (!res.ok) { SM.err[v] = SM.err[v] || 'HTTP ' + res.status; continue; }
+    try { const res = await fetch(`${APP.samples.dir}/${v}/${s}-${String(f).padStart(2, '0')}-${l}.m4a`); if (!res.ok) { SM.err[v] = SM.err[v] || 'HTTP ' + res.status; continue; }
       const buf = await decode(await res.arrayBuffer()), y = buf.getChannelData(0);
       let pk = 0; for (let k = 0; k < y.length; k++) pk = Math.max(pk, Math.abs(y[k]));
       let on = 0; while (on < y.length && Math.abs(y[on]) < pk * .03) on++;                       // the encoder's lead-in: start at the pick
       on = Math.max(0, on - Math.floor(buf.sampleRate * .002));
       const m = Math.min(y.length - on, Math.floor(buf.sampleRate * .3)); let e = 0; for (let k = on; k < on + m; k++) e += y[k] * y[k];
-      const midi = OPEN_MIDI[s] + f, lvl = .4 * Math.pow(10, -(midi - 40) * .2 / 20) / Math.sqrt(e / m + 1e-12);   // the same levels as the synth
+      const midi = SM_TUNE[s] + f, lvl = .4 * Math.pow(10, -(midi - 40) * .2 / 20) / Math.sqrt(e / m + 1e-12);   // the same levels as the synth
       SM.bufs.set(`${v}${s}-${f}${l}`, {buf, on: on / buf.sampleRate, lvl}); SM.got[v]++; smStatus();
     } catch (e) { SM.err[v] = SM.err[v] || String(e && (e.message || e.name) || e); } } };
   Promise.all(Array.from({length: 6}, worker)).then(() => {
@@ -2746,12 +2752,12 @@ function smLoad(v) {
 }
 // the Sound row's status line: whether the recordings are playing, or the synthesised strings stand in for them
 function smStatus() { const v = SM.voice, n = SM.got[v] || 0, text = v === 'electric' ? 'Electric: modelled strings through an amp'
-    : !A.ctx ? 'Recorded guitar: loads at your first tap' : SM.done.has(v) ? (n >= 200 ? `Recorded ${SM_SETS[v].toLowerCase()} guitar: ready (${n} notes)` : `Recordings didn't load (${n} of 216${SM.err[v] ? ', ' + SM.err[v] : ''}): playing the synth`)
-    : `Loading recorded ${SM_SETS[v].toLowerCase()} guitar… ${n} of 216`;
-  document.querySelectorAll('.sm-status').forEach(el => { el.textContent = text; el.classList.toggle('bad', SM.done.has(v) && v !== 'electric' && n < 200); }); }
+    : !A.ctx ? `Recorded ${APP.samples.what}: loads at your first tap` : SM.done.has(v) ? (n >= (SM.total && SM.total[v] || 216) * .93 ? `Recorded ${SM_SETS[v].toLowerCase()} ${APP.samples.what}: ready (${n} notes)` : `Recordings didn't load (${n} of ${SM.total && SM.total[v] || 216}${SM.err[v] ? ', ' + SM.err[v] : ''}): playing the synth`)
+    : `Loading recorded ${SM_SETS[v].toLowerCase()} ${APP.samples.what}… ${n} of ${SM.total && SM.total[v] || 216}`;
+  document.querySelectorAll('.sm-status').forEach(el => { el.textContent = text; el.classList.toggle('bad', SM.done.has(v) && v !== 'electric' && n < (SM.total && SM.total[v] || 216) * .93); }); }
 function smPick(midi, s, kind, gain) {
   if (SM.voice === 'electric') return null;
-  const fret = midi - OPEN_MIDI[s]; if (fret < 0) return null;
+  s = smString(midi, s); const fret = midi - SM_TUNE[s]; if (fret < 0) return null;
   const l = gain >= .36 ? 'h' : 's';
   for (let d = 0; d <= 4; d++) for (const g of d ? [fret - d, fret + d] : [fret]) {
     if (g < 0 || g > 17) continue; const x = SM.bufs.get(`${SM.voice}${s}-${g}${l}`) || SM.bufs.get(`${SM.voice}${s}-${g}${l === 'h' ? 's' : 'h'}`);
@@ -2794,7 +2800,7 @@ function strum(frets, kind, t, gap = .011) {
   if (kind === 'x') return chuck(t);
   if (kind === 'B') { const s = strs[0]; return playMidi(OPEN_MIDI[s] + frets[s], t, {gain: .42, string: s}); }
   let order = strs, gain = .27;
-  if (kind === 'U') { order = strs.filter(s => s >= 2).reverse(); gain = .2; }
+  if (kind === 'U') { order = strs.filter(s => s >= NC - 4).reverse(); gain = .2; }   // the top four (a ukulele's all four)
   if (kind === 'X') gain = .4;
   const mk = kind === 'M' ? 'mute' : 'ring';
   if (GUITAR_VOICE === 1) return order.forEach((s, i) => playMidi(OPEN_MIDI[s] + frets[s], t + i * gap * (kind === 'M' ? .6 : 1), {gain: gain * (kind === 'M' ? 1.1 : 1), kind: mk, string: s}));
@@ -2887,7 +2893,7 @@ function boxSVG(box, kd, scale, {color = 'var(--p1)', label = 'num', lit = -1} =
   const o = [`<svg viewBox="0 0 ${W} ${T + dy * 5 + 32}" xmlns="${NS}" role="img" aria-label="scale box frets ${lo} to ${hi}">`];
   for (let s = 0; s < NC; s++) { const y = T + (NC - 1 - s) * dy;
     o.push(`<line x1="${opens ? L - 30 : L}" y1="${y}" x2="${L + cols * dx}" y2="${y}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    o.push(`<text x="4" y="${y + 4}" font-size="11" fill="var(--mute)" font-weight="700">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="4" y="${y + 4}" font-size="11" fill="var(--mute)" font-weight="700">${APP.names[s]}</text>`); }
   for (let k = 0; k <= cols; k++) o.push(`<line x1="${L + k * dx}" y1="${T}" x2="${L + k * dx}" y2="${T + dy * 5}" stroke="${k === 0 && opens ? 'var(--ink)' : 'var(--wire)'}" stroke-width="${k === 0 && opens ? 5 : 1.4}"/>`);
   for (let k = 0; k < cols; k++) { const f = first + k; o.push(`<text x="${L + (k + .5) * dx}" y="${T + dy * 5 + 22}" font-size="13" text-anchor="middle" font-weight="${[3,5,7,9,12,15].includes(f) ? 900 : 500}" fill="${[3,5,7,9,12,15].includes(f) ? 'var(--ink)' : 'var(--mute)'}">${f}</text>`); }
   const xOf = f => f === 0 && opens ? L - 16 : L + (f - first + .5) * dx;
@@ -2911,7 +2917,7 @@ function neckSVG(kd, scale, {focus = -1, label = 'none', marks = null, onFret = 
   for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
   o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 20}" fill="var(--ink)"/>`);
   for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) o.push(`<text x="${cx(f)}" y="${sy(0) + 34}" text-anchor="middle" font-size="13" font-weight="${[3,5,7,9,12,15].includes(f) ? 900 : 500}" fill="${[3,5,7,9,12,15].includes(f) ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`);
   if (kd) {
     kd.boxes.forEach((b, i) => { for (const k of [0, 12]) { if (b.lo + k > MAXF) continue; const hiC = Math.min(b.hi + k, MAXF);
@@ -3003,13 +3009,13 @@ function tunerView() {
         if (f > 60 && f < 1200) { last.push(f); if (last.length > 5) last.shift(); const fm = [...last].sort((a, b) => a - b)[Math.floor(last.length / 2)];
           const m = 69 + 12 * Math.log2(fm / 440), n = Math.round(m), cents = Math.round((m - n) * 100);
           note.textContent = SH[(n % 12 + 12) % 12]; needle.innerHTML = needleSVG(cents); const s = OPEN_MIDI.indexOf(n);
-          info.textContent = `${fm.toFixed(1)} Hz · ${cents > 0 ? '+' : ''}${cents} cents${s >= 0 ? ` · the ${['low E','A','D','G','B','high e'][s]} string` : ''}${Math.abs(cents) <= 5 ? ' · in tune' : cents < 0 ? ' · tune up' : ' · tune down'}`; }
+          info.textContent = `${fm.toFixed(1)} Hz · ${cents > 0 ? '+' : ''}${cents} cents${s >= 0 ? ` · the ${APP.said[s]} string` : ''}${Math.abs(cents) <= 5 ? ' · in tune' : cents < 0 ? ' · tune up' : ' · tune down'}`; }
         raf = requestAnimationFrame(loop); };
       loop(); b.textContent = 'Stop listening';
       tunerStop = () => { cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); src.disconnect(); tunerStop = null; b.textContent = 'Start the tuner'; };
     } catch (e) { info.textContent = 'The microphone was not available. Use the reference notes instead.'; }
   }}}, 'Start the tuner');
-  const refs = h('div', {class: 'row', style: 'justify-content:center'}, 'EADGBe'.split('').map((n, s) => h('button', {class: 'chip', on: {click: () => { audio(); playMidi(OPEN_MIDI[s], A.ctx.currentTime + .02, {gain: .45}); }}}, n)));
+  const refs = h('div', {class: 'row', style: 'justify-content:center'}, APP.names.map((n, s) => h('button', {class: 'chip', on: {click: () => { audio(); playMidi(OPEN_MIDI[s], A.ctx.currentTime + .02, {gain: .45}); }}}, n)));
   return sec('Tuner', 'rough · good enough to get close, finish by ear', 'var(--p1)', note, needle, info, h('div', {class: 'row', style: 'justify-content:center'}, b), h('span', {class: 'label', style: 'text-align:center'}, 'Reference notes'), refs);
 }
 function needleSVG(c) { const x = c == null ? 200 : 200 + Math.max(-50, Math.min(50, c)) * 3.4;
@@ -3585,7 +3591,7 @@ function coverTuner() {
   const noteEl = h('b', {style: 'font-family:var(--display);font-size:26px;line-height:1;min-width:1.5ch;text-align:center'}, '–');
   const dot = h('span', {style: 'width:11px;height:11px;border-radius:50%;background:var(--rule);flex:none'});
   const stat = h('span', {class: 'muted', style: 'font-size:12px;font-weight:700;min-width:9ch;text-align:left'}, 'tune by ear');
-  const refs = 'EADGBe'.split('').map((n, s) => h('button', {class: 'chip', style: 'min-width:36px;min-height:36px;padding:0;font-size:15px', on: {click: () => { audio(); playMidi(OPEN_MIDI[s], A.ctx.currentTime + .02, {gain: .45}); }}}, n));
+  const refs = APP.names.map((n, s) => h('button', {class: 'chip', style: 'min-width:36px;min-height:36px;padding:0;font-size:15px', on: {click: () => { audio(); playMidi(OPEN_MIDI[s], A.ctx.currentTime + .02, {gain: .45}); }}}, n));
   const mic = h('button', {class: 'btn small', on: {click: async () => {
     if (tunerStop) { tunerStop(); return; }
     try {
@@ -3615,7 +3621,7 @@ function coverTuner() {
    the chords that suit a way of playing, the thumb's strings marked; Open holds the chord families alone.
    From 760 px wide (the iPad) Open and Barre are laid out as a stage and panels by pwa/src/chordspad.js, and Anchors
    and CAGED by their own files; what follows here is the phone. */
-const CHORD_MODES = [['open', 'Open'], ['barre', 'Barre'], ['caged', 'CAGED'], ['changes', 'Anchors'], ['styles', 'Styles']];   // KOA-SESSION PORT: Styles (pwa/src/styles.js)
+const CHORD_MODES = [['open', 'Open'], ['barre', 'Barre'], ['caged', 'CAGED'], ['changes', 'Anchors'], ['styles', 'Styles']].filter(([k]) => !APP.chordModes || APP.chordModes[k]).map(([k, n]) => [k, APP.chordModes && typeof APP.chordModes[k] === 'string' ? APP.chordModes[k] : n]);   // KOA-SESSION PORT: Styles (pwa/src/styles.js)
 PAGES.push({id: 'chords', name: 'Chords', acc: 'var(--rust)', draw(v) {
   const ui = state('chordmode', {mode: 'open'});
   if (!CHORD_MODES.some(m => m[0] === ui.mode)) ui.mode = 'open';
@@ -3687,7 +3693,7 @@ function shapeSVG(groups, kd, scale, {label = 'fin', ring = [], lit = null, mini
   const o = [`<svg viewBox="0 0 ${W} ${T + dy * 5 + (mini ? 14 : 32)}" xmlns="${NS}" role="img" aria-label="scale shape, frets ${lo} to ${hi}">`];
   for (let s = 0; s < NC; s++) { const y = T + (NC - 1 - s) * dy;
     o.push(`<line x1="${opens ? L - 30 : L}" y1="${y}" x2="${L + cols * dx}" y2="${y}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    if (!mini) o.push(`<text x="4" y="${y + 4}" font-size="11" fill="var(--mute)" font-weight="700">${'EADGBe'[s]}</text>`); }
+    if (!mini) o.push(`<text x="4" y="${y + 4}" font-size="11" fill="var(--mute)" font-weight="700">${APP.names[s]}</text>`); }
   for (let k = 0; k <= cols; k++) o.push(`<line x1="${L + k * dx}" y1="${T}" x2="${L + k * dx}" y2="${T + dy * 5}" stroke="${k === 0 && opens ? 'var(--ink)' : 'var(--wire)'}" stroke-width="${k === 0 && opens ? 5 : 1.4}"/>`);
   for (let k = 0; k < cols && !mini; k++) { const f = first + k, mk = [3, 5, 7, 9, 12, 15, 17].includes(f);
     o.push(`<text x="${L + (k + .5) * dx}" y="${T + dy * 5 + 22}" font-size="13" text-anchor="middle" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f}</text>`); }
@@ -3723,7 +3729,7 @@ function shapesNeckSVG(kd, focus, {pair = null, lit = null} = {}) {
   for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
   o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 20}" fill="var(--ink)"/>`);
   for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) { const mk = APP.inlays.includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 32}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
   const on = new Set(pair || [focus]);
   // the outlines: every copy that fits on the neck
@@ -3795,13 +3801,13 @@ PAGES.push({id: 'scales', name: 'Scales', acc: 'var(--navy)', draw(v) {
   // the five shapes and the dot labels sit behind the shape drop-down
   const shapeMenu = () => { return [
       h('div', {class: 'thumbs'}, kd.shapes.map(s => h('button', {class: 'thumb', 'aria-pressed': s.num === sh.num ? 'true' : 'false', 'aria-label': `shape ${s.num}`, on: {click: () => { st.step = 0; set('shape', s.num); }}},
-        h('b', {style: `color:${shapeCol(s.num)}`}, `${s.num} · ${s.caged} shape · fret ${s.lo}`), h('div', {html: shapeSVG([{notes: s.notes, n: s.num}], kd, scale, {label: st.label})})))),
+        h('b', {style: `color:${shapeCol(s.num)}`}, s.caged ? `${s.num} · ${s.caged} shape · fret ${s.lo}` : `${s.num} · fret ${s.lo}`), h('div', {html: shapeSVG([{notes: s.notes, n: s.num}], kd, scale, {label: st.label})})))),
       chipRow([['fin', 'Fingers'], ['name', 'Notes'], ['deg', 'Degrees']], st.label, x => set('label', x), 'labels')]; };
   const groupsOf = [...new Set(D.scales.map(s => s.group))].map(g => [g, D.scales.filter(s => s.group === g).map(s => [s.name, s.name, s.mood])]);
   v.append(...[h('div', {class: 'tools ddrow'},
     modeSeg('Scales', [['one', 'Shapes'], ['join', 'Join two']], join ? 'join' : 'one', x => { st.step = 0; set('view', x); }),
     dropdown(`${kd.key} ${scale.name}`, () => [chipRow(scale.keys.map((K, i) => [i, K.key]), st.k, x => set('k', +x), 'keys'), ...ddGroups(groupsOf, scale.name, x => set('scale', x))], {cls: 'scaledd'}),
-    dropdown(join ? `Shape ${sh.num} into ${nx.num}` : `Shape ${sh.num} · ${sh.caged}`, shapeMenu, {cls: 'shapedd'})),
+    dropdown(join ? `Shape ${sh.num} into ${nx.num}` : sh.caged ? `Shape ${sh.num} · ${sh.caged}` : `Shape ${sh.num} · fret ${sh.lo}`, shapeMenu, {cls: 'shapedd'})),
     h('p', {class: 'mood', html: `${scale.mood} <span>${scale.steps.map(t => kd.names[(keyPc + t) % 12]).join(' ')}</span>`}), stepRow, big, neckBox].filter(Boolean));
   // KOA-SESSION PORT: Join two plays its runs one after another, from the one showing to the last (scJoinSeq)
   const all = join ? scJoinSeq(runs, st.step) : {seq, at: () => [st.step, 0]};
@@ -3829,7 +3835,7 @@ function cagedNeckSVG(K, on, ring = []) {
   for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
   o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 20}" fill="var(--ink)"/>`);
   for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) { const mk = APP.inlays.includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 32}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
   // each grip where it sits, and its copy twelve frets on where that fits: the chosen ones solid
   const mine = new Map();
@@ -3880,7 +3886,7 @@ const RH_CUE = {
   pinch: 'A pinch strikes a bass note and a melody note together — it marks the beat.',
   thumb: 'The thumb keeps a steady quarter-note bass; the fingers fill the &s between.',
   drill: 'The bass has to run without thought; add one finger at a time on top of it.',
-  home: 'p takes the bass strings; i, m and a take the G, B and high e — one finger per string.',
+  home: APP.pima.say,
   hold: 'Hold the full shape so every picked note rings into the next.'};
 function rhCues(P, finger, set) {
   const c = [];
@@ -3901,8 +3907,8 @@ function rhCues(P, finger, set) {
     if (st.some(x => x.rh.length > 1 && x.rh.includes('p'))) c.push('pinch');
     if (pS.size > 1 && st.every((x, j) => j % per || x.rh.includes('p')) && per > 1) c.push('thumb');
     if (set === 'Right-Hand Drills' && pS.size) c.push('drill');
-    const home = {i: 3, m: 4, a: 5};
-    if (pS.size && Object.keys(fS).length && Object.entries(fS).every(([r, ss]) => ss.size === 1 && ss.has(home[r])) && [...pS].every(s => s <= 2)) c.push('home');
+    const home = APP.pima.home;
+    if (pS.size && Object.keys(fS).length && Object.entries(fS).every(([r, ss]) => ss.size === 1 && ss.has(home[r])) && [...pS].every(s => s <= APP.pima.thumb)) c.push('home');
     if (P.chord && P.chord.filter(f => f > 0).length) c.push('hold');
   }
   return [...new Set(c)].slice(0, 3).map(k => RH_CUE[k]);
@@ -3944,7 +3950,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   const lo = maxf <= 5 ? 0 : minf - 1, FR = Math.max(5, maxf - lo + 1), fx = f => NUT + (f - lo) * (NECK - NUT) / FR, mid = f => (fx(f - 1) + fx(f)) / 2;
   const PICKX = 720, FX = {p: 640, i: 742, m: 800, a: 858}, BRIDGE = 952;
   const sounding = frets.map((f, s) => f >= 0 ? s : -1).filter(s => s >= 0);
-  const o = [`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="the strings as you look down at the guitar, the chord's shape and the picking hand">`];
+  const o = [`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="the strings as you look down at the ${APP.instrument}, the chord's shape and the picking hand">`];
   o.push(rhvGuitar({W, H, Y, NUT, NECK, BRIDGE}));   // KOA-SESSION PORT: the guitar itself behind the strings
   for (let f = lo; f <= lo + FR; f++) o.push(`<line class="${f === 0 ? 'rhv-nut' : 'rhv-fret'}" x1="${fx(f)}" x2="${fx(f)}" y1="${Y(0) - 16}" y2="${Y(NC - 1) + 16}"/>`);
   for (let f = lo + 1; f <= lo + FR; f++) { if ([3, 5, 7, 9, 15].includes(f)) o.push(`<circle class="rhv-inlay" cx="${mid(f)}" cy="${(Y(2) + Y(3)) / 2}" r="6"/>`);
@@ -3956,7 +3962,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   for (let s = 0; s < NC; s++) {
     const sw = 3.2 - s * .38;   // KOA-SESSION PORT: E, A and D are wound (bronze, a winding drawn over), G, B and e plain steel
     o.push(`<g class="rhv-str ${s < 3 ? 'wd' : 'pl'}${frets[s] < 0 ? ' off' : ''}" data-s="${s}"><line x1="${NUT - 8}" x2="${W - 34}" y1="${Y(s)}" y2="${Y(s)}" stroke-width="${sw}"/>${s < 3 ? `<line class="wind" x1="${NUT - 8}" x2="${W - 34}" y1="${Y(s)}" y2="${Y(s)}" stroke-width="${(sw * .6).toFixed(2)}"/>` : ''}</g>`);
-    o.push(`<text class="rhv-sname" x="22" y="${Y(s) + 6}" text-anchor="middle">${'EADGBe'[s]}</text>`);
+    o.push(`<text class="rhv-sname" x="22" y="${Y(s) + 6}" text-anchor="middle">${APP.names[s]}</text>`);
     if (frets[s] < 0) o.push(`<text class="rhv-x" x="${NUT - 26}" y="${Y(s) + 7}" text-anchor="middle">×</text>`);
   }
   o.push(`<g class="rhv-lh">`);
@@ -3976,7 +3982,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
   }
   // KOA-SESSION PORT: on a phone the drawing would be a sliver: show from the 4th fret to the bridge, with the string names at the cut
   if (RHV_PHONE.matches) { const vx = 300; o[0] = o[0].replace(`viewBox="0 0 ${W} ${H}"`, `viewBox="${vx} 0 ${W - vx} ${H}"`);
-    o.push(`<rect class="rhv-cut" x="${vx}" y="${Y(0) - 18}" width="34" height="${Y(NC - 1) - Y(0) + 36}" rx="6"/>` + [...Array(NC).keys()].map(s => `<text class="rhv-sname rhv-cutname" x="${vx + 17}" y="${Y(s) + 6}" text-anchor="middle">${'EADGBe'[s]}</text>`).join('')); }
+    o.push(`<rect class="rhv-cut" x="${vx}" y="${Y(0) - 18}" width="34" height="${Y(NC - 1) - Y(0) + 36}" rx="6"/>` + [...Array(NC).keys()].map(s => `<text class="rhv-sname rhv-cutname" x="${vx + 17}" y="${Y(s) + 6}" text-anchor="middle">${APP.names[s]}</text>`).join('')); }
   const box = h('div', {class: 'rhv' + (finger ? ' rhv-fing' : ' rhv-strum'), html: o.join('') + '</svg>'});
   const svg = box.firstChild, say = $('.rhv-say', svg), strs = $$('.rhv-str', svg), dots = $$('.rhv-dot', svg);
   const hit = (ss, cls = 'hit', ms = 320) => { ss.forEach(s => { const g = strs[s]; g.classList.remove('hit', 'mute', 'dead', 'acc', 'ring'); g.getBoundingClientRect(); g.classList.add(...cls.split(' ')); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove(...cls.split(' ')), ms); }); };
@@ -4038,7 +4044,7 @@ function rhView({frets, fingers = [], steps = null, pat = null, grid = {div: 2, 
     if (pq && oq.length) { const s2 = oq[0][0];
       pinch.firstChild.setAttribute('d', `M${FX.p} ${Y(pq[0])} L${FX[others[0]]} ${Y(s2)}`); pinch.setAttribute('opacity', 1); clearTimeout(pinch._t); pinch._t = setTimeout(() => pinch.setAttribute('opacity', 0), Math.max(200, stepS * 900)); }
     else pinch.setAttribute('opacity', 0);
-    sayIt(pr.length ? [...pr].reverse().map(([s, , r]) => `${r} on ${'EADGBe'[s]}`).join(' + ') + (pi >= 0 && others.length ? ' · pinch' : '') : 'rest');
+    sayIt(pr.length ? [...pr].reverse().map(([s, , r]) => `${r} on ${APP.names[s]}`).join(' + ') + (pi >= 0 && others.length ? ' · pinch' : '') : 'rest');
     const nt = pS.length > 1 ? nextThumb(j) : null;
     if (nt != null) { ghost.setAttribute('transform', `translate(${FX.p} ${Y(nt)})`); ghost.setAttribute('opacity', 1); } else ghost.setAttribute('opacity', 0);
   }};
@@ -4459,7 +4465,7 @@ function theoryView(v, topic, bar) {
     capo: [SHAPES.length, 'shapes', si => { const sh = SHAPES[si], row = CAPO[sh], f = 1 + Math.floor(Math.random() * 7), key = row[f];
       return {q: `A ${sh} shape with the capo at fret ${f} sounds in…?`, a: key, opts: shuffle([key, ...sample([...new Set([].concat(...SHAPES.map(s => CAPO[s])).filter(k => k !== key))], 3)])}; }],
     fretboard: [12, 'notes', pc => { const s = Math.floor(Math.random() * 6), f = ((pc - OPEN_PC[s]) % 12 + 12) % 12, note = SH[pc];
-      return {q: `What note is at string ${'EADGBe'[s]}, fret ${f}?`, a: note, opts: shuffle([note, ...sample(SH.filter(x => x !== note), 3)])}; }],
+      return {q: `What note is at string ${APP.names[s]}, fret ${f}?`, a: note, opts: shuffle([note, ...sample(SH.filter(x => x !== note), 3)])}; }],
   };
 
   // Match-up pairs per topic — each left item has exactly one right match, answers kept distinct so pairing is unambiguous
@@ -4469,7 +4475,7 @@ function theoryView(v, topic, bar) {
     key: () => { const tonic = KEYS[Math.floor(Math.random() * 12)]; return sample(PAL.map((_, i) => i), 5).map(d => [`${roman(PAL[d], false)} in ${tonic}`, chordName(tonic, false, PAL[d]).name]); },
     scales: () => sample(SCL.map((_, i) => i), Math.min(5, SCL.length)).map(i => [SCL[i].name, SCL[i].mood]),
     capo: () => sample(SHAPES.map((_, i) => i), Math.min(5, SHAPES.length)).map(i => [`${SHAPES[i]} shape · capo 2`, CAPO[SHAPES[i]][2]]),
-    fretboard: () => { const out = [], used = new Set(); while (out.length < 5) { const s = Math.floor(Math.random() * 6), f = Math.floor(Math.random() * 8), pc = (OPEN_PC[s] + f) % 12; if (used.has(pc)) continue; used.add(pc); out.push([`${'EADGBe'[s]} string · fret ${f}`, SH[pc]]); } return out; },
+    fretboard: () => { const out = [], used = new Set(); while (out.length < 5) { const s = Math.floor(Math.random() * 6), f = Math.floor(Math.random() * 8), pc = (OPEN_PC[s] + f) % 12; if (used.has(pc)) continue; used.add(pc); out.push([`${APP.names[s]} string · fret ${f}`, SH[pc]]); } return out; },
   };
 
   const body = h('div', {style: 'min-height:min(72vh,600px);display:flex;flex-direction:column;justify-content:center;gap:14px'}); v.append(body);
@@ -4585,7 +4591,7 @@ function theoryView(v, topic, bar) {
       info.textContent = `Tap every ${SH[pc]} on the neck (frets 0–7).`;
       grid.replaceChildren(h('div', {style: 'display:inline-grid;grid-template-columns:auto repeat(8,38px);gap:4px;align-items:center'},
         h('div', {}), ...[0,1,2,3,4,5,6,7].map(f => h('div', {style: 'text-align:center;font-size:12px;font-weight:800;color:var(--mute)'}, String(f))),
-        ...[5,4,3,2,1,0].flatMap(s => [h('div', {style: 'font-weight:800;font-size:13px;color:var(--mute);padding-right:6px'}, 'EADGBe'[s]),
+        ...[5,4,3,2,1,0].flatMap(s => [h('div', {style: 'font-weight:800;font-size:13px;color:var(--mute);padding-right:6px'}, APP.names[s]),
           ...[0,1,2,3,4,5,6,7].map(f => h('button', {class: 'chip', style: 'height:36px;min-width:0;padding:0', on: {click: () => tap(s, f) }}, ''))]))); fb.textContent = ''; };
     const tap = (s, f) => { if (answered) return; const key = s + ':' + f, cells = grid.querySelectorAll('button'), idx = (NC - 1 - s) * 8 + f, btn = cells[idx];
       if (targets.includes(key)) { found.add(key); btn.style.background = 'var(--sage)'; btn.style.color = 'var(--onacc)'; btn.textContent = SH[pc]; btn.disabled = true;
@@ -4595,7 +4601,7 @@ function theoryView(v, topic, bar) {
     ask();
   }
 }
-/*@core:quest*/
+/*@core:modules*/
 const CONNECT_HINT = {cof: 'tap the key the question asks for', intervals: 'listen, then name what you hear', key: 'tap the chord the question asks for', scales: 'build the scale by tapping its notes', capo: 'tap where the capo goes', fretboard: 'find every one of the note'};
 /* ===== SPIKE: the Learn page as a course road — locked chapters, one blended quiz each, a Sage who walks it.
    Throwaway preview. Every old view (theoryView/indexView/readingView) is left intact, so reverting is: restore this PAGES.push. */
@@ -4666,6 +4672,8 @@ const MODULES = [
     {reading: ['ode', 'twinkle'], name: 'Read Real Tunes'},
     {exam: true, name: 'Final Challenge'}]},
 ];
+/*@end:modules*/
+/*@core:quest*/
 const LESSONS = [];
 MODULES.forEach((m, mi) => m.lessons.forEach(l => LESSONS.push(Object.assign({mod: mi, modName: m.name, acc: m.acc}, l))));
 const PASS = 8, QN = 10;                                   // clear a chapter with 8 of 10
@@ -4736,11 +4744,11 @@ const QBANK = {
       hint: 'The 12th fret is the halfway point of the string.', why: 'At the 12th fret the string is halved, doubling the frequency — the same letter as the open string, one octave up.'}),
   ],
   fretboard: [
-    () => { const s = rnd(6), f = 1 + rnd(11), open = SH[OPEN_PC[s] % 12], a = SH[(OPEN_PC[s] + f) % 12];
+    () => { const s = rnd(NC), f = 1 + rnd(11), open = SH[OPEN_PC[s] % 12], a = SH[(OPEN_PC[s] + f) % 12];
       return {q: `What note is at the ${STRINGS[s]} string, fret ${f}?`, a, opts: nOpts(a),
         hint: `Start at the open ${STRINGS[s]} (${open}) and count up ${f} — one letter per fret, but B–C and E–F have no sharp between them.`,
         why: `The open ${STRINGS[s]} string is ${open}. Each fret is one half step, so ${f} fret${f > 1 ? 's' : ''} up lands on ${a}.`}; },
-    () => { const s = rnd(6), a = SH[OPEN_PC[s] % 12];
+    () => { const s = rnd(NC), a = SH[OPEN_PC[s] % 12];
       return {q: `What note does the open ${STRINGS[s]} string play?`, a, opts: nOpts(a),
         hint: 'No finger down — it is just the string by itself.', why: `The open strings low to high are E A D G B E, so the open ${STRINGS[s]} string is ${a}.`}; },
     () => ({q: 'Moving up one fret changes the pitch by:', a: 'a half step',
@@ -4749,7 +4757,7 @@ const QBANK = {
     () => ({q: 'Between which pairs of natural notes is there NO note in between?', a: 'B–C and E–F',
       opts: shuffle(['B–C and E–F', 'A–B and C–D', 'G–A and D–E', 'C–D and F–G']),
       hint: 'On the fretboard these pairs are only one fret apart.', why: 'B to C and E to F are already a half step apart, so nothing sits between them — which is why there is no B♯ or E♯ in normal naming.'}),
-    () => { const s = rnd(5), open = SH[OPEN_PC[s] % 12], nextOpen = SH[OPEN_PC[s + 1] % 12], fret = (OPEN_PC[s + 1] - OPEN_PC[s] + 12) % 12;
+    () => { const s = rnd(NC - 1), open = SH[OPEN_PC[s] % 12], nextOpen = SH[OPEN_PC[s + 1] % 12], fret = (OPEN_PC[s + 1] - OPEN_PC[s] + 12) % 12;
       return {q: `Fret ${fret} of the ${STRINGS[s]} string matches which open string?`, a: `the ${STRINGS[s + 1]} string`,
         opts: shuffle([`the ${STRINGS[s + 1]} string`, ...sample(STRINGS.filter(x => x !== STRINGS[s + 1]), 3).map(x => `the ${x} string`)]),
         hint: 'This is how you tune the guitar to itself.', why: `${open} up ${fret} frets is ${nextOpen}, the pitch of the next open string. Most string pairs line up at the 5th fret; the G–B pair is the exception at the 4th.`}; },
@@ -4900,16 +4908,16 @@ Object.assign(QBANK, {
     () => ({q: 'Which natural notes have NO note between them?', a: 'B–C and E–F', opts: shuffle(['B–C and E–F', 'A–B and C–D', 'G–A and D–E', 'C–D and F–G']), hint: 'Only one fret apart.', why: 'B–C and E–F are already a half step apart, so there is no B♯ or E♯ in normal naming.'}),
   ],
   neck: [
-    () => { const s = rnd(6), f = 1 + rnd(11), o = SH[OPEN_PC[s] % 12], a = SH[(OPEN_PC[s] + f) % 12]; return {q: `What note is at the ${STRINGS[s]} string, fret ${f}?`, a, opts: nOpts(a), hint: `Start at open ${STRINGS[s]} (${o}) and count up ${f}, one letter per fret (watch B–C, E–F).`, why: `Open ${STRINGS[s]} is ${o}; ${f} half step${f > 1 ? 's' : ''} up is ${a}.`}; },
-    () => { const s = rnd(6), a = SH[OPEN_PC[s] % 12]; return {q: `What note does the open ${STRINGS[s]} string play?`, a, opts: nOpts(a), hint: 'It is the string name.', why: `The open ${STRINGS[s]} string is ${a}.`}; },
+    () => { const s = rnd(NC), f = 1 + rnd(11), o = SH[OPEN_PC[s] % 12], a = SH[(OPEN_PC[s] + f) % 12]; return {q: `What note is at the ${STRINGS[s]} string, fret ${f}?`, a, opts: nOpts(a), hint: `Start at open ${STRINGS[s]} (${o}) and count up ${f}, one letter per fret (watch B–C, E–F).`, why: `Open ${STRINGS[s]} is ${o}; ${f} half step${f > 1 ? 's' : ''} up is ${a}.`}; },
+    () => { const s = rnd(NC), a = SH[OPEN_PC[s] % 12]; return {q: `What note does the open ${STRINGS[s]} string play?`, a, opts: nOpts(a), hint: 'It is the string name.', why: `The open ${STRINGS[s]} string is ${a}.`}; },
     () => ({q: 'After G, the musical alphabet:', a: 'starts over at A', opts: shuffle(['starts over at A', 'continues to H', 'goes to G♯', 'stops']), hint: 'Only seven letters.', why: 'Notes are A B C D E F G, then repeat — there is no H.'}),
     () => ({q: 'Which natural pairs sit only one fret apart on the neck?', a: 'B–C and E–F', opts: shuffle(['B–C and E–F', 'A–B and C–D', 'F–G and C–D', 'D–E and G–A']), hint: 'The two natural half-steps.', why: 'B–C and E–F are a half step apart, so there is nothing between them on the neck.'}),
-    () => { const s = rnd(6), a = SH[OPEN_PC[s] % 12]; return {q: `Which fret repeats the open ${STRINGS[s]} note (${a}) one octave higher?`, a: '12', opts: shuffle(['12', '7', '5', '10']), hint: 'Halfway up the string.', why: `The 12th fret is one octave above the open string, so it is ${a} again.`}; },
+    () => { const s = rnd(NC), a = SH[OPEN_PC[s] % 12]; return {q: `Which fret repeats the open ${STRINGS[s]} note (${a}) one octave higher?`, a: '12', opts: shuffle(['12', '7', '5', '10']), hint: 'Halfway up the string.', why: `The 12th fret is one octave above the open string, so it is ${a} again.`}; },
   ],
   octaves: [
     () => ({q: 'The 12th fret of any string plays:', a: 'the open note, one octave higher', opts: shuffle(['the open note, one octave higher', 'a brand-new note', 'a fifth higher', 'the open note, two octaves higher']), hint: 'The string is halved there.', why: 'Halving the string doubles the frequency — the same note one octave up.'}),
     () => ({q: 'How many half steps are in an octave?', a: '12', opts: shuffle(['12', '7', '8', '6']), hint: 'Count frets 1–12.', why: 'An octave spans 12 half steps — hence the 12th-fret octave.'}),
-    () => { const s = rnd(5), o = SH[OPEN_PC[s] % 12], no = SH[OPEN_PC[s + 1] % 12], f = (OPEN_PC[s + 1] - OPEN_PC[s] + 12) % 12; return {q: `Tuning by ear: fret ${f} of the ${STRINGS[s]} string should match the open:`, a: `${STRINGS[s + 1]} string`, opts: shuffle([`${STRINGS[s + 1]} string`, ...sample(STRINGS.filter(x => x !== STRINGS[s + 1]), 3).map(x => `${x} string`)]), hint: 'The 5th-fret method; G–B is the exception at fret 4.', why: `${o} up ${f} frets is ${no}, the next open string. Most pairs match at fret 5; G–B matches at fret 4.`}; },
+    () => { const s = rnd(NC - 1), o = SH[OPEN_PC[s] % 12], no = SH[OPEN_PC[s + 1] % 12], f = (OPEN_PC[s + 1] - OPEN_PC[s] + 12) % 12; return {q: `Tuning by ear: fret ${f} of the ${STRINGS[s]} string should match the open:`, a: `${STRINGS[s + 1]} string`, opts: shuffle([`${STRINGS[s + 1]} string`, ...sample(STRINGS.filter(x => x !== STRINGS[s + 1]), 3).map(x => `${x} string`)]), hint: 'The 5th-fret method; G–B is the exception at fret 4.', why: `${o} up ${f} frets is ${no}, the next open string. Most pairs match at fret 5; G–B matches at fret 4.`}; },
     () => ({q: 'The 6th string (low E) and 1st string (high E) are apart by:', a: 'two octaves', opts: shuffle(['two octaves', 'one octave', 'a fifth', 'a fourth']), hint: 'Both are E, far apart.', why: 'The two outer strings are both E, spanning two octaves.'}),
   ],
   interval: [
@@ -5099,7 +5107,7 @@ QBANK.keys.push(
   () => ({q: 'C major and C minor are called ____ keys: same tonic, different scales.', a: 'parallel', opts: shuffle(['parallel', 'relative', 'enharmonic', 'chromatic']), hint: 'Not the "relative" pair.', why: 'Parallel keys share a tonic (C major / C minor); relative keys share notes (C major / A minor).'}));
 // ---- the chapters that teach the rest of the book: chord colours, the right hand, up the neck, songcraft.
 // Every question that names a note, chord, count or pattern is computed from D.* (the asserted data the pages draw).
-const _STR = ['low E', 'A', 'D', 'G', 'B', 'high e'];
+const _STR = APP.said;
 const _FIN = {p: 'p — the thumb', i: 'i — the index', m: 'm — the middle', a: 'a — the ring finger'};
 const _fam = t => D.families.find(f => f.title === t);
 const _rootOf = name => /^[A-G][♯♭]?/.exec(name)[0];
@@ -5215,7 +5223,7 @@ Object.assign(QBANK, {
   ],
   caged: [
     () => ({q: 'CAGED stands for the five open shapes:', a: 'C, A, G, E and D', opts: shuffle(['C, A, G, E and D', 'C, A, G, E and B', 'chord, arpeggio, groove, ear, dynamics', 'C, Am, G, Em, D']), hint: 'Spell it out.', why: 'C, A, G, E and D — five open chord shapes that become moveable all over the neck.'}),
-    () => { const O = 'CAGED', k = rnd(5), a = O[(k + 1) % 5];
+    () => { const O = 'CAGED', k = rnd(NC - 1), a = O[(k + 1) % 5];
       return {q: `Climbing the neck for one chord, the shape after the ${O[k]} shape is the:`, a: a + ' shape', opts: shuffle([a + ' shape', ...sample([...O].filter(x => x !== a), 3).map(x => x + ' shape')]), hint: 'The order is in the name, and it wraps round.', why: `The shapes link in the order C → A → G → E → D → C…, so after ${O[k]} comes ${a}.`}; },
     () => ({q: 'How many places on the neck can CAGED give you for the same chord?', a: '5', opts: shuffle(['5', '3', '2', '12']), hint: 'One per letter.', why: 'Each of the five shapes plays the same chord in its own region; together they cover the fretboard.'}),
     () => ({q: 'The big idea of CAGED is that:', a: 'every chord can be played in five linked shapes up the neck', opts: shuffle(['every chord can be played in five linked shapes up the neck', 'only five chords exist', 'you need five capos', 'C is the only key']), hint: 'One chord, five places.', why: 'The shapes interlock like puzzle pieces; learn them and any chord is under your hand anywhere.'}),
@@ -5298,7 +5306,7 @@ function homeHead() {
   const nextAt = questNextAt(), nx = nextAt >= 0 ? LESSONS[nextAt] : null, got = courseGot();
   const won = LESSONS.filter(l => got[chapKey(l)]).length, n = questStreak(), today = questToday(), mile = QUEST_MILES.find(([d]) => d > n);
   const days = Object.keys(questDays()).sort(), last = days[days.length - 1], away = last ? Math.round((new Date(dayKey()) - new Date(last)) / 864e5) : 0;
-  const title = welcome ? 'A guitar book you can play.' : today ? 'Nice work today.' : away >= 3 ? 'Welcome back.' : won ? 'Ready to play?' : 'Let’s pick up a guitar.';
+  const title = welcome ? `A ${APP.instrument} book you can play.` : today ? 'Nice work today.' : away >= 3 ? 'Welcome back.' : won ? 'Ready to play?' : `Let’s pick up ${/^[aeiou]/.test(APP.instrument) ? 'an' : 'a'} ${APP.instrument}.`;
   const say = welcome ? 'Every chord, scale and pattern here is playable. The quest below turns it into short battles: start with the first one.'
     : today ? `Today’s battle is won${today > 1 ? ` (${today} so far)` : ''}. Play anything you like, or come back tomorrow.`
     : n ? `Win one battle ${hr >= 18 ? 'tonight' : 'today'} to keep your ${n}-day streak.`
@@ -5391,12 +5399,12 @@ function questCard(cls = '') {
 /* ---- more kinds of question: tap the neck, listen and name it, read the staff, name the shape.
    A question can carry pic() (what to look at), listen() (what to hear: played as it opens, again on a tap) and tap
    ({frets, lit, good(s, f)}: answered on a neck instead of with buttons). */
-const QZ_SN = ['low E', 'A', 'D', 'G', 'B', 'high E'];
+const QZ_SN = APP.said.map(x => x.replace('high e', 'high E'));
 const NAT_PC = [0, 2, 4, 5, 7, 9, 11];
 function qNeck(T, onTap) {
   const F = T.frets || 12, t = h('table', {class: 'ln-neck qz-neck' + (F < 6 ? ' short' : '')});
   t.append(h('tr', {}, h('th', {}), Array.from({length: F + 1}, (_, f) => h('th', {class: APP.inlays.includes(f) ? 'mk' : ''}, String(f)))));
-  for (let s = 5; s >= 0; s--) t.append(h('tr', {}, h('td', {class: 'k'}, 'EADGBe'[s]), Array.from({length: F + 1}, (_, f) => {
+  for (let s = NC - 1; s >= 0; s--) t.append(h('tr', {}, h('td', {class: 'k'}, APP.names[s]), Array.from({length: F + 1}, (_, f) => {
     const lit = T.lit && T.lit[0] === s && T.lit[1] === f, pc = (OPEN_PC[s] + f) % 12;
     return h('td', {class: lit ? 'lit' : '', 'data-s': s, 'data-f': f}, h('button', {type: 'button', 'aria-label': `string ${NC - s}, fret ${f}`, on: {click: () => {
       if (t.dataset.done) return; audio(); playMidi(OPEN_MIDI[s] + f, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); onTap(s, f); }}}, lit ? SH[pc] : '')); })));
@@ -5407,9 +5415,10 @@ function qNeck(T, onTap) {
   return t;
 }
 const pickOf = a => a[rnd(a.length)];
+/*@core:qz*/
 const QZ_EXTRA = {
   // the neck: find a note
-  tapNote: () => { const s = rnd(6), pc = pickOf(NAT_PC), f = (pc - OPEN_PC[s] + 12) % 12;
+  tapNote: () => { const s = rnd(NC), pc = pickOf(NAT_PC), f = (pc - OPEN_PC[s] + 12) % 12;
     return {q: `Tap ${/^[AEIOU]/.test(SH[pc]) ? 'an' : 'a'} ${SH[pc]} on the ${QZ_SN[s]} string`, a: `fret ${f}${f ? '' : ' (open) or 12'} on the ${QZ_SN[s]} string`,
       tap: {frets: 12, good: (ss, ff) => ss === s && (OPEN_PC[ss] + ff) % 12 === pc}, hint: `Count up the ${QZ_SN[s]} string from its open note, ${SH[OPEN_PC[s]]}.`,
       why: `The open ${QZ_SN[s]} string is ${SH[OPEN_PC[s]]}; each fret is a half step, so ${SH[pc]} is ${f} fret${f === 1 ? '' : 's'} up. Fret 12 starts the names over.`}; },
@@ -5454,6 +5463,7 @@ const QZ_FOR = {neck: ['tapNote', 'tapNote', 'tapAny'], notes: ['tapNote', 'tapA
   halfsteps: ['tapNote'], fretboard: ['tapNote', 'tapAny'], triads: ['hearQuality'], qualities: ['hearQuality'], majmin: ['hearQuality', 'hearQuality'], colours: ['hearQuality'], sevenths: ['hearSeventh', 'hearSeventh'],
   interval: ['hearInterval', 'hearInterval'], intervalname: ['hearInterval'], intervals: ['hearInterval'], intervalquality: ['hearInterval'], notation: ['staffName', 'staffTap'], tabread: ['staffName'],
   diagrams: ['nameShape', 'nameShape'], barre: ['nameShape'], chordsinkey: ['nameShape'], basics: ['tapNote']};
+/*@end:qz*/
 Object.entries(QZ_FOR).forEach(([tp, ks]) => { if (QBANK[tp]) ks.forEach(k => QBANK[tp].push(QZ_EXTRA[k])); });
 
 /* ---------------- the overworld's regions: each module's stretch of road takes on its world's ground and props,
@@ -5630,7 +5640,7 @@ function backupPanel() {
     confirmRow.replaceChildren(h('span', {style: 'font-weight:700'}, `Replace this iPad’s progress with the backup from ${new Date(obj.saved).toLocaleDateString()} (${Object.keys(n).length} lessons cleared)?`),
       h('button', {class: 'btn acc', on: {click: () => { restoreProgress(pending); location.reload(); }}}, 'Yes, restore it'), h('button', {class: 'btn', on: {click: () => { confirmRow.style.display = 'none'; pending = null; }}}, 'Cancel'));
     confirmRow.style.display = 'flex'; }
-  const save = () => { const blob = new Blob([JSON.stringify(progressBlob(), null, 1)], {type: 'application/json'}), a = h('a', {href: URL.createObjectURL(blob), download: `guitar-mastery-progress-${today()}.json`});
+  const save = () => { const blob = new Blob([JSON.stringify(progressBlob(), null, 1)], {type: 'application/json'}), a = h('a', {href: URL.createObjectURL(blob), download: `${APP.book}-progress-${today()}.json`});
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); msg.textContent = 'Saved — keep the file in Files or iCloud Drive.'; };
   const copy = () => { const code = toCode(progressBlob()); (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => msg.textContent = 'Backup code copied — paste it into Notes to keep it.', () => { area.value = code; area.select(); msg.textContent = 'Copy the code from the box below.'; }); };
   const card = h('div', {class: 'cpop-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Back up progress', style: 'max-width:520px', on: {click: e => e.stopPropagation()}},
@@ -5660,7 +5670,7 @@ const REFS = {
     REF_T(['Major key', 'Signature', 'Which notes', 'Relative minor'], D.cof.map(([k, sig, rel]) => { const m = /^(\d)([♯♭])$/.exec(sig); const which = m ? (m[2] === '♯' ? _SHARP_ORDER : _FLAT_ORDER).slice(0, +m[1]).join(' ') : 'none'; return [k, sig, which, rel]; }))],
   intervals: () => ['Intervals', 'half steps = frets along one string · inversions add up to 9 (3rd ↔ 6th) and swap major ↔ minor',
     REF_T(['Half steps', 'Interval', 'Sound'], [[0, 'unison', 'the same note'], ...D.intervals.map(x => [x[0], x[1], x[2] || '']), ...(D.intervals.some(x => x[0] === 12) ? [] : [[12, 'octave', 'the same note higher']])])],
-  neck: () => { const strings = [5, 4, 3, 2, 1, 0], names = ['high e', 'B', 'G', 'D', 'A', 'low E'];
+  neck: () => { const strings = [...Array(NC).keys()].reverse(), names = strings.map(s => APP.said[s]);
     return ['The fretboard', 'every note, frets 0–12 · the 12th fret repeats the open string an octave up',
       REF_T(['String', ...Array.from({length: 13}, (_, f) => f || 'open')], strings.map((s, i) => [names[i], ...Array.from({length: 13}, (_, f) => SH[(OPEN_PC[s] + f) % 12])]), 'grid')]; },
   inkey: () => ['Chords in every major key', 'the pattern never changes: I ii iii IV V vi vii° = major, minor, minor, major, major, minor, diminished',
@@ -5676,7 +5686,7 @@ const REFS = {
     REF_T(['Marking', 'Means'], [['4/4 · 3/4', '4 or 3 quarter-note beats a bar'], ['6/8', 'two beats of three eighths'], ['p · mp · mf · f', 'soft → loud'], ['BPM', 'beats per minute'], ['staccato dot', 'short, detached']])],
   capo: () => ['The capo', 'a capo raises every shape one half step per fret',
     REF_T(['Shape', ...Array.from({length: Math.max(...Object.values(D.capo).map(r => r.length))}, (_, f) => f ? 'capo ' + f : 'open')], Object.entries(D.capo).map(([s, row]) => [s + ' shape', ...row]), 'grid')],
-  tunings: () => ['Tunings', 'low string to high', REF_T(['Tuning', 'Notes', 'Changed from E A D G B E'], [['Standard', 'E A D G B E', '—'], ...D.tunings.map(t => [t.name, t.notes.join(' '), t.notes.map((n, i) => t.changed[i] ? `${['E', 'A', 'D', 'G', 'B', 'E'][i]}→${n}` : null).filter(Boolean).join(', ')])])],
+  tunings: () => { const std = APP.names.map(n => n.toUpperCase()); return ['Tunings', 'string by string, as they sit on the neck', REF_T(['Tuning', 'Notes', 'Changed from ' + std.join(' ')], [['Standard', std.join(' '), '—'], ...D.tunings.map(t => [t.name, t.notes.join(' '), t.notes.map((n, i) => t.changed[i] ? `${std[i]}→${n}` : null).filter(Boolean).join(', ')])])]; },
   rhythm: () => ['Counting & strum symbols', 'the hand never stops: down on the numbers, up on the &s',
     REF_T(['Count', '1', '&', '2', '&', '3', '&', '4', '&'], [['Hand', '↓', '↑', '↓', '↑', '↓', '↑', '↓', '↑']], 'grid'),
     REF_T(['Symbol', 'Means'], [['D ↓', 'downstroke'], ['U ↑', 'upstroke'], ['· or –', 'a gap — swing past the strings'], ['X (red)', 'accented stroke'], ['✕ / x', 'chuck: strings muted by the fretting hand'], ['M', 'palm mute'], ['B', 'bass note'], ['push', 'chord change one & early'], ['shuffle', 'long-short pairs from a triplet']])],
@@ -6074,7 +6084,7 @@ const DOORS = {
   moves: ['How chords move', 'writing', [['writingmode', {mode: 'chords'}], ['harmony', {topic: 'moves'}]]],
   songs: ['Progressions & song shapes', 'writing', [['writingmode', {mode: 'songs'}]]],
   index: ['The Index', 'index', []],
-  parts: ['The Index · the guitar', 'index', [['indexpage', {sec: 'guitar'}]]], pictures: ['The Index · reading the pictures', 'index', [['indexpage', {sec: 'pictures'}]]],
+  parts: ['The Index · the ' + APP.instrument, 'index', [['indexpage', {sec: 'guitar'}]]], pictures: ['The Index · reading the pictures', 'index', [['indexpage', {sec: 'pictures'}]]],
   notation: ['The Index · rhythm & notation', 'index', [['indexpage', {sec: 'reading'}]]],
 };
 const BOOK_FOR = {anatomy: ['parts'], strings: ['fretboard', 'open', 'parts'], frets: ['fretboard', 'parts'], diagrams: ['pictures', 'open', 'scales'], tabread: ['pictures', 'finger', 'strum'], capo: ['capo'],
@@ -8771,7 +8781,7 @@ function chRootNeck(c) {
   for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 12}" stroke="var(--wire)" stroke-width="2"/>`);
   o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 22}" fill="var(--ink)"/>`);
   for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}" stroke-opacity="${s < 2 ? 1 : .45}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="${s < 2 ? 900 : 600}" fill="${s < 2 ? 'var(--ink)' : 'var(--mute)'}">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="${s < 2 ? 900 : 600}" fill="${s < 2 ? 'var(--ink)' : 'var(--mute)'}">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) { const mk = APP.inlays.includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 34}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
   // the chord on the stage, where the hand is
   const fr = c.frets.filter(f => f > 0), lo = Math.min(...fr), hi = Math.max(...fr);
@@ -8867,7 +8877,7 @@ function cgWindowNeck(lo, hi, c, col) {
   for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
   o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 20}" fill="var(--ink)"/>`);
   for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) { const mk = APP.inlays.includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 32}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
   c.frets.forEach((f, s) => { if (f < 0) return; const root = (OPEN_PC[s] + f) % 12 === c.root;
     o.push(`<circle cx="${cx(f)}" cy="${sy(s)}" r="9" fill="${root ? 'var(--gold)' : col}"/>`); });
@@ -8907,7 +8917,7 @@ function cagedPractise(v, tools, st, set, modes) {
     rail = [list('The climb · say it as you play', path.map((q, j) => [String(j + 1), `${q.g.letter} shape`, j === path.length - 1 ? `fret ${q.at} · the first again, an octave up` : where(q.at)]), cs, j => set('cs', j)),
       chPanel('caged-keys', 'Key', keys()),
       chPanel('caged-shapes cg-opts', 'Test yourself', chipRow([[0, 'Show the grip'], [1, 'Hide it']], st.hide ? 1 : 0, x => set('hide', +x)),
-        h('p', {class: 'cg-note'}, 'Hide it shows only the letter and fret: find the grip on your guitar, then tap the card to check.'))];
+        h('p', {class: 'cg-note'}, `Hide it shows only the letter and fret: find the grip on your ${APP.instrument}, then tap the card to check.`))];
     const run = cycleChords(chFollow(path.map(() => document.createElement('i')), show), path.map(q => q.c));
     play = (bpm, onStop, onBeat) => run(bpm, () => { show(cs); onStop(); }, onBeat); label = `climb ${K.key} up the neck`;
     stage.show = () => show(cs);
@@ -9377,7 +9387,7 @@ if (LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.n
 const LN_C = Object.fromEntries((D.concepts || []).map(c => [c.id, c]));
 const LN_HOME = {}; LN.subjects.forEach(s => s.terms.forEach(t => { LN_HOME[t] = s.id; }));
 const LN_PAGE = {chords: 'Chords', scales: 'Scales', righthand: 'Right Hand'};
-const LN_MODE = {open: 'Open', barre: 'Barre', caged: 'CAGED', changes: 'Anchors', shapes: 'Shapes', join: 'Join two', strum: 'Strumming', finger: 'Fingerstyle'};
+const LN_MODE = {open: 'Open', barre: 'Barre', caged: 'CAGED', changes: 'Anchors', ...(APP.chordModes ? Object.fromEntries(Object.entries(APP.chordModes).filter(([, v]) => typeof v === 'string')) : {}), shapes: 'Shapes', join: 'Join two', strum: 'Strumming', finger: 'Fingerstyle'};
 const LN_PAD = matchMedia('(min-width: 760px)');   // the iPad layout; lnWide is what was drawn last
 let lnEl = null, LS = null, lnReveal = false, lnWide = false;
 let lnPlays = {};   // what can be played in the subject on show: {tool, idea, col}, each a start(done); the practice bar's Play takes one
@@ -9441,7 +9451,7 @@ function lnNeck(pcs, midi, names, lit, onLit, {moved = [], dots = null} = {}) {
 /* ---------------------------------------------------------------- TOOLS: each returns {ctl: its settings, body, line?, play?, go?} */
 const lnSet = (bag, k, v) => { LS[bag][k] = v; lnSave(); lnRender(); };
 const LN_TOOLS = {
-  fretboard() { return {grow: 'x1.6', body: lnNeck(OPEN_PC, OPEN_MIDI, 'EADGBe'.split(''), LS.t.note, pc => { LS.t.note = pc; lnSave(); })}; },
+  fretboard() { return {grow: 'x1.6', body: lnNeck(OPEN_PC, OPEN_MIDI, APP.names, LS.t.note, pc => { LS.t.note = pc; lnSave(); })}; },
   roots() {
     const t = h('table', {class: 'ln-neck roots'});
     t.append(h('tr', {}, h('th', {}), Array.from({length: 13}, (_, f) => h('th', {}, String(f)))));
@@ -9518,7 +9528,7 @@ const LN_TOOLS = {
     // one note: the first five frets; the tapped one is drawn on the staff (written an octave above how it sounds)
     const one = h('div', {class: 'ln-ts-one'}), card = h('div', {class: 'ln-ts-card'});
     const showNote = (s, f) => { const w = OPEN_MIDI[s] + f + 12, pc = w % 12, nm = SH[pc], li2 = 'CDEFGAB'.indexOf(nm[0]), step = (Math.floor(w / 12) - 1) * 7 + li2 - 30;
-      card.replaceChildren(h('div', {html: gStaffCard(step, nm[1] || '')}), h('b', {}, nm), h('span', {}, `${['low E', 'A', 'D', 'G', 'B', 'high E'][s]} string · ${f ? 'fret ' + f : 'open'}`));
+      card.replaceChildren(h('div', {html: gStaffCard(step, nm[1] || '')}), h('b', {}, nm), h('span', {}, `${APP.said[s].replace('high e', 'high E')} string · ${f ? 'fret ' + f : 'open'}`));
       neck.replaceWith(neck = gNeck(tap, {litKey: s + ':' + f})); };
     const tap = (s, f) => { T.tsn = s + ':' + f; lnSave(); audio(); playMidi(OPEN_MIDI[s] + f, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); showNote(s, f); };
     let neck = gNeck(tap); one.append(h('div', {class: 'ln-ts-neck'}, neck), card);
@@ -9627,7 +9637,7 @@ function lnPicture(p) {   // -> {node, play: [label, start]} for an idea's pictu
   if (!p) return {};
   if (p.k === 'notes') return {play: ['Hear', lnNotes(p.midi, p.gap)]};
   if (p.k === 'chords') { const cards = lnCards(p.ch, () => ({color: 'var(--navy)'})); return {node: h('div', {class: 'ln-cards'}, cards), play: ['Hear', lnStrumRow(cards, p.ch)]}; }
-  if (p.k === 'neck') return {node: lnNeck(OPEN_PC, OPEN_MIDI, 'EADGBe'.split(''), -1, () => {}, {dots: p.dots}), play: ['Hear', lnNotes(p.midi, .45)]};
+  if (p.k === 'neck') return {node: lnNeck(OPEN_PC, OPEN_MIDI, APP.names, -1, () => {}, {dots: p.dots}), play: ['Hear', lnNotes(p.midi, .45)]};
   if (p.k === 'form') return {node: h('div', {}, h('p', {class: 'ln-cap'}, D.gallery[p.i].name), lnForm(D.gallery[p.i]))};
   if (p.k === 'strum') { const P = D.strums[p.i], pat = Array.isArray(P.pat) ? P.pat : P.pat.split(''), n = pat.length, ch = shapeByName('G');
     const grid = h('div', {class: 'ln-sgrid', style: `--n:${n}`}, P.count.map(c => h('span', {class: 'ct' + (/^\d+$/.test(c) ? ' b' : '')}, c)), pat.map(k => h('span', {class: 'st' + (k === 'X' ? ' acc' : '')}, LN_SYM[k])));
@@ -11394,7 +11404,7 @@ function spTabSVG(seq, lit, width) {
   const o = [`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="${NS}" role="img" aria-label="tab of the run">`];
   for (let s = 0; s < NC; s++) { const y = T + (NC - 1 - s) * dy;
     o.push(`<line x1="${L - 6}" x2="${W - 2}" y1="${y}" y2="${y}" stroke="var(--wire)" stroke-width="1.3"/>`);
-    o.push(`<text x="3" y="${y + 3.6}" font-size="10" font-weight="700" fill="var(--mute)">${'EADGBe'[s]}</text>`); }
+    o.push(`<text x="3" y="${y + 3.6}" font-size="10" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   seq.forEach(([s, f, k], i) => { const x = L + (i + .5) * dx, y = T + (NC - 1 - s) * dy, on = i === lit, w = Math.min(dx - 1, String(f).length > 1 ? 19 : 14);
     if (on) o.push(`<rect class="tab-lit" x="${x - dx / 2 + .5}" y="${T - 10}" width="${dx - 1}" height="${dy * 5 + 20}" rx="6" fill="var(--gold)" fill-opacity=".5"/>`);
     o.push(`<rect x="${x - w / 2}" y="${y - 8.5}" width="${w}" height="17" rx="3.5" fill="${on ? 'var(--ink)' : 'var(--bg)'}"/>`);
@@ -11422,10 +11432,10 @@ function scalesPad(v, {st, set, scale, kd, sh, nx, join, groups, ring, seq, labe
   const DOT = {root: '<circle cx="9" cy="9" r="7" fill="var(--gold)"/>', ring: '<circle cx="9" cy="9" r="7" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 2.4"/>',
     both: `<path d="M9 2A7 7 0 0 0 9 16Z" fill="${shapeCol(sh.num)}"/><path d="M9 2A7 7 0 0 1 9 16Z" fill="${shapeCol(nx.num)}"/>`};
   const keyItem = (dot, text) => h('span', {}, h('i', {html: `<svg viewBox="0 0 18 18" aria-hidden="true">${DOT[dot]}</svg>`}), text);
-  const ORD = ['6th', '5th', '4th', '3rd', '2nd', '1st'], rootString = s => ORD[s.notes[s.path[0]][0]];   // the run starts on the shape's lowest root
+  const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'], rootString = s => ORD[NC - 1 - s.notes[s.path[0]][0]];   // strings count from the floor   // the run starts on the shape's lowest root
   const now = h('div', {class: 'sp-now'}, ...(join
-    ? [sh, nx].map(s => h('span', {}, badge(s.num), h('b', {}, `${s.caged} shape`), ` · fret ${s.lo}`))
-    : [h('span', {}, badge(sh.num), h('b', {}, `${sh.caged} shape`), ` · root on the ${rootString(sh)} string · frets ${sh.lo}–${sh.hi}`)]));
+    ? [sh, nx].map(s => h('span', {}, badge(s.num), h('b', {}, s.caged ? `${s.caged} shape` : `Shape ${s.num}`), ` · fret ${s.lo}`))
+    : [h('span', {}, badge(sh.num), h('b', {}, sh.caged ? `${sh.caged} shape` : `Shape ${sh.num}`), ` · ${sh.caged ? 'root' : 'starts'} on the ${rootString(sh)} string · frets ${sh.lo}–${sh.hi}`)]));
   const head = h('div', {class: 'tools sp-head'},
     modeSeg('Scales', [['one', 'Shapes'], ['join', 'Join two']], join ? 'join' : 'one', x => pick('view', x)),
     h('div', {class: 'sp-key'}, keyItem('root', 'root'), join ? keyItem('both', 'in both shapes') : keyItem('ring', `also in shape ${sh.join.to}`)),
