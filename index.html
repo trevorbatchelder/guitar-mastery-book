@@ -2109,6 +2109,22 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .hb-next.done{cursor:default}
 @media (max-width:980px){ .hm-bar .hb-week{display:none} }
 @media (max-width:759px){ .hm-bar{grid-template-columns:1fr;padding:10px 12px 12px} .hm-bar .hb-week{display:flex} .hb-streak{flex-wrap:wrap} .hb-say{flex-basis:60%} }
+.hm-bar{grid-template-columns:minmax(0,1fr) auto minmax(250px,340px)}
+.hb-cod{display:flex;align-items:center;gap:10px;padding:0 4px 0 14px;border-left:1.5px dashed var(--rule)}
+.hb-cod-pic{border:0;background:var(--bg);border-radius:10px;padding:4px 6px;cursor:pointer;line-height:0;width:66px;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.hb-cod-pic svg{width:100%;height:auto}
+.hb-cod-pic.ring{animation:codring .5s ease-out}
+@keyframes codring{0%{box-shadow:inset 0 0 0 1.5px var(--rule),0 0 0 0 rgba(246,200,54,.8)}100%{box-shadow:inset 0 0 0 1.5px var(--rule),0 0 0 12px rgba(246,200,54,0)}}
+.hb-cod-t{display:flex;flex-direction:column;align-items:flex-start;gap:1px}.hb-cod-t b{font-size:22px;font-weight:900;line-height:1.1}
+.hb-cod-go{border:0;background:none;padding:2px 0;color:var(--rust);font-weight:800;font-size:13px;cursor:pointer}
+.w-frame{position:relative}
+.scene.world.trail .w-inner{display:flex;align-items:center}
+.w-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:54px;border-radius:10px;cursor:pointer;color:#fff;font-size:15px;text-shadow:1px 1px 0 #0a0c2a;
+  background:linear-gradient(180deg,#4a6ad8,#18226e);border:2.5px solid #eef0ff;box-shadow:0 0 0 2px #0a0e30,0 4px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.w-arrow.l{left:12px}.w-arrow.r{right:12px}.w-arrow.off{opacity:0;pointer-events:none}
+@media (max-width:1100px) and (min-width:760px){ .hb-cod{padding-left:10px} .hb-cod-t b{font-size:18px} .hb-cod-pic{width:56px} }
+@media (min-width:760px) and (max-aspect-ratio:1/1){ .hm-bar{grid-template-columns:minmax(0,1fr) auto} .hb-next{grid-column:1/-1} }
+@media (max-width:759px){ .hb-cod{border-left:0;border-top:1.5px dashed var(--rule);padding:10px 0 0} .hm-bar{grid-template-columns:1fr} }
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
    hard shadow. The map is framed the same way. */
@@ -4981,12 +4997,22 @@ function homeHead() {
        The next battle is named only there (and lit on the map), so the map keeps most of the screen. */
     const won = LESSONS.filter(l => courseGot()[chapKey(l)]).length, n = questStreak(), today = questToday(), mile = QUEST_MILES.find(([d]) => d > n);
     const say = today ? `Today’s battle is won${today > 1 ? ` · ${today} today` : ''}. See you tomorrow.` : n ? (hr >= 18 ? `Win one tonight to keep your ${n}-day streak.` : `Win one today to keep your ${n}-day streak.`) : won ? 'Win a battle today to start a streak.' : 'Your quest begins. Win a battle to start a streak.';
+    // KOA-SESSION PORT: a chord of the day, a new one each day from the Styles families: hear it, or open its style
+    const all = []; D.styles.forEach((F, fi) => F.chords.forEach((c, ci) => all.push([fi, ci, c])));
+    const dn = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), [fi, ci, cod] = all[(dn * 37) % all.length];
+    const codBox = h('div', {class: 'hb-cod'},
+      h('button', {class: 'hb-cod-pic', type: 'button', 'aria-label': `Play ${cod.name}`, html: chordSVG(cod, {rootPc: cod.root, names: cod.names}),
+        on: {click: e => { playChord(cod.frets); const b = e.currentTarget; b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }}}),
+      h('div', {class: 'hb-cod-t'}, h('span', {class: 'hm-k'}, 'Chord of the day'), h('b', {}, cod.name),
+        h('button', {class: 'hb-cod-go', type: 'button', on: {click: () => { keep('chordmode', {mode: 'styles'}); keep('styles', Object.assign(state('styles', {}), {fam: fi, sel: ci})); page(pageAt('chords')); }}},
+          `${D.styles[fi].title} ›`)));
     return h('div', {class: 'hm hm-slim'}, h('div', {class: 'hm-bar' + (today ? ' done' : '') + (n ? '' : ' zero')},
       h('div', {class: 'hb-l'},
         h('div', {class: 'hb-hi'}, h('span', {class: 'hm-k'}, hello), h('span', {class: 'hb-won'}, `${won} of ${LESSONS.length} battles won`)),
         h('div', {class: 'hb-streak'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, String(n)),
           h('div', {class: 'hb-say'}, h('span', {}, say), mile ? h('small', {}, `${mile[0]} days in a row earns ${mile[1]} ✦`) : ''),
           h('div', {class: 'qc-week hb-week', 'aria-label': 'The last seven days'}, questWeek().map(d => h('i', {class: (d.done ? 'on' : '') + (d.today ? ' today' : '')}, d.l))))),
+      codBox,
       nx ? h('button', {class: 'hb-next', type: 'button', on: {click: () => questGo(nextAt)}},
           h('span', {class: 'hb-k'}, `Up next · World ${nx.mod + 1}`), h('b', {}, nx.name), h('i', {'aria-hidden': 'true'}, '▶'))
         : h('div', {class: 'hb-next done'}, h('span', {class: 'hb-k'}, 'Every world cleared'), h('b', {}, 'Replay any battle on the map'))));
@@ -5753,7 +5779,22 @@ function roadView(v) {
   const colL = h('div', {class: 'wcol wcol-l'}), colR = h('div', {class: 'wcol wcol-r'});
   const map = h('div', {class: 'wmap' + (narrow ? ' one' : ' row')}, colR);
   inner.append(cv, map); scene.append(inner);
-  v.append(homeHead(), h('div', {class: 'w-frame'}, scene));
+  const frame = h('div', {class: 'w-frame'}, scene);
+  v.append(homeHead(), frame);
+  if (!narrow) {   // KOA-SESSION PORT: step a land at a time; the arrows hide at either end
+    const step = d => { const sr = scene.getBoundingClientRect(), xs = isles.map(el => { const r = el.getBoundingClientRect(); return r.left - sr.left + scene.scrollLeft + r.width / 2 - scene.clientWidth / 2; }), x = scene.scrollLeft;
+      const to = d > 0 ? xs.find(v => v > x + 8) : [...xs].reverse().find(v => v < x - 8); scene.scrollTo({left: to == null ? (d > 0 ? 1e6 : 0) : Math.max(0, to), behavior: 'smooth'}); };
+    const L = h('button', {class: 'w-arrow l', type: 'button', 'aria-label': 'Previous world', on: {click: () => step(-1)}}, '◀');
+    const R = h('button', {class: 'w-arrow r', type: 'button', 'aria-label': 'Next world', on: {click: () => step(1)}}, '▶');
+    const ends = () => { L.classList.toggle('off', scene.scrollLeft < 8); R.classList.toggle('off', scene.scrollLeft > scene.scrollWidth - scene.clientWidth - 8); };
+    scene.addEventListener('scroll', ends, {passive: true}); frame.append(L, R); setTimeout(ends, 120);
+    // fill the page below the bar, so the sea runs to the bottom and the trail sits in the middle of it
+    const fit = () => { const pg = $('#page'); if (!pg || !document.body.contains(frame)) return; const room = pg.getBoundingClientRect().bottom - frame.getBoundingClientRect().top - 18;
+      map.style.zoom = ''; const nat = map.offsetHeight, wide = Math.max(...isles.map(el => el.offsetWidth)) + 120;
+      const zm = Math.max(1, Math.min(1.45, (room - 20) / nat, scene.clientWidth / wide));   // never so big that one land overflows the screen
+      map.style.zoom = zm.toFixed(3);   // the trail grows to use the height it has (the canvas paints from screen rects, so it follows)
+      inner.style.minHeight = Math.max(380, Math.floor(room - 6)) + 'px'; };
+    frame._fit = fit; setTimeout(fit, 0); setTimeout(fit, 30); addEventListener('resize', () => setTimeout(fit, 60)); }
   let gi = 0, wizHolder = null;
   const nodeEls = [], nodeSts = [], isles = [];
   MODULES.forEach((m, mi) => {
@@ -5822,7 +5863,7 @@ function roadView(v) {
         if (free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } }
       for (let y = Math.round(L.y + 4); y < L.y + L.h - 30; y += 7) for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 9) {
         const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
-        if (n % 3 === 0 && free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } } });
+        if (n % 5 === 0 && free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } } });
     if (lastShown === MODULES.length - 1 && !fogL) { const last = pts[pts.length - 1]; if (last) drawCastle(ctx, Math.round(last[0]) - 18, Math.round(last[1]) + 4, nodeSts[nodeSts.length - 1]); }
     lands.filter(L => L.fog).forEach(L => paintFog(ctx, L, night));   // the cloud goes over the land and the end of the road
   };
@@ -5833,7 +5874,8 @@ function roadView(v) {
       const now = scene.offsetWidth + 'x' + scene.offsetHeight; if (now === size) return; size = now; clearTimeout(t); t = setTimeout(paint, 120); });
     ro.observe(scene); }
   // the trail opens on the land you are in
-  if (!narrow) setTimeout(() => { const here = scene.querySelector('.isle.here') || isles[isles.length - 1]; if (here) scene.scrollLeft = Math.max(0, here.offsetLeft - (scene.clientWidth - here.offsetWidth) / 2); }, 50);
+  if (!narrow) setTimeout(() => { const here = scene.querySelector('.isle.here') || isles[isles.length - 1]; if (!here) return; const r = here.getBoundingClientRect(), sr = scene.getBoundingClientRect();
+    scene.scrollLeft = Math.max(0, r.left - sr.left + scene.scrollLeft - (scene.clientWidth - r.width) / 2); }, 60);
   setTimeout(() => { const pg = $('#page'); if (pg && wizHolder && store.get('home.welcomed', false)) { const r = wizHolder.getBoundingClientRect(), pr = pg.getBoundingClientRect(); const d = r.bottom - pr.bottom + 40; if (d > 0) pg.scrollTop += d; } }, 60);   // KOA-SESSION PORT: Home stays at the top unless the wizard is out of sight
 }
 // the sea and the lands: each land is a rounded blob with a ragged coast, its own ground and its own shore —
@@ -5870,6 +5912,12 @@ function paintWorld(ctx, W, H, lands, night) {
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // the open sea: a slow swell of darker bands and glints
     const n = hash(x, y), band = Math.sin(x / 23 + y / 9) + Math.sin(x / 41 - y / 17);
     ctx.fillStyle = (y % 7 === 0 && (x + y * 5) % 17 < 3) ? sea[2] : band > 1.2 && n % 3 ? sea[1] : n % 11 === 0 ? sea[1] : sea[0]; ctx.fillRect(x, y, 1, 1); }
+  // KOA-SESSION PORT: open-sea dressing: a few rocks with a ring of foam, never near a land
+  for (let i = 0; i < Math.round(W * H / 2600); i++) { const x = hash(i, 71) % W, y = hash(i, 113) % H;
+    if (lands.some(L => x > L.x - 26 && x < L.x + L.w + 26 && y > L.y - 26 && y < L.y + L.h + 26)) continue;
+    const big = i % 3 === 0, r = big ? 3 : 2, foam = night ? '#5a6e94' : '#e8f6ff', rk = night ? ['#2a2a3e', '#4a4a66'] : ['#5a4a3a', '#9a8a72'];
+    DISC(ctx, x, y + 1, r + 1, foam); DISC(ctx, x, y, r, rk[0]); DISC(ctx, x - 1, y - 1, Math.max(1, r - 1), rk[1]);
+    if (big) { ctx.fillStyle = foam; ctx.fillRect(x - r - 3, y + 2, 2, 1); ctx.fillRect(x + r + 2, y + 1, 2, 1); } }
   // KOA-SESSION PORT: shallows round every coast, lighter near the shore
   lands.forEach(L => { const inside = landInside(L);
     for (let y = Math.floor(L.y - 16); y < L.y + L.h + 16; y++) for (let x = Math.floor(L.x - 16); x < L.x + L.w + 16; x++) {

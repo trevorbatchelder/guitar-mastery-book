@@ -81,3 +81,11 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   card (menu-window style, gold ▶). The streak card (`questCard`) is no longer on Home (Learn keeps it); the greeting
   no longer names the battle; the "The Quest · n of 51" label is folded into the bar.
 - First visit: the welcome alone, above the map.
+
+## Home: chord of the day, a map that fills the screen
+- `.hb-cod` in the bar: a new chord each day from the Styles families (day number × 37 over every style voicing).
+  Tap the diagram to hear it (gold ring); "<Style> ›" opens Chords › Styles on that family and chord.
+- iPad: the map fills the page below the bar (`fit`: inner min-height), the trail is centred vertically and zoomed up
+  to 1.45× to use the height, capped so one land never overflows the width. ◀ ▶ window-style arrows step a land at
+  a time and fade at either end. Scrolling uses screen rects (zoom-safe).
+- Sea dressing: a few rocks with foam away from the lands. Fewer props inside each land (n % 5).
