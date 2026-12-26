@@ -61,3 +61,17 @@ Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks
 
 ## Styles, upright
 - `padOpen` adds class `ch-styles` when `opt.key === "styles"`. In the upright block: `.pad-open.ch-styles{grid-template-rows:minmax(0,3fr) minmax(0,1fr)}`.
+# Styles: Metal, Flamenco, Folk, Jazz (pwa/src/styles.js) — KOA-SESSION PORT
+
+- Four strummed styles after Boom-chick, built with `S(name, frets, fingers, root, 'note names')` (thumb `[]`).
+  - Metal: E5 F5 G5 A5 B♭5 C5 D5 · goes E5 F5 E5 G5 B♭5 A5 · 150 bpm · Right Hand "Muted gallop".
+  - Flamenco: Am G Fmaj7 E Dm E7 · goes Am G Fmaj7 E (the Andalusian cadence) · 110 bpm · "Rumba".
+  - Folk: G Cadd9 Em7 Dsus4 D Dsus2 Asus4 Am7 (the 3rd-fret anchor grips) · goes G Cadd9 Em7 Dsus4 · 96 bpm ·
+    "The one everyone learns".
+  - Jazz: Dm7 G7 Cmaj7 A7 Fmaj7 Em7 · goes the ii–V–I(–VI) · 120 bpm · four to the bar · "All down".
+- `STYLE_PATTERNS` gains strum patterns written as text (D down, U up, X chuck, d palm-muted down, - rest):
+  metal (16th gallop), rumba, camp, jazz. Steps carry `dir` and `mute`.
+- `tvNote`: a step with `dir` sounds its notes 12 ms apart (low→high, or high→low for U); `mute` is the length of a
+  damped hit.
+- `travisCard` draws no thumb row when `c.thumb` is empty.
+- All voicings are checked: the sounded pitch classes equal the named notes (E7♯9 dropped with the funk set).

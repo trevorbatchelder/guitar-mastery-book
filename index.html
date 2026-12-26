@@ -8000,7 +8000,8 @@ function changesView(v, tools) {
    asserted in the export. Here the card is the book's own diagram with a T under each thumb string (the one the thumb
    starts on is filled), a tap plays the chord's bar, and Play goes round the family a bar a chord.
    travisOver() is the link the other way: a Travis pattern of Right Hand · Fingerstyle played over any of these chords. */
-const tvNote = (p, t, step) => p.notes.forEach(([s, f]) => playMidi(OPEN_MIDI[s] + f, t, {kind: 'note', gain: .38, dur: step * 1.8, string: s}));
+const tvNote = (p, t, step) => { const d = p.dir, ns = d === 'U' ? [...p.notes].reverse() : p.notes;   // KOA-SESSION PORT: p.dir (a strum) and p.mute (a damped hit's length)
+  ns.forEach(([s, f], k) => playMidi(OPEN_MIDI[s] + f, t + (d ? k * .012 : 0), {kind: 'note', gain: p.mute ? .26 : d ? (d === 'U' ? .24 : .32) : .38, dur: p.mute || step * 1.8, string: s})); };
 
 function travisCard(c, {color, sub = ''} = {}) {
   const b = h('button', {class: 'cbox tv-card', 'data-chord': c.name, on: {click: () => { audio(); const step = 60 / M.bpm / ((c.grid || {}).div || 2), t0 = A.ctx.currentTime + .03;   // KOA-SESSION PORT: c.grid
@@ -8009,6 +8010,7 @@ function travisCard(c, {color, sub = ''} = {}) {
   // the marks go under the note names: the drawing grows by one row, each T on its string's own line
   const svg = $('svg', b), strings = $$('line', svg), box = svg.getAttribute('viewBox').split(' ').map(Number), y = box[3] + 9;
   svg.setAttribute('viewBox', `0 0 ${box[2]} ${box[3] + 22}`);
+  if (!c.thumb || !c.thumb.length) { svg.setAttribute('viewBox', box.join(' ')); return b; }   // a strummed style: no thumb to mark
   [...new Set(c.thumb)].forEach((s, k) => { const x = strings[s].getAttribute('x1');
     svg.insertAdjacentHTML('beforeend', `<g class="tv-mark${k ? '' : ' first'}" data-string="${s}"><circle cx="${x}" cy="${y}" r="8.2"/><text x="${x}" y="${y + 4.1}" font-size="11.5" font-weight="900" text-anchor="middle">T</text></g>`); });
   return b;
@@ -8067,6 +8069,14 @@ const STYLE_PATTERNS = (() => {
     waltz: {grid: {div: 1, per: 1, bar: 3}, build: c => { const u = top(c); return [p(c, c.thumb[0]), n(c, u), n(c, u), p(c, t2(c)), n(c, u), n(c, u)]; }},
     // boom-chick: the alternating bass on 1 and 3, the chord brushed on 2 and 4; two bars
     boom: {grid: {div: 1, per: 1, bar: 4}, build: c => { const u = top(c), bar = [p(c, c.thumb[0]), n(c, u), p(c, t2(c)), n(c, u)]; return bar.concat(bar); }},
+    // KOA-SESSION PORT: the strummed styles, written as a strum: D down, U up, X a chuck (muted), d a palm-muted down, - nothing
+    ...Object.fromEntries(Object.entries({
+      jazz: [{div: 1, per: 1, bar: 4}, 'dddddddd'],                          // four to the bar, short and even
+      metal: [{div: 4, per: 4, bar: 16}, 'd-ddd-ddd-ddd-ddD---d-ddD---d-dd'],   // the gallop, palm-muted, then two hits left to ring
+      rumba: [{div: 2, per: 2, bar: 8}, 'D-DUXUDUD-DUXUDU'],                 // the rumba strum, the slap on the and of 2
+      camp: [{div: 2, per: 2, bar: 8}, 'D-DU-UDUD-DU-UDU'],                  // the one everyone learns
+    }).map(([k, [grid, pat]]) => [k, {grid, build: c => { const ss = c.frets.map((f, s) => s).filter(s => c.frets[s] >= 0);
+      return [...pat].map(ch => ch === '-' ? rest() : {notes: ss.map(s => [s, c.frets[s]]), rh: [], dir: ch === 'U' ? 'U' : 'D', mute: ch === 'X' ? .05 : ch === 'd' ? .16 : 0}); }}])),
   };
 })();
 D.styles = (() => {
@@ -8111,6 +8121,22 @@ D.styles = (() => {
     sh('Dm7', [-1, 0, 0, 2, 1, 1], [0, 0, 0, 2, 1, 1], 2, {2: 'D', 5: 'F', 9: 'A', 0: 'C'}, [2, 1]),
     sh('Asus2', [-1, 0, 2, 2, 0, 0], [0, 0, 1, 2, 0, 0], 9, {9: 'A', 11: 'B', 4: 'E'}, [1, 2]),
   ];
+  // KOA-SESSION PORT: genre styles, strummed. sh(name, frets, fingers, root, names, thumb: [] = no thumb marks)
+  const S = (name, frets, fingers, root, notes) => sh(name, frets, fingers, root, Object.fromEntries(notes.split(' ').map(n => [pcof(n), n])), []);
+  const JAZZ = [S('Dm7', [-1, 5, 7, 5, 6, 5], [0, 1, 3, 1, 2, 1], 2, 'D F A C'), S('G7', [3, 5, 3, 4, 3, 3], [1, 3, 1, 2, 1, 1], 7, 'G B D F'),
+    S('Cmaj7', [-1, 3, 5, 4, 5, -1], [0, 1, 3, 2, 4, 0], 0, 'C E G B'), S('A7', [5, 7, 5, 6, 5, 5], [1, 3, 1, 2, 1, 1], 9, 'A C♯ E G'),
+    S('Fmaj7', [1, -1, 2, 2, 1, -1], [1, 0, 3, 4, 2, 0], 5, 'F A C E'), S('Em7', [0, 2, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0], 4, 'E G B D')];
+  const METAL = [S('E5', [0, 2, 2, -1, -1, -1], [0, 1, 2, 0, 0, 0], 4, 'E B'), S('F5', [1, 3, 3, -1, -1, -1], [1, 3, 4, 0, 0, 0], 5, 'F C'),
+    S('G5', [3, 5, 5, -1, -1, -1], [1, 3, 4, 0, 0, 0], 7, 'G D'), S('A5', [-1, 0, 2, 2, -1, -1], [0, 0, 1, 2, 0, 0], 9, 'A E'),
+    S('B♭5', [-1, 1, 3, 3, -1, -1], [0, 1, 3, 4, 0, 0], 10, 'B♭ F'), S('C5', [-1, 3, 5, 5, -1, -1], [0, 1, 3, 4, 0, 0], 0, 'C G'),
+    S('D5', [-1, 5, 7, 7, -1, -1], [0, 1, 3, 4, 0, 0], 2, 'D A')];
+  const FOLK = [S('G', [3, 2, 0, 0, 3, 3], [2, 1, 0, 0, 3, 4], 7, 'G B D'), S('Cadd9', [-1, 3, 2, 0, 3, 3], [0, 2, 1, 0, 3, 4], 0, 'C E G D'),
+    S('Em7', [0, 2, 2, 0, 3, 3], [0, 1, 2, 0, 3, 4], 4, 'E G B D'), S('Dsus4', [-1, 0, 0, 2, 3, 3], [0, 0, 0, 1, 3, 4], 2, 'D G A'),
+    S('D', [-1, 0, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2], 2, 'D F♯ A'), S('Dsus2', [-1, 0, 0, 2, 3, 0], [0, 0, 0, 1, 3, 0], 2, 'D E A'),
+    S('Asus4', [-1, 0, 2, 2, 3, 0], [0, 0, 1, 2, 3, 0], 9, 'A D E'), S('Am7', [-1, 0, 2, 0, 1, 3], [0, 0, 2, 0, 1, 4], 9, 'A C E G')];
+  const SPAIN = [S('Am', [-1, 0, 2, 2, 1, 0], [0, 0, 2, 3, 1, 0], 9, 'A C E'), S('G', [3, 2, 0, 0, 0, 3], [2, 1, 0, 0, 0, 3], 7, 'G B D'),
+    S('Fmaj7', [1, 3, 3, 2, 1, 0], [1, 3, 4, 2, 1, 0], 5, 'F A C E'), S('E', [0, 2, 2, 1, 0, 0], [0, 2, 3, 1, 0, 0], 4, 'E G♯ B'),
+    S('Dm', [-1, -1, 0, 2, 3, 1], [0, 0, 0, 2, 3, 1], 2, 'D F A'), S('E7', [0, 2, 0, 1, 3, 0], [0, 2, 0, 1, 4, 0], 4, 'E G♯ B D')];
   return [
     // goes: a progression the style's chords make; rh: the Right Hand pattern "Patterns →" opens ([mode, set, pattern], by name)
     {title: 'Travis picking', mood: D.travis.mood, travis: true, bpm: 90, beats: 4, chords: travis,
@@ -8123,6 +8149,15 @@ D.styles = (() => {
       goes: ['G', 'Em', 'C', 'D7'], rh: ['finger', 'Six Basic Patterns', 'Waltz 3/4']},
     {title: 'Boom-chick', mood: 'bass and strum · country, folk', travis: true, bpm: 110, beats: 4, chords: make('boom', BOOM),
       goes: ['G', 'C', 'G', 'D'], rh: ['strum', 'Bass & strum', 'Boom-chick']},
+    // KOA-SESSION PORT: genre styles
+    {title: 'Metal', mood: 'heavy, galloping · palm-muted power chords low on the neck', travis: true, bpm: 150, beats: 4, chords: make('metal', METAL),
+      goes: ['E5', 'F5', 'E5', 'G5', 'B♭5', 'A5'], rh: ['strum', 'Palm muting', 'Muted gallop']},
+    {title: 'Flamenco', mood: 'fiery, dark · the Andalusian walk down to E', travis: true, bpm: 110, beats: 4, chords: make('rumba', SPAIN),
+      goes: ['Am', 'G', 'Fmaj7', 'E'], rh: ['strum', 'More feels', 'Rumba']},
+    {title: 'Folk', mood: 'open, ringing · two fingers stay put while the bass moves', travis: true, bpm: 96, beats: 4, chords: make('camp', FOLK),
+      goes: ['G', 'Cadd9', 'Em7', 'Dsus4'], rh: ['strum', 'Everyday', 'The one everyone learns']},
+    {title: 'Jazz', mood: 'smooth, swinging · the ii–V–I in sevenths', travis: true, bpm: 120, beats: 4, chords: make('jazz', JAZZ),
+      goes: ['Dm7', 'G7', 'Cmaj7', 'A7'], rh: ['strum', 'Everyday', 'All down']},
   ];
 })();
 // a style chosen sets the practice bar to its tempo and beats, once (st.tempo remembers which style last did)
