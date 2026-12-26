@@ -694,6 +694,30 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .parry-big{margin-top:6px;font:900 18px/1 system-ui;letter-spacing:.12em;padding:14px 34px;border-radius:14px;border:3px solid #14101c;background:#f0c040;color:#14101c;box-shadow:0 4px 0 #14101c;cursor:pointer;touch-action:manipulation}
 .parry-big:active{transform:translateY(3px);box-shadow:0 1px 0 #14101c}
 @media (max-width:600px){ .parry-btn{font-size:10px;padding:4px 8px;left:50%;bottom:4px;box-shadow:0 2px 0 #14101c} .arena-bossname{font-size:8.5px;padding:2px 6px;top:26px;left:8px} }
+/* the story */
+.story-ov{position:fixed;inset:0;z-index:300;background:rgba(10,8,24,.86);display:flex;align-items:center;justify-content:center;padding:16px;animation:storyin .35s steps(5)}
+@keyframes storyin{from{opacity:0}}
+.story-box{width:min(720px,100%);display:flex;flex-direction:column;gap:12px;cursor:pointer}
+.story-title{font:900 13px/1 system-ui;letter-spacing:.24em;text-transform:uppercase;color:#f0c040;text-align:center;text-shadow:0 2px 0 #14101c}
+.story-stage .arena{max-width:none;border:3px solid #eef0ff;box-shadow:0 0 0 2px #10143a}
+.story-arena .arena-hp,.story-arena .arena-hearts,.story-arena .arena-bossname{display:none}
+.story-arena .foe.talk,.story-arena .arena-sage.talk canvas{animation:storytalk .5s steps(2) infinite}
+@keyframes storytalk{50%{transform:translateY(-3px)}}
+.story-talk{position:relative;background:linear-gradient(#3a4ab8,#1e2878);border:3px solid #eef0ff;box-shadow:0 0 0 2px #10143a,0 5px 0 rgba(0,0,0,.3);border-radius:12px;padding:16px 56px 18px 18px;min-height:96px;color:#fff}
+.story-who{display:inline-block;font:900 12px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;background:#f0c040;color:#14101c;padding:4px 9px;border-radius:6px;margin-bottom:8px}
+.story-box[data-who=you] .story-who{background:#9fe8ff}
+.story-box[data-who=foe] .story-who{background:#d8402a;color:#fff}
+.story-say{margin:0;font-weight:800;font-size:18px;line-height:1.45;text-shadow:0 2px 0 #10143a;min-height:2.9em}
+.story-box[data-who=tell] .story-say{font-style:italic;color:#e8ecff}
+.story-next{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;border:2px solid #eef0ff;background:#f0c040;color:#14101c;font:900 18px/1 system-ui;cursor:pointer;animation:storynudge 1s steps(2) infinite}
+@keyframes storynudge{50%{transform:translateX(3px)}}
+.story-foot{display:flex;justify-content:center;gap:10px}
+.story-skip{border:2px solid #eef0ff;background:transparent;color:#eef0ff;font:800 13px/1 system-ui;letter-spacing:.08em;padding:8px 16px;border-radius:999px;cursor:pointer}
+.story-list{cursor:default;background:linear-gradient(#3a4ab8,#1e2878);border:3px solid #eef0ff;border-radius:14px;padding:18px}
+.story-chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.story-chaps button{display:flex;align-items:center;gap:10px;border:2px solid #eef0ff;background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:10px 12px;font:800 15px/1.2 system-ui;cursor:pointer;text-align:left}
+.story-chaps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#f0c040;color:#14101c;display:grid;place-items:center;font-weight:900;flex:none}
+@media (max-width:600px){ .story-say{font-size:16px} .story-talk{padding:14px 50px 16px 14px} }
 </style><style>
 /* ================================================================ THE IPAD LAYOUT SYSTEM (from 760 px wide)
    A page is a stage and panels. The stage is what you play from, large. The panels hold, open and always visible, what
@@ -6051,11 +6075,137 @@ function battleChip() {
   if (!LIVE || LIVE.done || PAGES[at].id === 'game' || PLAYING.has(PAGES[at].id)) return;   // not on the playing pages: Learn's foot leads back
   document.body.append(h('button', {id: 'battle-back', class: 'battle-back', on: {click: () => page(pageAt('game'), false, true)}}, '⚔ Back to battle'));
 }
+/* ================================================================ THE STORY: how the hero became the Wizard of Guitar
+   A short cutscene before the first battle, one as you reach each new world, one at the door of the Final Challenge and
+   one after it. Each plays once (story.seen) and can be watched again from the Quest's Story button. A scene is drawn on
+   its world's arena: the hero on the left, whoever is speaking on the right. Tap, Enter or Space goes on; Skip ends it. */
+FOES.luthier = ['....oooo....', '...oooooo...', '.oooooooooo.', '...hhhhhh...', '...hkhhkh...', '...hhhhhh...', '..wwhhhhww..', '..wwwwwwww..', '...wwwwww...', '..oowwwwoo..', '.ooooaaoooo.', '.oooooooooo.', '..oo....oo..', '..kk....kk..'];
+const LUTHIER = {kind: 'luthier', col: ['#2a1a10', '#6a4a2a', '#f0c8a0'], name: 'The Luthier', boss: null};
+const bossOf = k => ({kind: BOSSES[k].key, col: BOSSES[k].col, name: BOSSES[k].name, boss: 'world'});
+const FRET_ACTOR = {kind: 'fretloom', col: FRETLOOM_BOSS.col, name: 'Fretloom', boss: 'final'};
+// who: '' the telling · 'you' the hero · 'luthier' · 'foe' whoever stands on the right
+const STORY = {
+  intro: {title: 'The Six Strings', world: 0, actor: LUTHIER, lines: [
+    ['', 'Long ago the first Luthier strung the world like a guitar: six great strings from the Meadow to the Frost, and every season sang in tune.'],
+    ['', 'At the heart of it hung Fretloom, the loom where every song is woven.'],
+    ['', 'Then the Dissonance came. It plucked the six strings out of Fretloom and flung them across the land, and everything they touched fell out of tune.'],
+    ['luthier', 'You there, with the battered guitar. Yes, you. I’ve been waiting.'],
+    ['luthier', 'That guitar is no ordinary thing. It casts. Every note you learn is a spell, and every chord a stronger one.'],
+    ['luthier', 'Win back the six strings, string Fretloom again, and you’ll be what this land hasn’t had in an age: a Wizard of Guitar.'],
+    ['you', 'Me? I only know three chords.'],
+    ['luthier', 'Then we start with the parts of the guitar. Off you go. And mind the blobs: they’ve gone sharp.']]},
+  w1: {title: 'The Low E', world: 1, actor: LUTHIER, lines: [
+    ['', 'The Clover Toad coughs up something long and silver: the low E string, thickest of the six.'],
+    ['luthier', 'The root of every song! Keep it close.'],
+    ['luthier', 'Next, the Sunbaked Dunes. The Sand Wyrm has the A string, and it knows every note on the neck. You’ll need to know them too.']]},
+  w2: {title: 'The A String', world: 2, actor: LUTHIER, lines: [
+    ['', 'The Sand Wyrm sinks beneath the dunes and leaves the A string behind, humming.'],
+    ['luthier', 'Two strings. The Giant’s Garden is next, and everything there grows to a beat.'],
+    ['luthier', 'Keep your strumming hand moving, or the vines will keep it for you.']]},
+  w3: {title: 'The D String', world: 3, actor: LUTHIER, lines: [
+    ['', 'The Great Snapper’s vines unwind. Tangled in them: the D string.'],
+    ['luthier', 'Halfway there. Down in the Shoals, an octopus plays chords with all eight arms.'],
+    ['you', 'I have four fingers.'],
+    ['luthier', 'Then make them count.']]},
+  w4: {title: 'The G String', world: 4, actor: LUTHIER, lines: [
+    ['', 'The Eightfold Octopus lets go of the G string: reluctantly, one arm at a time.'],
+    ['luthier', 'Up into the Cloudtops now, where intervals and keys rule the sky.'],
+    ['luthier', 'The Thunderhead holds the B string. The odd one out: tuned a third above the G, not a fourth.']]},
+  w5: {title: 'The B String', world: 5, actor: LUTHIER, lines: [
+    ['', 'The lightning fizzles out. The B string drifts down like a kite string.'],
+    ['luthier', 'One string left. The high e is frozen deep in Frostfall, where every cave echoes a scale.'],
+    ['luthier', 'Walk every scale and mode, and the Frost Yeti will melt.']]},
+  w6: {title: 'The High E', world: 6, actor: LUTHIER, lines: [
+    ['', 'The Frost Yeti thaws into a puddle of very embarrassed snow. The high e glitters in the ice.'],
+    ['luthier', 'All six! But six strings on a bare plank won’t sing.'],
+    ['luthier', 'In the Copperworks, the Metronome Engine forged Fretloom’s frets, and keeps them. Go up the neck and earn them back.']]},
+  w7: {title: 'The Golden Frets', world: 7, actor: LUTHIER, lines: [
+    ['', 'The Metronome Engine ticks once more, and stops. Its gears spill out twelve golden frets.'],
+    ['luthier', 'Strings and frets. Now Fretloom needs a body: heartwood.'],
+    ['luthier', 'The Old Hollow Oak in Twilight Grove knows how every song is built: verse, chorus, bridge. Ask it nicely. Then less nicely.']]},
+  w8: {title: 'The Heartwood', world: 8, actor: LUTHIER, lines: [
+    ['', 'The Old Hollow Oak bows, and offers a block of heartwood that hums when you hold it.'],
+    ['luthier', 'That’s everything. Fretloom waits in the Shadow Keep, where the Dissonance has written over every song.'],
+    ['luthier', 'To get in, you’ll have to read its music.'],
+    ['you', 'Read music? Like… the dots?'],
+    ['luthier', 'Like the dots.']]},
+  final: {title: 'Fretloom', world: 8, actor: FRET_ACTOR, lines: [
+    ['', 'Deep in the Keep, Fretloom hangs in the dark, strung with nothing but shadow.'],
+    ['', 'You string it: low E, A, D, G, B, high e. Twelve golden frets. A body of heartwood.'],
+    ['', 'Its soundhole opens like an eye. The Dissonance is still inside.'],
+    ['foe', 'OUT… OF… TUNE.'],
+    ['you', 'Everything I’ve learned, then. All at once.']]},
+  end: {title: 'The Wizard of Guitar', world: 8, actor: LUTHIER, lines: [
+    ['', 'Fretloom rings out: one clean chord, from the Meadow to the Frost. Every string in the land comes back into tune.'],
+    ['luthier', 'Listen to that. In tune, for the first time in an age.'],
+    ['luthier', 'Keep the pick. You’ve earned the name: Wizard of Guitar.'],
+    ['', 'And the Wizard of Guitar played on. Every page of this book is still yours to explore.']]},
+};
+let STORY_ON = null;   // a promise while a stone's opening scene plays
+const STORY_ORDER = ['intro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'final', 'end'];
+const storySeen = id => !!store.get('story.seen', {})[id];
+const storyMark = id => { const S = store.get('story.seen', {}); S[id] = 1; store.set('story.seen', S); };
+// the scene a stone opens with, the first time: the intro at the first stone, a world's tale at its first stone (or its Test out), Fretloom at the Final Challenge
+function storyFor(ch, idx) {
+  if (ch.exam) return 'final';
+  const wi = ch.challenge ? ch.mod : LESSONS[idx] ? LESSONS[idx].mod : 0;
+  const first = ch.challenge || idx === LESSONS.findIndex(l => l.mod === wi);
+  return first ? (wi === 0 ? 'intro' : 'w' + wi) : null;
+}
+function playStory(ids, onDone = () => {}) {
+  ids = [].concat(ids).filter(id => STORY[id]); if (!ids.length) { onDone(); return; }
+  document.querySelectorAll('.story-ov').forEach(x => x.remove());
+  let si = 0, li = 0, typing = null, full = '';
+  const stageBox = h('div', {class: 'story-stage'}), who = h('div', {class: 'story-who'}), say = h('p', {class: 'story-say', 'aria-live': 'polite'});
+  const nextBtn = h('button', {class: 'story-next', type: 'button', 'aria-label': 'Next'}, '▸'), skipBtn = h('button', {class: 'story-skip', type: 'button'}, 'Skip');
+  const title = h('div', {class: 'story-title'});
+  const box = h('div', {class: 'story-box'}, title, stageBox, h('div', {class: 'story-talk'}, who, say, nextBtn), h('div', {class: 'story-foot'}, skipBtn));
+  const ov = h('div', {class: 'story-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Story'}, box);
+  const close = () => { clearInterval(typing); ov.remove(); removeEventListener('keydown', onKey, true); ids.forEach(storyMark); onDone(); };
+  const scene = () => { const S = STORY[ids[si]];
+    title.textContent = S.title;
+    const sage = h('div', {}, mageTile(0, 72));
+    const ar = arena(S.world, sage, {foe: S.actor}); ar.classList.add('story-arena'); stageBox.replaceChildren(ar); };
+  const line = () => { const S = STORY[ids[si]], [w, text] = S.lines[li];
+    const speaker = w === 'you' ? 'You' : w === 'luthier' ? 'The Luthier' : w === 'foe' ? S.actor.name : '';
+    who.textContent = speaker; who.hidden = !speaker; box.dataset.who = w || 'tell';
+    const foeEl = stageBox.querySelector('.foe'), sageEl = stageBox.querySelector('.arena-sage');
+    if (foeEl) { foeEl.classList.toggle('talk', w === 'foe' || w === 'luthier'); }
+    if (sageEl) sageEl.classList.toggle('talk', w === 'you');
+    full = text; say.textContent = ''; clearInterval(typing);
+    if (REDUCED.matches) { say.textContent = full; typing = null; return; }
+    let k = 0; typing = setInterval(() => { k += 2; say.textContent = full.slice(0, k); if (k >= full.length) { clearInterval(typing); typing = null; } }, 22); };
+  const advance = () => {
+    if (typing) { clearInterval(typing); typing = null; say.textContent = full; return; }   // the first tap finishes the line
+    const S = STORY[ids[si]];
+    if (++li >= S.lines.length) { storyMark(ids[si]); li = 0; if (++si >= ids.length) { close(); return; } scene(); }
+    Music.fx('coin'); line(); };
+  const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); advance(); } };
+  box.addEventListener('click', e => { if (e.target.closest('.story-skip')) return; advance(); });
+  skipBtn.addEventListener('click', e => { e.stopPropagation(); close(); });
+  addEventListener('keydown', onKey, true);
+  document.body.append(ov); scene(); line(); setTimeout(() => nextBtn.focus({preventScroll: true}), 30);
+}
+// watch again: every scene seen so far, in order, from the Quest's Story button
+function openStoryList() {
+  const seen = STORY_ORDER.filter(storySeen);
+  const close = () => ov.remove();
+  const ov = h('div', {class: 'story-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story so far'},
+    h('div', {class: 'story-box story-list'}, h('div', {class: 'story-title'}, 'The story so far'),
+      seen.length ? h('div', {class: 'story-chaps'}, seen.map((id, k) => h('button', {type: 'button', on: {click: () => { close(); playStory(seen.slice(k, k + 1)); }}},
+        h('i', {}, String(k + 1)), h('b', {}, STORY[id].title)))) : h('p', {class: 'story-say'}, 'The story begins at your first battle.'),
+      h('div', {class: 'story-foot'}, seen.length ? h('button', {class: 'story-skip', type: 'button', on: {click: () => { close(); playStory(seen); }}}, 'Watch it all') : '',
+        h('button', {class: 'story-skip', type: 'button', on: {click: close}}, 'Close'))));
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  document.body.append(ov);
+}
+
 function quizView(v, ch, idx) {
   pageScroll = true;
   const id = ch.challenge ? 'challenge:' + ch.mod : chapKey(ch);
   if (LIVE && LIVE.id === id && !LIVE.done) { v.append(LIVE.el); GAME = LIVE.game; return; }   // back from the book: the same battle, same question
   LIVE = null;
+  STORY_ON = null; { const sid = storyFor(ch, idx); if (sid && !storySeen(sid)) STORY_ON = new Promise(res => setTimeout(() => playStory(sid, res), 60)); }
   const primary = ch.challenge ? ch.topics : ch.exam ? LESSONS.filter(c => c.topic).map(c => c.topic) : [ch.topic];
   const review = (!ch.exam && !ch.challenge && idx > 0 && LESSONS[idx - 1].topic) ? [LESSONS[idx - 1].topic] : [];
   const back = () => { LIVE = null; const s = state('course', {}); s.open = -1; s.challenge = -1; keep('course', s); redraw(); };
@@ -6180,6 +6330,7 @@ function quizView(v, ch, idx) {
     if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
     const day = won ? questWin() : null;   // KOA-SESSION PORT: Quest streaks
     Music.fx(won ? 'win' : 'lose'); finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
+    if (won && ch.exam && !storySeen('end')) setTimeout(() => playStory('end'), 2200);
     sage.replaceChildren(mageTile(won ? 2 : 0, 72)); ar.beaten(won); counter.textContent = ''; hintRow.replaceChildren();
     qh.textContent = won ? (hits ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
     wrap.classList.add('over', won ? 'won' : 'lost');
@@ -6197,6 +6348,8 @@ function quizView(v, ch, idx) {
         h('button', {class: 'btn' + (won && questNextAt() >= 0 ? '' : ' acc'), on: {click: back}}, 'Back to the map'),
         won && questNextAt() >= 0 ? h('button', {class: 'btn acc', on: {click: () => { LIVE = null; questGo(questNextAt()); }}}, `Next battle · ${LESSONS[questNextAt()].name} →`) : ''))); }
   render();
+  // a scene playing over the first question: its quick-cast window starts when the scene ends
+  if (STORY_ON) STORY_ON.then(() => { if (!answered && document.body.contains(wrap)) render(); });
   LIVE = {id, el: wrap, game: GAME, done: false};
 }
 
@@ -6384,6 +6537,7 @@ function questPanel() {
   const head = h('div', {class: 'w-head'},
     h('div', {class: 'wh-t'}, h('b', {}, 'The Quest'), h('span', {}, mi === fogMod ? `World ${mi + 1} · beyond the clouds` : `World ${mi + 1} · ${A.name}`)),
     tiles,
+    h('button', {class: 'wh-map wh-story', type: 'button', on: {click: openStoryList}}, '📜 Story'),
     h('button', {class: 'wh-map', type: 'button', on: {click: () => openWorldMap()}}, h('span', {'aria-hidden': 'true', html: MAP_ICON}), 'World map'));
   const frame = h('section', {class: 'w-frame qp', 'aria-label': 'Your quest'}, head);
   const scene = mapScene({solo: mi, frame, relayout: () => go(mi)});

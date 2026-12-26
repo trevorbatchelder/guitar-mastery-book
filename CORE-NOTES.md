@@ -25,7 +25,8 @@ each app at its own URL.
 - Create: `MemoRead` RANGE (`lo`, `hi`) and `DEFAULTS.chops`; `noteStrip` and the tab (`Transcribe`) use `OPEN_MIDI`
   and `STRINGS`, so they follow the profile already. `Transcribe.fingering` assumes the lowest string is the lowest
   note: re-entrant tunings need it to rank strings by pitch, not by number.
-- The Quest: `MODULES`, question banks, `REFS`, the reading chapters, the story text, foe rosters and bosses
+- The Quest: `MODULES`, question banks, the story (`STORY`: each app tells its own tale, e.g. the hero becoming the
+  wizard of the ukulele; the relics are its strings and parts), `REFS`, the reading chapters, the story text, foe rosters and bosses
   (`ROSTER`, `BOSSES`, `FRETLOOM_BOSS` is the app's own mark: each app's final boss should be its own logo).
 - Wording: the app name in the greeting, backups, pixel title, Create texts, the tuner.
 - Storage keys and cache names must be per app (`sb2.`, `sunburst-root-*`, …), and a service worker deletes only its own
