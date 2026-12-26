@@ -21,3 +21,16 @@ Built file only (index.html). Copy into the source at the PC. Each spot is marke
 - `.ch-capodd .ddbtn{min-width:118px}`.
 - Sideways: `.pad-open{grid-template-columns:minmax(0,1fr) 350px 160px;grid-template-rows:minmax(0,1fr) 186px;grid-template-areas:"stage same fams" "key key fams"}`
   (the key row now runs under the stage and Same root together, so all seven fit in one row).
+
+## Round 3 (upright iPad, capo button)
+- New CSS block `@media (min-width:760px) and (orientation:portrait)` before the sideways block (KOA-SESSION PORT):
+  - stage rows `.6fr / 1fr`;
+  - families column 104px, names only (`small` hidden), rows `minmax(34px,1fr)` so the list fills its height;
+  - `.ch-facts` hidden;
+  - `.ch-big` at 25% with a panel background, a 2px ink inset outline and a 16px radius; name 38px.
+- Capo: label "Capo · none" / "Capo N". `.ch-capodd{margin-left:auto}` puts it at the far right. Its `.ddbtn` is a pill (1.5px ink border, radius 999px, 44px tall)
+  and the panel opens right-aligned.
+
+# Scales · Join two plays every run (pwa/src/scales.js and scalespad.js)
+- New `scJoinSeq(runs, from)`: all runs from the one showing onward, as one sequence, with `at(i)` → [run, index in run].
+- The phone page and `scalesPad` play `all.seq`. As playing moves into the next run, the run buttons (iPad) or the step title (phone) and the tab follow.
