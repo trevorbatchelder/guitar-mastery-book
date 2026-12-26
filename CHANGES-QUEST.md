@@ -62,3 +62,15 @@ All edits in index.html are marked `KOA-SESSION PORT`.
 - Learn has three steps: Five open chords · Move one up the neck · One chord, five places. "Each one joins the next"
   folds into step 3's text; "The scale lives around it" is left to Scales and to Learn's CAGED 3 idea.
 - Step 3 ends with "Now climb {key} up the neck ›" (opens Climb it). `CAGED_WHAT` drops "each shares notes with the next".
+
+## Map and battle polish (16-bit windows, fog of war)
+- Home: the five section tiles and the "Back to" / Learn shortcuts are gone (the tabs do that). The greeting names the
+  next battle.
+- The map shows only cleared worlds, the current one, and the next one under cloud ("? ? ?", "Beyond the clouds",
+  n more worlds). Later worlds are not drawn. `paintFog`, `landInside`, `WHASH`.
+- iPad (≥760px): the lands run left to right as one horizontally scrolled trail (`.scene.world.trail`, `.wmap.row`),
+  each land one winding row of lessons (`.isle-row.wave`), opened on the current land. Phone: stacked as before.
+- Painting: sea swell, shallows round each coast, a cliff face under each land, shadows under props and the road.
+- Styling after the SNES role-playing menus: blue gradient windows with a light bevel for land banners, labels, the
+  battle question (blinking cursor) and answers (cursor on hover); the map and the battle stage framed; nodes are
+  shaded orbs, the open one pulses, locked ones show a padlock.

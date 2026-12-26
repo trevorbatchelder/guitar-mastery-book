@@ -2090,6 +2090,56 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .hm-mapk{margin:6px 2px -4px}
 @media (min-width:760px) and (max-aspect-ratio:1/1){ .hm-row{grid-template-columns:1fr} .hm-tiles{grid-template-columns:repeat(3,minmax(0,1fr))} .qc.qc-home{grid-template-columns:auto 1fr auto} .qc-home .qc-week{grid-column:1;grid-row:2} .qc-home .qc-say{grid-column:2;grid-row:1/3} .qc-home .qc-go{grid-column:3;grid-row:1/3;max-width:260px} }
 @media (max-width:759px){ .hm-row{grid-template-columns:1fr} .hm-steps{grid-template-columns:1fr} .hm-tiles{grid-template-columns:1fr 1fr} .hm-tiles .hm-tile:last-child{grid-column:1/-1} .hm-hello{padding:14px 16px} .hm-hello h1{font-size:21px} .hm-hello p{font-size:14px} }
+/* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
+   Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
+   hard shadow. The map is framed the same way. */
+.w-frame{box-sizing:border-box;width:100%;max-width:1100px!important;min-width:0;align-self:center;border-radius:12px;padding:3px;background:linear-gradient(180deg,#f4f6ff,#b8c0e8);box-shadow:0 0 0 2px #10143a,0 5px 0 rgba(0,0,0,.25);margin:0 auto}
+.w-frame>.scene.world{border-radius:9px;box-shadow:inset 0 0 0 2px #10143a}
+.w-inner{position:relative}
+.scene.world.trail{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scene.world.trail::-webkit-scrollbar{display:none}
+.wmap.row{display:block;padding:22px 70px 18px 40px}
+.wmap.row .wcol{flex-direction:row;align-items:flex-start;gap:96px;width:max-content;padding:0}
+.scene.world.trail .w-inner{width:max-content;min-width:100%}
+.wmap.row .isle{flex:none;padding:12px 18px 50px;min-width:330px}
+.wmap.row .isle:nth-child(even){margin-top:46px}
+.isle-row.wave{justify-content:flex-start;gap:6px;padding-top:4px}
+.isle-row.wave .wcell{flex:none;width:104px;max-width:none}
+.isle-row.wave .wcell:nth-child(even){margin-top:58px}
+.isle-row.wave .wlabel{max-width:104px}
+.wmap.row .isle.fog{width:380px}
+.isle-hd{background:linear-gradient(180deg,#4a6ad8 0%,#2c40a8 42%,#18226e 100%);border:2px solid #eef0ff;border-radius:8px;
+  box-shadow:0 0 0 2px #0a0e30,inset 6px 0 0 var(--acc,#c99a2e),inset 0 0 0 1px #8494ec,0 5px 0 rgba(0,0,0,.3);color:#fff;text-shadow:1px 1px 0 #0a0c2a;padding:6px 10px 6px 16px}
+.isle-hd small{color:#c8d0ff;opacity:1}
+.isle-r>span{font-variant-numeric:tabular-nums}
+.isle-r .testout{background:linear-gradient(180deg,#fff8d8,#e8c860);color:#3a2400;border:1.5px solid #fff;box-shadow:0 0 0 1.5px #3a2400;text-shadow:none}
+.wlabel{background:linear-gradient(180deg,#3a52c0,#1a2470);color:#fff;border:1.5px solid #e8ecff;box-shadow:0 0 0 1.5px #0a0e30,0 2px 0 rgba(0,0,0,.3);text-shadow:1px 1px 0 #0a0c2a;border-radius:6px}
+.wlabel.lock{color:#9aa2d0;background:linear-gradient(180deg,#2c3460,#161a40)}
+.wnode{border:3px solid #fff7d8;box-shadow:0 0 0 2px #1a1408,0 4px 0 rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.wnode.done{background:radial-gradient(circle at 35% 30%,#d8ffe4 0,#58c87a 38%,#1e6a3c 100%);color:#fff}
+.wnode.open{background:radial-gradient(circle at 35% 30%,#fffbd8 0,#f6c836 40%,#a86a10 100%)!important;color:#3a2400;text-shadow:0 1px 0 #fff3b0;animation:wglow 1.6s steps(6) infinite}
+.wnode.lock{background:radial-gradient(circle at 35% 30%,#a6acc4 0,#5a6078 45%,#2a2e40 100%);border-color:#c8cce0;opacity:.92;position:relative}
+.wnode.lock::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:9px;margin:-5px 0 0 -3px;background:#1a1c28;border-radius:3px 3px 1px 1px;box-shadow:0 0 0 1px #8a90a8}
+@keyframes wglow{0%,100%{box-shadow:0 0 0 2px #1a1408,0 4px 0 rgba(0,0,0,.4),0 0 0 4px rgba(255,220,90,.0)}50%{box-shadow:0 0 0 2px #1a1408,0 4px 0 rgba(0,0,0,.4),0 0 0 8px rgba(255,220,90,.55)}}
+@media (prefers-reduced-motion:reduce){.wnode.open{animation:none}}
+.isle.fog{min-height:250px;justify-content:flex-start}
+.isle.fog .isle-hd{opacity:.9}
+.fog-say{position:relative;z-index:2;margin:64px auto 0;text-align:center;display:flex;flex-direction:column;gap:4px;max-width:300px;color:#24324e;text-shadow:0 1px 0 #fff}
+.fog-say b{font-size:17px;font-weight:900;letter-spacing:.04em}.fog-say span{font-size:13px;font-weight:700}.fog-say small{font-size:12px;font-weight:800;opacity:.8}
+/* the battle: the question and the answers as menu windows */
+.qz .arena.battle{border:3px solid #eef0ff;box-shadow:0 0 0 2px #10143a,0 5px 0 rgba(0,0,0,.25)}
+.qz .qz-q{text-align:left!important;font-size:clamp(17px,2.1vw,22px)!important;font-weight:800;letter-spacing:.005em;position:relative;padding-left:46px!important}
+.qz .qz-q::before{content:"";position:absolute;left:18px;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff3b0;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(1px 1px 0 #0a0c2a);animation:qzblink 1s steps(2) infinite}
+@keyframes qzblink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.qz .qz-q::before{animation:none}}
+.qz .qz-q{background:linear-gradient(180deg,#4a6ad8 0%,#2c40a8 40%,#18226e 100%);color:#fff;text-shadow:2px 2px 0 #0a0c2a;border:3px solid #eef0ff;border-radius:10px;
+  box-shadow:0 0 0 2px #0a0e30,inset 0 0 0 1px #8494ec,0 5px 0 rgba(0,0,0,.25);padding:14px 22px;max-width:none!important;width:100%;box-sizing:border-box}
+.qz .qz-opts>.btn{background:linear-gradient(180deg,#3a52c0,#1a2470);color:#fff;text-shadow:1px 1px 0 #0a0c2a;border:2.5px solid #e8ecff;box-shadow:0 0 0 2px #0a0e30,0 4px 0 rgba(0,0,0,.25);position:relative;text-align:left}
+.qz .qz-opts>.btn:not(:disabled):hover,.qz .qz-opts>.btn:focus-visible{background:linear-gradient(180deg,#5a74e0,#2a389a)}
+.qz .qz-opts>.btn:not(:disabled):hover::before,.qz .qz-opts>.btn:focus-visible::before{content:"▶";position:absolute;left:-4px;top:50%;transform:translate(-100%,-50%);color:#fff3b0;text-shadow:1px 1px 0 #0a0c2a;font-size:.8em}
+.qz .qz-opts>.btn.acc{background:linear-gradient(180deg,#58c87a,#1e6a3c);color:#fff}
+.qz .qz-count{font-variant-numeric:tabular-nums}
+@media (max-width:759px){ .qz .qz-q{padding:10px 14px} }
 /* ================================================================ KOA-SESSION PORT: Quest (pwa/src/quest.css)
    the streak card, the new kinds of question, and the battle laid out for the iPad */
 .qc{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;align-items:center;background:var(--panel);border:1.5px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:12px 16px;box-sizing:border-box}
@@ -4895,8 +4945,6 @@ function homeHead() {
   const welcome = !store.get('home.welcomed', false), go = id => () => { store.set('home.welcomed', true); page(pageAt(id)); };
   const hr = new Date().getHours(), hello = hr < 5 ? 'Late night practice' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   const nextAt = questNextAt(), nx = nextAt >= 0 ? LESSONS[nextAt] : null;
-  const tiles = h('div', {class: 'hm-tiles'}, HOME_SECS.map(([id, name, line, c]) => h('button', {class: 'hm-tile', type: 'button', style: `--c:${c}`, on: {click: go(id)}},
-    h('b', {}, name), h('span', {}, line))));
   let top;
   if (welcome) {
     const step = (n, t, d, fn) => h('button', {class: 'hm-step', type: 'button', on: {click: fn}}, h('i', {}, String(n)), h('b', {}, t), h('span', {}, d));
@@ -4910,15 +4958,12 @@ function homeHead() {
         step(3, 'Record an idea', 'Create · hum, sing or play', go('create'))),
       h('button', {class: 'hm-ok', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Got it'));
   } else {
-    if (!LS) lnLoad();
-    const last = lnLast(), lp = store.get('home.last', '');
-    const conts = [];
-    if (lp && lp !== 'learn' && lp !== 'game') { const P = PAGES.find(p => p.id === lp); if (P) conts.push(h('button', {class: 'hm-cont', type: 'button', on: {click: () => page(pageAt(lp))}}, h('span', {}, 'Back to'), h('b', {}, P.name))); }
-    if (last) conts.push(h('button', {class: 'hm-cont', type: 'button', on: {click: () => { page(pageAt('learn')); lnOpen(last.S.id, last.at); }}}, h('span', {}, `Learn · ${last.S.name}`), h('b', {}, last.title)));
-    top = h('div', {class: 'hm-hello'}, h('div', {class: 'hm-k'}, hello), h('h1', {}, questToday() ? 'Today’s battle is won.' : questStreak() ? 'Keep the streak going.' : 'Pick up where you left off.'),
-      conts.length ? h('div', {class: 'hm-conts'}, conts) : h('p', {}, 'Choose a section below, or take on the next battle on the map.'));
+    // KOA-SESSION PORT: no Back to / Learn shortcuts: the tabs already go everywhere
+    const won = LESSONS.filter(l => courseGot()[chapKey(l)]).length;
+    top = h('div', {class: 'hm-hello'}, h('div', {class: 'hm-k'}, hello), h('h1', {}, questToday() ? 'Today’s battle is won.' : questStreak() ? 'Keep the streak going.' : won ? 'Pick up where you left off.' : 'Your quest begins.'),
+      h('p', {}, nx ? `The glowing stone on the map is your next battle: ${nx.name}.` : 'Every world is cleared. Replay any battle on the map.'));
   }
-  return h('div', {class: 'hm' + (welcome ? ' first' : '')}, h('div', {class: 'hm-row'}, top, questCard('qc-home')), tiles,
+  return h('div', {class: 'hm' + (welcome ? ' first' : '')}, h('div', {class: 'hm-row'}, top, questCard('qc-home')),   // KOA-SESSION PORT: no section tiles: the tabs are the way to each
     h('div', {class: 'hm-k hm-mapk'}, 'The Quest · ', h('span', {}, `${LESSONS.filter(l => courseGot()[chapKey(l)]).length} of ${LESSONS.length} battles won`)));
 }
 const QUEST_MILES = [[3, 1], [7, 2], [14, 3], [30, 5], [60, 8], [100, 12]];
@@ -5670,32 +5715,45 @@ function roadView(v) {
   if (mageTimer) { clearInterval(mageTimer); mageTimer = null; }
   const cleared = courseGot();
   const foIdx = LESSONS.findIndex(l => !cleared[chapKey(l)]), firstOpen = foIdx < 0 ? LESSONS.length - 1 : foIdx;
-  const night = resolveTheme() === 'moon', narrow = innerWidth < 820;
-  const scene = h('div', {class: 'scene world'});
-  const cv = h('canvas', {style: 'position:absolute;inset:0;z-index:0;image-rendering:pixelated;pointer-events:none'});
+  const night = resolveTheme() === 'moon', narrow = innerWidth < 760;
+  /* KOA-SESSION PORT: the map shows what you have reached. Worlds cleared and the one you are in are drawn; the next
+     lies under cloud with its name hidden; the rest are not drawn at all. On the iPad the lands run left to right as one
+     trail at a height that fits the screen, scrolled to where you are; on a phone they stack. */
+  const curMod = LESSONS[firstOpen].mod, allDone = foIdx < 0, lastShown = allDone ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1);
+  const fogMod = allDone || curMod + 1 >= MODULES.length ? -1 : curMod + 1, hidden = MODULES.length - 1 - lastShown;
+  const scene = h('div', {class: 'scene world' + (narrow ? '' : ' trail')});
+  const inner = h('div', {class: 'w-inner'});
+  const cv = h('canvas', {style: 'position:absolute;left:0;top:0;z-index:0;image-rendering:pixelated;pointer-events:none'});
   const colL = h('div', {class: 'wcol wcol-l'}), colR = h('div', {class: 'wcol wcol-r'});
-  const map = h('div', {class: 'wmap' + (narrow ? ' one' : '')}, narrow ? colR : colL, narrow ? '' : colR);
-  scene.append(pixelTitle(night), cv, map);
-  v.append(homeHead(), scene);   // KOA-SESSION PORT: Home
+  const map = h('div', {class: 'wmap' + (narrow ? ' one' : ' row')}, colR);
+  inner.append(cv, map); scene.append(inner);
+  v.append(homeHead(), h('div', {class: 'w-frame'}, scene));
   let gi = 0, wizHolder = null;
   const nodeEls = [], nodeSts = [], isles = [];
   MODULES.forEach((m, mi) => {
+    if (mi > lastShown) { gi += m.lessons.length; return; }
     const A = ARENAS[Math.min(ARENAS.length - 1, mi)], mDone = m.lessons.filter(l => cleared[chapKey(l)]).length;
-    const isle = h('div', {class: 'isle', 'data-scene': A.scene});
-    isle.append(h('div', {class: 'isle-hd', style: `background:${m.acc}`},
+    if (mi === fogMod) {   // under cloud: the land's shape, no names, no nodes
+      const fog = h('div', {class: 'isle fog', 'data-scene': A.scene, 'data-fog': '1'},
+        h('div', {class: 'isle-hd'}, h('div', {}, h('small', {}, `WORLD ${mi + 1}`), h('b', {}, '? ? ?'))),
+        h('div', {class: 'fog-say'}, h('b', {}, 'Beyond the clouds'), h('span', {}, `Clear ${MODULES[curMod].name} to see what lies here.`),
+          hidden ? h('small', {}, `${hidden} more world${hidden > 1 ? 's' : ''} past this one`) : ''));
+      isles.push(fog); colR.append(fog); gi += m.lessons.length; return; }
+    const isle = h('div', {class: 'isle' + (mi === curMod && !allDone ? ' here' : ''), 'data-scene': A.scene});
+    isle.append(h('div', {class: 'isle-hd', style: `--acc:${m.acc}`},
       h('div', {}, h('small', {}, `WORLD ${mi + 1} · ${A.name.toUpperCase()}`), h('b', {}, m.name)),
       h('div', {class: 'isle-r'}, mDone < m.lessons.filter(l => !l.exam).length ? h('button', {class: 'btn small testout', title: 'Already know this? Win one battle to clear the whole module',
           on: {click: e => { e.stopPropagation(); const s = state('course', {}); s.challenge = mi; s.open = -1; keep('course', s); redraw(); }}}, '⚔ Test out') : '',
         h('span', {}, `${mDone}/${m.lessons.length}`))));
     // lessons snake across the land three to a row
-    const rows = Math.ceil(m.lessons.length / 3), lastRev = !narrow && mi % 2 === 0;   // the last row runs toward the next land
-    for (let r = 0; r * 3 < m.lessons.length; r++) {
-      const row = h('div', {class: 'isle-row' + (((rows - 1 - r) % 2 === 0) === lastRev ? ' rev' : '')});
-      m.lessons.slice(r * 3, r * 3 + 3).forEach(l => {
+    const per = narrow ? 3 : 99, rows = Math.ceil(m.lessons.length / per), lastRev = false;   // the trail runs left to right: every land's last row heads right
+    for (let r = 0; r * per < m.lessons.length; r++) {
+      const row = h('div', {class: 'isle-row' + (narrow ? (((rows - 1 - r) % 2 === 0) === lastRev ? ' rev' : '') : ' wave')});   // iPad: one winding row
+      m.lessons.slice(r * per, r * per + per).forEach(l => {
         const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock';
         const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
           on: unlocked ? {click: () => { const s = state('course', {}); s.open = idx; s.challenge = -1; keep('course', s); redraw(); }} : {}},
-          st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '🔒');
+          st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');
         nodeEls.push(node); nodeSts.push(st);
         const cell = h('div', {class: 'wcell'}, node, h('div', {class: 'wlabel' + (unlocked ? '' : ' lock')}, l.name));
         if (idx === firstOpen) { wizHolder = h('div', {class: 'wwiz'}, mageTile(0, 34)); cell.append(wizHolder); }
@@ -5704,25 +5762,26 @@ function roadView(v) {
       isle.append(row);
     }
     isles.push(isle);
-    (narrow || mi % 2 === 0 ? colR : colL).append(isle);
+    colR.append(isle);
   });
   if (wizHolder) { let f = 0; mageTimer = setInterval(() => { if (!document.body.contains(wizHolder)) { clearInterval(mageTimer); mageTimer = null; return; } f = (f + 1) % 4; wizHolder.replaceChildren(mageTile(f, 34)); }, 240); }
   // painted in the scene's own layout pixels (a page zoom scales screen rects, not layout), and painted again whenever
   // the scene changes size — an iPad turned on its side, the window resized — so the lands always sit under the banners
   const paint = () => {
     MP = mapPal();
-    const S = 4, r0 = scene.getBoundingClientRect(), lw = scene.offsetWidth, lh = scene.offsetHeight;
+    const S = 4, r0 = inner.getBoundingClientRect(), lw = inner.offsetWidth, lh = inner.offsetHeight;
     if (!lw || !lh || !r0.width) return;
     const z = r0.width / lw, W = Math.ceil(lw / S), H = Math.ceil(lh / S);
     cv.width = W; cv.height = H; cv.style.width = lw + 'px'; cv.style.height = lh + 'px';
     const ctx = cv.getContext('2d'), box = el => { const r = el.getBoundingClientRect(); return {x: (r.left - r0.left) / z / S, y: (r.top - r0.top) / z / S, w: r.width / z / S, h: r.height / z / S}; };
-    const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene}));
+    const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene, fog: !!el.dataset.fog}));
     paintWorld(ctx, W, H, lands, night);
     const pts = nodeEls.map(el => { const b = box(el); return [b.x + b.w / 2, b.y + b.h / 2]; });
+    const fogL = lands.find(L => L.fog); if (fogL) pts.push([fogL.x + 26, fogL.y + fogL.h * .55]);   // the road runs on into the cloud
     // the road: a dark edge, a light fill, gold guide dots — over land and across the water between lands
     const walk = (rad, col) => { for (let k = 0; k + 1 < pts.length; k++) { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2));
         for (let t = 0; t <= n; t++) DISC(ctx, Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), rad, col); } };
-    walk(3, MP.pathEdge); walk(2, MP.path);
+    ctx.save(); ctx.translate(1, 2); walk(3, 'rgba(16,10,30,.25)'); ctx.restore(); walk(3, MP.pathEdge); walk(2, MP.path);
     ctx.fillStyle = MP.dot;
     for (let k = 0; k + 1 < pts.length; k++) { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 6));
       for (let t = 1; t < n; t++) ctx.fillRect(Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), 1, 1); }
@@ -5730,40 +5789,74 @@ function roadView(v) {
     const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle')].map(el => { const b = box(el); return {x: b.x - 3, y: b.y - 3, w: b.w + 6, h: b.h + 6}; });
     const free = (x, y) => !busy.some(b => x + 16 > b.x && x < b.x + b.w && y + 14 > b.y && y < b.y + b.h);
     const d = c => night ? nightOf(c, .45) : c;
-    lands.forEach((L, li) => { let k = li;
+    const shade = (x, y) => { ctx.fillStyle = 'rgba(16,10,30,.22)'; ctx.fillRect(x + 3, y + 13, 12, 1); ctx.fillRect(x + 5, y + 14, 8, 1); };   // KOA-SESSION PORT: each prop stands on its shadow
+    lands.forEach((L, li) => { let k = li; if (L.fog) return;
       // a row of props along the land's bottom edge (its own strip), then a few more wherever the ground is clear
       for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 19) { const y = Math.floor(L.y + L.h - 14);
-        if (free(x, y)) { PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } }
+        if (free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } }
       for (let y = Math.round(L.y + 4); y < L.y + L.h - 30; y += 7) for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 9) {
         const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
-        if (n % 3 === 0 && free(x, y)) { PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } } });
-    const last = pts[pts.length - 1];
-    if (last) drawCastle(ctx, Math.round(last[0]) - 18, Math.round(last[1]) + 4, nodeSts[nodeSts.length - 1]);
+        if (n % 3 === 0 && free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } } });
+    if (lastShown === MODULES.length - 1 && !fogL) { const last = pts[pts.length - 1]; if (last) drawCastle(ctx, Math.round(last[0]) - 18, Math.round(last[1]) + 4, nodeSts[nodeSts.length - 1]); }
+    lands.filter(L => L.fog).forEach(L => paintFog(ctx, L, night));   // the cloud goes over the land and the end of the road
   };
   setTimeout(paint, 40);
   if (window.ResizeObserver) { let size = '', t = 0;
     const ro = new ResizeObserver(() => { if (!document.body.contains(scene)) { ro.disconnect(); return; }
-      if ((innerWidth < 820) !== narrow) { ro.disconnect(); redraw(); return; }   // turned past the one/two-column width: lay the map out again
+      if ((innerWidth < 760) !== narrow) { ro.disconnect(); redraw(); return; }   // turned past the one/two-column width: lay the map out again
       const now = scene.offsetWidth + 'x' + scene.offsetHeight; if (now === size) return; size = now; clearTimeout(t); t = setTimeout(paint, 120); });
     ro.observe(scene); }
+  // the trail opens on the land you are in
+  if (!narrow) setTimeout(() => { const here = scene.querySelector('.isle.here') || isles[isles.length - 1]; if (here) scene.scrollLeft = Math.max(0, here.offsetLeft - (scene.clientWidth - here.offsetWidth) / 2); }, 50);
   setTimeout(() => { const pg = $('#page'); if (pg && wizHolder && store.get('home.welcomed', false)) { const r = wizHolder.getBoundingClientRect(), pr = pg.getBoundingClientRect(); const d = r.bottom - pr.bottom + 40; if (d > 0) pg.scrollTop += d; } }, 60);   // KOA-SESSION PORT: Home stays at the top unless the wizard is out of sight
 }
 // the sea and the lands: each land is a rounded blob with a ragged coast, its own ground and its own shore —
 // a cloud bank floats (puffy edge, shadow on the water), the reef lagoon is water within a sand-and-coral ring,
 // the works is a riveted plate, the keep a volcanic rock rimmed with lava
+const WHASH = (x, y) => { let n = (x * 73856093) ^ (y * 19349663); return (n ^ (n >>> 13)) >>> 0; };
+// a land's outline: a rounded rectangle with a ragged edge (grow > 0 reaches out into the water)
+function landInside(L) {
+  const pad = 4, x0 = L.x - pad, y0 = L.y - pad, w = L.w + pad * 2, hh = L.h + pad * 2, R = L.scene === 'pipes' ? 5 : Math.min(28, hh / 2.4);
+  return (x, y, grow = 0) => {
+    const jag = L.scene === 'pipes' ? 0 : (WHASH(Math.floor(x / 4), Math.floor(y / 4)) % 5) - 2 + 2 * Math.sin(x / 9 + L.y) + 2 * Math.cos(y / 11 + L.x);
+    const dx = Math.max(x0 + R - x, 0, x - (x0 + w - R)), dy = Math.max(y0 + R - y, 0, y - (y0 + hh - R));
+    return Math.hypot(dx, dy) <= R + grow + jag; };
+}
+// KOA-SESSION PORT: the next world, under cloud: soft layered puffs, lit from above, with a shadow on the sea
+function paintFog(ctx, L, night) {
+  const inside = landInside(L), C = night ? ['#3a4468', '#56608a', '#7a84ac', '#9aa4c8'] : ['#9fb4cc', '#c4d4e4', '#e4eef8', '#ffffff'];
+  const x0 = Math.floor(L.x - 14), y0 = Math.floor(L.y - 14), x1 = Math.ceil(L.x + L.w + 14), y1 = Math.ceil(L.y + L.h + 14);
+  const puff = (x, y) => { let v = 0; for (let k = 0; k < 7; k++) { const cx = L.x + (k * 0.17 + .04) * L.w, cy = L.y + (.35 + .3 * Math.sin(k * 2.1)) * L.h, r = L.w * (.16 + .05 * (k % 3));
+      v = Math.max(v, 1 - Math.hypot(x - cx, (y - cy) * 1.3) / r); } return v; };
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const n = WHASH(x, y), edge = inside(x, y, 6), p = puff(x, y);
+    if (!edge && p <= 0) continue;
+    const lit = puff(x + 1, y + 2) - p;   // brighter where the puff faces up
+    let c = p > .55 ? (lit < -.01 ? C[3] : C[2]) : p > .25 ? C[2] : p > 0 ? C[1] : C[0];
+    if (!inside(x, y, 3) && p <= .05) { if ((x + y) % 2 && n % 3) continue; c = C[0]; }   // a dithered rim over the water
+    ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1);
+  }
+}
 function paintWorld(ctx, W, H, lands, night) {
-  const hash = (x, y) => { let n = (x * 73856093) ^ (y * 19349663); return (n ^ (n >>> 13)) >>> 0; };
+  const hash = WHASH;
   const dim = c => night ? nightOf(c, .5) : c;
-  const sea = night ? ['#16243e', '#1c2c4a', '#2a3e64'] : ['#3a86c0', '#4692c8', '#cfe8f8'];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const n = hash(x, y); ctx.fillStyle = (y % 7 === 0 && (x + y * 5) % 17 < 3) ? sea[2] : n % 11 === 0 ? sea[1] : sea[0]; ctx.fillRect(x, y, 1, 1); }
+  const sea = night ? ['#16243e', '#1c2c4a', '#2a3e64', '#22365a'] : ['#2f78b8', '#3a86c4', '#cfe8f8', '#5aa6d8'];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // the open sea: a slow swell of darker bands and glints
+    const n = hash(x, y), band = Math.sin(x / 23 + y / 9) + Math.sin(x / 41 - y / 17);
+    ctx.fillStyle = (y % 7 === 0 && (x + y * 5) % 17 < 3) ? sea[2] : band > 1.2 && n % 3 ? sea[1] : n % 11 === 0 ? sea[1] : sea[0]; ctx.fillRect(x, y, 1, 1); }
+  // KOA-SESSION PORT: shallows round every coast, lighter near the shore
+  lands.forEach(L => { const inside = landInside(L);
+    for (let y = Math.floor(L.y - 16); y < L.y + L.h + 16; y++) for (let x = Math.floor(L.x - 16); x < L.x + L.w + 16; x++) {
+      if (inside(x, y, 3) || !inside(x, y, 11)) continue; const near = inside(x, y, 7), n = hash(x, y);
+      if (near || (x + y) % 2 === 0) { ctx.fillStyle = near && n % 5 === 0 ? sea[2] : sea[3]; ctx.fillRect(x, y, 1, 1); } } });
   const SHORE = {meadow: '#ecd08a', dunes: '#fff0c0', giant: '#ecd08a', shoals: '#e8c878', sky: '#ffffff', frost: '#cfe8f8', pipes: '#8a9098', grove: '#3a2a1e', keep: '#ff6a20'};
   lands.forEach(L => {
-    const pad = 4, x0 = L.x - pad, y0 = L.y - pad, w = L.w + pad * 2, hh = L.h + pad * 2, R = L.scene === 'pipes' ? 5 : Math.min(28, hh / 2.4), Z = ZONE[L.scene];
-    const inside = (x, y, grow = 0) => {   // a rounded rectangle with a ragged edge
-      const jag = L.scene === 'pipes' ? 0 : (hash(Math.floor(x / 4), Math.floor(y / 4)) % 5) - 2 + 2 * Math.sin(x / 9 + L.y) + 2 * Math.cos(y / 11 + L.x);
-      const dx = Math.max(x0 + R - x, 0, x - (x0 + w - R)), dy = Math.max(y0 + R - y, 0, y - (y0 + hh - R));
-      return Math.hypot(dx, dy) <= R + grow + jag; };
+    const pad = 4, x0 = L.x - pad, y0 = L.y - pad, w = L.w + pad * 2, hh = L.h + pad * 2, Z = ZONE[L.scene], inside = landInside(L);
+    // KOA-SESSION PORT: a cliff under the land (not under cloud or lagoon): rock face, darker at the waterline, its shadow on the sea
+    if (!['sky', 'shoals'].includes(L.scene)) { const rock = night ? ['#2a2a3e', '#3a3a52', '#4a4a66', '#12182a'] : L.scene === 'frost' ? ['#7a8aa8', '#9aaac4', '#b8c6dc', '#24609a'] : L.scene === 'keep' ? ['#3a1a14', '#5a2a1e', '#7a3a26', '#1a0c0a'] : ['#6a4a2e', '#8a6440', '#a87e52', '#23649c'];
+      for (let x = Math.floor(x0 - 4); x < x0 + w + 4; x++) { let yb = -1; for (let y = Math.ceil(y0 + hh + 4); y > y0; y--) if (inside(x, y, 3)) { yb = y; break; } if (yb < 0) continue;
+        for (let k = 1; k <= 7; k++) { const c = k === 7 ? rock[3] : k >= 5 ? rock[0] : (x % 5 === 0 || (x + k) % 9 === 0) ? rock[0] : k === 1 ? rock[2] : rock[1];
+          if (k === 7 && (x + yb) % 2) continue; ctx.fillStyle = c; ctx.fillRect(x, yb + k, 1, 1); } } }
     if (L.scene === 'sky') for (let y = Math.floor(y0); y < y0 + hh + 6; y++) for (let x = Math.floor(x0); x < x0 + w + 6; x++)   // the cloud's shadow on the sea
       if (inside(x - 4, y - 5, 2)) { ctx.fillStyle = night ? '#101a30' : '#2f74aa'; ctx.fillRect(x, y, 1, 1); }
     for (let y = Math.floor(y0 - 4); y < y0 + hh + 4; y++) for (let x = Math.floor(x0 - 4); x < x0 + w + 4; x++) {
