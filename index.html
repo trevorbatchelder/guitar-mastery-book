@@ -1740,7 +1740,7 @@ const gem = c => `<svg class="gem" viewBox="-3.5 -3.5 7 7" aria-hidden="true"><p
 const sec = (title, small, color, ...kids) => h('section', {class: 'sec', style: `--c:${color}`}, h('h2', {html: gem(color) + title + (small ? ` <small>${small}</small>` : '')}), ...kids);
 
 /* ---------------------------------------------------------------- audio
-   Plucked strings are synthesised (Karplus–Strong), so there are no samples to license or download.
+   Plucked strings are synthesised (Karplus–Strong); recorded guitars (samples/, CC0) replace them once loaded: see the recorded-guitar block below.
    Everything is scheduled on the audio clock with a short lookahead ("A Tale of Two Clocks"). */
 const GUITAR_VOICE = 2;   // 2 = the steel-string model (pluck2, the body, the room); 1 = the first plain pluck. Put 1 back to revert the sound
 const A = { ctx: null, out: null, bus: null, cache: new Map(), voices: Array(6).fill(null), timers: [] };
@@ -1767,11 +1767,16 @@ function audio() {
         for (let k = d; k < n; k++) { lp += .45 * (rnd() - lp); y[k] = lp * Math.exp(-k / (sr * .055)); } }
       const room = A.ctx.createConvolver(), wet = A.ctx.createGain(); room.buffer = ir; wet.gain.value = .5;
       tone.connect(room); room.connect(wet); wet.connect(comp);
+      /* KOA-SESSION PORT: recorded guitar (belongs in pwa/src/audio.js). The recordings already have their body,
+         so they go past the box above: straight to the compressor, with a little of the same room. */
+      A.sout = A.ctx.createGain(); A.sout.gain.value = .9; A.sout.connect(comp); const sw = A.ctx.createGain(); sw.gain.value = .22; A.sout.connect(sw); sw.connect(room);
+      if (A.ctx.createStereoPanner) A.sbus = [-.3, -.18, -.06, .06, .18, .3].map(x => { const pn = A.ctx.createStereoPanner(); pn.pan.value = x; pn.connect(A.sout); return pn; });
       // each string has its place across the guitar: the bass strings a little to one side, the trebles to the other
       if (A.ctx.createStereoPanner) A.bus = [-.3, -.18, -.06, .06, .18, .3].map(x => { const pn = A.ctx.createStereoPanner(); pn.pan.value = x; pn.connect(A.out); return pn; });
     }
   }
   if (A.ctx.state !== 'running') A.ctx.resume();
+  smLoad(SM.voice);
   return A.ctx;
 }
 function pluck(midi, kind = 'ring') {
@@ -1834,7 +1839,56 @@ function pluck2(midi, kind, s) {
   for (let i = 0; i < len; i++) y[i] *= lvl * (i < rin ? i / rin : 1) * (len - 1 - i < fade ? (len - 1 - i) / fade : 1);
   A.cache.set(key, buf); return buf;
 }
+/* ================================================================ KOA-SESSION PORT: recorded guitar (belongs in pwa/src/audio.js)
+   Steel-string and nylon recordings (samples/, CC0, Meta Open Sound): every string, frets 0–17, two strengths.
+   A note plays the recording of its own string at its own fret; a missing fret borrows the nearest one, retuned.
+   Until a set has loaded, or with Sound set to Synth, the synthesised strings above play instead. */
+const SM_SETS = {steel: 'Steel', nylon: 'Nylon', synth: 'Synth'};
+const SM = {voice: SM_SETS[store.get('voice', 'steel')] ? store.get('voice', 'steel') : 'steel', bufs: new Map(), loading: new Set(), done: new Set()};
+function smLoad(v) {
+  if (v === 'synth' || !A.ctx || SM.done.has(v) || SM.loading.has(v)) return;
+  SM.loading.add(v);
+  const jobs = []; for (let s = 0; s < 6; s++) for (let f = 0; f <= 17; f++) for (const l of 'sh') jobs.push([s, f, l]);
+  const decode = ab => new Promise((ok, no) => { const p = A.ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
+  let i = 0; const worker = async () => { while (i < jobs.length) { const [s, f, l] = jobs[i++];
+    try { const res = await fetch(`samples/${v}/${s}-${String(f).padStart(2, '0')}-${l}.m4a`); if (!res.ok) continue;
+      const buf = await decode(await res.arrayBuffer()), y = buf.getChannelData(0);
+      let pk = 0; for (let k = 0; k < y.length; k++) pk = Math.max(pk, Math.abs(y[k]));
+      let on = 0; while (on < y.length && Math.abs(y[on]) < pk * .03) on++;                       // the encoder's lead-in: start at the pick
+      on = Math.max(0, on - Math.floor(buf.sampleRate * .002));
+      const m = Math.min(y.length - on, Math.floor(buf.sampleRate * .3)); let e = 0; for (let k = on; k < on + m; k++) e += y[k] * y[k];
+      const midi = OPEN_MIDI[s] + f, lvl = .4 * Math.pow(10, -(midi - 40) * .2 / 20) / Math.sqrt(e / m + 1e-12);   // the same levels as the synth
+      SM.bufs.set(`${v}${s}-${f}${l}`, {buf, on: on / buf.sampleRate, lvl});
+    } catch (e) {} } };
+  Promise.all(Array.from({length: 6}, worker)).then(() => {
+    const mine = [...SM.bufs].filter(([k]) => k.startsWith(v)).map(([, x]) => x), L = mine.map(x => x.lvl).sort((a, b) => a - b), cap = 2.5 * (L[L.length >> 1] || 1);
+    mine.forEach(x => { x.lvl = Math.min(x.lvl, cap); });
+    SM.loading.delete(v); SM.done.add(v); });
+}
+function smPick(midi, s, kind, gain) {
+  if (SM.voice === 'synth') return null;
+  const fret = midi - OPEN_MIDI[s]; if (fret < 0) return null;
+  const l = gain >= .36 ? 'h' : 's';
+  for (let d = 0; d <= 4; d++) for (const g of d ? [fret - d, fret + d] : [fret]) {
+    if (g < 0 || g > 17) continue; const x = SM.bufs.get(`${SM.voice}${s}-${g}${l}`) || SM.bufs.get(`${SM.voice}${s}-${g}${l === 'h' ? 's' : 'h'}`);
+    if (x) return {...x, rate: Math.pow(2, (fret - g) / 12)};
+  }
+  if (!SM.done.has(SM.voice)) smLoad(SM.voice);
+  return null;
+}
+const setVoice = v => { if (!SM_SETS[v]) return; SM.voice = v; store.set('voice', v); if (A.ctx) smLoad(v); };
+addEventListener('pointerdown', () => { if (SM.voice !== 'synth') audio(); }, {once: true, capture: true});   // the first touch starts the recordings loading
 function playMidi(midi, t, {gain = .35, kind = 'ring', string = -1, dur} = {}) {
+  { const s0 = string >= 0 ? string : stringOf(midi), x = smPick(midi, s0, kind, gain);
+    if (x && A.sbus) { const ctx = A.ctx, src = ctx.createBufferSource(), g = ctx.createGain(), mute = kind === 'mute';
+      src.buffer = x.buf; src.playbackRate.value = x.rate; const a = gain * x.lvl * (mute ? .55 : 1); g.gain.value = a;
+      let out = g; if (mute) { const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; g.connect(lp); out = lp; }
+      src.connect(g); out.connect(A.sbus[s0]); src.start(t, x.on);
+      if (mute) { g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(a * .02, t + .16); src.stop(t + .2); }
+      else if (kind === 'note' && !dur) { g.gain.setValueAtTime(a, t + 1.3); g.gain.linearRampToValueAtTime(0, t + 1.6); src.stop(t + 1.65); }
+      if (dur) { g.gain.setValueAtTime(a, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .06); src.stop(t + dur + .08); }
+      if (string >= 0) { const v = A.voices[string]; if (v && v.t < t) { v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + .03); try { v.s.stop(t + .05); } catch (e) {} } A.voices[string] = {s: src, g, t}; }
+      return src; } }
   const ctx = A.ctx, src = ctx.createBufferSource(), g = ctx.createGain(), s = string >= 0 ? string : stringOf(midi);
   src.buffer = GUITAR_VOICE === 1 ? pluck(midi, kind) : pluck2(midi, kind, s); g.gain.value = gain; src.connect(g); g.connect(A.bus ? A.bus[s] : A.out); src.start(t);
   if (dur) { g.gain.setValueAtTime(gain, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .06); src.stop(t + dur + .08); }
@@ -2342,7 +2396,9 @@ function drawBar() {
   const IC = {minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>'};
   // built once: the toggles keep their own state. A page's own settings follow (focus.settings() hands back the controls)
-  const menu = [h('div', {class: 'row barslide'}, slide), h('div', {class: 'row'}, metro, count, tap), ...(focus && focus.settings ? focus.settings() : [])];
+  const voiceRow = h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Sound'), ...Object.entries(SM_SETS).map(([v, name]) =>   // KOA-SESSION PORT: recorded guitar
+    h('button', {class: 'chip vc', 'aria-pressed': SM.voice === v ? 'true' : 'false', on: {click: e => { setVoice(v); audio(); voiceRow.querySelectorAll('.vc').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false')); }}}, name)));
+  const menu = [h('div', {class: 'row barslide'}, slide), h('div', {class: 'row'}, metro, count, tap), voiceRow, ...(focus && focus.settings ? focus.settings() : [])];
   bar.append(...[focus ? h('div', {class: 'cta'}, playBtn) : null,   // Play shows where the page has something to play
     h('div', {class: 'tempo2', role: 'group', 'aria-label': 'tempo'},
       h('button', {'aria-label': 'slower', html: IC.minus, on: {click: () => setB(M.bpm - 4)}}),
