@@ -129,3 +129,18 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   battles have no badge. Each badged stone's title/aria-label names its kind.
 - Phone: the map has 46px of side room, smaller coast reach (×0.3, pad 3) and slimmer labels, so sea shows on both
   sides.
+
+## Nine refinements
+1. The wizard's walk after a win now plays (it never had: `walkAnim` was set but unread). roadView animates `.wwiz`
+   from the cleared stone to the new one, then the stone bounces (`.arrive`).
+2. `stonePreview(idx, st)`: tapping a stone opens a menu window (world, lesson, kind, stars and best, Start / Replay /
+   Not now; Esc closes, Enter starts). Closed by `page()` and on redraw.
+3. Stars: `course.stars[key]` = 1 win, 2 flawless, 3 flawless with half or more quick casts; shown under cleared
+   stones (`.wstars`), in the preview and the victory window. Older wins show 1.
+4. Victory window (`.qz.over`, `.qv`): stars pop in, four stats (spells, hits, quick casts, best combo), the reward,
+   a tip toward the next star, streak, and bevelled buttons.
+5. First visit: one slim line (welcome, one sentence, "Start here" on the first battle, "Look around first").
+6. Reading chapters render inside `.qz.rd`: framed arena, menu-style segmented buttons, framed lesson card.
+7. Map keys: on a stone, arrows move between open stones (capture phase, ahead of the page-turning arrows), Enter
+   opens the preview; off a stone, ← → still turn the page. Focus ring on stones.
+8. Debug hooks removed (`scene._lands`, `paintMs`).

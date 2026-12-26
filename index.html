@@ -2175,6 +2175,54 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .w-back[hidden]{display:none}
 .w-back span{color:#fff3b0;font-size:11px}
 .wmap.tall .isle{max-width:86%}
+/* KOA-SESSION PORT: stars, the stone preview, the victory window, the first-visit line, reading chapters */
+.wstars{display:flex;gap:1px;justify-content:center;margin:-2px 0 -1px;line-height:1}
+.wstars i{font-style:normal;font-size:11px;color:#5a5f78;text-shadow:0 1px 0 #0a0e30,1px 0 0 #0a0e30,-1px 0 0 #0a0e30,0 -1px 0 #0a0e30}
+.wstars i.on{color:#ffd84a}
+.wstars.big i{font-size:22px}
+.wnode.arrive{animation:arrive .6s steps(5)}
+@keyframes arrive{40%{transform:scale(1.25)}}
+.wnode:focus-visible{outline:3px solid #fff3b0;outline-offset:3px}
+.wprev-ov{position:fixed;inset:0;z-index:80;background:rgba(10,12,40,.45);display:grid;place-items:center;padding:20px;animation:fadein .15s}
+@keyframes fadein{from{opacity:0}}
+.wprev{width:min(440px,100%);box-sizing:border-box;color:#fff;text-shadow:1px 1px 0 #0a0c2a;border-radius:12px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,#4a6ad8 0%,#2c40a8 40%,#18226e 100%);border:3px solid #eef0ff;box-shadow:0 0 0 2px #0a0e30,inset 0 0 0 1px #8494ec,0 10px 30px rgba(0,0,0,.4);animation:popin .2s steps(4)}
+@keyframes popin{from{transform:scale(.9)}}
+.wprev-k{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c8d0ff}
+.wprev h2{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+.wprev-what{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}.wprev-what .wkind{position:static}
+.wprev-best{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-weight:800;background:rgba(0,0,0,.2);border-radius:8px;padding:8px 10px}.wprev-best small{flex-basis:100%;color:#c8d0ff;font-weight:700}
+.wprev-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+.wprev-btns .btn{text-shadow:none}
+.qz.over .qz-fb{background:linear-gradient(180deg,#4a6ad8 0%,#2c40a8 40%,#18226e 100%);color:#fff;text-shadow:1px 1px 0 #0a0c2a;border:3px solid #eef0ff;border-radius:12px;box-shadow:0 0 0 2px #0a0e30,inset 0 0 0 1px #8494ec,0 5px 0 rgba(0,0,0,.25);padding:16px 18px;width:100%;box-sizing:border-box}
+.qz.over .qz-q{text-align:center!important;font-size:clamp(24px,3vw,32px)!important;letter-spacing:.04em}
+.qz.over .qz-q::before{display:none}
+.qz.over .qz-atb{display:none}
+.qv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.qv-stars{display:flex;gap:10px}
+.qv-stars i{font-style:normal;font-size:44px;line-height:1;color:#3a4070;text-shadow:0 3px 0 #0a0e30}
+.qv-stars i.on{color:#ffd84a;animation:starin .5s steps(5) backwards}
+@keyframes starin{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3)}}
+.qv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.qv-stat{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.22);border-radius:8px;padding:8px 4px}
+.qv-stat b{font-size:26px;font-weight:900;line-height:1.1}.qv-stat span{font-size:11.5px;font-weight:800;color:#c8d0ff;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.qv-say{font-size:16px;text-align:center}.qv-tip{display:block;margin-top:4px;color:#fff3b0;font-weight:800;font-size:14px}
+.qv-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2px}
+.qv-btns .btn,.wprev-btns .btn{text-shadow:none;background:linear-gradient(180deg,#ffffff,#d8def8);color:#18226e;border:2px solid #fff;box-shadow:0 0 0 2px #0a0e30,0 3px 0 rgba(0,0,0,.3);font-weight:800}
+.qv-btns .btn.acc,.wprev-btns .btn.acc{background:linear-gradient(180deg,#fffbd8,#f6c836 55%,#d89a20);color:#3a2400}
+.qz.over .qz-vis,.qz.over .qz-opts,.qz.over .qz-hint,.qz.over .qz-count{display:none}
+.qz.over .qz-day{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.qv-stars i.on{animation:none}}
+@media (max-width:759px){ .qv-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .qv-stars i{font-size:36px} }
+.hm-first{grid-template-columns:minmax(0,1fr) auto!important}
+.hf-t{font-size:20px;font-weight:900;line-height:1.2}.hf-s{font-size:14px;color:var(--ink2);line-height:1.4;max-width:60ch}
+.hf-btns{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:260px}.hf-btns .hm-ok{align-self:center}
+@media (max-width:759px){ .hm-first{grid-template-columns:1fr!important} .hf-btns{min-width:0} }
+.qz.rd{max-width:1100px!important}
+.qz.rd .arena{border:3px solid #eef0ff;box-shadow:0 0 0 2px #10143a,0 5px 0 rgba(0,0,0,.25)}
+.qz.rd .toolbar{justify-content:center}
+.qz.rd .seg button[aria-pressed=true]{background:linear-gradient(180deg,#4a6ad8,#18226e);color:#fff;text-shadow:1px 1px 0 #0a0c2a}
+.qz.rd .sec,.qz.rd .card{border-radius:12px;box-shadow:0 0 0 2px #10143a,0 0 0 5px #dfe4fb,0 0 0 7px #10143a,0 6px 0 7px rgba(0,0,0,.15)}
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
    hard shadow. The map is framed the same way. */
@@ -2926,6 +2974,7 @@ function safeDraw(p, v) { try { p.draw(v); placePills(v); } catch (err) { consol
   v.append(h('div', {style: 'padding:40px 8px;max-width:60ch'}, h('h2', {class: 'lede', style: 'font-weight:800;font-size:18px;color:var(--rust)'}, 'This page hit a snag.'),
     h('p', {class: 'lede'}, 'Pick another tab. The rest of the book is fine.'))); } }
 function page(i, back = false, game = false) {
+  document.querySelectorAll('.wprev-ov').forEach(x => x.remove());   // KOA-SESSION PORT: a stone's preview never outlives its page
   Seq.stop(); if (tunerStop) tunerStop(); clearInterval(timer60); ddClose();
   at = (i + PAGES.length) % PAGES.length; focus = null;
   const p = PAGES[at]; store.set('page', p.id); if (p.id !== 'game') store.set('home.last', p.id); const v = view(); v.className = 'pg' + (back ? ' back' : ''); void v.offsetWidth; v.innerHTML = '';   // fit() manages the frame's 'scrollable' class
@@ -5034,17 +5083,13 @@ function homeHead() {
   const hr = new Date().getHours(), hello = hr < 5 ? 'Late night practice' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   const nextAt = questNextAt(), nx = nextAt >= 0 ? LESSONS[nextAt] : null;
   let top;
-  if (welcome) {
-    const step = (n, t, d, fn) => h('button', {class: 'hm-step', type: 'button', on: {click: fn}}, h('i', {}, String(n)), h('b', {}, t), h('span', {}, d));
-    top = h('div', {class: 'hm-hello hm-welcome'},
-      h('div', {class: 'hm-k'}, 'Welcome'),
-      h('h1', {}, 'A guitar book you can play'),
-      h('p', {}, 'Every chord and scale on the neck, the patterns of the picking hand and the ideas behind them, all playable at the tempo on the bar below. Record your own ideas in Create. Below is the Quest: short battles that teach it all, and one won a day keeps your streak.'),
-      h('div', {class: 'hm-steps'},
-        step(1, 'Play your first chords', 'Chords · tap a box to hear it', go('chords')),
-        step(2, 'Win your first battle', nx ? nx.name : 'The Quest map, below', () => { store.set('home.welcomed', true); nx ? questGo(nextAt) : redraw(); }),
-        step(3, 'Record an idea', 'Create · hum, sing or play', go('create'))),
-      h('button', {class: 'hm-ok', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Got it'));
+  if (welcome) {   // KOA-SESSION PORT: the first visit in one slim line: what this is, and the first stone
+    top = h('div', {class: 'hm-bar hm-first'},
+      h('div', {class: 'hb-l'}, h('span', {class: 'hm-k'}, 'Welcome to Fretloom'), h('b', {class: 'hf-t'}, 'A guitar book you can play.'),
+        h('span', {class: 'hf-s'}, 'Every chord, scale and pattern, playable. The map below is your quest: short battles that teach it all.')),
+      h('div', {class: 'hf-btns'},
+        nx ? h('button', {class: 'hb-next', type: 'button', on: {click: () => { store.set('home.welcomed', true); questGo(nextAt); }}}, h('span', {class: 'hb-k'}, 'Start here'), h('b', {}, nx.name), h('i', {'aria-hidden': 'true'}, '▶')) : '',
+        h('button', {class: 'hm-ok', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Look around first')));
   } else {
     /* KOA-SESSION PORT: one slim bar above the map: hello and the streak on the left, the one Up Next card on the right.
        The next battle is named only there (and lit on the map), so the map keeps most of the screen. */
@@ -5069,7 +5114,7 @@ function homeHead() {
       nx ? h('button', {class: 'hb-next', type: 'button', on: {click: () => questGo(nextAt)}},
           h('span', {class: 'hb-k'}, `Up next · World ${nx.mod + 1}`), h('b', {}, nx.name), h('i', {'aria-hidden': 'true'}, '▶'))
         : h('div', {class: 'hb-next done'}, h('span', {class: 'hb-k'}, 'Every world cleared'), h('b', {}, 'Replay any battle on the map'))));
-  }  return h('div', {class: 'hm first'}, top);   // the first visit: the welcome alone (its step 2 is the first battle)
+  }  return h('div', {class: 'hm hm-slim first'}, top);   // the first visit: the welcome alone (its step 2 is the first battle)
 }
 const QUEST_MILES = [[3, 1], [7, 2], [14, 3], [30, 5], [60, 8], [100, 12]];
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -5652,7 +5697,7 @@ function quizView(v, ch, idx) {
   const review = (!ch.exam && !ch.challenge && idx > 0 && LESSONS[idx - 1].topic) ? [LESSONS[idx - 1].topic] : [];
   const back = () => { LIVE = null; const s = state('course', {}); s.open = -1; s.challenge = -1; keep('course', s); redraw(); };
   const again = () => { LIVE = null; const s = state('course', {}); if (ch.challenge) s.challenge = ch.mod; else s.open = idx; keep('course', s); redraw(); };
-  if (ch.reading) { GAME = {kind: 'reading', name: ch.name, back}; const bar = h('div', {class: 'toolbar'}); v.append(bar, arena(ch.mod, h('div', {}, mageTile(0, 72)))); readingView(v, bar, ch); return; }
+  if (ch.reading) { GAME = {kind: 'reading', name: ch.name, back}; const rw = h('div', {class: 'qz rd'}); v.append(rw); const bar = h('div', {class: 'toolbar'}); rw.append(arena(ch.mod, h('div', {}, mageTile(0, 72))), bar); readingView(rw, bar, ch); return; }   // KOA-SESSION PORT: .qz.rd, the reading chapters in the battle's style
 
   // ---- the battle: you have HEARTS hearts; the critter has one HP per right answer you need. A right answer is your
   // spell landing (−1 HP); a wrong one is the critter's attack landing on you (−1 heart). Clear its HP to win; run out
@@ -5692,7 +5737,7 @@ function quizView(v, ch, idx) {
     if (early.length) { const src = early[rnd(early.length)], facs = QBANK[src.topic];
       for (let g = 0; g < 25 && !bonusQ; g++) { const Q = facs[rnd(facs.length)](); if (Q && !qs.some(x => x.q === Q.q)) bonusQ = Object.assign(Q, {bonus: true, from: src.modName, topic: src.topic}); } } }
   const foeMax = qs.length - (HEARTS - 1);   // enough right answers to win even after taking every hit but the last
-  let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false;
+  let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false, quicks = 0, bestCombo = 0;   // KOA-SESSION PORT: quicks and bestCombo for stars and the victory window
   ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax);
   const current = () => inBonus ? bonusQ : qs[i];
   let hintShown = false, finished = false;
@@ -5730,7 +5775,7 @@ function quizView(v, ch, idx) {
     let gain = 0; const quick = !Q.bonus && ok && performance.now() - atbT0 < atbDur;
     atb.classList.add('used'); atb.querySelector('i').getAnimations().forEach(a => a.pause());
     if (Q.bonus) { if (ok) { store.set('course.gems', gems() + 1); addPoints(PTS_BONUS); gain = PTS_BONUS; } Music.fx(ok ? 'coin' : 'bump'); }
-    else if (ok) { right++; streak++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); addPoints(gain); showPts(gain);
+    else if (ok) { right++; streak++; bestCombo = Math.max(bestCombo, streak); if (quick) quicks++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); addPoints(gain); showPts(gain);
       sage.replaceChildren(mageTile(2, 72)); ar.attack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax), {crit: quick, combo: streak}); }
     else { hits++; streak = 0; sage.replaceChildren(mageTile(0, 72)); ar.foeAttack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax)); }
     const over = !Q.bonus && (right >= foeMax || hits >= HEARTS);
@@ -5748,20 +5793,29 @@ function quizView(v, ch, idx) {
     i++; if (i >= qs.length) return finish(right >= foeMax); render(); }
   function finish(won) {
     const best = store.get('course.best', {}); best[id] = Math.max(best[id] || 0, right); store.set('course.best', best);
+    // KOA-SESSION PORT: stars — 1 for a win, 2 for a flawless win, 3 for flawless with at least half the spells quick-cast
+    const stars = !won ? 0 : hits ? 1 : quicks * 2 >= right ? 3 : 2;
+    if (won) { const S = store.get('course.stars', {}); if (stars > (S[id] || 0)) { S[id] = stars; store.set('course.stars', S); } }
     let bonus = 0;
     if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
     const day = won ? questWin() : null;   // KOA-SESSION PORT: Quest streaks
     Music.fx(won ? 'win' : 'lose'); finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
     sage.replaceChildren(mageTile(won ? 2 : 0, 72)); ar.beaten(won); counter.textContent = ''; hintRow.replaceChildren();
     qh.textContent = won ? (hits ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
-    fb.replaceChildren(h('div', {style: 'font-size:18px', html: won
-        ? `${right} spells landed${hits ? `, ${hits} hit taken` : ', not a scratch'}. <b>+${bonus} ◆</b> — ${ch.challenge ? `all of ${MODULES[ch.mod].name} is open, and everything it unlocks` : 'the next chapter is open'}.`
-        : `The ${ARENAS[Math.min(ARENAS.length - 1, ch.mod)].name.replace(/^The /, '').toLowerCase()} critter got you after ${right} hit${right === 1 ? '' : 's'}. Read the explanations and try again.`}),
-      day && day.first ? h('div', {class: 'qz-day'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, `${day.n}-day streak`), day.gems ? h('span', {}, `${day.mile} days in a row · +${day.gems} turquoise ✦`) : h('span', {}, 'Today counts.')) : '',
-      h('div', {style: 'margin-top:16px;display:flex;gap:12px;justify-content:center'},
+    wrap.classList.add('over', won ? 'won' : 'lost');
+    const starRow = won ? h('div', {class: 'qv-stars', 'aria-label': `${stars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= stars ? 'on' : '', style: `animation-delay:${k * .18}s`}, '★'))) : '';
+    const stat = (n, l) => h('div', {class: 'qv-stat'}, h('b', {}, String(n)), h('span', {}, l));
+    fb.replaceChildren(h('div', {class: 'qv'},
+      starRow,
+      h('div', {class: 'qv-grid'}, stat(right, right === 1 ? 'spell landed' : 'spells landed'), stat(hits, hits === 1 ? 'hit taken' : 'hits taken'), stat(quicks, quicks === 1 ? 'quick cast' : 'quick casts'), stat(bestCombo, 'best combo')),
+      h('div', {class: 'qv-say', html: won
+        ? `<b>+${bonus} ◆</b> · ${ch.challenge ? `all of ${MODULES[ch.mod].name} is open, and everything it unlocks` : 'the next stone is open'}.${stars < 3 ? ` <span class="qv-tip">${stars === 1 ? 'Win without a hit for 2 stars.' : 'Answer quickly too for 3 stars.'}</span>` : ''}`
+        : `The ${ARENAS[Math.min(ARENAS.length - 1, ch.mod)].name.replace(/^The /, '').toLowerCase()} foe got you after ${right} hit${right === 1 ? '' : 's'}. Read the explanations and try again.`}),
+      day && day.first ? h('div', {class: 'qz-day'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, `${day.n}-day streak`), day.gems ? h('span', {}, `${day.mile} days in a row · +${day.gems} turquoise ✦`) : h('span', {}, 'Today counts')) : '',
+      h('div', {class: 'qv-btns'},
         h('button', {class: 'btn', on: {click: again}}, 'Try again'),
         h('button', {class: 'btn' + (won && questNextAt() >= 0 ? '' : ' acc'), on: {click: back}}, 'Back to the map'),
-        won && questNextAt() >= 0 ? h('button', {class: 'btn acc', on: {click: () => { LIVE = null; questGo(questNextAt()); }}}, `Next battle · ${LESSONS[questNextAt()].name} →`) : '')); }
+        won && questNextAt() >= 0 ? h('button', {class: 'btn acc', on: {click: () => { LIVE = null; questGo(questNextAt()); }}}, `Next battle · ${LESSONS[questNextAt()].name} →`) : ''))); }
   render();
   LIVE = {id, el: wrap, game: GAME, done: false};
 }
@@ -5903,8 +5957,30 @@ function lessonKind(l) {
   const ks = QZ_FOR[l.topic] || [];
   if (ks.some(k => k.startsWith('hear'))) return 'hear'; if (ks.some(k => k.startsWith('tap'))) return 'tap';
   if (ks.some(k => k.startsWith('staff'))) return 'staff'; if (ks.includes('nameShape')) return 'shape'; return ''; }
+// KOA-SESSION PORT: a stone's preview window: what this battle is, your best, and Start or Replay
+function stonePreview(idx, st) {
+  const l = LESSONS[idx], key = chapKey(l), kind = lessonKind(l), stars = store.get('course.stars', {})[key] || (st === 'done' ? 1 : 0), best = store.get('course.best', {})[key];
+  const close = () => { ov.remove(); removeEventListener('keydown', onKey); removeEventListener('hashchange', close); if (opener && document.body.contains(opener)) opener.focus({preventScroll: true}); };
+  const go = () => { close(); const s = state('course', {}); s.open = idx; s.challenge = -1; keep('course', s); redraw(); };
+  const opener = document.activeElement;
+  const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Enter' && document.activeElement && !document.activeElement.closest('.wprev-btns')) { e.preventDefault(); go(); } };
+  const what = l.reading ? 'A reading chapter: learn on the staff, then clear its game' : kind ? KIND_ICON[kind][0] : 'A question battle';
+  const card = h('div', {class: 'wprev', role: 'dialog', 'aria-modal': 'true', 'aria-label': l.name},
+    h('div', {class: 'wprev-k'}, `World ${l.mod + 1} · ${l.modName}`),
+    h('h2', {}, l.name),
+    h('div', {class: 'wprev-what'}, kind ? h('i', {class: 'wkind k-' + kind, html: KIND_ICON[kind][1]}) : '', h('span', {}, what)),
+    st === 'done' && !l.reading ? h('div', {class: 'wprev-best'}, h('span', {class: 'wstars big'}, [1, 2, 3].map(k => h('i', {class: k <= stars ? 'on' : ''}, '★'))),
+      h('span', {}, best != null ? `Best: ${best} spells landed` : 'Cleared'), stars < 3 ? h('small', {}, stars === 1 ? 'Win without a hit for 2 stars' : 'Flawless and quick for 3 stars') : h('small', {}, 'All three stars')) : '',
+    h('div', {class: 'wprev-btns'},
+      h('button', {class: 'btn', type: 'button', on: {click: close}}, 'Not now'),
+      h('button', {class: 'btn acc', type: 'button', on: {click: go}}, st === 'done' ? (l.reading ? 'Open again' : 'Replay') : l.reading ? 'Open' : 'Start the battle')));
+  const ov = h('div', {class: 'wprev-ov', on: {click: e => { if (e.target === ov) close(); }}}, card);
+  document.querySelectorAll('.wprev-ov').forEach(x => x.remove());
+  document.body.append(ov); addEventListener('keydown', onKey); addEventListener('hashchange', close);   // any page change closes it
+  setTimeout(() => card.querySelector('.btn.acc').focus({preventScroll: true}), 30);
+}
 function roadView(v) {
-  pageScroll = true;
+  pageScroll = true; document.querySelectorAll('.wprev-ov').forEach(x => x.remove());
   GAME = {kind: 'road'};
   if (mageTimer) { clearInterval(mageTimer); mageTimer = null; }
   const cleared = courseGot();
@@ -5965,12 +6041,14 @@ function roadView(v) {
       m.lessons.slice(r * per, r * per + per).forEach(l => {
         const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock';
         const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
-          on: unlocked ? {click: () => { const s = state('course', {}); s.open = idx; s.challenge = -1; keep('course', s); redraw(); }} : {}},
+          on: unlocked ? {click: () => stonePreview(idx, st)} : {}},
           st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');
         const kind = lessonKind(l);
         if (kind && !(kind === 'exam' && st === 'open')) { node.append(h('i', {class: 'wkind k-' + kind, 'aria-hidden': 'true', html: KIND_ICON[kind][1]})); node.title = `${l.name} · ${KIND_ICON[kind][0]}`; node.setAttribute('aria-label', `${l.name}, ${KIND_ICON[kind][0]}`); }
         nodeEls.push(node); nodeSts.push(st);
-        const cell = h('div', {class: 'wcell'}, node, h('div', {class: 'wlabel' + (unlocked ? '' : ' lock')}, l.name));
+        const nStars = st === 'done' && !l.reading ? (store.get('course.stars', {})[chapKey(l)] || 1) : 0;
+        const cell = h('div', {class: 'wcell'}, node, nStars ? h('div', {class: 'wstars', 'aria-label': `${nStars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= nStars ? 'on' : ''}, '★'))) : '',
+          h('div', {class: 'wlabel' + (unlocked ? '' : ' lock')}, l.name));
         if (idx === firstOpen) { wizHolder = h('div', {class: 'wwiz'}, mageTile(0, 34)); cell.append(wizHolder); }
         row.append(cell);
       });
@@ -5980,11 +6058,27 @@ function roadView(v) {
     isles.push(isle);
     colR.append(isle);
   });
+  // KOA-SESSION PORT: just won? the wizard walks from the stone you cleared to the one that opened
+  if (wizHolder && walkAnim && walkAnim.to === firstOpen && nodeEls[walkAnim.from] && !REDUCED.matches) { const from = nodeEls[walkAnim.from], to = nodeEls[firstOpen]; walkAnim = null;
+    wizHolder.style.visibility = 'hidden';
+    setTimeout(() => { const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), z = (wizHolder.offsetWidth ? wizHolder.getBoundingClientRect().width / wizHolder.offsetWidth : 1) || 1;
+      const dx = (a.left - b.left) / z, dy = (a.top - b.top) / z; wizHolder.style.visibility = '';
+      wizHolder.animate([{transform: `translate(calc(-50% + ${dx}px), ${dy}px)`}, {transform: 'translate(-50%, 0)'}], {duration: Math.min(1600, 500 + Math.hypot(dx, dy) * 2.2), easing: 'steps(14)', fill: 'backwards'})
+        .finished.then(() => { Music.fx('coin'); to.classList.add('arrive'); setTimeout(() => to.classList.remove('arrive'), 700); }, () => {}); }, 450); }
+  else walkAnim = null;
+  // KOA-SESSION PORT: arrow keys move between open stones, Enter opens one
+  { const live = nodeEls.filter((n, k) => nodeSts[k] !== 'lock'); const onKey = e => { if (!document.body.contains(scene)) { removeEventListener('keydown', onKey, true); return; }
+      if ($('.wprev') || (e.target.closest && e.target.closest('input,textarea,select'))) return;
+      const k = live.indexOf(document.activeElement), fwd = e.key === 'ArrowRight' || e.key === 'ArrowDown', bk = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
+      if (!fwd && !bk) return; if (k < 0 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;   // not on a stone: ← → still turn the page
+      e.preventDefault(); e.stopPropagation();
+      const next = k < 0 ? (nodeEls[firstOpen] || live[live.length - 1]) : live[Math.max(0, Math.min(live.length - 1, k + (fwd ? 1 : -1)))];
+      next.focus({preventScroll: true}); next.scrollIntoView({block: 'nearest', inline: 'center', behavior: REDUCED.matches ? 'auto' : 'smooth'}); };
+    addEventListener('keydown', onKey, true); }   // capture: ahead of the page-turning arrows
   if (wizHolder) { let f = 0; mageTimer = setInterval(() => { if (!document.body.contains(wizHolder)) { clearInterval(mageTimer); mageTimer = null; return; } f = (f + 1) % 4; wizHolder.replaceChildren(mageTile(f, 34)); }, 240); }
   // painted in the scene's own layout pixels (a page zoom scales screen rects, not layout), and painted again whenever
   // the scene changes size — an iPad turned on its side, the window resized — so the lands always sit under the banners
-  const paint = () => { const pt0 = performance.now(); try { paintMap(); } finally { scene.dataset.paintMs = Math.round(performance.now() - pt0); } };
-  const paintMap = () => {
+  const paint = () => {
     MP = mapPal();
     const S = 4, r0 = inner.getBoundingClientRect(), lw = inner.offsetWidth, lh = inner.offsetHeight;
     if (!lw || !lh || !r0.width) return;
@@ -5993,7 +6087,7 @@ function roadView(v) {
     const ctx = cv.getContext('2d'), box = el => { const r = el.getBoundingClientRect(); return {x: (r.left - r0.left) / z / S, y: (r.top - r0.top) / z / S, w: r.width / z / S, h: r.height / z / S}; };
     const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene, fog: !!el.dataset.fog, seed: +el.dataset.seed * 11 + 3, ampK: phone ? .3 : 1}));
     lands.forEach(L => { L.nb = lands.filter(M => M !== L); });   // each coast knows its neighbours
-    paintWorld(ctx, W, H, lands, night); scene._lands = lands;   // kept for checks (do any two coasts touch?)
+    paintWorld(ctx, W, H, lands, night);
     const pts = nodeEls.map(el => { const b = box(el); return [b.x + b.w / 2, b.y + b.h / 2]; });
     const fogL = lands.find(L => L.fog); if (fogL) pts.push([fogL.x + 26, fogL.y + fogL.h * .55]);   // the road runs on into the cloud
     // the road: a dark edge, a light fill, gold guide dots — over land and across the water between lands
