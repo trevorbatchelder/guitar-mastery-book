@@ -2152,11 +2152,28 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .wmap.tall .isle{max-width:100%;box-sizing:border-box}
 .wmap.tall .isle-row.wave .wcell{width:auto;flex:1 1 0;min-width:0;max-width:110px}
 .wmap.tall .isle.fog{width:min(520px,80%);min-height:220px;align-self:center}
+/* KOA-SESSION PORT: chests, the back-to-quest pill, narrower stacked lands */
+.wchest{position:absolute;right:26px;bottom:14px;z-index:2;border:0;background:none;padding:2px;cursor:pointer;line-height:0;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.wchest:not(.open){animation:chestbob 1.4s steps(2) infinite}
+.wchest:not(.open)::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 0 rgba(255,220,90,.6);animation:chestglow 1.6s steps(6) infinite;pointer-events:none}
+.wchest.open{cursor:default;opacity:.9}
+.wchest.opening{animation:chestpop .45s steps(4)}
+@keyframes chestbob{50%{transform:translateY(-2px)}}
+@keyframes chestglow{0%{box-shadow:0 0 0 0 rgba(255,220,90,.6)}100%{box-shadow:0 0 0 12px rgba(255,220,90,0)}}
+@keyframes chestpop{40%{transform:scale(1.35) translateY(-4px)}}
+.wchest-pop{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-weight:900;font-size:16px;color:#9fe8ff;white-space:nowrap;text-shadow:0 2px 0 #14101c,2px 0 0 #14101c,-2px 0 0 #14101c,0 -2px 0 #14101c;animation:popcrit 1.4s steps(10) forwards;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wchest,.wchest::after{animation:none!important}}
+.w-back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:30;display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff;font-weight:900;font-size:14px;
+  padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,#4a6ad8,#18226e);border:2.5px solid #eef0ff;box-shadow:0 0 0 2px #0a0e30,0 4px 0 rgba(0,0,0,.3);text-shadow:1px 1px 0 #0a0c2a}
+.w-back[hidden]{display:none}
+.w-back span{color:#fff3b0;font-size:11px}
+.wmap.tall .isle{max-width:86%}
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
    hard shadow. The map is framed the same way. */
 .w-frame{box-sizing:border-box;width:100%;max-width:1100px!important;min-width:0;align-self:center;border-radius:12px;padding:3px;background:linear-gradient(180deg,#f4f6ff,#b8c0e8);box-shadow:0 0 0 2px #10143a,0 5px 0 rgba(0,0,0,.25);margin:0 auto}
 .w-frame>.scene.world{border-radius:9px;box-shadow:inset 0 0 0 2px #10143a}
+[data-theme=moon] .w-frame{background:linear-gradient(180deg,#8a94c8,#4a548a)}
 .w-inner{position:relative}
 .scene.world.trail{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scene.world.trail::-webkit-scrollbar{display:none}
@@ -5848,6 +5865,24 @@ function drawCastle(ctx, cx, by, st) { const x = cx - 8, y = by - 18, body = st 
 // the Learn map, zoomed out: a sea with one small land for each module — a grassy island, a desert island, a giant's
 // garden, a reef lagoon, a cloud bank, an ice floe, a riveted works platform, a forest isle, a volcanic keep. Lessons
 // wind across each land as small nodes; the dotted road crosses the water from land to land.
+// KOA-SESSION PORT: a treasure chest at the end of every cleared world: open it once for 1–3 turquoise
+function chestSprite(open) {
+  const rows = open ? ['..gggggggg..', '.gyyyyyyyyg.', 'gyywyyyywyyg', 'bbbbbbbbbbbb', 'bmmmmyymmmmb', 'bmmmmyymmmmb', 'bmmmmmmmmmmb', 'bbbbbbbbbbbb']
+                    : ['..bbbbbbbb..', '.bmmmmmmmmb.', 'bmmmmmmmmmmb', 'byyyyyyyyyyb', 'bmmmmkkmmmmb', 'bmmmmyymmmmb', 'bmmmmmmmmmmb', 'bbbbbbbbbbbb'];
+  const pal = {b: '#3a1e0c', m: '#a8642a', y: '#f6c836', k: '#3a2400', g: '#fff3b0', w: '#ffffff'};
+  const cv = h('canvas', {width: 12, height: 8, style: 'width:36px;height:24px;image-rendering:pixelated;display:block'}), g = cv.getContext('2d');
+  rows.forEach((r, y) => [...r].forEach((c, x) => { if (pal[c]) { g.fillStyle = pal[c]; g.fillRect(x, y, 1, 1); } }));
+  return cv; }
+const chestPrize = mi => 1 + (WHASH(mi, 41) % 3);
+function chestButton(mi) {
+  const got = store.get('quest.chests', {}), open = !!got[mi];
+  const b = h('button', {class: 'wchest' + (open ? ' open' : ''), type: 'button', 'aria-label': open ? 'Opened chest' : `Treasure chest: open it for turquoise`, title: open ? `Opened · +${chestPrize(mi)} ✦` : 'Open the chest'},
+    chestSprite(open));
+  if (!open) b.addEventListener('click', e => { e.stopPropagation(); const g2 = store.get('quest.chests', {}); if (g2[mi]) return; g2[mi] = 1; store.set('quest.chests', g2);
+    const n = chestPrize(mi); store.set('course.gems', store.get('course.gems', 0) + n); Music.fx('coin');
+    b.replaceChildren(chestSprite(true)); b.classList.add('open', 'opening'); b.title = `Opened · +${n} ✦`;
+    const p = h('span', {class: 'wchest-pop'}, `+${n} ✦`); b.append(p); setTimeout(() => p.remove(), 1400); drawBar(); });
+  return b; }
 function roadView(v) {
   pageScroll = true;
   GAME = {kind: 'road'};
@@ -5919,13 +5954,15 @@ function roadView(v) {
       });
       isle.append(row);
     }
+    if (mDone === m.lessons.length) isle.append(chestButton(mi));
     isles.push(isle);
     colR.append(isle);
   });
   if (wizHolder) { let f = 0; mageTimer = setInterval(() => { if (!document.body.contains(wizHolder)) { clearInterval(mageTimer); mageTimer = null; return; } f = (f + 1) % 4; wizHolder.replaceChildren(mageTile(f, 34)); }, 240); }
   // painted in the scene's own layout pixels (a page zoom scales screen rects, not layout), and painted again whenever
   // the scene changes size — an iPad turned on its side, the window resized — so the lands always sit under the banners
-  const paint = () => {
+  const paint = () => { const pt0 = performance.now(); try { paintMap(); } finally { scene.dataset.paintMs = Math.round(performance.now() - pt0); } };
+  const paintMap = () => {
     MP = mapPal();
     const S = 4, r0 = inner.getBoundingClientRect(), lw = inner.offsetWidth, lh = inner.offsetHeight;
     if (!lw || !lh || !r0.width) return;
@@ -5945,7 +5982,7 @@ function roadView(v) {
     for (let k = 0; k + 1 < pts.length; k++) { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 6));
       for (let t = 1; t < n; t++) ctx.fillRect(Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), 1, 1); }
     // props on each land, kept off the nodes, labels and the land's banner
-    const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle')].map(el => { const b = box(el); return {x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4}; });
+    const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle, .wchest')].map(el => { const b = box(el); return {x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4}; });
     const free = (x, y) => !busy.some(b => x + 16 > b.x && x < b.x + b.w && y + 14 > b.y && y < b.y + b.h);
     const d = c => night ? nightOf(c, .45) : c;
     const shade = (x, y) => { ctx.fillStyle = 'rgba(16,10,30,.22)'; ctx.fillRect(x + 3, y + 13, 12, 1); ctx.fillRect(x + 5, y + 14, 8, 1); };   // KOA-SESSION PORT: each prop stands on its shadow
@@ -5972,6 +6009,15 @@ function roadView(v) {
   // the trail opens on the land you are in
   if (!narrow) setTimeout(() => { const here = scene.querySelector('.isle.here') || isles[isles.length - 1]; if (!here) return; const r = here.getBoundingClientRect(), sr = scene.getBoundingClientRect();
     scene.scrollLeft = Math.max(0, r.left - sr.left + scene.scrollLeft - (scene.clientWidth - r.width) / 2); }, 60);
+  // KOA-SESSION PORT: scrolled away from where you are on a stacked map? a pill takes you back
+  if (narrow && wizHolder) { const pill = h('button', {class: 'w-back', type: 'button', hidden: true}, h('span', {}, ''), 'Back to your quest');
+    v.append(pill);
+    const pg = () => $('#page');
+    const check = () => { const P = pg(); if (!P || !document.body.contains(wizHolder)) { P && P.removeEventListener('scroll', check); pill.remove(); return; }
+      const r = wizHolder.getBoundingClientRect(), pr = P.getBoundingClientRect(), off = r.bottom < pr.top + 40 ? 'up' : r.top > pr.bottom - 60 ? 'down' : '';
+      pill.hidden = !off; pill.firstChild.textContent = off === 'up' ? '▲' : '▼'; };
+    pill.addEventListener('click', () => { const P = pg(), r = wizHolder.getBoundingClientRect(), pr = P.getBoundingClientRect(); P.scrollBy({top: r.top - pr.top - pr.height / 2, behavior: REDUCED.matches ? 'auto' : 'smooth'}); });
+    setTimeout(() => { const P = pg(); if (P) { P.addEventListener('scroll', check, {passive: true}); check(); } }, 200); }
   setTimeout(() => { const pg = $('#page'); if (pg && wizHolder && store.get('home.welcomed', false)) { const r = wizHolder.getBoundingClientRect(), pr = pg.getBoundingClientRect(); const d = r.bottom - pr.bottom + 40; if (d > 0) pg.scrollTop += d; } }, 60);   // KOA-SESSION PORT: Home stays at the top unless the wizard is out of sight
 }
 // the sea and the lands: each land is a rounded blob with a ragged coast, its own ground and its own shore —
@@ -6000,24 +6046,26 @@ function landInside(L) {
   const pad = 6, cx = L.x + L.w / 2, cy = L.y + L.h / 2, hw = L.w / 2 + pad, hh = L.h / 2 + pad, m = Math.min(hw, hh);
   const seed = L.seed != null ? L.seed : Math.round(L.x * 7 + L.y * 3), pipes = L.scene === 'pipes', sky = L.scene === 'sky';
   const amp = (pipes ? 0 : sky ? 8 : 10 + (seed % 3) * 4) * (L.ampK || 1);   // smaller on a phone, where the lands nearly fill the width   // some lands reach out further than others
-  const X0 = Math.floor(L.x - pad - 40), Y0 = Math.floor(L.y - pad - 40), GW = Math.ceil(L.w + pad * 2 + 80), GH = Math.ceil(L.h + pad * 2 + 80), cache = new Float32Array(GW * GH).fill(-1);
-  const noise = (x, y) => { const i = (y - Y0) * GW + (x - X0), inG = x >= X0 && y >= Y0 && x < X0 + GW && y < Y0 + GH;
-    if (inG && cache[i] >= 0) return cache[i];
-    const big = fbm(x / 34, y / 34, seed, 3), fine = vnoise(x / 5, y / 5, seed + 9), v = Math.max(0, big - .38) * 1.6 * amp + (fine - .5) * 3 + (sky ? 0 : 0);
-    if (inG) cache[i] = v + 50; return v + 50; };
+  const noise = (x, y) => { const big = fbm(x / 34, y / 34, seed, 3), fine = vnoise(x / 5, y / 5, seed + 9); return Math.max(0, big - .38) * 1.6 * amp + (fine - .5) * 3 + 50; };
+  // the coast as one number per pixel, worked out once: a pixel is land (grown by g) when F <= g
+  const X0 = Math.floor(L.x - pad - 60), Y0 = Math.floor(L.y - pad - 60), GW = Math.ceil(L.w + pad * 2 + 120), GH = Math.ceil(L.h + pad * 2 + 120), field = new Float32Array(GW * GH).fill(NaN);
   // how far outside a land's base shape a point is (negative inside)
   const dOf = (M, x, y) => { const mx = M.x + M.w / 2, my = M.y + M.h / 2, mw = M.w / 2 + pad, mh = M.h / 2 + pad;
     return (Math.pow((Math.abs(x - mx) / mw) ** 8 + (Math.abs(y - my) / mh) ** 8, 1 / 8) - 1) * Math.min(mw, mh); };
   const near = (L.nb || []).filter(M => M.x < L.x + L.w + 120 && M.x + M.w > L.x - 120 && M.y < L.y + L.h + 120 && M.y + M.h > L.y - 120);
   const GAP = 14;   // KOA-SESSION PORT: a coast only reaches where it is GAP closer to its own land than to any neighbour, so two lands never meet
+  const F = (x, y) => {
+    const d = dOf(L, x, y);
+    if (d < -6) return -Infinity;
+    for (const M of near) if (d > dOf(M, x, y) - GAP) return Infinity;
+    if (pipes) return Math.max(Math.abs(x - cx) - hw, Math.abs(y - cy) - hh);   // the works: walled, square
+    if (d > amp + 30) return Infinity;
+    return d - (noise(x, y) - 51); };
   return (L._in = (x, y, grow = 0) => {
     x = Math.round(x); y = Math.round(y);
-    const d = dOf(L, x, y);
-    if (d < -6) return true;
-    for (const M of near) if (d > dOf(M, x, y) - GAP) return false;
-    if (pipes) return Math.max(Math.abs(x - cx) - hw, Math.abs(y - cy) - hh) <= grow;   // the works: walled, square
-    if (d > amp + 8 + grow) return false;
-    return d <= grow + noise(x, y) - 50 - 1; });
+    if (x < X0 || y < Y0 || x >= X0 + GW || y >= Y0 + GH) return F(x, y) <= grow;
+    const i = (y - Y0) * GW + (x - X0); let v = field[i]; if (v !== v) v = field[i] = F(x, y);
+    return v <= grow; });
 }
 // KOA-SESSION PORT: the next world, under cloud: soft layered puffs, lit from above, with a shadow on the sea
 function paintFog(ctx, L, night) {
@@ -6034,7 +6082,27 @@ function paintFog(ctx, L, night) {
     ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1);
   }
 }
-function paintWorld(ctx, W, H, lands, night) {
+/* KOA-SESSION PORT: a stand-in 2D context that writes into one ImageData (fillStyle + fillRect only), put back once at
+   the end. The map's ground is drawn a pixel at a time; this is several times faster than a canvas call per pixel. */
+function pixelCtx(ctx, W, H) {
+  const im = ctx.createImageData(W, H), d = im.data, cache = new Map(); let r = 0, g = 0, b = 0, a = 1;
+  const parse = c => { let v = cache.get(c); if (v) return v;
+    if (c[0] === '#') { const n = parseInt(c.slice(1), 16); v = [n >> 16, (n >> 8) & 255, n & 255, 1]; }
+    else { const m = c.match(/[\d.]+/g).map(Number); v = [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; }
+    cache.set(c, v); return v; };
+  return {
+    set fillStyle(c) { [r, g, b, a] = parse(c); }, get fillStyle() { return `rgba(${r},${g},${b},${a})`; },
+    fillRect(x, y, w, hh) { x = Math.round(x); y = Math.round(y); const x1 = Math.min(W, x + Math.round(w)), y1 = Math.min(H, y + Math.round(hh));
+      for (let yy = Math.max(0, y); yy < y1; yy++) for (let xx = Math.max(0, x); xx < x1; xx++) { const i = (yy * W + xx) * 4;
+        if (a >= 1) { d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255; }
+        else { d[i] = d[i] * (1 - a) + r * a; d[i + 1] = d[i + 1] * (1 - a) + g * a; d[i + 2] = d[i + 2] * (1 - a) + b * a; d[i + 3] = 255; } } },
+    done() { ctx.putImageData(im, 0, 0); } };
+}
+function paintWorld(realCtx, W, H, lands, night) {
+  const ctx = pixelCtx(realCtx, W, H);
+  try { paintWorldPx(ctx, W, H, lands, night); } finally { ctx.done(); }
+}
+function paintWorldPx(ctx, W, H, lands, night) {
   const hash = WHASH;
   const dim = c => night ? nightOf(c, .5) : c;
   const sea = night ? ['#16243e', '#1c2c4a', '#2a3e64', '#22365a'] : ['#2f78b8', '#3a86c4', '#cfe8f8', '#5aa6d8'];

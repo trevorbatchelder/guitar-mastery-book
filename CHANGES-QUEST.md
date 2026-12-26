@@ -115,3 +115,12 @@ All edits in index.html are marked `KOA-SESSION PORT`.
 - Lands never meet: a coast only reaches points at least GAP (14 art px) closer to its own land's base shape than to
   any neighbour's (`L.nb`, `dOf`). Measured narrowest sea between neighbours, all 9 worlds shown: iPad sideways
   88–146px, iPad upright 60px, phone 72–84px. `scene._lands` is kept for that check.
+
+## Home refinements: speed, chests, back-to-quest
+- Map paint ~2.7× faster (≈300 → ≈110 ms on a Mac): `pixelCtx` writes the ground into one ImageData; each land's
+  coast is one cached number per pixel (`F`, inside iff F <= grow). Output unchanged (same measured straits).
+  `scene.dataset.paintMs` records the last paint.
+- A chest at the end of every cleared world (`chestButton`, `chestSprite`): bobs and glows until opened, pays
+  1–3 turquoise once (`quest.chests`), pops "+n ✦" and updates the bar.
+- Stacked maps (phone, upright iPad): a "▲/▼ Back to your quest" pill appears when your place is off screen.
+- Upright iPad lands are at most 86% wide, so sea shows at the sides. Night frame toned down.
