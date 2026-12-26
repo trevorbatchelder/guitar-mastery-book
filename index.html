@@ -745,6 +745,33 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .pad-open .ch-big{flex-basis:36%}
 }
 
+/* KOA-SESSION PORT: CAGED's four ways in (Learn · Climb it · Stay put · Solo over it) */
+.cg-modes .chip{min-height:40px;padding:5px 13px;font-weight:800}
+.cg-path{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 6px}
+.cg-path .chip{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:54px;padding:4px 8px;border-color:var(--c)}
+.cg-path .chip b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1;color:var(--c)} .cg-path .chip span{font-size:11.5px;font-weight:700;opacity:.75}
+.cg-path .chip[aria-pressed="true"]{background:var(--c);color:var(--onacc)} .cg-path .chip[aria-pressed="true"] b{color:var(--onacc)}
+.cg-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:300px;min-height:220px;margin:0 auto;border:2.5px dashed var(--c);border-radius:16px;background:var(--panel);color:var(--ink)}
+.cg-cover b{font-family:var(--display);font-weight:400;font-size:34px;color:var(--c)} .cg-cover span{font-size:18px;font-weight:800} .cg-cover small{font-size:13px;color:var(--mute);font-weight:600}
+.cg-big .cbox svg{max-width:240px}
+.cg-tipline{margin:0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink2)}
+.cg-wherechips{display:flex;flex-wrap:wrap;gap:6px}
+@media (min-width:760px){
+  .pad-caged.cg-climb .cg-big,.pad-caged.cg-climb .cg-big .cbox{height:100%}
+  .pad-caged.cg-climb .cg-big .cbox{max-width:300px;width:100%}
+  .pad-caged.cg-climb .cg-big .cbox>div{position:relative;flex:1 1 0;min-height:0;width:100%}
+  .pad-caged.cg-climb .cg-big .cbox svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+  .pad-caged.cg-climb .cg-big .cbox .nm{font-family:var(--display);font-weight:400;font-size:36px}
+  .pad-caged.cg-climb .cg-cover{height:100%;min-height:0}
+  .pad-caged:is(.cg-climb,.cg-stay,.cg-solo) .pad-rail{display:flex;flex-direction:column;gap:14px}
+  .pad-caged .cg-progs{flex:1 1 0} .cg-progs .pad-list{grid-auto-rows:minmax(40px,auto)}
+  .pad-caged.cg-solo .caged-shapes{flex:none;height:170px}
+}
+@media (min-width:760px) and (orientation:portrait){
+  .pad-caged:is(.cg-climb,.cg-stay,.cg-solo) .pad-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));grid-template-areas:none;grid-template-rows:auto;height:auto;max-height:300px}
+  .pad-caged:is(.cg-climb,.cg-stay,.cg-solo) .pad-rail>*{grid-area:auto}
+  .pad-caged.cg-solo .caged-shapes{height:auto;min-height:150px}
+}
 /* CAGED (pwa/src/caged.js): the one mode of Chords that explains. Phone first: the two sentences, the step, its
    sentence and its picture are on the first screen, the neck just under. From 760 px it is a stage and panels (pad.css). */
 .cagedtext p{margin:0;font-size:14px;line-height:1.4;font-weight:500;color:var(--ink2)}
@@ -6981,9 +7008,133 @@ const CAGED_HOLD = {E: 'This is the six-string barre chord.', A: 'This is the fi
   D: 'It uses only the top four strings, so the barre is small.', C: 'The whole grip is a stretch, so it is often held on three or four strings.',
   G: 'The whole grip is a stretch, so it is often held on three or four strings.'};
 
+/* ================================================================ KOA-SESSION PORT: CAGED · practise it (belongs in pwa/src/caged.js)
+   Learn is the five steps above. The other three ways in make you use the map:
+   Climb it — one chord, five grips, in order up the neck, and back to the first twelve frets higher. Hide the grip to test yourself.
+   Stay put — a progression played without moving the hand: every chord takes the grip that lives nearest the window you choose.
+   Solo over it — the scale shape around a grip with the chord's own notes ringed, so a line can land on them.
+   All of it is looked up: grips from D.caged, minor grips from the E, A and D-shape barres (D.barre) slid to the root, plus the
+   open Am, Em and Dm; the scale shapes are Scales' own, matched by their CAGED letter (all 120 grips checked to sit inside). */
+const CG_MODES = [['learn', 'Learn'], ['climb', 'Climb it'], ['stay', 'Stay put'], ['solo', 'Solo over it']];
+const CG_PROGS = [['I–IV–V–I', 'the three-chord song', [0, 3, 4, 0]], ['I–V–vi–IV', 'the pop progression', [0, 4, 5, 3]],
+  ['I–vi–IV–V', 'fifties doo-wop', [0, 5, 3, 4]], ['vi–IV–I–V', 'the same four, minor first', [5, 3, 0, 4]], ['ii–V–I', 'the jazz turnaround', [1, 4, 0]]];
+const CG_ROMAN = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], CG_STEP = [0, 2, 4, 5, 7, 9, 11];
+const cgSpan = c => { const f = c.frets.filter(x => x >= 0); return {lo: Math.min(...f), hi: Math.max(...f)}; };
+// every grip the book has for a major or minor chord on root pc, each with its CAGED letter
+function cgGrips(pc, minor) {
+  const out = [], seen = new Set(), add = (c, letter) => { const k = c.frets.join(); if (seen.has(k) || Math.max(...c.frets) > 15) return; seen.add(k); out.push({c, letter, ...cgSpan(c)}); };
+  if (!minor) { const K = D.caged.find(k => k.root === pc); K.grips.forEach(g => { add(g.chord, g.letter); if (g.octave) add(g.octave, g.letter); }); return out; }
+  for (const [fam, name, letter] of [['E-Shape', 'Fm', 'E'], ['A-Shape', 'Bm', 'A'], ['D-Shape', 'Em', 'D']]) {
+    const base = D.barre.find(b => b.title === fam).chords.find(c => c.name === name), d = (pc - base.root + 12) % 12;
+    for (const x of [d, d + 12]) { if (!x) { add(base, letter); continue; } const c = slide(base, x); if (c && Math.min(...c.frets.filter(f => f >= 0)) >= 1) add(c, letter); } }
+  for (const c of D.families.find(f => f.title === 'Minor').chords) if (c.root === pc && /^[ADE]m$/.test(c.name)) add(c, c.name[0]);
+  return out;
+}
+// a neck with one window marked and one chord's notes in it (Stay put)
+function cgWindowNeck(lo, hi, c, col) {
+  const MAXF = 15, FW = 50, X0 = 36, Y0 = 16, SHh = 24, W = X0 + (MAXF + 1) * FW + 6, cx = f => X0 + (f + .5) * FW, sy = s => Y0 + (5 - s) * SHh;
+  const o = [`<svg viewBox="0 0 ${W} ${Y0 + 5 * SHh + 40}" xmlns="${NS}" role="img" aria-label="frets ${lo} to ${hi}">`];
+  o.push(`<rect x="${X0 + FW}" y="${sy(5) - 10}" width="${MAXF * FW}" height="${5 * SHh + 20}" fill="var(--panel)" rx="3"/>`);
+  o.push(`<rect x="${X0 + Math.max(lo, 0) * FW + 2}" y="${sy(5) - 14}" width="${(hi - Math.max(lo, 0) + 1) * FW - 4}" height="${5 * SHh + 28}" rx="10" fill="${col}" fill-opacity=".13" stroke="${col}" stroke-width="2.5"/>`);
+  for (const f of [3, 5, 7, 9, 15]) o.push(`<circle cx="${cx(f)}" cy="${(sy(2) + sy(3)) / 2}" r="4.5" fill="var(--rule)"/>`);
+  for (const y of [sy(1) + SHh / 2, sy(4) - SHh / 2]) o.push(`<circle cx="${cx(12)}" cy="${y}" r="4.5" fill="var(--rule)"/>`);
+  for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(5) - 10}" y2="${sy(0) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
+  o.push(`<rect x="${X0 + FW - 3}" y="${sy(5) - 10}" width="6" height="${5 * SHh + 20}" fill="var(--ink)"/>`);
+  for (let s = 0; s < 6; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (5 - s) * .3}"/>`);
+    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${'EADGBe'[s]}</text>`); }
+  for (let f = 0; f <= MAXF; f++) { const mk = [3, 5, 7, 9, 12, 15].includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 32}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
+  c.frets.forEach((f, s) => { if (f < 0) return; const root = (OPEN_PC[s] + f) % 12 === c.root;
+    o.push(`<circle cx="${cx(f)}" cy="${sy(s)}" r="9" fill="${root ? 'var(--gold)' : col}"/>`); });
+  return o.join('') + '</svg>';
+}
+
+function cagedPractise(v, tools, st, set, modes) {
+  const pad = CH_PAD.matches, K = D.caged[st.k] || D.caged[0], ki = D.caged.indexOf(K), gi = Math.min(Math.max(+st.g || 0, 0), 4);
+  const where = at => at ? `fret ${at}` : 'open';
+  const keys = () => chipRow(D.caged.map((x, i) => [i, x.key]), ki, x => set('k', +x), 'keys');
+  const say = (html, extra) => h('div', {class: 'cagedtext cagedsay'}, h('p', {html}), extra || null);
+  const title = t => h('div', {class: 'steprow cagedstep'}, h('b', {class: 'steptitle'}, t));
+  let stage = [], rail = [], neckHTML = '', play = null, label = '', neckEl = null;
+
+  if (st.mode === 'climb') {
+    // the climb: the five grips low to high, then the first again twelve frets on
+    const path = [...K.grips.map((g, i) => ({c: g.chord, g, i, at: g.at})), {c: K.grips[0].octave, g: K.grips[0], i: 0, at: K.grips[0].at + 12}];
+    const cs = Math.min(Math.max(+st.cs || 0, 0), path.length - 1), p = path[cs], nx = path[cs + 1];
+    const big = h('div', {class: 'cagedpic cg-big'}), chips = h('div', {class: 'chips cg-path'});
+    const show = i => { const q = path[i], col = shapeCol(q.g.num);
+      const card = chordCard({...q.c, name: K.key}, {color: col, sub: `${q.g.letter} shape · ${where(q.at)}`});
+      if (st.hide && i === cs) { const cover = h('button', {type: 'button', class: 'cg-cover', style: `--c:${col}`, on: {click: () => cover.replaceWith(card)}},
+          h('b', {}, `${q.g.letter} shape`), h('span', {}, where(q.at)), h('small', {}, 'Find it and play it, then tap to check'));
+        big.replaceChildren(cover); } else big.replaceChildren(card);
+      $$('.chip', chips).forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      if (neckEl) neckEl.innerHTML = cagedNeckSVG(K, new Set([q.i]), []); };
+    path.forEach((q, j) => chips.append(h('button', {type: 'button', class: 'chip', style: `--c:${shapeCol(q.g.num)}`, on: {click: () => set('cs', j)}}, h('b', {}, q.g.letter), h('span', {}, q.at ? String(q.at) : 'open'))));
+    const nav = h('div', {class: 'steprow cagedstep'}, h('button', {class: 'arrow', 'aria-label': 'down the neck', on: {click: () => set('cs', (cs + path.length - 1) % path.length)}}, '‹'),
+      chips, h('button', {class: 'arrow', 'aria-label': 'up the neck', on: {click: () => set('cs', (cs + 1) % path.length)}}, '›'));
+    const line = nx ? `The <b>${p.g.letter} shape</b> at ${where(p.at)}. Next, slide up to the <b>${nx.g.letter} shape</b> at ${where(nx.at)}. It is the same ${K.key} chord each time; listen for it getting brighter as you climb.`
+      : `Back to the <b>${p.g.letter} shape</b>, twelve frets up from where you started: the whole neck in five grips. Now climb back down.`;
+    stage = [nav, say(line), big];
+    neckHTML = cagedNeckSVG(K, new Set([p.i]), []);
+    rail = [chPanel('caged-keys', 'Key', keys()),
+      chPanel('cg-opts', 'Test yourself', chipRow([[0, 'Show the grip'], [1, 'Hide it']], st.hide ? 1 : 0, x => set('hide', +x))),
+      chPanel('cg-tip', 'Say it as you play', h('p', {class: 'cg-tipline'}, path.map(q => `${q.g.letter} ${q.at ? 'at ' + q.at : 'open'}`).join(' · ')))];
+    const run = cycleChords(chFollow(path.map(() => document.createElement('i')), show), path.map(q => q.c));
+    play = (bpm, onStop, onBeat) => run(bpm, () => { show(cs); onStop(); }, onBeat); label = `climb ${K.key} up the neck`;
+    stage.show = () => show(cs);
+  } else if (st.mode === 'stay') {
+    const P = CG_PROGS[Math.min(+st.prog || 0, CG_PROGS.length - 1)], pos = Math.min(Math.max(+st.pos || 0, 0), 4), home = K.grips[pos], rc = (home.lo + home.hi) / 2;
+    const chords = P[2].map(deg => { const minor = [1, 2, 5].includes(deg), pc = (K.root + CG_STEP[deg]) % 12;
+      const pick = cgGrips(pc, minor).map(x => ({...x, cost: Math.abs((x.lo + x.hi) / 2 - rc) + (/[CG]/.test(x.letter) && x.lo > 0 ? 1.5 : 0)})).sort((a, b) => a.cost - b.cost)[0];
+      const nm = chordName(K.key, false, [deg, 0, minor ? 'm' : '']).name;
+      return {...pick, deg, c: {...pick.c, name: nm, names: null}}; });
+    const lo = Math.min(...chords.map(x => x.lo)), hi = Math.max(...chords.map(x => x.hi)), col = shapeCol(home.num);
+    const cards = chords.map(x => chordCard(x.c, {color: col, sub: `${CG_ROMAN[x.deg]} · ${x.letter} shape`}));
+    const wrap = h('div', {class: 'pcards cagedcards cg-prog' + (pad ? ' ch-fit' : ''), 'data-n': cards.length, style: `--n:${cards.length}`}, cards);
+    stage = [title(`${P[0]} in ${K.key}`), say(`Every chord sits between <b>${lo ? 'fret ' + lo : 'the nut'}</b> and <b>fret ${hi}</b>, so your hand barely moves. Each chord uses whichever CAGED grip lives here, not the one you'd play at the nut. Try every window: same song, five places.`), h('div', {class: 'cagedpic'}, wrap)];
+    neckHTML = cgWindowNeck(lo, hi, chords[0].c, col);
+    rail = [chPanel('caged-keys', 'Key', keys()),
+      chPanel('cg-where', 'Where on the neck', chipRow(K.grips.map((g, i) => [i, `${g.letter} · ${g.at ? g.at : 'open'}`]), pos, x => set('pos', +x), 'cg-wherechips')),
+      chPanel('cg-progs', 'Progression', h('div', {class: 'ddlist pad-list'}, ddItems(CG_PROGS.map((x, i) => [i, x[0], x[1]]), +st.prog || 0, x => set('prog', +x))))];
+    const run = cycleChords(chFollow(cards, i => { if (neckEl) neckEl.innerHTML = cgWindowNeck(lo, hi, chords[i].c, col); }), chords.map(x => x.c));
+    play = (bpm, onStop, onBeat) => run(bpm, () => { if (neckEl) neckEl.innerHTML = cgWindowNeck(lo, hi, chords[0].c, col); onStop(); }, onBeat); label = `${P[0]} in one place`;
+  } else {
+    // solo over it: the scale shape of the same letter, moved to sit on the grip; its chord tones ringed
+    const g = K.grips[gi], penta = st.sc !== 'major', scale = scaleBy(penta ? 'Major Pentatonic' : 'Major Scale'), kd = keyData(scale, ki), sh0 = kd.shapes.find(x => x.caged === g.letter);
+    let sh = null, best = 1e9;
+    for (const up of [-12, 0, 12]) { const notes = sh0.notes.map(([s, f, k]) => [s, f + up, k]).filter(n => n[1] >= 0 && n[1] <= 17), set_ = new Set(notes.map(([s, f]) => s + ':' + f));
+      const d = g.notes.filter(([s, f]) => !set_.has(s + ':' + f)).length * 100 + Math.abs(sh0.lo + up + (sh0.hi - sh0.lo) / 2 - (g.lo + g.hi) / 2); if (d < best) { best = d; sh = notes; } }
+    const seq = [...sh].sort((a, b) => pitchOf(a) - pitchOf(b)), run = [...seq, ...seq.slice(0, -1).reverse()];
+    const pic = h('div', {class: 'big cagedscale'}), draw = i => { pic.innerHTML = shapeSVG([{notes: sh, n: g.num}], kd, scale, {label: 'deg', ring: g.notes, lit: i >= 0 ? run[i] : null}); };
+    draw(-1);
+    const toScales = h('button', {type: 'button', class: 'cagedgo', on: {click: () => { keep('scales2', {...state('scales2', {}), scale: penta ? 'Major Pentatonic' : 'Major Scale', k: ki, shape: sh0.num, view: 'one', step: 0}); page(pageAt('scales')); }}},
+      `This shape in Scales`, h('span', {'aria-hidden': 'true'}, ' ›'));
+    stage = [title(`${K.key} ${penta ? 'major pentatonic' : 'major scale'} · ${g.letter} shape`),
+      say(`The ringed notes are the <b>${K.key} chord</b> you hold in the ${g.letter} shape (1, 3 and 5). Play up and down the scale, then stop on a ringed note. Ending on the chord's notes is what makes a solo sound like it belongs.`, toScales),
+      h('div', {class: 'cagedpic'}, pic)];
+    neckHTML = cagedNeckSVG(K, new Set([gi]), []);
+    const thumbs = K.grips.map((x, i) => { const b = chordCard(x.chord, {color: shapeCol(x.num), sub: where(x.at)}); b.classList.add('ch-mini'); b.classList.toggle('cur', i === gi);
+      b.querySelector('.nm').textContent = x.letter; b.addEventListener('click', () => { if (i !== gi) set('g', i); }); return b; });
+    rail = [chPanel('caged-keys', 'Key', keys()),
+      chPanel('cg-scale', 'Scale', chipRow([['penta', 'Pentatonic'], ['major', 'Major scale']], penta ? 'penta' : 'major', x => set('sc', x))),
+      chPanel('caged-shapes', 'Grip', h('div', {class: 'ch-minis ch-fit', style: '--n:5'}, thumbs))];
+    play = tabPlay(run, draw); label = `${K.key} ${penta ? 'pentatonic' : 'major scale'} around the ${g.letter} shape`;
+  }
+  const neck = h('div', {class: 'scroll cagedneck', html: neckHTML, on: {click: e => { const i = e.target.getAttribute && e.target.getAttribute('data-grip'); if (i === null || !e.target.getAttribute) return;
+    if (st.mode === 'climb') { const j = +i; set('cs', j); } else if (st.mode === 'solo' && +i !== gi) set('g', +i); }}});
+  neckEl = neck;
+  if (!pad) { tools.append(dropdown(`${K.key} major`, keys, {cls: 'keydd'})); v.append(modes, ...stage, ...rail.filter(r => !r.classList.contains('caged-keys')), neck); }
+  else { tools.append(modes);
+    v.append(h('div', {class: 'pad chp pad-caged cg-' + st.mode}, h('div', {class: 'pad-stage'}, ...stage), chPanel('caged-neck', st.mode === 'stay' ? 'Your hand stays <b>in the box</b>' : `<b>${K.key} major</b> on the whole neck`, neck), h('div', {class: 'pad-rail'}, ...rail))); }
+  if (stage.show) stage.show();
+  setFocus({label, play});
+}
+
 function cagedView(v, tools) {
   const pad = CH_PAD.matches;
   const st = state('caged', {k: 0, g: 1, step: 0}), set = (k, x) => { st[k] = x; keep('caged', st); redraw(); };
+  // KOA-SESSION PORT: four ways in; Learn is the five steps below, the other three are cagedPractise
+  const modes = h('div', {class: 'ch-chips cg-modes'}, chipRow(CG_MODES, st.mode || 'learn', x => set('mode', x)));
+  if (st.mode && st.mode !== 'learn') return cagedPractise(v, tools, st, set, modes);
   const K = D.caged[st.k] || D.caged[0], ki = D.caged.indexOf(K), gi = Math.min(Math.max(+st.g || 0, 0), 4), g = K.grips[gi], nx = K.grips[g.to];
   const col = shapeCol(g.num), ncol = shapeCol(nx.num), tint = (x, c) => `<b style="color:${c}">${x}</b>`;
   const where = x => x.at ? `fret ${x.at}` : 'open', frets = n => `${n} fret${n > 1 ? 's' : ''}`;
@@ -7036,13 +7187,13 @@ function cagedView(v, tools) {
   if (!pad) {
     tools.append(dropdown(`${K.key} major`, keys, {cls: 'keydd'}),
       dropdown(`${g.letter} shape`, () => ddList(K.grips.map((x, i) => [i, shapeName(x)]), gi, x => set('g', +x)), {cls: 'shapedd'}));
-    v.append(what, stepRow, say, pic, neck);
+    v.append(modes, what, stepRow, say, pic, neck);
   } else {
-    tools.append(what);
+    tools.append(modes);
     const thumbs = K.grips.map((x, i) => { const b = chordCard(x.chord, {color: shapeCol(x.num), sub: where(x)}); b.classList.add('ch-mini'); b.classList.toggle('cur', i === gi);
       b.querySelector('.nm').textContent = x.letter; b.setAttribute('aria-label', shapeName(x)); b.addEventListener('click', () => { if (i !== gi) set('g', i); }); return b; });
     v.append(h('div', {class: 'pad chp pad-caged'},
-      h('div', {class: 'pad-stage'}, stepRow, say, h('div', {class: 'cagedpic'}, pic)),
+      h('div', {class: 'pad-stage'}, what, stepRow, say, h('div', {class: 'cagedpic'}, pic)),
       chPanel('caged-neck', `<b>${K.key} major</b> on the whole neck`, neck),
       h('div', {class: 'pad-rail'},
         chPanel('caged-steps', 'Five steps', h('div', {class: 'ddlist pad-list'}, steps.map(([t, s], i) => h('button', {type: 'button', 'data-v': i, class: i === st.step ? 'on' : '', on: {click: () => set('step', i)}},
