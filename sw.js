@@ -1,7 +1,7 @@
 // Offline after the first visit, but always prefer the freshest copy when online.
 // The cache name is versioned per build (build_book.py replaces the version), so every publish makes a
 // new worker that takes over immediately and drops the old cache — updates land on the next reload.
-const C = 'guitar-mastery-book-20261226135741';
+const C = 'guitar-mastery-book-20261226165841';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 // KOA-SESSION PORT: recorded guitar. The samples never change within a set, so they keep their own cache across builds
 const SAMPLES = 'guitar-samples-v1';
@@ -10,7 +10,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.o
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const keys = await caches.keys();
-  await Promise.all(keys.filter(k => k !== C && k !== SAMPLES).map(k => caches.delete(k)));   // drop every older build's cache, keep the samples
+  await Promise.all(keys.filter(k => k.startsWith('guitar-mastery-book-') && k !== C && k !== SAMPLES).map(k => caches.delete(k)));   // drop this app's older builds only: the other apps on this site keep their caches
   await self.clients.claim();                                                // control open pages right away
 })()));
 

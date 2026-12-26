@@ -634,6 +634,7 @@ table.ref.grid td,table.ref.grid th{text-align:center;padding:4px 5px;font-size:
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 26px}@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .grid{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fill,minmax(var(--min,140px),1fr))}
+table.ref.grid{display:table}   /* the reference charts are tables: keep the page's .grid layout off them */
 .controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
 .label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.tempo{display:flex;align-items:center;gap:8px;font-weight:800}
 input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--display);font-size:72px;line-height:1;text-align:center}.needle{width:100%;max-width:460px;margin:0 auto;display:block}
