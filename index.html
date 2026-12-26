@@ -1828,6 +1828,64 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .cg-note{margin:0;font-size:13px;line-height:1.35;font-weight:600;color:var(--mute)}
   .rhv-cut{fill:var(--bg);opacity:.92} .rhv-cutname{font-size:17px}
 }
+
+/* KOA-SESSION PORT: TRANSPORT, the 1.0 bar at the foot (drawBar). Groups sit on one row with hairline dividers; the iPad shows
+   everything, upright it keeps the sound and tap in ⋯, and a phone keeps Play, the tempo, the beat and ⋯. */
+.pbar.xport{gap:0;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));align-items:center}
+.xport .pb-grp{display:flex;align-items:center;gap:10px;padding:0 16px;min-width:0;position:relative}
+.xport .pb-grp+.pb-grp::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1.5px;background:var(--rule)}
+.xport .pb-grp:first-child{padding-left:0}
+.xport .go.play{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:16px;flex:none;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.xport .go.play svg{width:20px;height:20px}
+.xport .go.play.on{background:var(--ink);color:var(--bg)} .xport .go.play::before{display:none}
+.xport .pb-what{display:flex;flex-direction:column;min-width:0;line-height:1.2;max-width:190px}
+.xport .pb-what span{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.xport.is-playing .pb-what span{color:var(--acc)}
+.xport .pb-what b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xport .pb-beats{display:grid;grid-template-columns:repeat(var(--n),30px);gap:5px}
+.xport .pb-beats i{display:grid;place-items:center;height:38px;border-radius:9px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--rule);font-style:normal;
+  transition:background-color .08s ease-out,transform var(--sp-press-ms,120ms) var(--sp-morph,ease-out)}
+.xport .pb-beats i b{font-family:var(--display);font-weight:400;font-size:17px;color:var(--mute);line-height:1}
+.xport .pb-beats i.on{background:var(--acc);box-shadow:none;transform:scale(1.06)} .xport .pb-beats i.on b{color:var(--onacc)}
+.xport .pb-beats i.one.on{background:var(--gold)}
+.xport .pb-tempo{gap:4px;flex:1 1 auto}
+.xport .pb-step{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;padding:0;touch-action:manipulation}
+.xport .pb-step svg{width:18px;height:18px}
+.xport .pb-val{display:flex;flex-direction:column;align-items:center;min-width:86px;line-height:1;gap:3px}
+.xport .pb-val .bpm{font-family:var(--display);font-weight:400;font-size:28px;font-variant-numeric:tabular-nums}
+.xport .pb-val span{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.pb-slide{flex:1 1 140px;min-width:90px;max-width:260px;margin:0 0 0 10px;-webkit-appearance:none;appearance:none;height:28px;background:transparent}
+.pb-slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f,30%),var(--rule) var(--f,30%))}
+.pb-slide::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f,30%),var(--rule) var(--f,30%))}
+.pb-slide::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);box-shadow:0 1px 3px rgba(40,25,10,.25)}
+.pb-slide::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.xport .pb-togs{gap:6px}
+.xport .pb-tog{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:56px;height:48px;border-radius:12px;border:1.5px solid var(--rule);background:transparent;color:var(--ink2);padding:0}
+.xport .pb-tog svg{width:22px;height:22px} .xport .pb-tog span{font-size:10.5px;font-weight:800;letter-spacing:.04em}
+.xport .pb-tog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.xport .pb-voice{display:flex;gap:4px} .xport .pb-voice .chip{min-height:38px;padding:4px 10px;font-size:14px}
+.xport .pb-tap{min-height:38px}
+.xport .more{margin-left:auto;padding-left:12px}
+.ddpanel .pb-voice{display:flex;gap:6px;flex-wrap:wrap}
+.pb-only-s{display:none}
+/* the iPad upright: the sound and tap wait in ⋯, the slider narrows */
+@media (min-width:760px) and (orientation:portrait){ .xport .pb-wide{display:none} .xport .pb-grp{padding:0 12px} .xport .pb-tempo .pb-slide{display:none} .xport .pb-what{max-width:180px}
+  .xport .pb-tempo{flex:0 0 auto} .xport .pb-beat{flex:1 1 auto;justify-content:center} .xport .pb-beats{grid-template-columns:repeat(var(--n),34px)} .xport .pb-val{min-width:78px} }
+@media (min-width:760px) and (orientation:portrait){ .ddpanel .pb-only-s{display:flex} .ddpanel .pb-only-s .pb-tog{display:none} .ddpanel .pb-slide{max-width:none;margin:0;flex:1 1 auto} }
+@media (min-width:760px) and (max-width:1100px) and (orientation:landscape){ .xport .pb-tap{display:none} }
+/* the phone: Play as a round button, the tempo compact, a small beat, the rest in ⋯ */
+@media (max-width:759px){
+  .xport .pb-grp{padding:0 8px} .xport .pb-grp+.pb-grp::before{display:none}
+  .xport .pb-what,.xport .pb-togs,.xport .pb-wide,.xport .pb-tempo .pb-slide{display:none}
+  .xport .go.play{width:48px;height:48px;padding:0;justify-content:center} .xport .go.play span{display:none} .xport .go.play svg{width:22px;height:22px}
+  .xport .pb-beats{grid-template-columns:repeat(var(--n),9px);gap:4px} .xport .pb-beats i{height:20px;border-radius:4px} .xport .pb-beats i b{display:none}
+  .xport .pb-tempo{flex:0 1 auto} .xport .pb-step{width:36px;height:36px} .xport .pb-val{min-width:58px} .xport .pb-val .bpm{font-size:24px} .xport .pb-val span{font-size:8.5px;letter-spacing:.08em}
+  .pb-only-s{display:flex} .ddpanel .pb-slide{max-width:none;margin:0;flex:1 1 auto}
+  .ddpanel .pb-tog{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:800}
+  .ddpanel .pb-tog svg{width:20px;height:20px} .ddpanel .pb-tog[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+}
+@media (max-width:359px){ .xport .pb-beat{display:none} }
 </style>
 </head><body><div class="book">
   <header class="top" id="top"></header>
@@ -2490,42 +2548,84 @@ function counted(ev, say, step, {div = 1, per = 1} = {}) {
 const M = Object.assign({bpm: 80, beats: 4, on: false}, store.get('metro', {}));
 let sessionStart = null, sessionAcc = store.get('session:' + today(), 0), clockTimer = null, timer60 = null;
 function setBpm(v) { M.bpm = Math.max(30, Math.min(240, v)); store.set('metro', {bpm: M.bpm, beats: M.beats}); Seq.stop(); drawBar(); }
-function drawBar() {
-  const bar = $('#pbar'); ddClose(); bar.innerHTML = ''; bar.classList.toggle('gamebar', (PAGES[at] || {}).id === 'game');
+function drawBar() {   // KOA-SESSION PORT: the 1.0 transport bar (pwa/src/bar.js; styles: the "TRANSPORT" block)
+  const bar = $('#pbar'); ddClose(); bar.innerHTML = ''; bar.classList.toggle('gamebar', (PAGES[at] || {}).id === 'game'); bar.classList.remove('xport', 'is-playing');
   if (bar.classList.contains('gamebar')) return drawGameBar(bar);   // the game's footer is its HUD
   const fband = $('#footband'); if (fband) fband.innerHTML = '';   // the footer band is retired everywhere
-  // on the bar: Play and the tempo with − / +. Behind ⋯: the tempo slider for an exact number, the metronome and tap tempo
-  const bpm = h('div', {class: 'bpm', 'aria-live': 'polite'}, String(M.bpm));
-  const dots = h('div', {class: 'beats', 'aria-hidden': 'true'}); for (let i = 0; i < M.beats; i++) dots.append(h('i', {class: i === 0 ? 'one' : ''}));
-  const slide = h('input', {type: 'range', class: 'tslide', min: 30, max: 240, step: 1, value: M.bpm, 'aria-label': 'tempo',
-    on: {input: e => { M.bpm = +e.target.value; bpm.textContent = M.bpm; }, change: e => setB(+e.target.value)}});
-  const setB = v => { M.bpm = Math.max(30, Math.min(240, v)); bpm.textContent = M.bpm; slide.value = M.bpm; store.set('metro', {bpm: M.bpm, beats: M.beats});
-    if (M.on) startMetro(); else if (playBtn.classList.contains('on')) { Seq.stop(); playBtn.click(); } };   // what is playing takes the new tempo
+  bar.classList.add('xport');
+  /* One row, left to right: Play and what it plays · the beat · the tempo (−, the number and its name, +, a slider) · the click and
+     the count · the sound and tap (iPad on its side) · ⋯ for the rest and the page's own settings. A phone keeps Play, the tempo,
+     the beat and ⋯. Changing the tempo while something plays restarts it once, a moment after the last change. */
+  const ICO = {play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>',
+    metro: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9.2 3.5h5.6L19 20.5H5z"/><path d="M6.6 15.5h10.8"/><path d="M12 15.5l5.2-9"/><circle cx="16" cy="8.6" r="1.3" fill="currentColor"/></svg>',
+    count: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><text x="12" y="13.6" text-anchor="middle" font-size="7.5" font-weight="900" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">1&amp;</text></svg>'};
+  const TERM = b => b < 60 ? 'Largo' : b < 76 ? 'Adagio' : b < 108 ? 'Andante' : b < 120 ? 'Moderato' : b < 156 ? 'Allegro' : b < 176 ? 'Vivace' : 'Presto';
+  const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '';
+
+  // the beat: one cell per beat of the bar, numbered; the one sounding lit, the 1 in gold
+  const strip = h('div', {class: 'pb-beats', 'aria-hidden': 'true', style: `--n:${M.beats}`}, Array.from({length: M.beats}, (_, i) => h('i', {class: i === 0 ? 'one' : ''}, h('b', {}, String(i + 1)))));
+  const beat = i => $$('i', strip).forEach((d, j) => d.classList.toggle('on', i !== null && j === i % M.beats));
+
+  // the tempo
+  const bpm = h('b', {class: 'bpm', 'aria-live': 'polite'}, String(M.bpm)), term = h('span', {class: 'pb-term'}, TERM(M.bpm));
+  const slide = h('input', {type: 'range', class: 'tslide pb-slide', min: 30, max: 240, step: 1, value: M.bpm, 'aria-label': 'tempo',
+    on: {input: e => show(+e.target.value), change: e => setB(+e.target.value)}});
+  const fill = () => slide.style.setProperty('--f', ((M.bpm - 30) / 210 * 100).toFixed(1) + '%');
+  const show = v => { M.bpm = Math.max(30, Math.min(240, v)); bpm.textContent = M.bpm; term.textContent = TERM(M.bpm); slide.value = M.bpm; fill(); };
+  let again = 0;
+  const setB = v => { show(v); store.set('metro', {bpm: M.bpm, beats: M.beats}); clearTimeout(again);
+    again = setTimeout(() => { if (M.on) startMetro(); else if (playBtn.classList.contains('on')) { Seq.stop(); playBtn.click(); } }, 260); };   // what is playing takes the new tempo
+  const stepper = (d, label, icon) => { let hold = 0, rep = 0; const stopHold = () => { clearTimeout(hold); clearInterval(rep); };
+    return h('button', {class: 'pb-step', type: 'button', 'aria-label': label, html: icon, on: {
+      pointerdown: () => { stopHold(); hold = setTimeout(() => { rep = setInterval(() => setB(M.bpm + d), 70); }, 380); },
+      pointerup: stopHold, pointerleave: stopHold, pointercancel: stopHold, click: () => setB(M.bpm + d)}}); };
+  fill();
+
+  // the click and the count
   const setMetro = on => { M.on = on; metro.setAttribute('aria-pressed', on ? 'true' : 'false'); };
-  const metro = h('button', {class: 'chip', 'aria-label': 'metronome', 'aria-pressed': M.on ? 'true' : 'false', on: {click: () => { if (M.on) { Seq.stop(); } else startMetro(); }}}, 'Click');
-  function startMetro() { const step = 60 / M.bpm; Seq.stop(); setMetro(true);   // stop first: what was running switches itself off as it ends
-    Seq.run(Array.from({length: M.beats}, (_, i) => ({at: i * step, fn: t => { click(t, i === 0); Count.say(String(i + 1), t); }, ui: () => $$('i', dots).forEach((d, j) => d.classList.toggle('on', j === i))})), M.beats * step,
-      () => { setMetro(false); $$('i', dots).forEach(d => d.classList.remove('on')); }); }
-  const playBtn = h('button', {class: 'go play', title: focus ? focus.label : null, on: {click: () => { if (playBtn.classList.contains('on')) { Seq.stop(); return; }
-    if (!focus) return; setMetro(false); playBtn.classList.add('on'); audio();
-    focus.play(M.bpm, () => playBtn.classList.remove('on'), i => $$('i', dots).forEach((d, j) => d.classList.toggle('on', j === i % M.beats))); }}}, 'Play');
+  const metro = h('button', {class: 'pb-tog', type: 'button', 'aria-label': 'metronome', 'aria-pressed': M.on ? 'true' : 'false', html: ICO.metro + '<span>Click</span>',
+    on: {click: () => { if (M.on) Seq.stop(); else startMetro(); }}});
+  function startMetro() { const step = 60 / M.bpm; Seq.stop(); setMetro(true); audio();
+    Seq.run(Array.from({length: M.beats}, (_, i) => ({at: i * step, fn: t => { click(t, i === 0); Count.say(String(i + 1), t); }, ui: () => beat(i)})), M.beats * step,
+      () => { setMetro(false); beat(null); }); }
+  const count = h('button', {class: 'pb-tog', type: 'button', 'aria-label': 'count aloud', 'aria-pressed': Count.on ? 'true' : 'false', html: ICO.count + '<span>Count</span>',
+    on: {click: () => { Count.set(!Count.on); $$('#pbar [aria-label="count aloud"]').forEach(b => b.setAttribute('aria-pressed', Count.on ? 'true' : 'false')); if (Count.on) audio(); }}});
+
+  // Play, and what it plays
+  const what = h('div', {class: 'pb-what'}, h('span', {}, 'Ready'), h('b', {}, cap(focus ? focus.label : '')));
+  const playing = on => { playBtn.classList.toggle('on', on); playBtn.innerHTML = (on ? ICO.stop : ICO.play) + `<span>${on ? 'Stop' : 'Play'}</span>`; what.firstChild.textContent = on ? 'Playing' : 'Ready'; bar.classList.toggle('is-playing', on); };
+  const playBtn = h('button', {class: 'go play', type: 'button', title: focus ? focus.label : null, 'aria-label': 'play', html: ICO.play + '<span>Play</span>', on: {click: () => { if (playBtn.classList.contains('on')) { Seq.stop(); return; }
+    if (!focus) return; setMetro(false); playing(true); audio();
+    focus.play(M.bpm, () => { playing(false); beat(null); }, i => beat(i)); }}});
+
+  // tap tempo
   let taps = [];
-  const tap = h('button', {class: 'chip', 'aria-label': 'tap tempo', on: {click: () => { const t = performance.now(); taps = taps.filter(x => t - x < 2500); taps.push(t);
+  const tapBtn = () => h('button', {class: 'chip pb-tap', type: 'button', 'aria-label': 'tap tempo', on: {click: () => { const t = performance.now(); taps = taps.filter(x => t - x < 2500); taps.push(t);
     if (taps.length > 1) setB(Math.round(60000 / ((taps.at(-1) - taps[0]) / (taps.length - 1)))); }}}, 'Tap');
-  const count = h('button', {class: 'chip', 'aria-label': 'count aloud', 'aria-pressed': Count.on ? 'true' : 'false', on: {click: () => { Count.set(!Count.on); count.setAttribute('aria-pressed', Count.on ? 'true' : 'false'); if (Count.on) audio(); }}}, 'Count');
-  const IC = {minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>',
-    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>'};
-  // built once: the toggles keep their own state. A page's own settings follow (focus.settings() hands back the controls)
-  const voiceRow = h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Sound'), ...Object.entries(SM_SETS).map(([v, name]) =>   // KOA-SESSION PORT: recorded guitar
-    h('button', {class: 'chip vc', 'aria-pressed': SM.voice === v ? 'true' : 'false', on: {click: e => { setVoice(v); audio(); voiceRow.querySelectorAll('.vc').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false')); }}}, name)));
-  const menu = [h('div', {class: 'row barslide'}, slide), h('div', {class: 'row'}, metro, count, tap), voiceRow, ...(focus && focus.settings ? focus.settings() : [])];
-  bar.append(...[focus ? h('div', {class: 'cta'}, playBtn) : null,   // Play shows where the page has something to play
-    h('div', {class: 'tempo2', role: 'group', 'aria-label': 'tempo'},
-      h('button', {'aria-label': 'slower', html: IC.minus, on: {click: () => setB(M.bpm - 4)}}),
-      h('div', {class: 'v'}, bpm, h('span', {}, 'BPM')),
-      h('button', {'aria-label': 'faster', html: IC.plus, on: {click: () => setB(M.bpm + 4)}})),
-    h('span', {class: 'dots hide-s'}, dots), h('div', {class: 'sp'}),
-    dropdown('⋯', () => menu, {cls: 'more', btn: 'icon', caret: false, up: true, aria: 'More'})].filter(Boolean));
+  // the sound: steel, nylon or the synth (KOA-SESSION PORT: recorded guitar)
+  const voiceRow = cls => { const row = h('div', {class: 'pb-voice ' + cls, role: 'group', 'aria-label': 'sound'}, ...Object.entries(SM_SETS).map(([v, name]) =>
+    h('button', {class: 'chip vc', type: 'button', 'data-v': v, 'aria-pressed': SM.voice === v ? 'true' : 'false', on: {click: () => { setVoice(v); audio(); $$('#pbar .vc, .ddpanel .vc').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false')); }}}, name)));
+    return row; };
+  const meterRow = h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Beats in a bar'), chipRow([2, 3, 4, 6].map(n => [n, String(n)]), M.beats, x => { M.beats = +x; store.set('metro', {bpm: M.bpm, beats: M.beats}); Seq.stop(); drawBar(); }));
+  // ⋯: what does not fit (the phone's tempo slider, click, count and tap; the sound) and the page's own settings
+  const menu = () => [h('div', {class: 'row barslide pb-only-s'}, slide.cloneNode()), h('div', {class: 'row pb-only-s'}, metro.cloneNode(true), count.cloneNode(true)),
+    h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Sound'), voiceRow('')), h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Tap the tempo'), tapBtn()), meterRow,
+    ...(focus && focus.settings ? focus.settings() : [])];
+  const more = dropdown('⋯', () => { const m = menu(); queueMicrotask(() => {   // the menu's copies act on the bar's own controls
+      const pan = $('#pbar .more .ddpanel'); if (!pan) return; const sl = $('.pb-slide', pan); if (sl) { sl.value = M.bpm; sl.oninput = e => show(+e.target.value); sl.onchange = e => setB(+e.target.value); }
+      $$('[aria-label="metronome"]', pan).forEach(b => b.onclick = () => { metro.click(); b.setAttribute('aria-pressed', M.on ? 'true' : 'false'); });
+      $$('[aria-label="count aloud"]', pan).forEach(b => b.onclick = () => count.click()); }); return m; }, {cls: 'more', btn: 'icon', caret: false, up: true, aria: 'More'});
+
+  bar.append(...[
+    focus ? h('div', {class: 'pb-grp pb-play'}, playBtn, what) : null,
+    h('div', {class: 'pb-grp pb-beat'}, strip),
+    h('div', {class: 'pb-grp pb-tempo', role: 'group', 'aria-label': 'tempo'}, stepper(-1, 'slower', ICO.minus), h('div', {class: 'pb-val'}, bpm, h('span', {}, 'BPM · ', term)), stepper(1, 'faster', ICO.plus), slide),
+    h('div', {class: 'pb-grp pb-togs'}, metro, count),
+    h('div', {class: 'pb-grp pb-wide'}, voiceRow('pb-inline'), tapBtn()),
+    more].filter(Boolean));
 }
 /* ================================================================ MOTION: one spring, touch-down feedback, sliding pills, fluid page turns
    Carried over from the mandolin book (after Apple's WWDC18 "Designing Fluid Interfaces" and WWDC25 "Meet Liquid Glass"):
