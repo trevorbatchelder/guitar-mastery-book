@@ -34,3 +34,15 @@ Built file only (index.html). Copy into the source at the PC. Each spot is marke
 # Scales · Join two plays every run (pwa/src/scales.js and scalespad.js)
 - New `scJoinSeq(runs, from)`: all runs from the one showing onward, as one sequence, with `at(i)` → [run, index in run].
 - The phone page and `scalesPad` play `all.seq`. As playing moves into the next run, the run buttons (iPad) or the step title (phone) and the tab follow.
+
+## Round 4: the stage chord heads the grid (Open and Barre upright, Styles always)
+- `padOpen`: `flow = styles || !CH_WIDE.matches`. With flow, `big` gets class `ch-bigcell` and becomes the first child of the family grid
+  (`.ch-grid.ch-flow`, spanning 2×2), and the pad gets `ch-flowpad`. Columns come from the new `chFlowCols(grid, n)`: 3–10 columns, at least
+  three rows (so a full row runs under the big chord), with the largest card that fits.
+- Styles (`opt.key === 'styles'`): no rail at all (no Families, Same root or key). Instead a `.ch-stylebar` of five buttons (name and mood,
+  with a coloured left edge) heads the stage. `.pad-open.ch-styles` is a single "stage" area.
+- `stylesView` (pwa/src/styles.js): the cards are now `.ch-fam .ch-grid > .tv-card`, so the stage card is not counted.
+- `padBarre`: the same flow upright, with `chFlowCols`.
+- CSS: a new block before the sideways block styles `.ch-flow .ch-bigcell` (span 2×2, align-self stretch, height 100%, panel background, 2px ink inset,
+  tight 3px padding, facts hidden, name 34px), `.ch-stylebar` and the upright rows: Open `1fr / .85fr`; Barre `1fr auto auto` with the Shapes list
+  in 2 columns, names only, and Slide-it-to rows 44px.

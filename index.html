@@ -759,8 +759,28 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .pad-open .ch-big{flex:0 0 25%;padding:8px 6px 6px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink);box-sizing:border-box}
   .pad-open .ch-big .cbox .nm{font-size:38px}
   .pad-open .pad-stage{gap:18px}
-  /* KOA-SESSION PORT: Styles, upright: the style and its chords take three quarters of the height */
-  .pad-open.ch-styles{grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
+}
+/* KOA-SESSION PORT: the stage's chord as a 2×2 cell at the head of the grid (.ch-flow), boxed tight; Styles as one stage under a bar of its styles */
+@media (min-width:760px){
+  .ch-flow .ch-bigcell{grid-column:span 2;grid-row:span 2;align-self:stretch;height:100%;flex:none;min-width:0;min-height:0;display:flex;flex-direction:column;padding:3px 2px 2px;border-radius:14px;
+    background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink);box-sizing:border-box}
+  .ch-flow .ch-bigcell .ch-facts{display:none}
+  .ch-flow .ch-bigcell .cbox{flex:1 1 0;padding:0;gap:0;background:transparent;box-shadow:none}
+  .ch-flow .ch-bigcell .cbox .nm{font-size:34px}
+  .ch-flowpad .pad-stage{gap:0}
+  .pad-open.ch-styles{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"stage"}
+  .pad-open.ch-styles .pad-stage{grid-area:stage;flex-direction:column;gap:12px}
+  .ch-stylebar{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+  .ch-stylebar button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:8px 12px;border:1.5px solid var(--rule);border-left:5px solid var(--c);border-radius:12px;background:transparent;color:var(--ink);text-align:left}
+  .ch-stylebar button b{font-size:16px;font-weight:800;line-height:1.15}
+  .ch-stylebar button small{font-size:11.5px;font-weight:600;color:var(--mute);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ch-stylebar button[aria-pressed="true"]{background:var(--panel);border-color:var(--ink);border-left-color:var(--c);box-shadow:inset 0 0 0 1px var(--ink)}
+}
+@media (min-width:760px) and (orientation:portrait){
+  .pad-open.ch-flowpad:not(.ch-styles){grid-template-rows:minmax(0,1fr) minmax(0,.85fr)}
+  .pad-barre.ch-flowpad{grid-template-rows:minmax(0,1fr) auto auto}
+  .pad-barre.ch-flowpad .ch-fams .pad-list{grid-template-columns:1fr 1fr;gap:2px 6px} .pad-barre.ch-flowpad .ch-fams .pad-list button{min-height:38px;padding:3px 8px;font-size:14.5px} .pad-barre.ch-flowpad .ch-fams .pad-list button small{display:none}
+  .pad-barre.ch-flowpad .ch-slides{grid-auto-rows:44px;flex:none}
 }
 /* sideways: the families are the rail; the companions sit beside and under the stage they describe */
 @media (min-width:760px) and (orientation:landscape){
@@ -6878,6 +6898,13 @@ const chPanel = (cls, label, ...kids) => h('div', {class: 'pad-panel ' + cls}, h
 const chList = (items, cur, onPick, cls = '') => h('div', {class: 'ddlist pad-list ' + cls}, ddItems(items, cur, onPick));
 // a small card for a panel: the book's own card, named so every view can light the chord that is on the stage
 function chMini(c, opt = {}) { const b = chordCard(c, opt); b.classList.add('ch-mini'); b.dataset.name = c.name; return b; }
+// KOA-SESSION PORT: columns for a grid headed by the stage's 2×2 chord: at least one full row of cards under it, every card as large as the box allows
+function chFlowCols(grid, n) {
+  const r = grid.getBoundingClientRect(), w = r.width || 800, ht = r.height || 400, cells = n + 4; let best = 3, top = -1;
+  for (let c = 3; c <= 10; c++) { const rows = Math.ceil(cells / c); if (rows < 3 && cells > 6) continue;
+    const size = Math.min((w - (c - 1) * 8) / c, (ht - (rows - 1) * 6) / rows * .62); if (size > top) { top = size; best = c; } }
+  return best;
+}
 // how many columns let n cards sit largest in a box about `ratio` times as wide as it is tall
 function chCols(n, ratio = 1.4) {
   let best = 1, top = 0;
@@ -6947,16 +6974,22 @@ function padOpen(v, tools, opt = {}) {   // KOA-SESSION PORT: opt {fams, key, la
   }
   const cards = f.chords.map((c, i) => { const b = (f.travis ? travisCard : chordCard)(c, {color: col, sub: sounds(c).replace('sounds ', '')}); b.dataset.name = c.name;
     b.addEventListener('click', () => { st.sel = i; save(); choose(c, 'fam'); }); return b; });
-  const pad = h('div', {class: 'pad chp pad-open' + (opt.key === 'styles' ? ' ch-styles' : '')},   // KOA-SESSION PORT: ch-styles
-    h('div', {class: 'pad-stage'}, big,
-      h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)),
-        h('div', {class: 'pcards ch-grid ch-fit', style: `--n:${chCols(cards.length, CH_WIDE.matches ? .85 : 1.3)}`}, cards))),
-    h('div', {class: 'pad-rail'},
+  // KOA-SESSION PORT: upright (and always on Styles) the chord on the stage is a 2×2 cell at the head of the family's grid, so the
+  // other cards run beside it and on under it. Styles has no companions: its styles are a bar across the top instead of a rail.
+  const styles = opt.key === 'styles', flow = styles || !CH_WIDE.matches;
+  if (flow) big.classList.add('ch-bigcell');
+  const grid = h('div', {class: 'pcards ch-grid ch-fit' + (flow ? ' ch-flow' : ''), style: `--n:${chCols(cards.length, CH_WIDE.matches ? .85 : 1.3)}`}, flow ? [big, ...cards] : cards);
+  const fam = h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)), grid);
+  const bar = styles ? h('div', {class: 'ch-stylebar', role: 'group', 'aria-label': 'Styles'}, fams.map((g, i) => h('button', {type: 'button', 'aria-pressed': String(i === fi), style: `--c:${COLOURS[i] || 'var(--rust)'}`,
+    on: {click: () => { st.fam = i; st.sel = 0; save(); redraw(); }}}, h('b', {}, g.title), h('small', {}, g.mood)))) : null;
+  const pad = h('div', {class: 'pad chp pad-open' + (styles ? ' ch-styles' : '') + (flow ? ' ch-flowpad' : '')},
+    styles ? h('div', {class: 'pad-stage'}, bar, fam) : h('div', {class: 'pad-stage'}, flow ? null : big, fam),
+    styles ? null : h('div', {class: 'pad-rail'},
       chPanel('ch-fams', opt.label || 'Families', chList(fams.map((g, i) => [i, g.title, g.mood]), fi, x => { st.fam = +x; st.sel = 0; save(); redraw(); })),
       h('div', {class: 'pad-panel ch-same'}, sameLab, same),
       h('div', {class: 'pad-panel ch-key'}, keyLab, inkey)));
   v.append(pad);
-  { const g = $('.ch-grid', pad); g.style.setProperty('--n', cols(g, cards.length, CH_WIDE.matches ? .85 : 1.3)); }   // KOA-SESSION PORT: the family's cards fit the box they have
+  grid.style.setProperty('--n', flow ? chFlowCols(grid, cards.length) : cols(grid, cards.length, CH_WIDE.matches ? .85 : 1.3));   // KOA-SESSION PORT: the cards fit the box they have
   choose(f.chords[st.sel], 'fam');
   const run = (f.travis ? travisPlay : cycleChords)(chFollow(cards, i => stage(f.chords[i])), f.chords);
   setFocus({label: `cycle ${f.title.toLowerCase()} chords`, play: (bpm, onStop, onBeat) => run(bpm, () => { stage(cur); onStop(); }, onBeat)});
@@ -7015,14 +7048,17 @@ function padBarre(v, tools) {
   const slides = moveable ? Array.from({length: 12}, (_, d) => { const c = d ? slide(base, d) : base;
     return h('button', {class: 'chip', type: 'button', 'data-v': d, disabled: !c, 'aria-pressed': d === st.move ? 'true' : 'false', on: {click: () => set('move', d)}},
       h('b', {}, SH[(base.root + d) % 12]), h('span', {}, c ? `fret ${Math.min(...c.frets.filter(x => x > 0))}` : '')); }) : null;
-  v.append(h('div', {class: 'pad chp pad-barre' + (moveable ? '' : ' fixed')},
-    h('div', {class: 'pad-stage'}, big,
-      h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)),
-        h('div', {class: 'pcards ch-grid ch-fit', style: `--n:${chCols(cards.length, CH_WIDE.matches ? 1.8 : 1.1)}`}, cards))),
+  const flow = !CH_WIDE.matches;   // KOA-SESSION PORT: upright, the stage's chord heads the grid as a 2×2 cell (as on Open)
+  if (flow) big.classList.add('ch-bigcell');
+  const grid = h('div', {class: 'pcards ch-grid ch-fit' + (flow ? ' ch-flow' : ''), style: `--n:${chCols(cards.length, CH_WIDE.matches ? 1.8 : 1.1)}`}, flow ? [big, ...cards] : cards);
+  v.append(h('div', {class: 'pad chp pad-barre' + (moveable ? '' : ' fixed') + (flow ? ' ch-flowpad' : '')},
+    h('div', {class: 'pad-stage'}, flow ? null : big,
+      h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)), grid)),
     h('div', {class: 'pad-rail'},
       chPanel('ch-fams', 'Shapes', chList(D.barre.map((b, i) => [i, b.title, b.mood]), fi, x => { st.fam = +x; st.move = 0; st.sel = 0; save(); redraw(); })),
       slides ? chPanel('ch-slide', 'Slide it to', h('div', {class: 'chips ch-slides'}, slides)) : null),
     chPanel('ch-roots', 'Root · 6th and 5th strings', neck)));
+  if (flow) grid.style.setProperty('--n', chFlowCols(grid, cards.length));
   stage(here);
   const run = cycleChords(chFollow(cards, stage), shown.map(x => x.c));
   setFocus({label: `cycle the ${f.title}`, play: (bpm, onStop, onBeat) => run(bpm, () => { stage(here); onStop(); }, onBeat)});
@@ -7479,7 +7515,8 @@ function stylesView(v, tools) {
   const st = state('styles', {fam: 0, capo: 0, sel: 0}), f = D.styles[st.fam] || D.styles[0];
   styleTempo(f, st);
   if (CH_PAD.matches) { padOpen(v, tools, {fams: D.styles, key: 'styles', label: 'Styles'});
-    const head = $('.ch-fam .ch-head', v), cards = $$('.ch-fam .tv-card', v); if (head) head.after(styleGoes(f, cards)); return; }
+    const head = $('.ch-fam .ch-head', v), cards = $$('.ch-fam .ch-grid > .tv-card', v);   // KOA-SESSION PORT: not the stage's card, which sits in the grid
+    if (head) head.after(styleGoes(f, cards)); return; }
   const set = (k, x) => { st[k] = x; keep('styles', st); redraw(); }, col = COLOURS[D.styles.indexOf(f)] || 'var(--rust)';
   tools.append(dropdown(f.title, () => ddList(D.styles.map((g, i) => [i, g.title, g.mood]), D.styles.indexOf(f), x => { st.sel = 0; set('fam', +x); }, 'two'), {cls: 'famdd'}),
     dropdown(st.capo ? `Capo ${st.capo}` : 'Capo', () => chipRow([0, 1, 2, 3, 4, 5].map(c => [c, c ? String(c) : 'none']), st.capo, x => set('capo', +x)), {cls: 'capodd'}));
