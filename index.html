@@ -759,6 +759,8 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .pad-open .ch-big{flex:0 0 25%;padding:8px 6px 6px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink);box-sizing:border-box}
   .pad-open .ch-big .cbox .nm{font-size:38px}
   .pad-open .pad-stage{gap:18px}
+  /* KOA-SESSION PORT: Styles, upright: the style and its chords take three quarters of the height */
+  .pad-open.ch-styles{grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
 }
 /* sideways: the families are the rail; the companions sit beside and under the stage they describe */
 @media (min-width:760px) and (orientation:landscape){
@@ -6945,7 +6947,7 @@ function padOpen(v, tools, opt = {}) {   // KOA-SESSION PORT: opt {fams, key, la
   }
   const cards = f.chords.map((c, i) => { const b = (f.travis ? travisCard : chordCard)(c, {color: col, sub: sounds(c).replace('sounds ', '')}); b.dataset.name = c.name;
     b.addEventListener('click', () => { st.sel = i; save(); choose(c, 'fam'); }); return b; });
-  const pad = h('div', {class: 'pad chp pad-open'},
+  const pad = h('div', {class: 'pad chp pad-open' + (opt.key === 'styles' ? ' ch-styles' : '')},   // KOA-SESSION PORT: ch-styles
     h('div', {class: 'pad-stage'}, big,
       h('div', {class: 'ch-fam'}, h('div', {class: 'ch-head'}, h('b', {class: 'steptitle'}, f.title), h('p', {class: 'mood'}, f.mood)),
         h('div', {class: 'pcards ch-grid ch-fit', style: `--n:${chCols(cards.length, CH_WIDE.matches ? .85 : 1.3)}`}, cards))),

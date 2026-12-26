@@ -58,3 +58,6 @@ Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks
 
 ## Round 2
 - `chQ` (Chords page helpers, near `chMinor`): strips a slash bass only when a note follows the slash, so C6/9 keeps "6/9" (capo "sounds as" label). Marked KOA-SESSION PORT.
+
+## Styles, upright
+- `padOpen` adds class `ch-styles` when `opt.key === "styles"`. In the upright block: `.pad-open.ch-styles{grid-template-rows:minmax(0,3fr) minmax(0,1fr)}`.
