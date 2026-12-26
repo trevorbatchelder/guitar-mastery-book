@@ -639,6 +639,21 @@ table.ref.grid{display:table}   /* the reference charts are tables: keep the pag
 .label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.tempo{display:flex;align-items:center;gap:8px;font-weight:800}
 input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--display);font-size:72px;line-height:1;text-align:center}.needle{width:100%;max-width:460px;margin:0 auto;display:block}
 .sec>h2 .gem{width:13px;height:13px}
+/* Create: heard as, and the tab */
+.tr-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tr-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:999px;padding:2px;gap:2px}
+.tr-seg button{border:0;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.tr-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tr-heard{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid currentColor;border-radius:999px;padding:0 5px}
+.tr-seg button[aria-pressed=true] .tr-heard{color:var(--gold)}
+.tr-meta{font-size:12px;color:var(--mute);font-weight:600}
+.tr-pic{background:var(--panel);border-radius:10px;padding:8px 6px;min-width:0}
+.tr-pic svg{display:block;width:100%;height:auto}
+.tr-col{cursor:pointer}
+.tr-acts{display:flex;gap:8px;flex-wrap:wrap}
+.tr-old{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.cr-tab{margin:4px 0 10px}
 </style><style>
 /* ================================================================ THE IPAD LAYOUT SYSTEM (from 760 px wide)
    A page is a stage and panels. The stage is what you play from, large. The panels hold, open and always visible, what
@@ -9835,7 +9850,9 @@ const MemoRead = (() => {
     };
     let key = keyOf(chords);
     if (o.twoPass && key && chords.length) { chords = await chordPass({tonic: key.tonic, mode: key.mode}, null); key = keyOf(chords) || key; }
-    return {key, chords, notes, secs: x.length / sr, ...(o.debug ? {debug: {events: heardAll, yin: yinNotes, spectrum: extra, frames: frames.map(f => f.nv), rises: rises.map(r => ({t: r.t - t0, up: r.up}))}} : {})};
+    // the strokes: how many raised three or more notes at once (a strum) against one or two (a pick); Transcribe tells a strummed song from a picked one by it
+    const strokeMix = {wide: rises.filter(q => q.up && q.up.length >= 3).length, narrow: rises.filter(q => q.up && q.up.length > 0 && q.up.length < 3).length};
+    return {key, chords, notes, strokeMix, secs: x.length / sr, ...(o.debug ? {debug: {events: heardAll, yin: yinNotes, spectrum: extra, frames: frames.map(f => f.nv), rises: rises.map(r => ({t: r.t - t0, up: r.up}))}} : {})};
   }
   return {read, voices, RANGE, DEFAULTS};
 })();
@@ -9875,6 +9892,189 @@ function createGo(pageId, settings) {
   if (settings) keep(key, Object.assign(state(key, {}), settings));
   page(pageAt(pageId));
 }
+
+/* ================================================================ WHAT WAS PLAYED: chords or a line, and tab for it
+   Pure: a memo's reading in, a judgement and a tab out (so it can be tried on takes in Node). The reading keeps a
+   timeline (read.tl): every note [midi, at ms, ms] and every chord [root, quality, at ms, ms].
+     style   'chords'  struck chords carry the take (a strummed song)
+             'finger'  notes overlap: a bass rings under a melody, or a chord is picked one string at a time
+             'lead'    one note at a time (a melody, a riff, a solo)
+     tab     the chords as their shapes where each one begins; a line as notes on strings and frets, the strings chosen
+             so the hand moves least (a path through every place each note can be played), on a sixteenth-note grid
+             when a steady beat is found, else spaced as heard. */
+const Transcribe = (() => {
+  const STYLES = [['chords', 'Chords'], ['finger', 'Fingerstyle'], ['lead', 'Lead line']];
+  const MAXF = 15;
+
+  function style(tl) {
+    if (!tl) return null;
+    const secs = Math.max(.5, tl.secs || 0), N = tl.notes.length;
+    const chordMs = tl.chords.reduce((a, c) => a + c[3], 0), cover = chordMs / (secs * 1000);
+    // a strum strikes three or more strings at once; a picked pattern with a bass under it makes the chord finder name
+    // chords too, but its notes come one or two at a time
+    const cols = columns(tl), multi = cols.length ? cols.filter(c => c.midi.length >= 3).length / cols.length : 0, singles = cols.filter(c => c.midi.length === 1).length / secs;
+    const k = tl.strokes, all = k ? k.wide + k.narrow : 0;
+    if (all >= 4) { if (k.wide / all >= .4 && tl.chords.length) return 'chords'; }   // the reader counted strums against picks: believed first
+    else if (tl.chords.length >= 2 && cover >= .3 && (multi >= .25 || singles < 1.2)) return 'chords';
+    if (N < 3) return tl.chords.length ? 'chords' : null;
+    // a note is alone when nothing else sounds through most of it; one struck with another (a pinch) is not alone either
+    let alone = 0;
+    tl.notes.forEach((n, i) => { const [m, at, ms] = n; let o = 0;
+      tl.notes.forEach((q, j) => { if (j !== i && q[0] !== m) o = Math.max(o, Math.min(at + ms, q[1] + q[2]) - Math.max(at, q[1])); });
+      if (o < ms * .35) alone++; });
+    return alone / N >= .72 ? 'lead' : 'finger';
+  }
+
+  // columns: notes that begin together (within 60 ms) are struck together
+  function columns(tl) {
+    const ns = tl.notes.slice().sort((a, b) => a[1] - b[1]), cols = [];
+    for (const [m, at, ms] of ns) { const c = cols[cols.length - 1];
+      if (c && at - c.at <= 60) { if (!c.midi.includes(m)) c.midi.push(m); c.ms = Math.max(c.ms, at + ms - c.at); }
+      else cols.push({at, ms, midi: [m]}); }
+    cols.forEach(c => { c.midi.sort((a, b) => a - b); if (c.midi.length > 6) c.midi = c.midi.slice(-6); });
+    return cols;
+  }
+
+  // a steady beat: the tempo (60–180) whose sixteenth grid the onsets sit on best; null when none fits well enough
+  function beat(onsets) {
+    if (onsets.length < 6) return null;
+    const t0 = onsets[0]; let best = null;
+    for (let bpm = 60; bpm <= 180; bpm += 1) {
+      const step = 60000 / bpm / 4;
+      for (let k = 0; k < 4; k++) { const off = t0 + k * step / 4; let fit = 0;
+        for (const t of onsets) { const d = ((t - off) / step) % 1, e = Math.min(Math.abs(d), 1 - Math.abs(d)); fit += Math.exp(-(e * e) / (2 * .09 * .09)); }
+        fit /= onsets.length;
+        // the gaps between notes are counted in ones, twos and fours of the grid, seldom in threes or fives
+        let even = 0; for (let i = 1; i < onsets.length; i++) { const n = Math.round((onsets[i] - onsets[i - 1]) / step); if ([1, 2, 4, 8].includes(n)) even++; }
+        fit *= .75 + .25 * even / (onsets.length - 1);
+        // a slower reading of the same grid fits as well: prefer the tempo near a hand's natural 80–120
+        const pull = 1 - Math.abs(Math.log2(bpm / 100)) * .08;
+        if (!best || fit * pull > best.score) best = {bpm, off, step, fit, score: fit * pull}; }
+    }
+    return best && best.fit >= .6 ? best : null;
+  }
+
+  // every way to play one column: each note on its own string, within reach of one hand
+  function places(midis, open) {
+    const out = [], cur = [];
+    const go = i => {
+      if (out.length > 400) return;
+      if (i === midis.length) { const fr = cur.filter(x => x[1] > 0).map(x => x[1]);
+        const lo = fr.length ? Math.min(...fr) : 0, hi = fr.length ? Math.max(...fr) : 0;
+        if (hi - lo <= 4) out.push({sf: cur.map(x => x.slice()), pos: fr.length ? (lo + hi) / 2 : null, lo, span: hi - lo, open: cur.length - fr.length}); return; }
+      for (let s = 0; s < open.length; s++) { const f = midis[i] - open[s];
+        if (f < 0 || f > MAXF || cur.some(x => x[0] === s)) continue;
+        cur.push([s, f]); go(i + 1); cur.pop(); }
+    };
+    go(0);
+    return out;
+  }
+  const own = p => (p.pos == null ? 0 : p.lo * .12) + p.span * .35 - p.open * .15 * (p.lo <= 5 ? 1 : 0);
+
+  // the strings: the cheapest path through every column's places (Viterbi); a shift costs less after a longer gap
+  function fingering(cols, open) {
+    const opts = cols.map(c => { let p = places(c.midi, open);
+      if (!p.length) { const fit = c.midi.filter(m => m >= open[0] && m <= open[open.length - 1] + MAXF); p = fit.length ? places(fit, open) : []; }
+      return p.length ? p : [{sf: [], pos: null, lo: 0, span: 0, open: 0}]; });
+    let prev = opts[0].map(p => ({cost: own(p), back: -1, pos: p.pos ?? 2}));
+    const trail = [prev];
+    for (let i = 1; i < cols.length; i++) {
+      const gap = Math.max(.05, (cols[i].at - cols[i - 1].at) / 1000), w = gap < .25 ? 1.4 : gap < .6 ? 1 : .6;
+      const next = opts[i].map(p => { let best = null;
+        prev.forEach((q, j) => { const pos = p.pos ?? q.pos, c = q.cost + own(p) + Math.abs(pos - q.pos) * w * .5;
+          if (!best || c < best.cost) best = {cost: c, back: j, pos}; });
+        return best; });
+      trail.push(next); prev = next;
+    }
+    let j = prev.reduce((b, q, k) => q.cost < prev[b].cost ? k : b, 0);
+    const out = [];
+    for (let i = cols.length - 1; i >= 0; i--) { out[i] = opts[i][j].sf; j = trail[i][j].back; }
+    return out;
+  }
+
+  // the tab: {cols: [{at, step, sf: [[s, f]], name}], grid: {bpm, per} | null, style}
+  function tab(read, st, capo = 0, {shape = null, label = null} = {}) {
+    const tl = read && read.tl; if (!tl) return null;
+    const open = OPEN_MIDI.map(m => m + capo);
+    let cols;
+    if (st === 'chords') {
+      const run = []; tl.chords.forEach(c => { const l = run[run.length - 1]; if (!l || l[0] !== c[0] || l[1] !== c[1]) run.push(c); });
+      cols = run.map(([root, quality, at, ms]) => { const sh = shape && shape((root - capo + 12) % 12, quality);
+        return {at, ms, sf: sh ? sh.frets.map((f, s) => [s, f]).filter(x => x[1] >= 0) : [], name: label ? label({root, quality}) : ''}; });
+      if (!cols.length) return null;
+    } else {
+      const cs = columns(tl); if (!cs.length) return null;
+      const sf = fingering(cs, open);
+      cols = cs.map((c, i) => ({at: c.at, ms: c.ms, sf: sf[i]}));
+    }
+    const g = st === 'chords' ? null : beat(cols.map(c => c.at));
+    if (g) { let last = -1; cols.forEach(c => { let k = Math.round((c.at - g.off) / g.step); if (k <= last) k = last + 1; c.step = k; last = k; });
+      const first = cols[0].step, lead = ((first % 16) + 16) % 16; cols.forEach(c => { c.step -= first - lead; }); }
+    return {cols, grid: g ? {bpm: g.bpm} : null, style: st};
+  }
+
+  // drawn: lines of bars when there is a beat (16 sixteenths a bar), else the columns spaced by the time between them
+  function svg(T, {width = 560, lit = -1} = {}) {
+    const S = OPEN_MIDI.length, dy = 13, L = 18, top = T.style === 'chords' ? 26 : 12, sysH = top + dy * (S - 1) + 26;
+    const place = []; let lines, barLines = [], lineW = () => width - 4;
+    if (T.grid) {
+      const dx = 15, bar = 16 * dx, per = Math.max(1, Math.floor((width - L - 6) / bar)), bars = Math.floor(T.cols[T.cols.length - 1].step / 16) + 1;
+      lines = Math.ceil(bars / per);
+      T.cols.forEach((c, i) => { const b = Math.floor(c.step / 16), ln = Math.floor(b / per); place[i] = [ln, L + (b % per) * bar + (c.step % 16 + .5) * dx]; });
+      for (let b = 0; b < bars; b++) { const ln = Math.floor(b / per), x0 = L + (b % per) * bar; barLines.push([ln, x0], [ln, x0 + bar]); }
+      lineW = ln => L + Math.min(per, bars - ln * per) * bar + 2;
+    } else {
+      const min = T.style === 'chords' ? 64 : 26, avail = width - L - 14; let x = 0, ln = 0, prev = null;
+      T.cols.forEach((c, i) => { const want = prev == null ? min / 2 : Math.max(min, Math.min(90, (c.at - prev) / 1000 * 70));
+        if (x + want > avail && prev != null) { ln++; x = min / 2; } else x += want;
+        place[i] = [ln, L + x]; prev = c.at; });
+      lines = ln + 1;
+    }
+    const H = lines * sysH, o = [`<svg class="tr-tab" viewBox="0 0 ${width} ${H}" width="100%" xmlns="${NS}" role="img" aria-label="Tab of what was heard">`];
+    for (let ln = 0; ln < lines; ln++) { const y0 = ln * sysH + top, w = lineW(ln);
+      for (let s = 0; s < S; s++) o.push(`<line x1="${L - 8}" x2="${w}" y1="${y0 + s * dy}" y2="${y0 + s * dy}" stroke="var(--wire)" stroke-width="1.2"/>`);
+      o.push(`<text x="0" y="${y0 + dy * (S - 1) / 2 + 4}" font-size="11" font-weight="800" fill="var(--mute)">T</text>`); }
+    barLines.forEach(([ln, x]) => { const y0 = ln * sysH + top; o.push(`<line x1="${x}" x2="${x}" y1="${y0}" y2="${y0 + dy * (S - 1)}" stroke="var(--ink2)" stroke-width="1.4"/>`); });
+    T.cols.forEach((c, i) => { const [ln, x] = place[i], y0 = ln * sysH + top, on = i === lit;
+      o.push(`<g class="tr-col${on ? ' on' : ''}" data-i="${i}" role="button" aria-label="Play this">`);
+      o.push(`<rect x="${x - 9}" y="${y0 - (c.name ? 24 : 8)}" width="18" height="${dy * (S - 1) + (c.name ? 32 : 16)}" rx="5" fill="${on ? 'var(--gold)' : 'transparent'}" fill-opacity=".45"/>`);
+      if (c.name) o.push(`<text x="${x}" y="${y0 - 11}" text-anchor="middle" font-size="12.5" font-weight="900" fill="var(--rust)">${c.name}</text>`);
+      c.sf.forEach(([s, f]) => { const y = y0 + (S - 1 - s) * dy, t = String(f);
+        o.push(`<rect x="${x - (t.length > 1 ? 8 : 5.5)}" y="${y - 6.5}" width="${t.length > 1 ? 16 : 11}" height="13" fill="var(--bg)"/><text x="${x}" y="${y + 4.3}" text-anchor="middle" font-size="12" font-weight="900" fill="var(--ink)">${t}</text>`); });
+      o.push('</g>'); });
+    return o.join('') + '</svg>';
+  }
+
+  // as text, to paste anywhere: one block of six lines per bar group
+  function text(T, capo = 0) {
+    const S = OPEN_MIDI.length, names = STRINGS.slice().reverse(), rows = names.map(() => []), heads = [];
+    T.cols.forEach((c, i) => { const w = Math.max(2, ...c.sf.map(x => String(x[1]).length), c.name ? c.name.length : 0) + 1;
+      const gap = T.grid && i ? Math.max(0, (c.step - T.cols[i - 1].step - 1)) : 0;
+      for (let s = 0; s < S; s++) { const hit = c.sf.find(x => x[0] === S - 1 - s); rows[s].push('-'.repeat(Math.min(gap, 6)) + (hit ? String(hit[1]) : '').padEnd(w, '-')); }
+      heads.push(' '.repeat(Math.min(gap, 6)) + (c.name || '').padEnd(w, ' ')); });
+    const out = [], chunk = 14;
+    for (let k = 0; k < T.cols.length; k += chunk) {
+      if (T.style === 'chords') out.push('  ' + heads.slice(k, k + chunk).join(''));
+      rows.forEach((r, s) => out.push(names[s].padEnd(2, ' ') + '|-' + r.slice(k, k + chunk).join('') + '|'));
+      out.push('');
+    }
+    return (capo ? `Capo ${capo}\n` : '') + (T.grid ? `♩ = ${T.grid.bpm}\n` : '') + out.join('\n');
+  }
+
+  // played back: each column's notes at its time (on the grid when there is one)
+  function play(T, capo, onCol) {
+    audio(); const t0 = A.ctx.currentTime + .08, open = OPEN_MIDI.map(m => m + capo), timers = [];
+    const step = T.grid ? 60 / T.grid.bpm / 4 : 0, first = T.cols[0];
+    T.cols.forEach((c, i) => { const t = T.grid ? (c.step - first.step) * step : (c.at - first.at) / 1000;
+      c.sf.forEach(([s, f], k) => playMidi(open[s] + f, t0 + t + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .35}));
+      timers.push(setTimeout(() => onCol(i), (t + .08) * 1000)); });
+    const last = T.cols[T.cols.length - 1], end = (T.grid ? (last.step - first.step) * step : (last.at - first.at) / 1000) + 1.2;
+    timers.push(setTimeout(() => onCol(-1), end * 1000));
+    return () => { timers.forEach(clearTimeout); onCol(-1); };
+  }
+
+  return {STYLES, style, columns, beat, fingering, tab, svg, text, play};
+})();
 
 const Create = (() => {
   const TAGS = ['melody', 'intro', 'verse', 'chorus', 'bridge'];
@@ -9981,13 +10181,46 @@ const Create = (() => {
     const alt = r.key && !r.key.sure && r.key.ranked[1] ? {tonic: r.key.ranked[1].tonic, mode: r.key.ranked[1].mode} : null;
     return {key: r.key ? {tonic: r.key.tonic, mode: r.key.mode, sure: r.key.sure, alt} : null,
       chords: r.chords.slice(0, 24).map(c => ({root: c.root, quality: c.quality, alt: c.alt && c.alt.margin < .04 ? {root: c.alt.root, quality: c.alt.quality} : null})),
-      notes: r.notes.slice(0, 240).map(n => n.midi)};
+      notes: r.notes.slice(0, 240).map(n => n.midi),
+      // the timeline, for the tab: every note and chord with when it began and how long it rang (ms, rounded)
+      tl: {secs: +(r.secs || 0).toFixed(2), strokes: r.strokeMix || null, notes: r.notes.slice(0, 600).map(n => [n.midi, Math.round(n.at), Math.round(n.ms)]),
+        chords: r.chords.slice(0, 200).map(c => [c.root, c.quality, Math.round(c.at), Math.round(c.ms)])}};
+  }
+  /* ---------------------------------------------------------------- chords or a line, and its tab (Transcribe)
+     Heard as: the reading's own judgement, which you can change (m.style keeps your choice). The tab follows it. */
+  const styleOf = m => m.style || Transcribe.style(m.read && m.read.tl);
+  function tabBlock(m, K, capo, {width = 560, onChange = () => {}} = {}) {
+    const r = m.read, box = h('div', {class: 'tr-block'});
+    if (!r || r.failed) return box;
+    if (!r.tl) { box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Tab')),
+        h('div', {class: 'tr-old'}, h('span', {}, 'Read before tab was written.'), h('button', {class: 'cr-btn', type: 'button', on: {click: () => { readMemo(m); onChange(); }}}, 'Listen again'))); return box; }
+    const heard = Transcribe.style(r.tl), st = styleOf(m);
+    const seg = h('div', {class: 'tr-seg', role: 'group', 'aria-label': 'Heard as'}, Transcribe.STYLES.map(([id, name]) => h('button', {type: 'button', 'data-v': id,
+      'aria-pressed': id === st ? 'true' : 'false', on: {click: async () => { if (id === st) return; m.style = id === heard ? undefined : id; await DB.saveMemo(m); onChange(); }}},
+      name, id === heard ? h('i', {class: 'tr-heard', title: 'what Fretloom heard'}, 'heard') : '')));
+    box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Heard as'), seg));
+    const T = st && Transcribe.tab(r, st, capo, {shape: shapeOf, label: c => chordLabel(c, K)});
+    if (!T || !T.cols.length) { box.append(h('p', {class: 'cx-none'}, st === 'chords' ? 'No chords clear enough to write down.' : 'No notes clear enough to write down.')); return box; }
+    const pic = h('div', {class: 'tr-pic', html: Transcribe.svg(T, {width})});
+    let stop = null;
+    const lightUp = i => pic.querySelectorAll('.tr-col').forEach(g => g.classList.toggle('on', +g.dataset.i === i));
+    const playBtn = h('button', {class: 'cr-btn tr-play', type: 'button', on: {click: () => {
+      if (stop) { stop(); stop = null; playBtn.textContent = 'Play the tab'; return; }
+      stopPlay(); playBtn.textContent = 'Stop'; stop = Transcribe.play(T, capo, i => { lightUp(i); if (i < 0) { stop = null; playBtn.textContent = 'Play the tab'; } }); }}}, 'Play the tab');
+    const copyBtn = h('button', {class: 'cr-btn tr-copy', type: 'button', on: {click: async () => {
+      const txt = `${labelOf(m)}\n${Transcribe.text(T, capo)}`;
+      try { await navigator.clipboard.writeText(txt); toast('Tab copied.'); } catch (e) { share([new File([txt], fileSafe(labelOf(m)) + ' tab.txt', {type: 'text/plain'})], labelOf(m)); } }}}, 'Copy as text');
+    pic.addEventListener('click', e => { const g = e.target.closest('.tr-col'); if (!g) return; const c = T.cols[+g.dataset.i]; audio();
+      const open = OPEN_MIDI.map(x => x + capo); c.sf.forEach(([s, f], k) => playMidi(open[s] + f, A.ctx.currentTime + .02 + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .4})); lightUp(+g.dataset.i); });
+    box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Tab'), h('span', {class: 'tr-meta'}, [T.grid ? `♩ = ${T.grid.bpm}` : 'spaced as played', capo ? `capo ${capo}` : ''].filter(Boolean).join(' · '))),
+      pic, h('div', {class: 'tr-acts'}, playBtn, copyBtn));
+    return box;
   }
   function readMemo(m) {
     reading.add(m.id);
     queue = queue.then(async () => {
       try { const {x, sr} = await samplesOf(m); m.read = readOf(await MemoRead.read(x, sr, {breathe: () => new Promise(r => setTimeout(r, 0))})); }
-      catch (e) { m.read = {failed: true}; }
+      catch (e) { console.warn('memo read failed', e); m.read = {failed: true}; }
       reading.delete(m.id);
       await DB.saveMemo(m); redrawPage(m);
     });
@@ -10399,7 +10632,10 @@ const Create = (() => {
           if (!armed) { del.textContent = 'Tap again'; del.classList.add('armed'); armed = setTimeout(() => { armed = 0; del.textContent = 'Delete'; del.classList.remove('armed'); }, 3000); return; }
           stopPlay(); await DB.removeMemo(m.id); await dropEverywhere(m.id); draw(); }}}, 'Delete');
         const notes = notesLine(m.read);
-        more.append(notes ? h('div', {class: 'cr-notes'}, h('span', {class: 'cr-label'}, 'Notes heard'), h('span', {class: 'cr-noteline'}, notes)) : '',
+        const tabK = keyOfRead(m.read) || keyOf({tonic: 0, mode: 'major'});
+        const tabHere = h('div', {class: 'cr-tab'}), drawTab = () => tabHere.replaceChildren(tabBlock(m, tabK, capo, {width: 340, onChange: drawTab}));
+        drawTab();
+        more.append(notes ? h('div', {class: 'cr-notes'}, h('span', {class: 'cr-label'}, 'Notes heard'), h('span', {class: 'cr-noteline'}, notes)) : '', tabHere,
           m.read && m.read.failed ? h('div', {class: 'cr-notes'}, h('span', {class: 'cr-label'}, 'Could not be read.')) : '',
           h('label', {class: 'cr-lab'}, 'Name', nameIn), h('div', {class: 'cr-lab'}, 'Tags', tagBtns, own), h('label', {class: 'cr-lab'}, 'Note', noteIn),
           h('div', {class: 'cr-pickrow ddrow'}, capoPick ? h('div', {class: 'cr-lab'}, 'Capo', capoPick) : '', where ? h('div', {class: 'cr-lab'}, 'Song', where) : ''),
@@ -10576,6 +10812,8 @@ const Create = (() => {
             keyRow.append(h('button', {class: 'cr-toscales', type: 'button', on: {click: () => createGo('scales', {scale: k.mode === 'minor' ? 'Natural Minor' : 'Major Scale', k: k.tonic, view: 'one', step: 0})}}, 'Scales in this key')); }
           else keyRow.append(h('span', {class: 'cx-none'}, 'No clear key'));
           right.append(h('div', {class: 'cx-block'}, h('span', {class: 'pad-label'}, 'Key'), keyRow));
+          // the moment it is judged: chords or a line, and the tab that follows from it, straight under the key
+          right.append(tabBlock(m, K || keyOf({tonic: 0, mode: 'major'}), capo, {width: 420, onChange: draw}));
           // the progression as played (a chord held on, said once), and each chord in it once, in the order it first came
           const run = []; r.chords.forEach(c => { const l = run[run.length - 1]; if (!l || !same(l, c)) run.push(c); });
           const uniq = run.filter((c, i) => run.findIndex(d => same(d, c)) === i);
