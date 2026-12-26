@@ -462,8 +462,8 @@ table.t td.l{font-weight:800}
 /* the world map: lands on a sea */
 .scene.world{position:relative;width:100%;border-radius:14px;overflow:hidden;overflow:clip}
 .wmap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:0 12%;padding:26px 6% 40px}
-.wmap.one{grid-template-columns:1fr;padding:14px 18px 26px}
-.wcol{display:flex;flex-direction:column;gap:110px} .wcol-l{padding-top:230px} .wmap.one .wcol{gap:60px}
+.wmap.one{grid-template-columns:1fr;padding:26px 30px 36px}
+.wcol{display:flex;flex-direction:column;gap:110px} .wcol-l{padding-top:230px} .wmap.one .wcol{gap:150px}
 .isle{position:relative;padding:16px 18px 84px;display:flex;flex-direction:column;gap:8px}   /* the bottom strip is for the land's props */
 .isle-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 3px 0 rgba(0,0,0,.22)}
 .isle-hd small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.14em;opacity:.85} .isle-hd b{font-size:15px;font-weight:900}
@@ -2147,11 +2147,10 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 @media (prefers-reduced-motion:reduce){.arena.shake,.arena-foe.low .foe{animation:none}}
 /* upright iPad: the lands stack and wind left and right */
 .wmap.one.tall{padding:22px 40px 36px}
-.wmap.tall .wcol{gap:64px;align-items:flex-start}
+.wmap.tall .wcol{gap:120px;align-items:flex-start}
 .wmap.tall .isle{min-width:0;padding:12px 18px 54px}
 .wmap.tall .isle{max-width:100%;box-sizing:border-box}
 .wmap.tall .isle-row.wave .wcell{width:auto;flex:1 1 0;min-width:0;max-width:110px}
-.wmap.tall .isle:nth-child(even){align-self:flex-end}
 .wmap.tall .isle.fog{width:min(520px,80%);min-height:220px;align-self:center}
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
@@ -2162,12 +2161,11 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .scene.world.trail{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scene.world.trail::-webkit-scrollbar{display:none}
 .wmap.row{display:block;padding:22px 70px 18px 40px}
-.wmap.row .wcol{flex-direction:row;align-items:flex-start;gap:96px;width:max-content;padding:0}
+.wmap.row .wcol{flex-direction:row;align-items:flex-start;gap:0;width:max-content;padding:0}
 .scene.world.trail .w-inner{width:max-content;min-width:100%}
 .wmap.row .isle{flex:none;padding:12px 18px 50px;min-width:330px}
-.wmap.row .isle:nth-child(even){margin-top:46px}
 .isle-row.wave{justify-content:flex-start;gap:6px;padding-top:4px}
-.isle:has(.isle-row.wave){padding-bottom:70px!important}
+.isle:has(.isle-row.wave){padding-bottom:70px}
 .isle-row.wave .wcell{flex:none;width:104px;max-width:none}
 .isle-row.wave .wcell:nth-child(even){margin-top:58px}
 .isle-row.wave .wlabel{max-width:104px}
@@ -5890,12 +5888,16 @@ function roadView(v) {
     if (mi > lastShown) { gi += m.lessons.length; return; }
     const A = ARENAS[Math.min(ARENAS.length - 1, mi)], mDone = m.lessons.filter(l => cleared[chapKey(l)]).length;
     if (mi === fogMod) {   // under cloud: the land's shape, no names, no nodes
-      const fog = h('div', {class: 'isle fog', 'data-scene': A.scene, 'data-fog': '1'},
+      const fog = h('div', {class: 'isle fog', 'data-scene': A.scene, 'data-fog': '1', 'data-seed': mi},
         h('div', {class: 'isle-hd'}, h('div', {}, h('small', {}, `WORLD ${mi + 1}`), h('b', {}, '? ? ?'))),
         h('div', {class: 'fog-say'}, h('b', {}, 'Beyond the clouds'), h('span', {}, `Clear ${MODULES[curMod].name} to see what lies here.`),
           hidden ? h('small', {}, `${hidden} more world${hidden > 1 ? 's' : ''} past this one`) : ''));
       isles.push(fog); colR.append(fog); gi += m.lessons.length; return; }
-    const isle = h('div', {class: 'isle' + (mi === curMod && !allDone ? ' here' : ''), 'data-scene': A.scene});
+    const isle = h('div', {class: 'isle' + (mi === curMod && !allDone ? ' here' : ''), 'data-scene': A.scene, 'data-seed': mi});
+    // KOA-SESSION PORT: no two lands the same size or at the same height: room round the lessons and the trail's rise and fall vary
+    if (!phone) { const P = [[0, 30, 70], [56, 14, 40], [12, 40, 96], [76, 22, 54], [26, 34, 84], [64, 18, 36], [6, 44, 90], [48, 26, 60], [20, 36, 76]][mi % 9];
+      if (tall) isle.style.cssText = `margin-left:${[0, 9, 3, 12, 6, 10, 1, 8, 4][mi % 9]}%;padding-left:${P[1]}px;padding-right:${P[1] + 6}px;padding-bottom:${P[2]}px!important`;
+      else isle.style.cssText = `margin-top:${P[0]}px;padding-left:${P[1]}px;padding-right:${P[1]}px;margin-right:${40 + P[1] * 2}px`; }
     isle.append(h('div', {class: 'isle-hd', style: `--acc:${m.acc}`},
       h('div', {}, h('small', {}, `WORLD ${mi + 1} · ${A.name.toUpperCase()}`), h('b', {}, m.name)),
       h('div', {class: 'isle-r'}, mDone < m.lessons.filter(l => !l.exam).length ? h('button', {class: 'btn small testout', title: 'Already know this? Win one battle to clear the whole module',
@@ -5930,7 +5932,7 @@ function roadView(v) {
     const z = r0.width / lw, W = Math.ceil(lw / S), H = Math.ceil(lh / S);
     cv.width = W; cv.height = H; cv.style.width = lw + 'px'; cv.style.height = lh + 'px';
     const ctx = cv.getContext('2d'), box = el => { const r = el.getBoundingClientRect(); return {x: (r.left - r0.left) / z / S, y: (r.top - r0.top) / z / S, w: r.width / z / S, h: r.height / z / S}; };
-    const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene, fog: !!el.dataset.fog}));
+    const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene, fog: !!el.dataset.fog, seed: +el.dataset.seed * 11 + 3, ampK: phone ? .45 : 1}));
     paintWorld(ctx, W, H, lands, night);
     const pts = nodeEls.map(el => { const b = box(el); return [b.x + b.w / 2, b.y + b.h / 2]; });
     const fogL = lands.find(L => L.fog); if (fogL) pts.push([fogL.x + 26, fogL.y + fogL.h * .55]);   // the road runs on into the cloud
@@ -5976,12 +5978,38 @@ function roadView(v) {
 // the works is a riveted plate, the keep a volcanic rock rimmed with lava
 const WHASH = (x, y) => { let n = (x * 73856093) ^ (y * 19349663); return (n ^ (n >>> 13)) >>> 0; };
 // a land's outline: a rounded rectangle with a ragged edge (grow > 0 reaches out into the water)
+// KOA-SESSION PORT: each world's high and low ground: [main, speck, edge]
+const TERRAIN = {
+  meadow: {hiAt: .64, hi: ['#3f8a2f', '#2f6a2a', '#5aa83a'], loAt: .3, lo: ['#4a9ee0', '#cfe8f8', '#8ad0f8']},   // copses, ponds
+  dunes: {hiAt: .66, hi: ['#c8783a', '#a85a2a', '#e8a050'], loAt: .27, lo: ['#3a9ad0', '#5fb84a', '#8ad0f8']},   // red mesas, oases ringed with green
+  giant: {hiAt: .63, hi: ['#4f9b3f', '#3a7f2f', '#6ab84a'], loAt: .3, lo: ['#4a9ee0', '#e8f4c8', '#8ad0f8']},   // tall grass, ponds
+  frost: {hiAt: .64, hi: ['#8a9ab8', '#6a7a98', '#b8c6dc'], loAt: .31, lo: ['#bfeaf6', '#ffffff', '#e0faff']},   // bare rock, frozen lakes
+  grove: {hiAt: .6, hi: ['#1e3a24', '#16301c', '#2f5a34'], loAt: .3, lo: ['#1e4a4a', '#2f5a34', '#3a7a6a']},   // deep wood, swamp pools
+  keep: {hiAt: .66, hi: ['#140c10', '#0c0608', '#3a242c'], loAt: .3, lo: ['#ff6a20', '#c83a1a', '#ffb040']},   // black rock, lava pools
+};
+// KOA-SESSION PORT: smooth value noise and fbm (0..1), for organic coasts and terrain
+function vnoise(x, y, seed = 0) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const r = (a, b) => (WHASH(a + seed * 131, b - seed * 71) % 1000) / 999;
+  return r(xi, yi) * (1 - u) * (1 - v) + r(xi + 1, yi) * u * (1 - v) + r(xi, yi + 1) * (1 - u) * v + r(xi + 1, yi + 1) * u * v; }
+function fbm(x, y, seed = 0, oct = 4) { let a = 0, amp = .5, f = 1, t = 0; for (let o = 0; o < oct; o++) { a += amp * vnoise(x * f, y * f, seed + o * 17); t += amp; amp *= .5; f *= 2.03; } return a / t; }
+/* a land's outline: a squarish superellipse round its content, pushed out by noise into headlands and bays (never in
+   far enough to uncover a node or label). Each land has its own seed, so no two coasts match. Cached per land. */
 function landInside(L) {
-  const pad = 4, x0 = L.x - pad, y0 = L.y - pad, w = L.w + pad * 2, hh = L.h + pad * 2, R = L.scene === 'pipes' ? 5 : Math.min(28, hh / 2.4);
-  return (x, y, grow = 0) => {
-    const jag = L.scene === 'pipes' ? 0 : (WHASH(Math.floor(x / 4), Math.floor(y / 4)) % 5) - 2 + 2 * Math.sin(x / 9 + L.y) + 2 * Math.cos(y / 11 + L.x);
-    const dx = Math.max(x0 + R - x, 0, x - (x0 + w - R)), dy = Math.max(y0 + R - y, 0, y - (y0 + hh - R));
-    return Math.hypot(dx, dy) <= R + grow + jag; };
+  if (L._in) return L._in;
+  const pad = 6, cx = L.x + L.w / 2, cy = L.y + L.h / 2, hw = L.w / 2 + pad, hh = L.h / 2 + pad, m = Math.min(hw, hh);
+  const seed = L.seed != null ? L.seed : Math.round(L.x * 7 + L.y * 3), pipes = L.scene === 'pipes', sky = L.scene === 'sky';
+  const amp = (pipes ? 0 : sky ? 8 : 10 + (seed % 3) * 4) * (L.ampK || 1);   // smaller on a phone, where the lands nearly fill the width   // some lands reach out further than others
+  const X0 = Math.floor(L.x - pad - 40), Y0 = Math.floor(L.y - pad - 40), GW = Math.ceil(L.w + pad * 2 + 80), GH = Math.ceil(L.h + pad * 2 + 80), cache = new Float32Array(GW * GH).fill(-1);
+  const noise = (x, y) => { const i = (y - Y0) * GW + (x - X0), inG = x >= X0 && y >= Y0 && x < X0 + GW && y < Y0 + GH;
+    if (inG && cache[i] >= 0) return cache[i];
+    const big = fbm(x / 34, y / 34, seed, 3), fine = vnoise(x / 5, y / 5, seed + 9), v = Math.max(0, big - .38) * 1.6 * amp + (fine - .5) * 3 + (sky ? 0 : 0);
+    if (inG) cache[i] = v + 50; return v + 50; };
+  return (L._in = (x, y, grow = 0) => {
+    x = Math.round(x); y = Math.round(y);
+    const u = Math.abs(x - cx) / hw, v = Math.abs(y - cy) / hh, r = Math.pow(u ** 8 + v ** 8, 1 / 8), d = (r - 1) * m;
+    if (pipes) return Math.max(Math.abs(x - cx) - hw, Math.abs(y - cy) - hh) <= grow;   // the works: walled, square
+    if (d > amp + 8 + grow) return false; if (d < -6) return true;
+    return d <= grow + noise(x, y) - 50 - 1; });
 }
 // KOA-SESSION PORT: the next world, under cloud: soft layered puffs, lit from above, with a shadow on the sea
 function paintFog(ctx, L, night) {
@@ -6007,26 +6035,28 @@ function paintWorld(ctx, W, H, lands, night) {
     ctx.fillStyle = (y % 7 === 0 && (x + y * 5) % 17 < 3) ? sea[2] : band > 1.2 && n % 3 ? sea[1] : n % 11 === 0 ? sea[1] : sea[0]; ctx.fillRect(x, y, 1, 1); }
   // KOA-SESSION PORT: open-sea dressing: a few rocks with a ring of foam, never near a land
   for (let i = 0; i < Math.round(W * H / 2600); i++) { const x = hash(i, 71) % W, y = hash(i, 113) % H;
-    if (lands.some(L => x > L.x - 26 && x < L.x + L.w + 26 && y > L.y - 26 && y < L.y + L.h + 26)) continue;
+    if (lands.some(L => x > L.x - 50 && x < L.x + L.w + 50 && y > L.y - 50 && y < L.y + L.h + 50)) continue;
     const big = i % 3 === 0, r = big ? 3 : 2, foam = night ? '#5a6e94' : '#e8f6ff', rk = night ? ['#2a2a3e', '#4a4a66'] : ['#5a4a3a', '#9a8a72'];
     DISC(ctx, x, y + 1, r + 1, foam); DISC(ctx, x, y, r, rk[0]); DISC(ctx, x - 1, y - 1, Math.max(1, r - 1), rk[1]);
     if (big) { ctx.fillStyle = foam; ctx.fillRect(x - r - 3, y + 2, 2, 1); ctx.fillRect(x + r + 2, y + 1, 2, 1); } }
   // KOA-SESSION PORT: shallows round every coast, lighter near the shore
   lands.forEach(L => { const inside = landInside(L);
-    for (let y = Math.floor(L.y - 16); y < L.y + L.h + 16; y++) for (let x = Math.floor(L.x - 16); x < L.x + L.w + 16; x++) {
-      if (inside(x, y, 3) || !inside(x, y, 11)) continue; const near = inside(x, y, 7), n = hash(x, y);
+    for (let y = Math.floor(L.y - 48); y < L.y + L.h + 48; y++) for (let x = Math.floor(L.x - 48); x < L.x + L.w + 48; x++) {
+      if (!inside(x, y, 11) || inside(x, y, 3)) continue; const near = inside(x, y, 7), n = hash(x, y);
       if (near || (x + y) % 2 === 0) { ctx.fillStyle = near && n % 5 === 0 ? sea[2] : sea[3]; ctx.fillRect(x, y, 1, 1); } } });
   const SHORE = {meadow: '#ecd08a', dunes: '#fff0c0', giant: '#ecd08a', shoals: '#e8c878', sky: '#ffffff', frost: '#cfe8f8', pipes: '#8a9098', grove: '#3a2a1e', keep: '#ff6a20'};
   lands.forEach(L => {
     const pad = 4, x0 = L.x - pad, y0 = L.y - pad, w = L.w + pad * 2, hh = L.h + pad * 2, Z = ZONE[L.scene], inside = landInside(L);
     // KOA-SESSION PORT: a cliff under the land (not under cloud or lagoon): rock face, darker at the waterline, its shadow on the sea
     if (!['sky', 'shoals'].includes(L.scene)) { const rock = night ? ['#2a2a3e', '#3a3a52', '#4a4a66', '#12182a'] : L.scene === 'frost' ? ['#7a8aa8', '#9aaac4', '#b8c6dc', '#24609a'] : L.scene === 'keep' ? ['#3a1a14', '#5a2a1e', '#7a3a26', '#1a0c0a'] : ['#6a4a2e', '#8a6440', '#a87e52', '#23649c'];
-      for (let x = Math.floor(x0 - 4); x < x0 + w + 4; x++) { let yb = -1; for (let y = Math.ceil(y0 + hh + 4); y > y0; y--) if (inside(x, y, 3)) { yb = y; break; } if (yb < 0) continue;
-        for (let k = 1; k <= 7; k++) { const c = k === 7 ? rock[3] : k >= 5 ? rock[0] : (x % 5 === 0 || (x + k) % 9 === 0) ? rock[0] : k === 1 ? rock[2] : rock[1];
+      for (let x = Math.floor(x0 - 40); x < x0 + w + 40; x++) for (let y = Math.ceil(y0 + hh + 40); y > y0 - 40; y--) {   // every south-facing coast, headlands included
+        if (!inside(x, y, 3) || inside(x, y + 1, 3)) continue; const yb = y;
+        for (let k = 1; k <= 7; k++) { if (inside(x, yb + k, 3)) break; const c = k === 7 ? rock[3] : k >= 5 ? rock[0] : (x % 5 === 0 || (x + k) % 9 === 0) ? rock[0] : k === 1 ? rock[2] : rock[1];
           if (k === 7 && (x + yb) % 2) continue; ctx.fillStyle = c; ctx.fillRect(x, yb + k, 1, 1); } } }
-    if (L.scene === 'sky') for (let y = Math.floor(y0); y < y0 + hh + 6; y++) for (let x = Math.floor(x0); x < x0 + w + 6; x++)   // the cloud's shadow on the sea
+    if (L.scene === 'sky') for (let y = Math.floor(y0 - 36); y < y0 + hh + 46; y++) for (let x = Math.floor(x0 - 36); x < x0 + w + 46; x++)   // the cloud's shadow on the sea
       if (inside(x - 4, y - 5, 2)) { ctx.fillStyle = night ? '#101a30' : '#2f74aa'; ctx.fillRect(x, y, 1, 1); }
-    for (let y = Math.floor(y0 - 4); y < y0 + hh + 4; y++) for (let x = Math.floor(x0 - 4); x < x0 + w + 4; x++) {
+    const seed = L.seed || 0, T = TERRAIN[L.scene];
+    for (let y = Math.floor(y0 - 40); y < y0 + hh + 40; y++) for (let x = Math.floor(x0 - 40); x < x0 + w + 40; x++) {
       if (!inside(x, y, 3)) continue;
       const core = inside(x, y), n = hash(x, y);
       let c;
@@ -6041,10 +6071,21 @@ function paintWorld(ctx, W, H, lands, night) {
       else if (L.scene === 'grove') c = n % 97 === 0 ? '#e8ff8a' : n % 7 === 0 ? Z.a : n % 11 === 0 ? Z.b : Z.bg;   // dark canopy, fireflies
       else if (L.scene === 'giant') c = ((Math.floor(x / 5) + Math.floor(y / 5)) % 2 ? Z.bg : Z.b) === Z.b && n % 3 ? Z.b : n % 13 === 0 ? Z.a : Z.bg;   // clover patches
       else c = n % 13 === 0 ? Z.a : n % 23 === 1 ? Z.b : Z.bg;
+      // KOA-SESSION PORT: terrain patches: high ground (woods, mesas, rock) and low ground (ponds, oases, frozen lakes, lava)
+      if (T && core && inside(x, y, -6)) { const e = fbm(x / 26, y / 26, seed + 5, 2);   // two smooth octaves: a few broad features, not speckle
+        if (T.hi && e > T.hiAt + .06) c = e < T.hiAt + .075 ? T.hi[2] : (n % 7 ? T.hi[0] : T.hi[1]);
+        else if (T.lo && e < T.loAt - .05) c = e > T.loAt - .065 ? T.lo[1] : (y % 5 === 0 && (x + y) % 9 < 2 ? T.lo[2] : T.lo[0]); }
       if (L.scene === 'keep' && core && n % 157 === 3) { ctx.fillStyle = '#ff6a20'; ctx.fillRect(x, y, 3, 1); continue; }
       ctx.fillStyle = (L.scene === 'keep' && !core) || (c === '#ff6a20') ? c : dim(c); ctx.fillRect(x, y, 1, 1);
     }
   });
+  // KOA-SESSION PORT: little islets off each coast, in the world's own ground, never touching another land
+  lands.forEach((L, li) => { if (L.fog || L.scene === 'pipes') return; const Z = ZONE[L.scene], cx = L.x + L.w / 2, cy = L.y + L.h / 2;
+    for (let k = 0; k < 4; k++) { const a = (hash(li, k + 3) % 628) / 100, r = 2 + hash(k, li + 7) % 5;
+      const dist = 1 + .5 * ((hash(li + 5, k) % 100) / 100), x = Math.round(cx + Math.cos(a) * (L.w / 2 + 30) * dist), y = Math.round(cy + Math.sin(a) * (L.h / 2 + 26) * dist);
+      if (x < r + 4 || y < r + 4 || x > W - r - 4 || y > H - r - 4 || lands.some(M => landInside(M)(x, y, r + 14))) continue;
+      DISC(ctx, x, y, r + 4, sea[3]); DISC(ctx, x, y + 1, r + 1, L.scene === 'sky' ? '#e4eef8' : dim(SHORE[L.scene])); DISC(ctx, x, y, r, dim(L.scene === 'sky' ? '#ffffff' : L.scene === 'shoals' ? '#e8c878' : Z.bg));
+      if (r > 3 && L.scene !== 'sky') { DISC(ctx, x - 1, y - 2, 2, dim(L.scene === 'dunes' ? '#3f8a3a' : L.scene === 'frost' ? '#2f5a4a' : L.scene === 'keep' ? '#3a1a14' : '#2f6a2a')); } } });
   if (night) for (let i = 0; i < 60; i++) { const x = hash(i, 17) % W, y = hash(i, 29) % H; if (!lands.some(L => x > L.x - 8 && x < L.x + L.w + 8 && y > L.y - 8 && y < L.y + L.h + 8)) { ctx.fillStyle = '#cfd8ff'; ctx.fillRect(x, y, 1, 1); } }   // stars on the water
 }
 

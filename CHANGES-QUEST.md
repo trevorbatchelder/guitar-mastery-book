@@ -101,3 +101,14 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   = critical: +PTS_QUICK, big spell, white flash, CRITICAL! pop; no penalty when it runs out). Three or more right in a
   row pops COMBO ×n. A hit shakes the arena with a red edge. A foe at low HP trembles. Keys 1–6 answer (numbers
   shown on hover devices), Enter/Space goes on. Answered buttons dim; the right one glows.
+
+## Organic overworld
+- `landInside` is now a superellipse (p=8) round each land's content, pushed out by fbm noise (`vnoise`, `fbm`) into
+  headlands and bays, seeded per world (`data-seed`), cached per land. Reach varies by world (amp 10–18 art px; 8 for
+  Cloudtops; 0 for walled Copperworks; ×0.45 on phones).
+- `TERRAIN`: broad high and low ground per world from smooth 2-octave fbm: meadow copses and ponds, dunes red mesas
+  and oases, garden tall grass and ponds, frost bare rock and frozen lakes, grove deep wood and swamp pools, keep
+  black rock and lava pools.
+- Islets off each coast in the world's own ground. Cliffs run under every south-facing coast, headlands included.
+- Layout varies land by land: sideways, each land has its own rise or fall, side padding and gap; upright, its own
+  indent and depth. Gaps between stacked lands widened (upright iPad 120px, phone 150px) so the sea shows.
