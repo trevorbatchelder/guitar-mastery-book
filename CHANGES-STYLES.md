@@ -88,3 +88,11 @@ Search `index.html` for `KOA-SESSION PORT` to find every touched region (9 marks
 - `tvNote`: an X step plays `chuck()` (Right Hand's scratch); a d step plays each string with `kind: 'mute'` (the
   book's palm-muted sound) instead of a shortened ringing note, which the electric amp's drive and echo smeared into a
   continuous wash. Strum stagger 8 ms.
+
+## De-duplicated (13 styles)
+- Waltz 3/4 removed (its chords were all Travis picking's; 3/4 lives on Right Hand). STYLE_PATTERNS.waltz removed.
+- Rock: open rock grips E A D Asus4 Dsus4 B F♯m · goes A Asus4 A D Dsus4 D E. Power chords are Metal's alone.
+- Celtic: Em, Em(add9), D/F♯, G5 (no third), Bm7 (open strings), A7sus4 · goes Em D/F♯ G5 A7sus4 Bm7 Em(add9).
+  No longer shares grips with Folk or Ballad arpeggio.
+- Blues shuffle: E7 A7 B7 C7 B♭7 · goes E7 A7 E7 B7 A7 E7 C7 B7 (the 9ths stay with Funk).
+- No two styles share more than one voicing, except Travis picking (the 17 standard open chords) with a few.

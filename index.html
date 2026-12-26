@@ -8068,8 +8068,6 @@ const STYLE_PATTERNS = (() => {
     ballad: {grid: {div: 2, per: 3, bar: 6}, build: c => { const [i, m, a] = top(c), f = (s, r) => ({notes: [[s, c.frets[s]]], rh: [r]});
       const seq = b => [p(c, b), f(i, 'i'), f(m, 'm'), f(a, 'a'), f(m, 'm'), f(i, 'i')];
       return seq(c.thumb[0]).concat(seq(t2(c))); }},
-    // waltz: Right Hand's "Waltz 3/4": the bass on 1, the top three together on 2 and 3; two bars, the thumb alternating
-    waltz: {grid: {div: 1, per: 1, bar: 3}, build: c => { const u = top(c); return [p(c, c.thumb[0]), n(c, u), n(c, u), p(c, t2(c)), n(c, u), n(c, u)]; }},
     // boom-chick: the alternating bass on 1 and 3, the chord brushed on 2 and 4; two bars
     boom: {grid: {div: 1, per: 1, bar: 4}, build: c => { const u = top(c), bar = [p(c, c.thumb[0]), n(c, u), p(c, t2(c)), n(c, u)]; return bar.concat(bar); }},
     // KOA-SESSION PORT: the strummed styles, written as a strum: D down, U up, X a chuck (muted), d a palm-muted down, - nothing
@@ -8142,21 +8140,22 @@ D.styles = (() => {
     S('Em7', [0, 2, 2, 0, 3, 3], [0, 1, 2, 0, 3, 4], 4, 'E G B D'), S('Dsus4', [-1, 0, 0, 2, 3, 3], [0, 0, 0, 1, 3, 4], 2, 'D G A'),
     S('D', [-1, 0, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2], 2, 'D F♯ A'), S('Dsus2', [-1, 0, 0, 2, 3, 0], [0, 0, 0, 1, 3, 0], 2, 'D E A'),
     S('Asus4', [-1, 0, 2, 2, 3, 0], [0, 0, 1, 2, 3, 0], 9, 'A D E'), S('Am7', [-1, 0, 2, 0, 1, 3], [0, 0, 2, 0, 1, 4], 9, 'A C E G')];
-  const BLUES = [S('A7', [-1, 0, 2, 0, 2, 0], [0, 0, 2, 0, 3, 0], 9, 'A C♯ E G'), S('D7', [-1, -1, 0, 2, 1, 2], [0, 0, 0, 2, 1, 3], 2, 'D F♯ A C'),
-    S('E7', [0, 2, 0, 1, 0, 0], [0, 2, 0, 1, 0, 0], 4, 'E G♯ B D'), S('B7', [-1, 2, 1, 2, 0, 2], [0, 2, 1, 3, 0, 4], 11, 'B D♯ F♯ A'),
-    S('A9', [-1, 0, 2, 4, 2, 3], [0, 0, 1, 3, 1, 2], 9, 'A C♯ E G B'), S('E9', [-1, 7, 6, 7, 7, 7], [0, 2, 1, 3, 3, 3], 4, 'E G♯ B D F♯')];
-  const ROCK = [S('E5', [0, 2, 2, -1, -1, -1], [0, 1, 2, 0, 0, 0], 4, 'E B'), S('G5', [3, 5, 5, -1, -1, -1], [1, 3, 4, 0, 0, 0], 7, 'G D'),
-    S('A5', [-1, 0, 2, 2, -1, -1], [0, 0, 1, 2, 0, 0], 9, 'A E'), S('C5', [-1, 3, 5, 5, -1, -1], [0, 1, 3, 4, 0, 0], 0, 'C G'),
-    S('D5', [-1, 5, 7, 7, -1, -1], [0, 1, 3, 4, 0, 0], 2, 'D A'), S('B5', [-1, 2, 4, 4, -1, -1], [0, 1, 3, 4, 0, 0], 11, 'B F♯')];
+  const BLUES = [S('E7', [0, 2, 0, 1, 0, 0], [0, 2, 0, 1, 0, 0], 4, 'E G♯ B D'), S('A7', [-1, 0, 2, 0, 2, 0], [0, 0, 2, 0, 3, 0], 9, 'A C♯ E G'),
+    S('B7', [-1, 2, 1, 2, 0, 2], [0, 2, 1, 3, 0, 4], 11, 'B D♯ F♯ A'), S('C7', [-1, 3, 2, 3, 1, 0], [0, 3, 2, 4, 1, 0], 0, 'C E B♭'),
+    S('B♭7', [-1, 1, 3, 1, 3, 1], [0, 1, 3, 1, 4, 1], 10, 'B♭ D F A♭')];
+  const ROCK = [S('E', [0, 2, 2, 1, 0, 0], [0, 2, 3, 1, 0, 0], 4, 'E G♯ B'), S('A', [-1, 0, 2, 2, 2, 0], [0, 0, 1, 2, 3, 0], 9, 'A C♯ E'),
+    S('D', [-1, -1, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2], 2, 'D F♯ A'), S('Asus4', [-1, 0, 2, 2, 3, 0], [0, 0, 1, 2, 3, 0], 9, 'A D E'),
+    S('Dsus4', [-1, -1, 0, 2, 3, 3], [0, 0, 0, 1, 3, 4], 2, 'D G A'), S('B', [-1, 2, 4, 4, 4, 2], [0, 1, 3, 3, 3, 1], 11, 'B D♯ F♯'),
+    S('F♯m', [2, 4, 4, 2, 2, 2], [1, 3, 4, 1, 1, 1], 6, 'F♯ A C♯')];
   const FUNK = [S('E9', [-1, 7, 6, 7, 7, 7], [0, 2, 1, 3, 3, 3], 4, 'E G♯ B D F♯'), S('A9', [-1, 0, 2, 4, 2, 3], [0, 0, 1, 3, 1, 2], 9, 'A C♯ E G B'),
     S('E7♯9', [0, 7, 6, 7, 8, -1], [0, 2, 1, 3, 4, 0], 4, 'E G♯ D G'), S('Em7', [-1, 7, 9, 7, 8, 7], [0, 1, 3, 1, 2, 1], 4, 'E G B D'),
     S('D9', [-1, 5, 4, 5, 5, 5], [0, 2, 1, 3, 3, 3], 2, 'D F♯ A C E'), S('B7', [-1, 2, 1, 2, 0, 2], [0, 2, 1, 3, 0, 4], 11, 'B D♯ F♯ A')];
   const REGGAE = [S('Am', [-1, -1, -1, 5, 5, 5], [0, 0, 0, 1, 1, 1], 9, 'A C E'), S('D', [-1, -1, -1, 7, 7, 5], [0, 0, 0, 3, 4, 1], 2, 'D F♯ A'),
     S('G', [-1, -1, -1, 4, 3, 3], [0, 0, 0, 2, 1, 1], 7, 'G B D'), S('C', [-1, -1, -1, 5, 5, 3], [0, 0, 0, 3, 4, 1], 0, 'C E G'),
     S('F', [-1, -1, -1, 5, 6, 5], [0, 0, 0, 1, 2, 1], 5, 'F A C'), S('Em', [-1, -1, -1, 4, 5, 3], [0, 0, 0, 2, 3, 1], 4, 'E G B')];
-  const CELTIC = [S('D', [-1, 0, 0, 2, 3, 2], [0, 0, 0, 1, 3, 2], 2, 'D F♯ A'), S('Dsus2', [-1, 0, 0, 2, 3, 0], [0, 0, 0, 1, 3, 0], 2, 'D E A'),
-    S('Dsus4', [-1, 0, 0, 2, 3, 3], [0, 0, 0, 1, 3, 4], 2, 'D G A'), S('Asus4', [-1, 0, 2, 2, 3, 0], [0, 0, 1, 2, 3, 0], 9, 'A D E'),
-    S('G', [3, 2, 0, 0, 3, 3], [2, 1, 0, 0, 3, 4], 7, 'G B D'), S('Bm', [-1, 2, 4, 4, 3, 2], [0, 1, 3, 4, 2, 1], 11, 'B D F♯')];
+  const CELTIC = [S('Em', [0, 2, 2, 0, 0, 0], [0, 2, 3, 0, 0, 0], 4, 'E G B'), S('Em(add9)', [0, 2, 4, 0, 0, 0], [0, 1, 3, 0, 0, 0], 4, 'E G B F♯'),
+    S('D/F♯', [2, 0, 0, 2, 3, 2], [1, 0, 0, 2, 4, 3], 2, 'F♯ A D'), S('G5', [3, -1, 0, 0, 3, 3], [2, 0, 0, 0, 3, 4], 7, 'G D'),
+    S('Bm7', [-1, 2, 0, 2, 0, 2], [0, 1, 0, 2, 0, 3], 11, 'B D F♯ A'), S('A7sus4', [-1, 0, 2, 0, 3, 0], [0, 0, 2, 0, 3, 0], 9, 'A D E G')];
   const SPAIN = [S('Am', [-1, 0, 2, 2, 1, 0], [0, 0, 2, 3, 1, 0], 9, 'A C E'), S('G', [3, 2, 0, 0, 0, 3], [2, 1, 0, 0, 0, 3], 7, 'G B D'),
     S('Fmaj7', [1, 3, 3, 2, 1, 0], [1, 3, 4, 2, 1, 0], 5, 'F A C E'), S('E', [0, 2, 2, 1, 0, 0], [0, 2, 3, 1, 0, 0], 4, 'E G♯ B'),
     S('Dm', [-1, -1, 0, 2, 3, 1], [0, 0, 0, 2, 3, 1], 2, 'D F A'), S('E7', [0, 2, 0, 1, 3, 0], [0, 2, 0, 1, 4, 0], 4, 'E G♯ B D')];
@@ -8168,8 +8167,6 @@ D.styles = (() => {
       goes: ['Cmaj7', 'D9', 'Dm9', 'G13', 'Cmaj9'], rh: ['finger', 'Going Further', 'Pinch']},
     {title: 'Ballad arpeggio', mood: 'warm, rolling · nylon, ceremonies', travis: true, bpm: 72, beats: 2, chords: make('ballad', BALLAD),
       goes: ['Cmaj7', 'Am7', 'Fmaj7', 'G6'], rh: ['finger', 'Six Basic Patterns', 'Up and back']},
-    {title: 'Waltz 3/4', mood: 'lilting · one, two, three', travis: true, bpm: 100, beats: 3, chords: make('waltz', ['G', 'Em', 'C', 'D7', 'Am', 'D', 'G7'].map(tv)),
-      goes: ['G', 'Em', 'C', 'D7'], rh: ['finger', 'Six Basic Patterns', 'Waltz 3/4']},
     {title: 'Bluegrass', mood: 'boom-chick · the bass on 1 and 3, the strum on 2 and 4', travis: true, bpm: 110, beats: 4, chords: make('boom', BOOM),
       goes: ['G', 'C', 'G', 'D'], rh: ['strum', 'Bass & strum', 'Boom-chick']},
     // KOA-SESSION PORT: genre styles
@@ -8181,16 +8178,16 @@ D.styles = (() => {
       goes: ['G', 'Cadd9', 'Em7', 'Dsus4'], rh: ['strum', 'Everyday', 'The one everyone learns']},
     {title: 'Jazz', mood: 'smooth, swinging · the ii–V–I in sevenths', travis: true, bpm: 120, beats: 4, chords: make('jazz', JAZZ),
       goes: ['Dm7', 'G7', 'Cmaj7', 'A7'], rh: ['strum', 'Everyday', 'All down']},
-    {title: 'Blues shuffle', mood: 'swung, gritty · dominant sevenths', travis: true, bpm: 96, beats: 4, chords: make('shuffle', BLUES),
-      goes: ['A7', 'D7', 'A7', 'E7', 'D7', 'A7'], rh: ['strum', 'Busy', 'Shuffle feel']},
-    {title: 'Rock', mood: 'loud, driving · power chords, two notes and no third', travis: true, bpm: 120, beats: 4, chords: make('rock', ROCK),
-      goes: ['E5', 'G5', 'A5', 'C5', 'D5'], rh: ['strum', 'Palm muting', 'Chug, then ring']},
+    {title: 'Blues shuffle', mood: 'swung, gritty · three sevenths and a turnaround', travis: true, bpm: 96, beats: 4, chords: make('shuffle', BLUES),
+      goes: ['E7', 'A7', 'E7', 'B7', 'A7', 'E7', 'C7', 'B7'], rh: ['strum', 'Busy', 'Shuffle feel']},
+    {title: 'Rock', mood: 'big, ringing · open chords and the sus4 hammer-on', travis: true, bpm: 120, beats: 4, chords: make('rock', ROCK),
+      goes: ['A', 'Asus4', 'A', 'D', 'Dsus4', 'D', 'E'], rh: ['strum', 'Palm muting', 'Chug, then ring']},
     {title: 'Funk', mood: 'tight, percussive · ninths up the neck', travis: true, bpm: 100, beats: 4, chords: make('funk', FUNK),
       goes: ['E9', 'A9', 'E9', 'E7♯9'], rh: ['strum', 'More feels', 'Funk chucks']},
     {title: 'Reggae', mood: 'laid back · small chords on the offbeat', travis: true, bpm: 80, beats: 4, chords: make('reggae', REGGAE),
       goes: ['Am', 'D', 'G', 'C'], rh: ['strum', 'More feels', 'Reggae skank']},
-    {title: 'Celtic', mood: 'open, droning · sus chords around D, in 6/8', travis: true, bpm: 100, beats: 2, chords: make('jig', CELTIC),
-      goes: ['D', 'Dsus4', 'D', 'Asus4', 'G', 'D'], rh: ['strum', 'Threes', '6/8 roll']},
+    {title: 'Celtic', mood: 'modal, droning · open strings ringing over Em, in 6/8', travis: true, bpm: 100, beats: 2, chords: make('jig', CELTIC),
+      goes: ['Em', 'D/F♯', 'G5', 'A7sus4', 'Bm7', 'Em(add9)'], rh: ['strum', 'Threes', '6/8 roll']},
   ];
 })();
 // a style chosen sets the practice bar to its tempo and beats, once (st.tempo remembers which style last did)
