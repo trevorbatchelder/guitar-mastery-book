@@ -1886,6 +1886,8 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ddpanel .pb-tog svg{width:20px;height:20px} .ddpanel .pb-tog[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 }
 @media (max-width:359px){ .xport .pb-beat{display:none} }
+
+.sm-status{font-size:12.5px;font-weight:700;color:var(--mute)} .sm-status.bad{color:var(--acc)} .ddpanel .sm-row{margin-top:-4px}
 </style>
 </head><body><div class="book">
   <header class="top" id="top"></header>
@@ -2042,27 +2044,33 @@ function pluck2(midi, kind, s, el = false) {   // KOA-SESSION PORT: el = an elec
    Until a set has loaded, the synthesised strings above play instead; Electric plays them through the amp in audio(). */
 const SM_SETS = {steel: 'Steel', nylon: 'Nylon', electric: 'Electric'};   // KOA-SESSION PORT: Electric replaces Synth (played by pluck2 through the amp)
 if (store.get('voice', '') === 'synth') store.set('voice', 'electric');
-const SM = {voice: SM_SETS[store.get('voice', 'steel')] ? store.get('voice', 'steel') : 'steel', bufs: new Map(), loading: new Set(), done: new Set()};
+const SM = {voice: SM_SETS[store.get('voice', 'steel')] ? store.get('voice', 'steel') : 'steel', bufs: new Map(), loading: new Set(), done: new Set(), got: {}, err: {}};   // got/err: per set, for the status line in ⋯
 function smLoad(v) {
   if (v === 'electric' || !A.ctx || SM.done.has(v) || SM.loading.has(v)) return;
   SM.loading.add(v);
   const jobs = []; for (let s = 0; s < 6; s++) for (let f = 0; f <= 17; f++) for (const l of 'sh') jobs.push([s, f, l]);
   const decode = ab => new Promise((ok, no) => { const p = A.ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
+  SM.got[v] = 0; SM.err[v] = '';
   let i = 0; const worker = async () => { while (i < jobs.length) { const [s, f, l] = jobs[i++];
-    try { const res = await fetch(`samples/${v}/${s}-${String(f).padStart(2, '0')}-${l}.m4a`); if (!res.ok) continue;
+    try { const res = await fetch(`samples/${v}/${s}-${String(f).padStart(2, '0')}-${l}.m4a`); if (!res.ok) { SM.err[v] = SM.err[v] || 'HTTP ' + res.status; continue; }
       const buf = await decode(await res.arrayBuffer()), y = buf.getChannelData(0);
       let pk = 0; for (let k = 0; k < y.length; k++) pk = Math.max(pk, Math.abs(y[k]));
       let on = 0; while (on < y.length && Math.abs(y[on]) < pk * .03) on++;                       // the encoder's lead-in: start at the pick
       on = Math.max(0, on - Math.floor(buf.sampleRate * .002));
       const m = Math.min(y.length - on, Math.floor(buf.sampleRate * .3)); let e = 0; for (let k = on; k < on + m; k++) e += y[k] * y[k];
       const midi = OPEN_MIDI[s] + f, lvl = .4 * Math.pow(10, -(midi - 40) * .2 / 20) / Math.sqrt(e / m + 1e-12);   // the same levels as the synth
-      SM.bufs.set(`${v}${s}-${f}${l}`, {buf, on: on / buf.sampleRate, lvl});
-    } catch (e) {} } };
+      SM.bufs.set(`${v}${s}-${f}${l}`, {buf, on: on / buf.sampleRate, lvl}); SM.got[v]++; smStatus();
+    } catch (e) { SM.err[v] = SM.err[v] || String(e && (e.message || e.name) || e); } } };
   Promise.all(Array.from({length: 6}, worker)).then(() => {
     const mine = [...SM.bufs].filter(([k]) => k.startsWith(v)).map(([, x]) => x), L = mine.map(x => x.lvl).sort((a, b) => a - b), cap = 2.5 * (L[L.length >> 1] || 1);
     mine.forEach(x => { x.lvl = Math.min(x.lvl, cap); });
-    SM.loading.delete(v); SM.done.add(v); });
+    SM.loading.delete(v); SM.done.add(v); smStatus(); });
 }
+// the Sound row's status line: whether the recordings are playing, or the synthesised strings stand in for them
+function smStatus() { const v = SM.voice, n = SM.got[v] || 0, text = v === 'electric' ? 'Electric: modelled strings through an amp'
+    : !A.ctx ? 'Recorded guitar: loads at your first tap' : SM.done.has(v) ? (n >= 200 ? `Recorded ${SM_SETS[v].toLowerCase()} guitar: ready (${n} notes)` : `Recordings didn't load (${n} of 216${SM.err[v] ? ', ' + SM.err[v] : ''}): playing the synth`)
+    : `Loading recorded ${SM_SETS[v].toLowerCase()} guitar… ${n} of 216`;
+  document.querySelectorAll('.sm-status').forEach(el => { el.textContent = text; el.classList.toggle('bad', SM.done.has(v) && v !== 'electric' && n < 200); }); }
 function smPick(midi, s, kind, gain) {
   if (SM.voice === 'electric') return null;
   const fret = midi - OPEN_MIDI[s]; if (fret < 0) return null;
@@ -2074,7 +2082,7 @@ function smPick(midi, s, kind, gain) {
   if (!SM.done.has(SM.voice)) smLoad(SM.voice);
   return null;
 }
-const setVoice = v => { if (!SM_SETS[v]) return; SM.voice = v; store.set('voice', v); if (A.ctx) smLoad(v); };
+const setVoice = v => { if (!SM_SETS[v]) return; SM.voice = v; store.set('voice', v); if (A.ctx) smLoad(v); smStatus(); };
 addEventListener('pointerdown', () => { if (SM.voice !== 'electric') audio(); }, {once: true, capture: true});   // the first touch starts the recordings loading
 function playMidi(midi, t, {gain = .35, kind = 'ring', string = -1, dur} = {}) {
   { const s0 = string >= 0 ? string : stringOf(midi), x = smPick(midi, s0, kind, gain);
@@ -2633,9 +2641,9 @@ function drawBar() {   // KOA-SESSION PORT: the 1.0 transport bar (pwa/src/bar.j
   const meterRow = h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Beats in a bar'), chipRow([2, 3, 4, 6].map(n => [n, String(n)]), M.beats, x => { M.beats = +x; store.set('metro', {bpm: M.bpm, beats: M.beats}); Seq.stop(); drawBar(); }));
   // ⋯: what does not fit (the phone's tempo slider, click, count and tap; the sound) and the page's own settings
   const menu = () => [h('div', {class: 'row barslide pb-only-s'}, slide.cloneNode()), h('div', {class: 'row pb-only-s'}, metro.cloneNode(true), count.cloneNode(true)),
-    h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Sound'), voiceRow('')), h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Tap the tempo'), tapBtn()), meterRow,
+    h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Sound'), voiceRow('')), h('div', {class: 'row sm-row'}, h('span', {class: 'sm-status'})), h('div', {class: 'row'}, h('span', {class: 'kicker'}, 'Tap the tempo'), tapBtn()), meterRow,
     ...(focus && focus.settings ? focus.settings() : [])];
-  const more = dropdown('⋯', () => { const m = menu(); queueMicrotask(() => {   // the menu's copies act on the bar's own controls
+  const more = dropdown('⋯', () => { const m = menu(); queueMicrotask(() => { smStatus();   // the menu's copies act on the bar's own controls
       const pan = $('#pbar .more .ddpanel'); if (!pan) return; const sl = $('.pb-slide', pan); if (sl) { sl.value = M.bpm; sl.oninput = e => show(+e.target.value); sl.onchange = e => setB(+e.target.value); }
       $$('[aria-label="metronome"]', pan).forEach(b => b.onclick = () => { metro.click(); b.setAttribute('aria-pressed', M.on ? 'true' : 'false'); });
       $$('[aria-label="count aloud"]', pan).forEach(b => b.onclick = () => count.click()); }); return m; }, {cls: 'more', btn: 'icon', caret: false, up: true, aria: 'More'});

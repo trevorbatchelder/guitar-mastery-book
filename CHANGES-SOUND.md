@@ -15,3 +15,6 @@
   They were resampled to 16 kHz and trimmed from the first sound to the end of the word (max 0.5 s). Each was matched to the old clips' level,
   and its `beat` was measured as the first 10 ms window at 40% of the word's peak energy.
 - The source WAVs are in `voice-daniel/`. Put them in `pwa/voice` (same names) so build_book.py embeds them, or copy the `VOICE` line as is.
+
+## Sound status line (in ⋯ under Sound)
+- `SM.got[v]` / `SM.err[v]` are counted in `smLoad`; `smStatus()` writes `.sm-status`: loading n of 216, ready, or "didn't load … playing the synth" (in the accent colour). It is called from `smLoad`, `setVoice` and when ⋯ opens.
