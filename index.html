@@ -815,14 +815,10 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .pad-caged.cg-climb .cg-big .cbox svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
   .pad-caged.cg-climb .cg-big .cbox .nm{font-family:var(--display);font-weight:400;font-size:36px}
   .pad-caged.cg-climb .cg-cover{height:100%;min-height:0}
-  .pad-caged:is(.cg-climb,.cg-stay,.cg-solo) .pad-rail{display:flex;flex-direction:column;gap:14px}
-  .pad-caged .cg-progs{flex:1 1 0} .cg-progs .pad-list{grid-auto-rows:minmax(40px,auto)}
-  .pad-caged.cg-solo .caged-shapes{flex:none;height:170px}
-}
-@media (min-width:760px) and (orientation:portrait){
-  .pad-caged:is(.cg-climb,.cg-stay,.cg-solo) .pad-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));grid-template-areas:none;grid-template-rows:auto;height:auto;max-height:300px}
-  .pad-caged:is(.cg-climb,.cg-stay,.cg-solo) .pad-rail>*{grid-area:auto}
-  .pad-caged.cg-solo .caged-shapes{height:auto;min-height:150px}
+  .cg-note{margin:0;font-size:13px;line-height:1.35;font-weight:600;color:var(--mute)}
+  .cg-wherechips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px} .cg-wherechips .chip{min-width:0;padding:4px 2px;min-height:40px;font-size:14px;white-space:nowrap;letter-spacing:-.01em}
+  .pad-caged .cg-list .pad-list i{font-size:20px}
+  .pad-caged.cg-climb .cg-big .cbox{max-width:260px}
 }
 /* CAGED (pwa/src/caged.js): the one mode of Chords that explains. Phone first: the two sentences, the step, its
    sentence and its picture are on the first screen, the neck just under. From 760 px it is a stage and panels (pad.css). */
@@ -7132,6 +7128,9 @@ function cagedPractise(v, tools, st, set, modes) {
   const say = (html, extra) => h('div', {class: 'cagedtext cagedsay'}, h('p', {html}), extra || null);
   const title = t => h('div', {class: 'steprow cagedstep'}, h('b', {class: 'steptitle'}, t));
   let stage = [], rail = [], neckHTML = '', play = null, label = '', neckEl = null;
+  // KOA-SESSION PORT: every way in has the rail Learn has: a numbered list on the left, the key and one more panel on the right
+  const list = (name, items, cur, pick) => chPanel('caged-steps cg-list', name, h('div', {class: 'ddlist pad-list'}, items.map(([mark, t, sub], i) =>
+    h('button', {type: 'button', class: i === cur ? 'on' : '', on: {click: () => pick(i)}}, h('i', {}, mark), h('span', {}, t, sub ? h('small', {}, sub) : null)))));
 
   if (st.mode === 'climb') {
     // the climb: the five grips low to high, then the first again twelve frets on
@@ -7147,14 +7146,15 @@ function cagedPractise(v, tools, st, set, modes) {
       if (neckEl) neckEl.innerHTML = cagedNeckSVG(K, new Set([q.i]), []); };
     path.forEach((q, j) => chips.append(h('button', {type: 'button', class: 'chip', style: `--c:${shapeCol(q.g.num)}`, on: {click: () => set('cs', j)}}, h('b', {}, q.g.letter), h('span', {}, q.at ? String(q.at) : 'open'))));
     const nav = h('div', {class: 'steprow cagedstep'}, h('button', {class: 'arrow', 'aria-label': 'down the neck', on: {click: () => set('cs', (cs + path.length - 1) % path.length)}}, '‹'),
-      chips, h('button', {class: 'arrow', 'aria-label': 'up the neck', on: {click: () => set('cs', (cs + 1) % path.length)}}, '›'));
+      h('b', {class: 'steptitle'}, `${cs + 1} · ${p.g.letter} shape, ${where(p.at)}`), h('button', {class: 'arrow', 'aria-label': 'up the neck', on: {click: () => set('cs', (cs + 1) % path.length)}}, '›'));
     const line = nx ? `The <b>${p.g.letter} shape</b> at ${where(p.at)}. Next, slide up to the <b>${nx.g.letter} shape</b> at ${where(nx.at)}. It is the same ${K.key} chord each time; listen for it getting brighter as you climb.`
       : `Back to the <b>${p.g.letter} shape</b>, twelve frets up from where you started: the whole neck in five grips. Now climb back down.`;
     stage = [nav, say(line), big];
     neckHTML = cagedNeckSVG(K, new Set([p.i]), []);
-    rail = [chPanel('caged-keys', 'Key', keys()),
-      chPanel('cg-opts', 'Test yourself', chipRow([[0, 'Show the grip'], [1, 'Hide it']], st.hide ? 1 : 0, x => set('hide', +x))),
-      chPanel('cg-tip', 'Say it as you play', h('p', {class: 'cg-tipline'}, path.map(q => `${q.g.letter} ${q.at ? 'at ' + q.at : 'open'}`).join(' · ')))];
+    rail = [list('The climb · say it as you play', path.map((q, j) => [String(j + 1), `${q.g.letter} shape`, j === path.length - 1 ? `fret ${q.at} · the first again, an octave up` : where(q.at)]), cs, j => set('cs', j)),
+      chPanel('caged-keys', 'Key', keys()),
+      chPanel('caged-shapes cg-opts', 'Test yourself', chipRow([[0, 'Show the grip'], [1, 'Hide it']], st.hide ? 1 : 0, x => set('hide', +x)),
+        h('p', {class: 'cg-note'}, 'Hide it shows only the letter and fret: find the grip on your guitar, then tap the card to check.'))];
     const run = cycleChords(chFollow(path.map(() => document.createElement('i')), show), path.map(q => q.c));
     play = (bpm, onStop, onBeat) => run(bpm, () => { show(cs); onStop(); }, onBeat); label = `climb ${K.key} up the neck`;
     stage.show = () => show(cs);
@@ -7169,9 +7169,9 @@ function cagedPractise(v, tools, st, set, modes) {
     const wrap = h('div', {class: 'pcards cagedcards cg-prog' + (pad ? ' ch-fit' : ''), 'data-n': cards.length, style: `--n:${cards.length}`}, cards);
     stage = [title(`${P[0]} in ${K.key}`), say(`Every chord sits between <b>${lo ? 'fret ' + lo : 'the nut'}</b> and <b>fret ${hi}</b>, so your hand barely moves. Each chord uses whichever CAGED grip lives here, not the one you'd play at the nut. Try every window: same song, five places.`), h('div', {class: 'cagedpic'}, wrap)];
     neckHTML = cgWindowNeck(lo, hi, chords[0].c, col);
-    rail = [chPanel('caged-keys', 'Key', keys()),
-      chPanel('cg-where', 'Where on the neck', chipRow(K.grips.map((g, i) => [i, `${g.letter} · ${g.at ? g.at : 'open'}`]), pos, x => set('pos', +x), 'cg-wherechips')),
-      chPanel('cg-progs', 'Progression', h('div', {class: 'ddlist pad-list'}, ddItems(CG_PROGS.map((x, i) => [i, x[0], x[1]]), +st.prog || 0, x => set('prog', +x))))];
+    rail = [list('Progression', CG_PROGS.map((x, i) => [String(i + 1), x[0], x[1]]), +st.prog || 0, i => set('prog', i)),
+      chPanel('caged-keys', 'Key', keys()),
+      chPanel('caged-shapes cg-where', 'Where on the neck', chipRow(K.grips.map((g, i) => [i, `${g.letter} · ${g.at ? g.at : 'open'}`]), pos, x => set('pos', +x), 'cg-wherechips'))];
     const run = cycleChords(chFollow(cards, i => { if (neckEl) neckEl.innerHTML = cgWindowNeck(lo, hi, chords[i].c, col); }), chords.map(x => x.c));
     play = (bpm, onStop, onBeat) => run(bpm, () => { if (neckEl) neckEl.innerHTML = cgWindowNeck(lo, hi, chords[0].c, col); onStop(); }, onBeat); label = `${P[0]} in one place`;
   } else {
@@ -7191,8 +7191,8 @@ function cagedPractise(v, tools, st, set, modes) {
     neckHTML = cagedNeckSVG(K, new Set([gi]), []);
     const thumbs = K.grips.map((x, i) => { const b = chordCard(x.chord, {color: shapeCol(x.num), sub: where(x.at)}); b.classList.add('ch-mini'); b.classList.toggle('cur', i === gi);
       b.querySelector('.nm').textContent = x.letter; b.addEventListener('click', () => { if (i !== gi) set('g', i); }); return b; });
-    rail = [chPanel('caged-keys', 'Key', keys()),
-      chPanel('cg-scale', 'Scale', chipRow([['penta', 'Pentatonic'], ['major', 'Major scale']], penta ? 'penta' : 'major', x => set('sc', x))),
+    rail = [list('Scale', [['5', 'Major pentatonic', 'five notes: the safe, singing choice'], ['7', 'Major scale', 'all seven: more colour, more care']], penta ? 0 : 1, i => set('sc', i ? 'major' : 'penta')),
+      chPanel('caged-keys', 'Key', keys()),
       chPanel('caged-shapes', 'Grip', h('div', {class: 'ch-minis ch-fit', style: '--n:5'}, thumbs))];
     play = tabPlay(run, draw); label = `${K.key} ${penta ? 'pentatonic' : 'major scale'} around the ${g.letter} shape`;
   }
