@@ -2090,6 +2090,25 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .hm-mapk{margin:6px 2px -4px}
 @media (min-width:760px) and (max-aspect-ratio:1/1){ .hm-row{grid-template-columns:1fr} .hm-tiles{grid-template-columns:repeat(3,minmax(0,1fr))} .qc.qc-home{grid-template-columns:auto 1fr auto} .qc-home .qc-week{grid-column:1;grid-row:2} .qc-home .qc-say{grid-column:2;grid-row:1/3} .qc-home .qc-go{grid-column:3;grid-row:1/3;max-width:260px} }
 @media (max-width:759px){ .hm-row{grid-template-columns:1fr} .hm-steps{grid-template-columns:1fr} .hm-tiles{grid-template-columns:1fr 1fr} .hm-tiles .hm-tile:last-child{grid-column:1/-1} .hm-hello{padding:14px 16px} .hm-hello h1{font-size:21px} .hm-hello p{font-size:14px} }
+.hm-slim{gap:0;margin-bottom:12px}
+.hm-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:16px;align-items:center;background:var(--panel);border-radius:16px;padding:10px 12px 10px 18px;border-top:3px solid var(--ink)}
+.hb-l{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hb-hi{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.hb-won{font-size:12px;font-weight:800;color:var(--mute)}
+.hb-streak{display:flex;align-items:center;gap:10px;min-width:0}
+.hb-streak>b{font-size:30px;font-weight:900;line-height:1}
+.hm-bar.zero .qc-flame{filter:grayscale(1);opacity:.45}
+.hb-say{display:flex;flex-direction:column;gap:1px;font-weight:800;font-size:15px;min-width:0;flex:1}.hb-say small{font-weight:700;color:var(--mute);font-size:12px}
+.hm-bar.done .hb-say>span{color:var(--sage)}
+.hb-week{grid-column:auto;grid-row:auto;flex:none}
+.hb-next{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;cursor:pointer;color:#fff;border-radius:10px;padding:10px 46px 11px 16px;
+  background:linear-gradient(180deg,#4a6ad8 0%,#2c40a8 42%,#18226e 100%);border:2.5px solid #eef0ff;box-shadow:0 0 0 2px #0a0e30,inset 0 0 0 1px #8494ec,0 4px 0 rgba(0,0,0,.25);text-shadow:1px 1px 0 #0a0c2a}
+.hb-next .hb-k{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c8d0ff}
+.hb-next b{font-size:17px;font-weight:900;line-height:1.2}
+.hb-next i{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#3a2400;text-shadow:none;
+  background:radial-gradient(circle at 35% 30%,#fffbd8 0,#f6c836 45%,#a86a10 100%);box-shadow:0 0 0 1.5px #1a1408}
+.hb-next.done{cursor:default}
+@media (max-width:980px){ .hm-bar .hb-week{display:none} }
+@media (max-width:759px){ .hm-bar{grid-template-columns:1fr;padding:10px 12px 12px} .hm-bar .hb-week{display:flex} .hb-streak{flex-wrap:wrap} .hb-say{flex-basis:60%} }
 /* ================================================================ KOA-SESSION PORT: the Quest map and battle, 16-bit
    Windows in the manner of the SNES role-playing games: deep blue gradient, a light bevelled frame, white text with a
    hard shadow. The map is framed the same way. */
@@ -4958,13 +4977,20 @@ function homeHead() {
         step(3, 'Record an idea', 'Create · hum, sing or play', go('create'))),
       h('button', {class: 'hm-ok', type: 'button', on: {click: () => { store.set('home.welcomed', true); redraw(); }}}, 'Got it'));
   } else {
-    // KOA-SESSION PORT: no Back to / Learn shortcuts: the tabs already go everywhere
-    const won = LESSONS.filter(l => courseGot()[chapKey(l)]).length;
-    top = h('div', {class: 'hm-hello'}, h('div', {class: 'hm-k'}, hello), h('h1', {}, questToday() ? 'Today’s battle is won.' : questStreak() ? 'Keep the streak going.' : won ? 'Pick up where you left off.' : 'Your quest begins.'),
-      h('p', {}, nx ? `The glowing stone on the map is your next battle: ${nx.name}.` : 'Every world is cleared. Replay any battle on the map.'));
-  }
-  return h('div', {class: 'hm' + (welcome ? ' first' : '')}, h('div', {class: 'hm-row'}, top, questCard('qc-home')),   // KOA-SESSION PORT: no section tiles: the tabs are the way to each
-    h('div', {class: 'hm-k hm-mapk'}, 'The Quest · ', h('span', {}, `${LESSONS.filter(l => courseGot()[chapKey(l)]).length} of ${LESSONS.length} battles won`)));
+    /* KOA-SESSION PORT: one slim bar above the map: hello and the streak on the left, the one Up Next card on the right.
+       The next battle is named only there (and lit on the map), so the map keeps most of the screen. */
+    const won = LESSONS.filter(l => courseGot()[chapKey(l)]).length, n = questStreak(), today = questToday(), mile = QUEST_MILES.find(([d]) => d > n);
+    const say = today ? `Today’s battle is won${today > 1 ? ` · ${today} today` : ''}. See you tomorrow.` : n ? (hr >= 18 ? `Win one tonight to keep your ${n}-day streak.` : `Win one today to keep your ${n}-day streak.`) : won ? 'Win a battle today to start a streak.' : 'Your quest begins. Win a battle to start a streak.';
+    return h('div', {class: 'hm hm-slim'}, h('div', {class: 'hm-bar' + (today ? ' done' : '') + (n ? '' : ' zero')},
+      h('div', {class: 'hb-l'},
+        h('div', {class: 'hb-hi'}, h('span', {class: 'hm-k'}, hello), h('span', {class: 'hb-won'}, `${won} of ${LESSONS.length} battles won`)),
+        h('div', {class: 'hb-streak'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, String(n)),
+          h('div', {class: 'hb-say'}, h('span', {}, say), mile ? h('small', {}, `${mile[0]} days in a row earns ${mile[1]} ✦`) : ''),
+          h('div', {class: 'qc-week hb-week', 'aria-label': 'The last seven days'}, questWeek().map(d => h('i', {class: (d.done ? 'on' : '') + (d.today ? ' today' : '')}, d.l))))),
+      nx ? h('button', {class: 'hb-next', type: 'button', on: {click: () => questGo(nextAt)}},
+          h('span', {class: 'hb-k'}, `Up next · World ${nx.mod + 1}`), h('b', {}, nx.name), h('i', {'aria-hidden': 'true'}, '▶'))
+        : h('div', {class: 'hb-next done'}, h('span', {class: 'hb-k'}, 'Every world cleared'), h('b', {}, 'Replay any battle on the map'))));
+  }  return h('div', {class: 'hm first'}, top);   // the first visit: the welcome alone (its step 2 is the first battle)
 }
 const QUEST_MILES = [[3, 1], [7, 2], [14, 3], [30, 5], [60, 8], [100, 12]];
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

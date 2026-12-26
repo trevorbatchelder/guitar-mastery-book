@@ -74,3 +74,10 @@ All edits in index.html are marked `KOA-SESSION PORT`.
 - Styling after the SNES role-playing menus: blue gradient windows with a light bevel for land banners, labels, the
   battle question (blinking cursor) and answers (cursor on hover); the map and the battle stage framed; nodes are
   shaded orbs, the open one pulses, locked ones show a padlock.
+
+## Home: one slim bar, one Up Next
+- Returning visits: `homeHead()` returns `.hm-bar` — greeting, battles won, streak (flame, count, one-line message that
+  says "tonight" after 6pm, next milestone), the week dots (hidden 760–980px), and one `.hb-next` "Up next · World n"
+  card (menu-window style, gold ▶). The streak card (`questCard`) is no longer on Home (Learn keeps it); the greeting
+  no longer names the battle; the "The Quest · n of 51" label is folded into the bar.
+- First visit: the welcome alone, above the map.
