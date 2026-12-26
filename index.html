@@ -1888,6 +1888,163 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 @media (max-width:359px){ .xport .pb-beat{display:none} }
 
 .sm-status{font-size:12.5px;font-weight:700;color:var(--mute)} .sm-status.bad{color:var(--acc)} .ddpanel .sm-row{margin-top:-4px}
+
+/* KOA-SESSION PORT: CREATE 1.0 on the iPad (pwa/src/create.css). The stage shows what is selected (a memo: the recording
+   beside what was heard; a song: its form), the rail keeps things (Record, Memos, Songs). Sideways the rail is a column
+   on the right; upright it runs under the stage, Record across the top and Memos beside Songs. */
+@media (min-width:760px){
+  .cr.pad .cx-rail{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.15fr) minmax(0,1fr);gap:12px;min-height:0}
+  .cx-phead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+  .cx-count{font-family:var(--display);font-size:15px;color:var(--mute)}
+  .cx-list{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:2px solid var(--ink);display:flex;flex-direction:column}
+  .cx-empty,.cx-none{color:var(--mute);font-size:14px;font-weight:600;line-height:1.4;margin:10px 2px}
+  .cx-new{border:1.5px solid var(--ink);background:transparent;border-radius:999px;min-height:32px;padding:2px 12px;font-weight:800;font-size:13px;color:var(--ink)}
+
+  /* Record: the ink well, and while it records the rust one with its meter */
+  .cx-recbox{display:flex;flex-direction:column;gap:6px}
+  .cx-recbtn.cr-rec{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:16px;
+    background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--ink) 82%,var(--rust)) 0%,var(--ink) 60%);color:var(--onacc);box-shadow:0 6px 18px rgba(40,25,10,.22),inset 0 1px 0 rgba(255,255,255,.08);
+    -webkit-user-select:none;user-select:none}
+  .cx-recbtn.cr-rec.on{background:radial-gradient(120% 140% at 0% 0%,#c25a3c 0%,var(--rust) 65%)}
+  .cx-ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--onacc) 45%,transparent)}
+  .cx-ring .cr-dot{width:22px;height:22px;border-radius:50%;background:#d8553a;display:block;box-shadow:0 0 0 0 rgba(216,85,58,.6)}
+  .cx-recbtn.on .cx-ring .cr-dot{background:var(--onacc);border-radius:5px;width:18px;height:18px;animation:cxpulse 1.4s ease-out infinite}
+  @keyframes cxpulse{0%{box-shadow:0 0 0 0 rgba(251,243,223,.55)}100%{box-shadow:0 0 0 14px rgba(251,243,223,0)}}
+  .cx-rlab{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cx-rlab b{font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.05em}
+  .cx-rlab small{font-size:12px;font-weight:600;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-rtime{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+  .cx-meter{height:30px;width:100%;color:var(--rust)}
+  .cx-recbox .cr-msg:empty{display:none}
+
+  /* Memos and Songs: rows on rules */
+  .cx-memo,.cx-song{flex:none;display:flex;flex-direction:column;gap:2px;padding:7px 10px;border-bottom:1.5px solid var(--rule);cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:3px}
+  .cx-mtop{display:flex;align-items:center;gap:8px;min-width:0}
+  .cx-name{flex:1 1 auto;min-width:0;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-mkey{flex:none;font-size:12.5px;font-weight:800;color:var(--teal)}
+  .cx-mlen{flex:none;font-size:12.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+  .cx-msub{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--mute);min-height:15px}
+  .cx-msub span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-used{flex:none;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .cx-memo.on,.cx-song.on{background:var(--ink);color:var(--bg);border-bottom-color:var(--ink)}
+  .cx-memo.on .cx-mkey{color:color-mix(in srgb,var(--teal) 45%,var(--bg))} .cx-memo.on .cx-mlen,.cx-memo.on .cx-msub,.cx-song.on .cx-mlen{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .cx-ren{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:color-mix(in srgb,var(--bg) 16%,transparent);color:inherit;display:grid;place-items:center;padding:0}
+  .cx-ren svg{width:16px;height:16px}
+  .cx-renin{flex:1;min-width:0;min-height:30px;padding:2px 8px;font-size:15px;font-weight:700}
+  .cx-lifted{opacity:.45}
+  .cx-list.cx-over{background:color-mix(in srgb,var(--rust) 8%,transparent)}
+  .cx-song .cx-form{margin-top:3px}
+  .cx-song.cx-over{outline:2.5px dashed var(--rust);outline-offset:-3px}
+
+  /* the song's form */
+  .cx-form{display:flex;gap:3px;height:28px;min-width:0}
+  .cx-form.mini{height:8px;gap:2px}
+  .cx-seg{flex:1 1 0;min-width:6px;border-radius:5px;background:var(--c);display:flex;align-items:center;padding:0 7px;overflow:hidden;transition:filter .2s}
+  .cx-form.mini .cx-seg{border-radius:3px;padding:0;min-width:3px}
+  .cx-seg.empty{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,var(--rule)) 60%,var(--rule))}
+  .cx-seg b{font-size:11.5px;font-weight:800;color:var(--onacc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-seg.empty b{color:var(--mute)}
+  .cx-seg.playing{filter:brightness(1.25) saturate(1.2);box-shadow:0 0 0 2px var(--ink)}
+
+  /* the stage: a memo is two leaves, the recording and what was heard */
+  .cr.pad .cx-stage{min-height:0;display:grid;gap:14px 26px}
+  .cx-mstage{grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr);align-content:stretch}
+  .cx-rec-side{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+  .cx-heard{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;padding-left:24px;border-left:1.5px solid var(--rule);overflow-y:auto}
+  .cx-mhead,.cx-shead{display:flex;align-items:center;gap:12px;min-width:0}
+  .cx-play{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(156,61,38,.3)}
+  .cx-play svg{width:26px;height:26px} .cx-play.on{background:var(--ink)} .cx-play:disabled{opacity:.35;box-shadow:none}
+  .cx-mtitle{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .cx-namein,.cx-songname{border:0;border-bottom:1.5px solid transparent;border-radius:0;background:transparent;padding:0;min-height:36px;font:400 27px/1.2 var(--display);letter-spacing:.02em;color:var(--ink);text-overflow:ellipsis;width:100%}
+  .cx-namein::placeholder{color:var(--ink);opacity:1}
+  .cx-namein:focus,.cx-songname:focus{outline:0;border-bottom-color:var(--gold)}
+  .cx-when{font-size:13px;font-weight:700;color:var(--mute)}
+  .cx-more{flex:none} .cx-more>.ddbtn{border:0;font-size:24px;line-height:1;padding:0 6px;color:var(--ink2);background:transparent}
+  .cx-wave{--wave:var(--rule);--played:var(--rust);flex:0 0 auto;height:96px;border-radius:12px;background:var(--panel);cursor:pointer;position:relative;overflow:hidden}
+  .cx-wave canvas{position:absolute;inset:8px 10px;width:calc(100% - 20px);height:calc(100% - 16px)}
+  .cx-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .cx-capos button{min-width:34px;min-height:34px}
+  .cx-notein{min-height:38px;padding:4px 10px;font-size:15px}
+  .cx-places{display:flex;flex-wrap:wrap;gap:6px}
+  .cx-place{border:0;border-left:4px solid var(--c);background:var(--panel);border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;color:var(--ink);min-height:32px}
+  .cx-handle{margin-top:auto;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border:2px dashed var(--ink2);border-radius:14px;background:transparent;color:var(--ink);font-weight:800;font-size:15px;touch-action:none;cursor:grab}
+  .cx-grip{font-size:20px;line-height:1}
+  .cx-block{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .cx-bhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .cx-roman{font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-keyrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .cx-key{border:1.5px solid var(--teal);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:4px 16px;font:400 21px/1 var(--display)}
+  .cx-key[aria-pressed="true"]{background:var(--teal);color:var(--onacc)}
+  .cx-or{color:var(--mute);font-weight:700}
+  .cx-keyrow .cr-toscales{margin-left:auto}
+  .cx-chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+  .cx-chords .cbox{padding:4px 2px} .cx-chords .cbox svg{width:100%;height:auto;max-width:120px}
+  .cx-chords .cbox .nm{font-family:var(--display);font-weight:400;font-size:21px}
+  .cx-chords .cbox.unsure{outline:1.5px dashed var(--mute);outline-offset:-2px}
+  .cx-noteline{font-family:var(--display);font-size:17px;letter-spacing:.08em;line-height:1.5;color:var(--ink2)}
+  .cx-neck svg{width:100%;height:auto;max-height:190px}
+  .cx-listen{display:flex;align-items:center;gap:6px;margin:auto;color:var(--mute);font-weight:700}
+  .cx-listen i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:cxdot 1s ease-in-out infinite} .cx-listen i:nth-child(2){animation-delay:.15s} .cx-listen i:nth-child(3){animation-delay:.3s}
+  .cx-listen span{margin-left:8px} .cx-fail{flex-direction:column;gap:10px}
+  @keyframes cxdot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+
+  /* the stage: a blank page */
+  .cx-blank{place-items:center}
+  .cx-hello{max-width:440px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cx-tree svg{width:260px;height:auto}
+  .cx-hello h2{font:400 30px/1.2 var(--display);letter-spacing:.04em;margin:6px 0 0}
+  .cx-hello p{color:var(--ink2);font-size:16px;line-height:1.5;margin:0}
+
+  /* the stage: a song */
+  .cx-sstage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px}
+  .cx-scapo{flex-direction:row;align-items:center;gap:8px} .cx-scapo .cr-capos button{min-width:30px;min-height:32px;padding:0 4px}
+  .cx-secs{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+  .cx-sec{flex:none;display:grid;grid-template-columns:128px minmax(0,1fr) auto;align-items:stretch;gap:10px;padding:8px 6px 8px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,var(--bg));border-left:6px solid var(--c);min-height:68px}
+  .cx-sec.dragging{opacity:.6;box-shadow:0 6px 18px rgba(40,25,10,.2)}
+  .cx-sec.cx-over{box-shadow:0 0 0 2.5px var(--c);background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+  .cx-slab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-left:4px;position:relative}
+  .cx-sgrip{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:18px;color:var(--mute);cursor:grab;touch-action:none;padding:8px 4px}
+  .cx-kind{margin-left:18px} .cx-kind>.ddbtn{border:0;background:transparent;padding:0;min-height:30px;font:400 19px/1.1 var(--display);color:var(--ink)}
+  .cx-slen{margin-left:18px;font-size:12px;font-weight:700;color:var(--mute)}
+  .cx-sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+  .cx-tiles{display:flex;flex-wrap:wrap;gap:6px;align-content:center;min-width:0}
+  .cx-tile{display:flex;align-items:center;gap:8px;max-width:260px;min-width:150px;padding:6px 6px 6px 6px;border-radius:10px;background:var(--bg);box-shadow:0 1px 0 var(--rule),inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,var(--rule));cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .cx-tile.playing{box-shadow:inset 0 0 0 2.5px var(--c)}
+  .cx-tplay{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--c);color:var(--onacc);display:grid;place-items:center;padding:0}
+  .cx-tplay svg{width:16px;height:16px}
+  .cx-tmid{display:flex;flex-direction:column;min-width:0;flex:1}
+  .cx-tmid b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-tmid span{font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cx-x{flex:none;width:28px;height:28px;border:0;background:transparent;color:var(--mute);font-size:20px;line-height:1;border-radius:50%;padding:0}
+  .cx-drophint{align-self:center;color:var(--mute);font-size:13.5px;font-weight:600;padding:8px 12px;border:1.5px dashed var(--rule);border-radius:10px}
+  .cx-sec .cx-more{align-self:center}
+  .cx-adds{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .cx-adds .pad-label{margin-right:4px}
+  .cx-add{border:1.5px solid var(--c);background:transparent;border-radius:999px;min-height:34px;padding:3px 12px;font-size:13.5px;font-weight:800;color:var(--ink)}
+  .cx-add.cx-over{background:var(--c);color:var(--onacc)}
+  .cx-songhint{margin:0;color:var(--mute);font-weight:600;font-size:14px}
+  .ddlist button .cx-sw{margin-right:10px}
+
+  /* what is carried */
+  .cx-ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;display:flex;flex-direction:column;gap:1px;padding:8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:0 12px 30px rgba(40,25,10,.35);max-width:240px}
+  .cx-ghost b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cx-ghost span{font-size:12px;opacity:.75}
+  body.cx-dragging,body.cx-dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+  body.cx-dragging [data-drop="sec"],body.cx-dragging .cx-add,body.cx-dragging .cx-song{transition:box-shadow .12s,background-color .12s}
+}
+/* sideways: the stage on the left, the rail on the right */
+@media (min-width:760px) and (orientation:landscape){
+  .cr.pad:has(.cx-rail){grid-template-columns:minmax(0,2.05fr) minmax(0,1fr)}
+}
+/* upright: the stage on top; Record across the rail, Memos beside Songs */
+@media (min-width:760px) and (orientation:portrait){
+  .cr.pad:has(.cx-rail){grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+  .cr.pad .cx-rail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px 22px}
+  .cx-recbox{grid-column:1/-1}
+  .cx-mstage{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:12px 20px}
+  .cx-heard{padding-left:18px}
+  .cx-wave{height:80px}
+  .cx-sec{grid-template-columns:112px minmax(0,1fr) auto}
+}
 </style>
 </head><body><div class="book">
   <header class="top" id="top"></header>
@@ -8680,6 +8837,7 @@ const Create = (() => {
   const fileSafe = s => String(s).replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 60) || 'memo';
   // a song's parts in order: the ids it lists that still exist, then any memo that says it belongs here but is not listed
   function songParts(song, memos) {
+    if (song.sections) { const by = Object.fromEntries(memos.map(m => [m.id, m])); return song.sections.flatMap(c => c.ideas).map(id => by[id]).filter(Boolean); }   // KOA-SESSION PORT: a song of sections
     const mine = memos.filter(m => m.song === song.id), byId = Object.fromEntries(mine.map(m => [m.id, m]));
     const listed = (song.order || []).filter(id => byId[id]).map(id => byId[id]);
     return [...listed, ...mine.filter(m => !listed.includes(m))];
@@ -8767,8 +8925,8 @@ const Create = (() => {
     const m = {id: newId(), blob: took.blob, mime: took.blob.type, secs: took.secs, created: Date.now(), name: '', note: '', tags: [], song: songId, capo: 0, read: null};
     if (!(await DB.saveMemo(m))) { toast('Could not save.'); return null; }
     persist();
-    if (songId) { const song = (await DB.songs()).find(s => s.id === songId); if (song) { song.order = [...(song.order || []), m.id]; await DB.saveSong(song); } else { m.song = null; await DB.saveMemo(m); } }
-    Object.assign(sel, {memo: m.id, chord: null, alt: false});      // the iPad's stage shows the new take
+    if (songId) { const song = (await DB.songs()).find(s => s.id === songId); if (song && song.sections) { m.song = null; await DB.saveMemo(m); addTo(song, m.id); await DB.saveSong(song); } else if (song) { song.order = [...(song.order || []), m.id]; await DB.saveSong(song); } else { m.song = null; await DB.saveMemo(m); } }
+    Object.assign(sel, {memo: m.id, chord: null, alt: false, view: 'memo'});      // the iPad's stage shows the new take
     readMemo(m); redrawPage(null);
     return m;
   }
@@ -8901,7 +9059,7 @@ const Create = (() => {
 
   /* ---------------------------------------------------------------- the iPad (760 px and wider): what is selected, what sounds */
   const PADMQ = matchMedia('(min-width: 760px)');
-  const sel = {memo: null, chord: null, alt: false, needle: 0};     // the memo on the stage, the chord chosen, the runner-up key chosen, the wheel's needle
+  const sel = {memo: null, chord: null, alt: false, needle: 0, view: 'memo'};   // view: what the iPad's stage shows, a memo or the open song     // the memo on the stage, the chord chosen, the runner-up key chosen, the wheel's needle
   let now = null, padUI = {sync() {}, time() {}, part() {}};         // now: {id} a memo sounding, {parts, id} a song playing through
   PADMQ.addEventListener('change', () => redrawPage(null));
   // the notes heard on the neck: each pitch where it lies nearest the nut (above the capo), named as the key spells it,
@@ -8923,6 +9081,99 @@ const Create = (() => {
     return o.join('') + '</svg>';
   }
 
+  /* ---------------------------------------------------------------- KOA-SESSION PORT: songs as sections (Create 1.0)
+     A song is a form: sections in order, each a kind (Intro, Verse…) and the memos placed in it, by id. A memo stays in
+     Memos and can sit in any number of places (a chorus comes back). Songs saved before this, {order, memo.song}, are
+     turned into sections once: consecutive parts with the same first tag make one section (no tag: a verse). */
+  const SEC = {intro: ['Intro', 'var(--ink2)'], verse: ['Verse', 'var(--teal)'], pre: ['Pre-chorus', 'var(--gold)'], chorus: ['Chorus', 'var(--rust)'],
+    bridge: ['Bridge', 'var(--navy)'], solo: ['Solo', 'var(--plum)'], outro: ['Outro', 'var(--sage)']};
+  // each section's name: numbered when its kind comes more than once (Verse 1, Verse 2)
+  function secNames(s) { const n = {}, k = {}, out = {}; (s.sections || []).forEach(c => { n[c.kind] = (n[c.kind] || 0) + 1; });
+    (s.sections || []).forEach(c => { k[c.kind] = (k[c.kind] || 0) + 1; out[c.id] = (SEC[c.kind] || SEC.verse)[0] + (n[c.kind] > 1 ? ' ' + k[c.kind] : ''); }); return out; }
+  // the memos of a song in playing order, each with its section
+  const ideasIn = (s, byId) => (s.sections || []).flatMap(c => c.ideas.map((id, i) => ({memo: byId[id], sec: c, i})).filter(q => q.memo));
+  const addTo = (s, id) => { s.sections = s.sections || []; let c = s.sections[s.sections.length - 1]; if (!c) { c = {id: newId(), kind: 'verse', ideas: []}; s.sections.push(c); } c.ideas.push(id); };
+  async function dropEverywhere(id) { for (const s of await DB.songs()) if ((s.sections || []).some(c => c.ideas.includes(id))) { s.sections.forEach(c => { c.ideas = c.ideas.filter(q => q !== id); }); await DB.saveSong(s); } }
+  async function migrate(memos, songs) {
+    for (const s of songs) { if (s.sections) continue;
+      const parts = songParts(s, memos), secs = [];
+      parts.forEach(p => { const t = (p.tags || []).map(x => String(x).toLowerCase()).find(x => SEC[x]) || 'verse', last = secs[secs.length - 1];
+        if (last && last.kind === t) last.ideas.push(p.id); else secs.push({id: newId(), kind: t, ideas: [p.id]}); });
+      s.sections = secs; delete s.order; await DB.saveSong(s);
+      for (const p of parts) { p.song = null; await DB.saveMemo(p); } }
+  }
+  // the song's form as one bar: each section as long as what is in it (an empty one a sliver), in its colour
+  function formBar(s, byId, mini) {
+    const names = secNames(s); let at = 0;
+    const segs = (s.sections || []).map(c => { const secs = c.ideas.reduce((a, id) => a + ((byId[id] || {}).secs || 0), 0), n = c.ideas.filter(id => byId[id]).length;
+      const g = h('span', {class: 'cx-seg' + (n ? '' : ' empty'), 'data-from': at, 'data-to': at + n, style: `--c:${(SEC[c.kind] || SEC.verse)[1]};flex-grow:${Math.max(secs, mini ? 3 : 5).toFixed(1)}`, title: names[c.id]},
+        mini ? '' : h('b', {}, names[c.id])); at += n; return g; });
+    return h('div', {class: 'cx-form' + (mini ? ' mini' : '')}, segs.length ? segs : h('span', {class: 'cx-seg empty', style: 'flex-grow:1'}));
+  }
+  // a memo's waveform: the peaks are worked out once from the recording and kept on the memo; paint(f) lights what has played
+  const peakJobs = new Map();
+  function peaksOf(m) {
+    if (m.peaks) return Promise.resolve(m.peaks); if (peakJobs.has(m.id)) return peakJobs.get(m.id);
+    const p = samplesOf(m).then(({x}) => { const N = 150, step = Math.max(1, Math.floor(x.length / N)), out = [];
+      for (let i = 0; i < N; i++) { let pk = 0; for (let j = i * step, e = Math.min(x.length, (i + 1) * step); j < e; j += 3) pk = Math.max(pk, Math.abs(x[j])); out.push(pk); }
+      const mx = Math.max(...out, 1e-6); m.peaks = out.map(v => +Math.pow(v / mx, .8).toFixed(3)); DB.saveMemo(m); return m.peaks; }).catch(() => null);
+    peakJobs.set(m.id, p); return p;
+  }
+  function waveBox(m) {
+    const c = h('canvas', {'aria-hidden': 'true'}), w = h('div', {class: 'cx-wave', role: 'slider', 'aria-label': 'Position', tabindex: '0'}, c);
+    let peaks = m.peaks || null, f = 0;
+    w.paint = (to = f) => { f = to; const r = w.getBoundingClientRect(), dpr = devicePixelRatio || 1; if (!r.width) return;
+      if (c.width !== Math.round(r.width * dpr) || c.height !== Math.round(r.height * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+      const g = c.getContext('2d'), cs = getComputedStyle(w), n = peaks ? peaks.length : 90, bw = c.width / n, mid = c.height / 2;
+      g.clearRect(0, 0, c.width, c.height);
+      for (let i = 0; i < n; i++) { const v = peaks ? peaks[i] : .08 + .05 * Math.sin(i * .7), hh = Math.max(2 * dpr, v * (c.height - 4 * dpr));
+        g.fillStyle = i / n < f ? cs.getPropertyValue('--played') : cs.getPropertyValue('--wave'); g.fillRect(i * bw + bw * .18, mid - hh / 2, Math.max(1, bw * .64), hh); } };
+    new ResizeObserver(() => w.paint()).observe(w);
+    if (!peaks) peaksOf(m).then(p => { if (p) { peaks = p; w.paint(); } });
+    w.addEventListener('click', e => { const r = w.getBoundingClientRect(), to = (e.clientX - r.left) / r.width;
+      const p = w.closest('.cx-stage') && w.closest('.cx-stage').querySelector('.cx-mhead .cx-play');
+      if (!(sounding && sounding.seek && p && p.classList.contains('on')) && p) p.click();
+      setTimeout(() => { if (sounding && sounding.seek) sounding.seek(to); }, 60); });
+    return w;
+  }
+  // a section is moved by its grip; the new order is saved when it is let go
+  function sortSections(list, onOrder) {
+    list.addEventListener('pointerdown', e => {
+      const grip = e.target.closest('.cx-sgrip'); if (!grip) return;
+      const item = grip.closest('.cx-sec'); e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      item.classList.add('dragging'); DRAG.on = true;
+      const move = ev => { const items = [...list.children].filter(x => x !== item), after = items.find(x => { const r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+        if (after) { if (item.nextSibling !== after) list.insertBefore(item, after); } else if (list.lastChild !== item) list.append(item); };
+      const up = () => { DRAG.on = false; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        item.classList.remove('dragging'); onOrder([...list.querySelectorAll('.cx-sec')].map(r => r.dataset.sec)); };
+      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    });
+  }
+  // while something is dragged, a finger's move is the drag's, not the page's scroll
+  const DRAG = {on: false};
+  document.addEventListener('touchmove', e => { if (DRAG.on) e.preventDefault(); }, {passive: false});
+  // Record's live meter: the microphone's level, a strip of bars that runs right to left
+  let meter = null;
+  function meterStart() {
+    try { const ctx = audio(), an = ctx.createAnalyser(); an.fftSize = 1024; const src = ctx.createMediaStreamSource(Mic.stream); src.connect(an);
+      const hist = new Array(56).fill(0), buf = new Float32Array(an.fftSize); meter = {src};
+      const tick = () => { if (!meter) return; an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        hist.push(Math.min(1, Math.sqrt(s / buf.length) * 6)); hist.shift();
+        const c = document.querySelector('.cx-meter'); if (c) { const r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+          if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+          const g = c.getContext('2d'), n = hist.length, bw = c.width / n; g.clearRect(0, 0, c.width, c.height); g.fillStyle = getComputedStyle(c).color;
+          hist.forEach((v, i) => { const hh = Math.max(3 * dpr, v * c.height); g.globalAlpha = .3 + .7 * i / n; g.fillRect(i * bw + bw * .22, (c.height - hh) / 2, bw * .56, hh); }); }
+        requestAnimationFrame(tick); };
+      tick(); } catch (e) { meter = null; }
+  }
+  function meterStop() { if (meter) { try { meter.src.disconnect(); } catch (e) {} meter = null; } }
+  // the blank page's drawing: a take branching into ideas, the ideas gathering into a song
+  const TREE = '<svg viewBox="0 0 220 120" aria-hidden="true" fill="none" stroke-linecap="round"><circle cx="24" cy="60" r="13" fill="var(--rust)"/><circle cx="24" cy="60" r="19" stroke="var(--rust)" stroke-width="2" opacity=".35"/>'
+    + '<path d="M43 60 C70 60 70 28 96 28M43 60H96M43 60 C70 60 70 92 96 92" stroke="var(--rule)" stroke-width="3"/>'
+    + [28, 60, 92].map(y => `<rect x="98" y="${y - 10}" width="40" height="20" rx="6" fill="var(--panel)" stroke="var(--ink2)" stroke-width="1.6"/>`).join('')
+    + '<path d="M140 28 C166 28 162 60 180 60M140 60H180M140 92 C166 92 162 60 180 60" stroke="var(--rule)" stroke-width="3"/>'
+    + '<rect x="182" y="38" width="10" height="44" rx="3" fill="var(--teal)"/><rect x="194" y="38" width="10" height="44" rx="3" fill="var(--rust)"/><rect x="206" y="38" width="8" height="44" rx="3" fill="var(--navy)"/></svg>';
+
   /* ---------------------------------------------------------------- the page */
   const open = {song: null};                         // the song that is open (null: the shelf); kept across a redraw and a tuner sheet
   const take = {on: false, t0: 0, song: null, tick: 0};   // the take being recorded, wherever the page has been redrawn to
@@ -8939,10 +9190,11 @@ const Create = (() => {
     const draw = async () => {
       const [memos, songs] = await Promise.all([DB.memos(), DB.songs()]);
       if (!alive()) return;
+      await migrate(memos, songs); if (!alive()) return;
       const song = open.song && songs.find(s => s.id === open.song);
       if (!song) open.song = null;
       const pad = PADMQ.matches; box.classList.toggle('pad', pad);
-      if (pad) { padDraw(memos, songs, song); return; }
+      if (pad) { padDraw(memos, songs); return; }
       const wasOpen = new Set([...box.querySelectorAll('.cr-memo.open')].map(e => e.dataset.id));
       box.replaceChildren(...(song ? songView(song, memos, songs) : shelf(memos, songs)));
       wasOpen.forEach(id => { const e = box.querySelector(`.cr-memo[data-id="${id}"] .cr-dots`); if (e) e.click(); });
@@ -9005,7 +9257,7 @@ const Create = (() => {
       }}}, 'Play all');
       const looseOnes = memos.filter(m => !m.song || !songs.some(s => s.id === m.song)).sort((a, b) => b.created - a.created);
       const add = looseOnes.length ? drop('Add a memo', close => h('div', {class: 'ddlist'}, looseOnes.map(m => h('button', {'data-v': m.id, on: {click: async () => {
-        close(); m.song = song.id; song.order = [...parts.map(p => p.id), m.id]; await DB.saveMemo(m); await DB.saveSong(song); draw(); }}}, `${labelOf(m)} · ${len(m.secs)}`))),
+        close(); addTo(song, m.id); await DB.saveSong(song); draw(); }}}, `${labelOf(m)} · ${len(m.secs)}`))),
         {cls: 'cr-dd cr-addloose'}) : '';
       dragOrder(list, async order => { song.order = order; await DB.saveSong(song); parts.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); });
       return [h('div', {class: 'cr-songtop'},
@@ -9019,6 +9271,7 @@ const Create = (() => {
 
     // a memo goes into a song (at its end), to another, or back to loose
     async function moveMemo(m, songs, id) {
+      const into = songs.find(s => s.id === id); if (into) { addTo(into, m.id); await DB.saveSong(into); toast(`Added to ${into.name}`); draw(); return; } if (!id) return;   // KOA-SESSION PORT: a memo is placed in a song, and stays in the memos
       const from = songs.find(s => s.id === m.song), to = songs.find(s => s.id === id);
       if (from) { from.order = (from.order || []).filter(x => x !== m.id); await DB.saveSong(from); }
       m.song = to ? to.id : null; if (to) { to.order = [...(to.order || []).filter(x => x !== m.id), m.id]; await DB.saveSong(to); }
@@ -9041,7 +9294,7 @@ const Create = (() => {
       const dots = h('button', {class: 'cr-dots', 'aria-label': 'Memo options', on: {click: () => { more.hidden = !more.hidden; row.classList.toggle('open', !more.hidden); if (!more.childNodes.length) fill(); }}}, '⋯');
       let heard = readingLine(m, capo);
       const mid = h('div', {class: 'cr-mid'}, label, h('div', {class: 'cr-sub'}, h('span', {class: 'cr-len'}, len(m.secs)), tagLine, capoEl, noteEl), heard);
-      row.append(h('div', {class: 'cr-row'}, song ? h('span', {class: 'cr-grip', 'aria-label': 'Drag to reorder'}, '≡') : '', play, mid, dots), more);
+      row.append(h('div', {class: 'cr-row'}, song && !song.sections ? h('span', {class: 'cr-grip', 'aria-label': 'Drag to reorder'}, '≡') : '', play, mid, dots), more);
       const save = async () => { if (!(await DB.saveMemo(m))) toast('Could not save.'); };
       function fill() {
         const nameIn = h('input', {class: 'cr-in cr-namein', value: m.name || '', placeholder: when(m.created), 'aria-label': 'Name'});
@@ -9070,7 +9323,7 @@ const Create = (() => {
         let armed = 0;
         const del = h('button', {class: 'cr-btn cr-del', on: {click: async () => {
           if (!armed) { del.textContent = 'Tap again'; del.classList.add('armed'); armed = setTimeout(() => { armed = 0; del.textContent = 'Delete'; del.classList.remove('armed'); }, 3000); return; }
-          stopPlay(); await DB.removeMemo(m.id); if (song) { song.order = (song.order || []).filter(x => x !== m.id); await DB.saveSong(song); } draw(); }}}, 'Delete');
+          stopPlay(); await DB.removeMemo(m.id); await dropEverywhere(m.id); draw(); }}}, 'Delete');
         const notes = notesLine(m.read);
         more.append(notes ? h('div', {class: 'cr-notes'}, h('span', {class: 'cr-label'}, 'Notes heard'), h('span', {class: 'cr-noteline'}, notes)) : '',
           m.read && m.read.failed ? h('div', {class: 'cr-notes'}, h('span', {class: 'cr-label'}, 'Could not be read.')) : '',
@@ -9098,177 +9351,271 @@ const Create = (() => {
       });
     }
 
-    /* ------------------------------------------------------------ the iPad: the selected memo is the stage; the shelf and the wheel are panels.
-       Nothing here is behind a sheet: the chords heard are cards, the notes are on a neck, the next chords stand beside the
-       chord that is chosen (a heard chord, a wheel cell or a next chord), and the wheel is lit for the memo's key. */
-    function padDraw(memos, songs, song) {
+    /* ------------------------------------------------------------ KOA-SESSION PORT: the 1.0 Create page on the iPad (pwa/src/memos.js, padDraw).
+       The rail is where things are kept: Record on top, the memos (every idea, renamed in place) under it, the songs where
+       the circle of fifths was. The stage shows what is selected: a memo is the recording on the left (play, its waveform,
+       name, capo, note, the songs it is in) and what was heard on the right (the key, the chords and their numerals, the
+       notes on the neck); a song is its form (Intro, Verse, Chorus…) as rows of the memos placed in them. A memo is dragged
+       (sideways, or after a short hold; from the stage by its handle) onto a section, onto "add a section", or onto a song
+       in the rail; a placed memo is dragged between sections, or back onto the memos to take it out. */
+    function padDraw(memos, songs) {
       const was = document.activeElement, typing = was && box.contains(was) && was.matches('input') ? {cls: was.className.split(' ').pop(), v: was.value, id: sel.memo} : null;
-      const loose = memos.filter(x => !x.song || !songs.some(s => s.id === x.song)).sort((a, b) => b.created - a.created);
-      const parts = song ? songParts(song, memos) : null, list = song ? parts : loose;
-      let m = list.find(x => x.id === sel.memo) || list[0] || null, cx = null;
-      if ((m ? m.id : null) !== sel.memo) Object.assign(sel, {memo: m ? m.id : null, chord: null, alt: false});
-      const stage = h('div', {class: 'pad-stage cr-stage'}), shelfEl = h('section', {class: 'pad-panel cr-shelf'}), wheelEl = h('section', {class: 'pad-panel cr-wheelp'});
-      const dial = h('div', {class: 'cr-wheel', html: '<svg class="cp-dial cr-dial" viewBox="0 0 440 440" role="img" aria-label="The circle of fifths"></svg>'}).firstChild;
+      memos.sort((a, b) => b.created - a.created);
+      const byId = Object.fromEntries(memos.map(x => [x.id, x]));
+      if (sel.view === 'song' && !songs.some(s => s.id === open.song)) sel.view = 'memo';
+      let m = byId[sel.memo] || memos[0] || null; if (m && sel.memo !== m.id) Object.assign(sel, {memo: m.id, alt: false});
+      const song = sel.view === 'song' ? songs.find(s => s.id === open.song) : null;
+      const stage = h('div', {class: 'pad-stage cx-stage'}), memoP = h('section', {class: 'pad-panel cx-memos'}), songP = h('section', {class: 'pad-panel cx-songs'});
       const save = async x => { if (!(await DB.saveMemo(x))) toast('Could not save.'); };
-      const chordOf = c => ({root: c.root, quality: c.quality});
-      const choose = id => { const x = list.find(y => y.id === id); if (!x || x === m) return; m = x; Object.assign(sel, {memo: m.id, chord: null, alt: false}); fillStage(); padUI.sync(); };
-      const pickChord = (c, hear) => { sel.chord = chordOf(c); paintChord(hear); };
+      const saveSong = async s => { if (!(await DB.saveSong(s))) toast('Could not save.'); };
+      const pickMemo = id => { stopPlay(); Object.assign(sel, {memo: id, view: 'memo', alt: false}); draw(); };
+      const pickSong = id => { stopPlay(); open.song = id; sel.view = 'song'; draw(); };
+      const keyLabel = x => reading.has(x.id) ? 'reading…' : x.read && !x.read.failed && x.read.key ? keyOf(x.read.key).label : '';
+      const chordsShort = x => { const r = x.read; if (!r || r.failed) return ''; if (!r.chords.length) { const n = notesLine(r); return n ? n.split(' ').slice(0, 8).join(' ') + ' …' : ''; } const K = keyOfRead(r), out = [];
+        r.chords.forEach(c => { const n = chordLabel(c, K); if (out[out.length - 1] !== n) out.push(n); }); return out.slice(0, 6).join(' ') + (out.length > 6 ? ' …' : ''); };
+      const where = x => songs.flatMap(s => (s.sections || []).filter(c => c.ideas.includes(x.id)).map(c => ({s, c})));
 
-      // one row of the shelf: the name, its first tag, the key heard, the length
-      const row = x => { const k = reading.has(x.id) ? 'reading' : x.read && !x.read.failed && x.read.key ? keyOf(x.read.key).label : '';
-        const e = h('div', {class: 'cr-memo cr-item', 'data-id': x.id, role: 'button', tabindex: '0', 'aria-label': labelOf(x)},
-          song ? h('span', {class: 'cr-grip', 'aria-label': 'Drag to reorder'}, '≡') : '', h('b', {class: 'cr-name'}, labelOf(x)),
-          h('span', {class: 'cr-tags'}, (x.tags || []).slice(0, 1).map(t => h('i', {}, t))), h('span', {class: 'cr-rowkey'}, k), h('span', {class: 'cr-len'}, len(x.secs)));
-        e.addEventListener('click', ev => { if (!ev.target.closest('.cr-grip')) choose(x.id); });
-        e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); choose(x.id); } });
-        return e; };
-      const rowFresh = x => { const e = shelfEl.querySelector(`.cr-item[data-id="${x.id}"]`); if (e) { e.replaceWith(row(x)); padUI.sync(); } };
+      /* ---- dropping: onto a section (at the tile under the finger), onto "add a section", onto a song, or back onto the memos */
+      async function onDrop(t, p, x, y) {
+        const kind = t.dataset.drop;
+        const takeOut = s => { if (!p.from || p.from.song !== s.id) return; const c = s.sections.find(z => z.id === p.from.sec); if (c) c.ideas.splice(p.from.i, 1); };
+        if (kind === 'pool') { const s = songs.find(z => p.from && z.id === p.from.song); if (s) { takeOut(s); await saveSong(s); draw(); } return; }
+        const s = kind === 'song' ? songs.find(z => z.id === t.dataset.song) : song; if (!s) return;
+        s.sections = s.sections || [];
+        let at = null, label = '';
+        if (kind === 'sec') { const c = s.sections.find(z => z.id === t.dataset.sec); if (!c) return;
+          const tile = document.elementFromPoint(x, y) && document.elementFromPoint(x, y).closest('.cx-tile'); let i = c.ideas.length;
+          if (tile && tile.dataset.sec === c.id) { const r = tile.getBoundingClientRect(); i = +tile.dataset.i + (x > r.left + r.width / 2 ? 1 : 0); }
+          if (p.from && p.from.song === s.id && p.from.sec === c.id && p.from.i < i) i--;
+          takeOut(s); c.ideas.splice(i, 0, p.memo); at = c; }
+        else if (kind === 'newsec') { takeOut(s); at = {id: newId(), kind: t.dataset.kind, ideas: [p.memo]}; s.sections.push(at); }
+        else { takeOut(s); at = s.sections[s.sections.length - 1]; if (!at) { at = {id: newId(), kind: 'verse', ideas: []}; s.sections.push(at); } at.ideas.push(p.memo); }
+        await saveSong(s); label = secNames(s)[at.id];
+        if (kind === 'song' && s !== song) toast(`${labelOf(byId[p.memo])} → ${s.name} · ${label}`);
+        draw();
+      }
+      function draggable(el, payload, label, {grip = false} = {}) {
+        el.addEventListener('pointerdown', e => {
+          if (e.button > 0 || e.target.closest('input,button:not(.cx-handle),.ddbtn')) return;
+          const x0 = e.clientX, y0 = e.clientY, id = e.pointerId; let on = false, ghost = null, over = null;
+          const place = (x, y) => { ghost.style.transform = `translate(${x + 14}px,${y - 22}px)`;
+            const t = document.elementFromPoint(x, y), d = t && t.closest('[data-drop]');
+            if (d !== over) { if (over) over.classList.remove('cx-over'); over = d; if (over) over.classList.add('cx-over'); } };
+          const begin = (x, y) => { if (on) return; on = true; clearTimeout(hold); DRAG.on = true; try { el.setPointerCapture(id); } catch (err) {}
+            ghost = h('div', {class: 'cx-ghost'}, label()); document.body.append(ghost); document.body.classList.add('cx-dragging'); el.classList.add('cx-lifted'); place(x, y); };
+          const hold = grip ? 0 : setTimeout(() => begin(x0, y0), 330);
+          const move = ev => { if (ev.pointerId !== id) return; const dx = ev.clientX - x0, dy = ev.clientY - y0;
+            if (!on) { if (grip ? Math.hypot(dx, dy) > 4 : Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) begin(ev.clientX, ev.clientY);
+              else { if (Math.hypot(dx, dy) > 8) end(); return; } }
+            ev.preventDefault(); place(ev.clientX, ev.clientY); };
+          const end = ev => { clearTimeout(hold); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+            if (!on) return; DRAG.on = false; ghost.remove(); document.body.classList.remove('cx-dragging'); el.classList.remove('cx-lifted'); if (over) over.classList.remove('cx-over');
+            el.dataset.dragged = '1'; setTimeout(() => { delete el.dataset.dragged; }, 60);
+            if (over && ev && ev.type === 'pointerup') onDrop(over, payload, ev.clientX, ev.clientY); };
+          window.addEventListener('pointermove', move, {passive: false}); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+        });
+      }
+      const ghostOf = x => () => [h('b', {}, labelOf(x)), h('span', {}, [keyLabel(x), len(x.secs)].filter(Boolean).join(' · '))];
 
-      function fillStage() {
-        const r = m && m.read && !m.read.failed ? m.read : null, k = r && r.key ? (sel.alt && r.key.alt ? r.key.alt : r.key) : {tonic: 0, mode: 'major'};
-        const K = r && r.key ? keyOf(k) : null, Kw = K || keyOf(k), capo = song ? (song.capo || 0) : m ? (m.capo || 0) : 0, heard = r ? r.chords : [];
-        cx = {K, Kw, k, capo, heard};
-        if (!sel.chord) sel.chord = heard[0] ? chordOf(heard[0]) : {root: Kw.tonic, quality: Kw.mode === 'minor' ? 'm' : ''};
-        const go = h('section', {class: 'pad-panel cr-gop'}, h('div', {class: 'pad-label'}, 'Next'), h('div', {class: 'cr-go'}));
-        wheelEl.dataset.key = `${k.tonic}:${k.mode}`;
-        wheelEl.replaceChildren(h('div', {class: 'cr-wheelhead'}, h('span', {class: 'pad-label'}, 'Circle of fifths'),
-          h('button', {class: 'cr-toscales', on: {click: () => createGo('scales', {scale: k.mode === 'minor' ? 'Natural Minor' : 'Major Scale', k: k.tonic, view: 'one', step: 0})}}, 'Scales in this key')), dial.parentNode);
-        if (!m) { stage.className = 'pad-stage cr-stage none'; delete stage.dataset.id; stage.replaceChildren(recorder(song), go); paintChord(false); return; }
+      /* ---- the rail: Record, the memos, the songs */
+      const rec = padRecorder();
+      const memoList = h('div', {class: 'cx-list', 'data-drop': 'pool'}, memos.map(x => {
+        const on = sel.view === 'memo' && x.id === sel.memo, used = where(x).length;
+        const nm = h('b', {class: 'cx-name'}, labelOf(x));
+        const ren = on ? h('button', {class: 'cx-ren', type: 'button', 'aria-label': 'Rename', html: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+          on: {click: e => { e.stopPropagation(); const inp = h('input', {class: 'cr-in cx-renin', value: x.name || '', placeholder: when(x.created), 'aria-label': 'Name'});
+            const done = async () => { x.name = inp.value.trim(); await save(x); draw(); }; inp.addEventListener('change', done); inp.addEventListener('blur', done);
+            inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') inp.blur(); }); nm.replaceWith(inp); inp.focus(); inp.select(); }}}) : '';
+        const row = h('div', {class: 'cx-memo' + (on ? ' on' : ''), 'data-id': x.id, role: 'button', tabindex: '0', 'aria-label': labelOf(x)},
+          h('div', {class: 'cx-mtop'}, nm, ren, h('span', {class: 'cx-mkey'}, keyLabel(x)), h('span', {class: 'cx-mlen'}, len(x.secs))),
+          h('div', {class: 'cx-msub'}, h('span', {}, chordsShort(x)), used ? h('i', {class: 'cx-used', title: 'In a song'}, used > 1 ? `in ${used} places` : 'in a song') : ''));
+        row.addEventListener('click', () => { if (!row.dataset.dragged) pickMemo(x.id); });
+        row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickMemo(x.id); } });
+        draggable(row, {memo: x.id}, ghostOf(x)); return row; }));
+      if (!memos.length) memoList.append(h('p', {class: 'cx-empty'}, 'Your ideas land here. Record a riff, a strum, a hummed line: anything.'));
+      memoP.append(h('div', {class: 'cx-phead'}, h('span', {class: 'pad-label'}, 'Memos'), h('span', {class: 'cx-count'}, memos.length ? String(memos.length) : '')), memoList);
 
-        const play = h('button', {class: 'cr-play cr-stplay', 'aria-label': 'Play', html: PLAY, on: {click: () => {
+      const newSong = h('button', {class: 'cx-new', type: 'button', on: {click: async () => {
+        const s = {id: newId(), name: `Song ${songs.length + 1}`, created: Date.now(), capo: 0, sections: [{id: newId(), kind: 'verse', ideas: []}, {id: newId(), kind: 'chorus', ideas: []}]};
+        if (await DB.saveSong(s)) pickSong(s.id); else toast('Could not save.'); }}}, '+ New song');
+      const songList = h('div', {class: 'cx-list cx-slist'}, songs.slice().sort((a, b) => b.created - a.created).map(s => {
+        const all = ideasIn(s, byId), secs = all.reduce((a, q) => a + (q.memo.secs || 0), 0);
+        const row = h('div', {class: 'cx-song' + (song && song.id === s.id ? ' on' : ''), 'data-drop': 'song', 'data-song': s.id, role: 'button', tabindex: '0'},
+          h('div', {class: 'cx-mtop'}, h('b', {class: 'cx-name'}, s.name), h('span', {class: 'cx-mlen'}, all.length ? len(secs) : '')), formBar(s, byId, true));
+        row.addEventListener('click', () => pickSong(s.id));
+        row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSong(s.id); } });
+        return row; }));
+      if (!songs.length) songList.append(h('p', {class: 'cx-empty'}, 'Start a song, then drag memos into its verse, chorus and bridge.'));
+      songP.append(h('div', {class: 'cx-phead'}, h('span', {class: 'pad-label'}, 'Songs'), newSong), songList);
+
+      /* ---- the stage: a memo */
+      function memoStage() {
+        if (!m) { stage.className = 'pad-stage cx-stage cx-blank';
+          stage.append(h('div', {class: 'cx-hello'}, h('div', {class: 'cx-tree', html: TREE}), h('h2', {}, 'A blank page'),
+            h('p', {}, 'Record an idea. Fretloom listens for its key, its chords and its notes, and keeps it in Memos. Drag memos into a song to give it a verse, a chorus, a bridge.'))); return; }
+        const r = m.read && !m.read.failed ? m.read : null, k = r && r.key ? (sel.alt && r.key.alt ? r.key.alt : r.key) : null, K = k ? keyOf(k) : null, capo = m.capo || 0;
+        stage.className = 'pad-stage cx-stage cx-mstage'; stage.dataset.id = m.id;
+        // the recording
+        const play = h('button', {class: 'cx-play', type: 'button', 'aria-label': 'Play', html: PLAY, on: {click: () => {
           if (now && !now.parts && now.id === m.id) { stopPlay(); return; }
           const id = m.id; playMemo(m, () => { now = null; padUI.sync(); }, f => padUI.time(id, f)); now = {id}; padUI.sync(); }}});
-        const nameIn = h('input', {class: 'cr-in cr-namein', value: m.name || '', placeholder: when(m.created), 'aria-label': 'Name'});
-        nameIn.addEventListener('change', async () => { m.name = nameIn.value.trim(); await save(m); rowFresh(m); });
-        const pos = h('div', {class: 'cr-pos'}, h('i'));
-        pos.addEventListener('click', e => { if (now && !now.parts && now.id === m.id && sounding && sounding.seek) { const b = pos.getBoundingClientRect(); sounding.seek((e.clientX - b.left) / b.width); } });
-        const keys = h('div', {class: 'cr-keys'});
-        if (reading.has(m.id)) keys.append(h('span', {class: 'cr-wait'}, 'reading'));
-        else if (m.read && m.read.failed) keys.append(h('span', {class: 'cr-label'}, 'Could not be read.'));
-        else if (r && r.key) {
-          const kb = (kk, alt) => h('button', {class: 'cr-key' + (alt ? ' alt' : ''), 'data-key': `${kk.tonic}:${kk.mode}`, 'aria-pressed': alt === sel.alt ? 'true' : 'false',
-            on: {click: () => { if (sel.alt !== alt) { sel.alt = alt; fillStage(); padUI.sync(); } }}}, keyOf(kk).label);
-          keys.append(kb(r.key, false)); if (r.key.alt) keys.append(h('span', {class: 'cr-or'}, 'or'), kb(r.key.alt, true));
-        }
-
-        // what can be changed, laid open: tags, the capo (a loose memo's own; a part takes its song's), a note, the song it is in
-        const own = h('input', {class: 'cr-in cr-own', placeholder: 'your own', 'aria-label': 'Your own tag'}), tagBtns = h('div', {class: 'cr-tagpick'});
-        const drawTags = () => tagBtns.replaceChildren(...[...TAGS, ...(m.tags || []).filter(t => !TAGS.includes(t))].map(t => h('button', {'data-tag': t,
-          'aria-pressed': (m.tags || []).includes(t) ? 'true' : 'false', on: {click: async () => { const has = (m.tags || []).includes(t);
-            m.tags = has ? m.tags.filter(x => x !== t) : [...(m.tags || []), t]; await save(m); drawTags(); rowFresh(m); }}}, t)), own);
-        own.addEventListener('change', async () => { const t = own.value.trim().toLowerCase(); if (!t) return; if (!(m.tags || []).includes(t)) m.tags = [...(m.tags || []), t];
-          own.value = ''; await save(m); drawTags(); rowFresh(m); });
-        drawTags();
-        const noteIn = h('input', {class: 'cr-in cr-notein', value: m.note || '', 'aria-label': 'Note'});
+        const nameIn = h('input', {class: 'cr-in cx-namein', value: m.name || '', placeholder: when(m.created), 'aria-label': 'Name'});
+        nameIn.addEventListener('change', async () => { m.name = nameIn.value.trim(); await save(m); draw(); });
+        const wave = waveBox(m);
+        const capos = h('div', {class: 'cr-capos cx-capos', role: 'group', 'aria-label': 'Capo'}, CAPOS.map(n => h('button', {type: 'button', 'data-v': n, 'aria-pressed': n === capo ? 'true' : 'false',
+          on: {click: async () => { if (n === capo) return; m.capo = n; await save(m); draw(); }}}, String(n))));
+        const noteIn = h('input', {class: 'cr-in cx-notein', value: m.note || '', placeholder: 'a note to yourself', 'aria-label': 'Note'});
         noteIn.addEventListener('change', async () => { m.note = noteIn.value.trim(); await save(m); });
-        const capos = song ? null : h('div', {class: 'cr-capos', role: 'group', 'aria-label': 'Capo'}, CAPOS.map(n => h('button', {'data-v': n, 'aria-pressed': n === capo ? 'true' : 'false',
-          on: {click: async () => { if (n === (m.capo || 0)) return; m.capo = n; await save(m); fillStage(); padUI.sync(); }}}, String(n))));
-        const where = songs.length ? picker('cr-where', 'Song', [['', 'Loose'], ...songs.map(s => [s.id, s.name])], m.song && songs.some(s => s.id === m.song) ? m.song : '', id => moveMemo(m, songs, id)) : null;
-        const more = drop('⋯', close => {
-          let armed = false;
+        const places = where(m);
+        const handle = h('button', {class: 'cx-handle', type: 'button', 'aria-label': 'Drag into a song'}, h('span', {class: 'cx-grip', 'aria-hidden': 'true'}, '⠿'), 'Drag into a song');
+        draggable(handle, {memo: m.id}, ghostOf(m), {grip: true});
+        const more = drop('⋯', close => { let armed = false;
           const del = h('button', {class: 'cr-del', on: {click: async () => {
-            if (!armed) { armed = true; del.textContent = 'Tap again'; del.classList.add('armed'); return; }
-            close(); stopPlay(); await DB.removeMemo(m.id); if (song) { song.order = (song.order || []).filter(x => x !== m.id); await DB.saveSong(song); } draw(); }}}, 'Delete');
+            if (!armed) { armed = true; del.textContent = 'Tap again to delete'; del.classList.add('armed'); return; }
+            close(); stopPlay(); await DB.removeMemo(m.id);
+            for (const s of songs) if ((s.sections || []).some(c => c.ideas.includes(m.id))) { s.sections.forEach(c => { c.ideas = c.ideas.filter(q => q !== m.id); }); await DB.saveSong(s); }
+            sel.memo = null; draw(); }}}, 'Delete');
           return h('div', {class: 'ddlist'},
-            h('button', {class: 'cr-again', on: {click: () => { close(); readMemo(m); draw(); }}}, 'Read again'),
-            h('button', {class: 'cr-copy', on: {click: async () => { close();
-              const c = {...m, id: newId(), created: Date.now()};
-              if (!(await DB.saveMemo(c))) { toast('Could not save.'); return; }
-              if (song) { const ids = parts.map(p => p.id); ids.splice(ids.indexOf(m.id) + 1, 0, c.id); song.order = ids; await DB.saveSong(song); }
-              draw(); }}}, 'Copy'),
-            h('button', {class: 'cr-tofiles', on: {click: () => { close(); share(filesOf([m]), labelOf(m)); }}}, 'Save to Files'), del);
-        }, {cls: 'cr-dd cr-stmore', caret: false, aria: 'Memo options'});
-        const field = (cls, label, ...kids) => h('div', {class: 'cr-field ' + cls}, h('span', {class: 'pad-label'}, label), ...kids);
-
-        const strip = h('div', {class: 'cr-strip'}, heard.map(c => { const card = chordFace(c, K, capo, {sub: K ? Suggest.describe(K, c).roman : ''});
-          card.classList.add('cr-hc'); if (c.alt) card.classList.add('unsure'); card.dataset.chord = `${c.root}:${c.quality}`;
-          card.addEventListener('click', () => pickChord(c, !card.dataset.frets)); return card; }));
-        const notes = notesLine(r);
-        stage.className = 'pad-stage cr-stage' + (heard.length ? '' : ' nochords') + (notes ? '' : ' nonotes') + (song ? ' part' : ''); stage.dataset.id = m.id;
-        stage.replaceChildren(
-          h('div', {class: 'cr-sthead'}, play, h('div', {class: 'cr-stmid'}, nameIn,
-            h('div', {class: 'cr-posrow'}, pos, h('span', {class: 'cr-len'}, len(m.secs)), h('span', {class: 'cr-capotag'}, capo ? `capo ${capo}` : ''))), keys),
-          h('div', {class: 'cr-fields ddrow'}, field('cr-ftags', 'Tags', tagBtns), capos ? field('cr-fcapo', 'Capo', capos) : '', field('cr-fnote', 'Note', noteIn),
-            h('div', {class: 'cr-field cr-fsong'}, where ? h('span', {class: 'pad-label'}, 'Song') : '', where || '', more)),
-          heard.length ? h('section', {class: 'pad-panel cr-heard'}, h('div', {class: 'pad-label'}, 'Chords heard'), strip) : '',
-          h('div', {class: 'cr-low'}, notes ? h('section', {class: 'pad-panel cr-notesp'}, h('div', {class: 'pad-label'}, 'Notes heard'), h('div', {class: 'cr-noteline'}, notes),
-            h('div', {class: 'cr-neck', html: noteStrip(r.notes, keyOfRead(r) || Kw, capo)})) : '', go));
-        stage.querySelectorAll('.cr-spot').forEach(g => g.addEventListener('click', () => { audio(); playMidi(+g.dataset.midi, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); }));
-        paintChord(false);
-      }
-
-      // the chord that is chosen: lit among the chords heard, its shape and three chords to go to, the wheel's needle on it
-      function paintChord(hear) {
-        const {Kw, capo, heard} = cx, c = sel.chord, id = `${c.root}:${c.quality}`;
-        stage.querySelectorAll('.cr-hc').forEach(e => e.classList.toggle('sel', e.dataset.chord === id));
-        const card = chordFace(c, Kw, capo, {sub: Suggest.describe(Kw, c).roman}), unsure = heard.find(x => same(x, c) && x.alt);
-        const next = nextThree(c, Kw).map(n => { const e = chordFace(n, Kw, capo, {sub: n.roman, color: 'var(--teal)'}); e.addEventListener('click', () => pickChord(n, false)); return e; });
-        stage.querySelector('.cr-go').replaceChildren(
-          h('div', {class: 'cr-selcard'}, card, unsure ? h('button', {class: 'cr-btn cr-alt', on: {click: () => pickChord(unsure.alt, true)}}, `or ${chordLabel(unsure.alt, Kw)}`) : ''),
-          h('span', {class: 'cr-arrow', 'aria-hidden': 'true'}, '›'), h('div', {class: 'cr-next'}, next));
-        const at = cpCell(c); if (at) sel.needle += ((at.i * 30 - sel.needle) % 360 + 540) % 360 - 180;
-        dial.innerHTML = wheelSVG(Kw, heard, c, sel.needle, 12);
-        if (hear && card.dataset.frets) card.click();
-      }
-      const cell = e => { const g = e.target.closest('.cp-cell'); if (g) pickChord({root: +g.dataset.root, quality: g.dataset.q}, true); return g; };
-      dial.addEventListener('click', cell);
-      dial.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && cell(e)) e.preventDefault(); });
-
-      function fillShelf() {
-        if (!song) {
-          const newSong = h('button', {class: 'cr-btn cr-newsong', on: {click: async () => {
-            const s = {id: newId(), name: `Song ${songs.length + 1}`, created: Date.now(), order: [], capo: 0};
-            if (await DB.saveSong(s)) { open.song = s.id; draw(); } else toast('Could not save.'); }}}, 'New song');
-          const cards = songs.slice().sort((a, b) => b.created - a.created).map(s => h('button', {class: 'cr-song', 'data-id': s.id, on: {click: () => { stopPlay(); open.song = s.id; draw(); }}},
-            h('b', {}, s.name), h('span', {}, partsLine(songParts(s, memos)))));
-          shelfEl.replaceChildren(h('div', {class: 'pad-label'}, 'Memos'), m ? recorder(null) : '', h('div', {class: 'cr-list cr-loose pad-list'}, loose.map(row)),
-            h('div', {class: 'cr-head'}, h('h2', {}, 'Songs'), newSong), h('div', {class: 'cr-songs pad-list'}, cards));
-          return;
+            h('button', {on: {click: () => { close(); readMemo(m); draw(); }}}, 'Listen again'),
+            h('button', {on: {click: async () => { close(); const c = {...m, id: newId(), created: Date.now(), name: (m.name || when(m.created)) + ' (copy)'};
+              if (await DB.saveMemo(c)) { sel.memo = c.id; draw(); } else toast('Could not save.'); }}}, 'Copy'),
+            h('button', {on: {click: () => { close(); share(filesOf([m]), labelOf(m)); }}}, 'Save to Files'), del);
+        }, {cls: 'cr-dd cx-more', caret: false, aria: 'Memo options'});
+        const left = h('div', {class: 'cx-rec-side'},
+          h('div', {class: 'cx-mhead'}, play, h('div', {class: 'cx-mtitle'}, nameIn, h('span', {class: 'cx-when'}, `${when(m.created)} · ${len(m.secs)}`)), more),
+          wave,
+          h('div', {class: 'cx-field'}, h('span', {class: 'pad-label'}, 'Capo'), capos),
+          h('div', {class: 'cx-field'}, h('span', {class: 'pad-label'}, 'Note'), noteIn),
+          h('div', {class: 'cx-field cx-in'}, h('span', {class: 'pad-label'}, 'In songs'),
+            h('div', {class: 'cx-places'}, places.length ? places.map(({s, c}) => h('button', {class: 'cx-place', type: 'button', style: `--c:${SEC[c.kind][1]}`, on: {click: () => pickSong(s.id)}},
+              h('b', {}, s.name), ' · ', secNames(s)[c.id])) : h('span', {class: 'cx-none'}, 'Not in a song yet'))),
+          handle);
+        // what was heard
+        const right = h('div', {class: 'cx-heard'});
+        if (reading.has(m.id)) right.append(h('div', {class: 'cx-listen'}, h('i'), h('i'), h('i'), h('span', {}, 'Listening for the key, the chords and the notes…')));
+        else if (!r) right.append(h('div', {class: 'cx-listen cx-fail'}, h('span', {}, 'This one could not be read.'), h('button', {class: 'cr-btn', on: {click: () => { readMemo(m); draw(); }}}, 'Listen again')));
+        else {
+          const keyRow = h('div', {class: 'cx-keyrow'});
+          if (r.key) { const kb = (kk, alt) => h('button', {class: 'cx-key' + (alt ? ' alt' : ''), type: 'button', 'aria-pressed': alt === !!sel.alt ? 'true' : 'false',
+              on: {click: () => { if (!!sel.alt !== alt) { sel.alt = alt; draw(); } }}}, keyOf(kk).label);
+            keyRow.append(kb(r.key, false)); if (r.key.alt) keyRow.append(h('span', {class: 'cx-or'}, 'or'), kb(r.key.alt, true));
+            keyRow.append(h('button', {class: 'cr-toscales', type: 'button', on: {click: () => createGo('scales', {scale: k.mode === 'minor' ? 'Natural Minor' : 'Major Scale', k: k.tonic, view: 'one', step: 0})}}, 'Scales in this key')); }
+          else keyRow.append(h('span', {class: 'cx-none'}, 'No clear key'));
+          right.append(h('div', {class: 'cx-block'}, h('span', {class: 'pad-label'}, 'Key'), keyRow));
+          // the progression as played (a chord held on, said once), and each chord in it once, in the order it first came
+          const run = []; r.chords.forEach(c => { const l = run[run.length - 1]; if (!l || !same(l, c)) run.push(c); });
+          const uniq = run.filter((c, i) => run.findIndex(d => same(d, c)) === i);
+          if (uniq.length) {
+            const romans = K ? run.map(c => Suggest.describe(K, c).roman).filter(Boolean) : [];
+            right.append(h('div', {class: 'cx-block cx-chordsb'}, h('div', {class: 'cx-bhead'}, h('span', {class: 'pad-label'}, 'Chords heard'), romans.length ? h('span', {class: 'cx-roman', title: romans.join(' – ')}, romans.slice(0, 12).join(' – ') + (romans.length > 12 ? ' …' : '')) : ''),
+              h('div', {class: 'cx-chords'}, uniq.slice(0, 10).map(c => { const card = chordFace(c, K, capo, {sub: K ? Suggest.describe(K, c).roman : ''}); if (c.alt) card.classList.add('unsure'); return card; }))));
+          }
+          const notes = notesLine(r);
+          if (notes) right.append(h('div', {class: 'cx-block cx-notesb'}, h('span', {class: 'pad-label'}, 'Notes heard'), h('div', {class: 'cx-noteline'}, notes),
+            h('div', {class: 'cx-neck', html: noteStrip(r.notes, keyOfRead(r) || keyOf({tonic: 0, mode: 'major'}), capo)})));
+          if (!uniq.length && !notes) right.append(h('p', {class: 'cx-none'}, 'Nothing clear enough to name in this one.'));
         }
-        const nameIn = h('input', {class: 'cr-in cr-songname', value: song.name, 'aria-label': 'Song name'});
-        nameIn.addEventListener('change', async () => { song.name = nameIn.value.trim() || song.name; nameIn.value = song.name; await DB.saveSong(song); });
-        const back = h('button', {class: 'cr-btn cr-back', 'aria-label': 'Back to the memos', on: {click: () => { stopPlay(); open.song = null; draw(); }}}, '‹');
-        const capos = h('div', {class: 'cr-capos cr-songcapos', role: 'group', 'aria-label': 'Capo'}, CAPOS.map(n => h('button', {'data-v': n, 'aria-pressed': n === (song.capo || 0) ? 'true' : 'false',
-          on: {click: async () => { song.capo = n; await DB.saveSong(song); draw(); }}}, String(n))));
-        const listEl = h('div', {class: 'cr-list cr-parts pad-list'}, parts.map(row));
-        const inOrder = () => [...listEl.querySelectorAll('.cr-memo')].map(e => parts.find(p => p.id === e.dataset.id)).filter(Boolean);
-        dragOrder(listEl, async order => { song.order = order; await DB.saveSong(song); parts.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); });
-        const playAll = h('button', {class: 'cr-btn cr-playall', on: {click: () => {
-          if (now && now.parts) { stopPlay(); return; }
-          const seq = inOrder();
-          playParts(seq, {onPart: i => { if (now && now.parts) { now.id = seq[i].id; padUI.part(seq[i].id); } }, onDone: () => { now = null; padUI.sync(); }});
-          now = {parts: true, id: null}; padUI.sync(); }}}, 'Play all');
-        const add = loose.length ? drop('Add a memo', close => h('div', {class: 'ddlist'}, loose.map(x => h('button', {'data-v': x.id, on: {click: async () => {
-          close(); x.song = song.id; song.order = [...parts.map(p => p.id), x.id]; await DB.saveMemo(x); await DB.saveSong(song); sel.memo = x.id; draw(); }}}, `${labelOf(x)} · ${len(x.secs)}`))),
-          {cls: 'cr-dd cr-addloose'}) : '';
-        const menu = drop('⋯', close => { let armed = false;
-          const del = h('button', {class: 'cr-delsong', on: {click: async () => {
-            if (!armed) { armed = true; del.textContent = 'Tap again'; del.classList.add('armed'); return; }
-            close(); stopPlay(); for (const x of parts) { x.song = null; await DB.saveMemo(x); }      // its memos go back to loose
-            await DB.removeSong(song.id); open.song = null; draw(); }}}, 'Delete song');
-          return h('div', {class: 'ddlist'}, del); }, {cls: 'cr-dd cr-songmenu', caret: false, aria: 'Song options'});
-        shelfEl.replaceChildren(h('div', {class: 'cr-songtop ddrow'}, back, nameIn, menu),
-          h('div', {class: 'cr-field cr-fcapo'}, h('span', {class: 'pad-label'}, 'Capo'), capos, h('span', {class: 'cr-sum'}, partsLine(parts))),
-          m ? recorder(song) : '', listEl,
-          h('div', {class: 'cr-actions ddrow'}, parts.length ? playAll : '', parts.length ? h('button', {class: 'cr-btn cr-share', on: {click: () => share(filesOf(inOrder()), song.name)}}, 'Save to Files') : '', add));
+        stage.append(left, right);
+        stage.querySelectorAll('.cr-spot').forEach(g => g.addEventListener('click', () => { audio(); playMidi(+g.dataset.midi, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); }));
       }
 
-      // what sounds is lit wherever it shows: its row, the stage's Play and position line, Play all
+      /* ---- the stage: a song */
+      function songStage() {
+        stage.className = 'pad-stage cx-stage cx-sstage'; stage.dataset.id = song.id;
+        song.sections = song.sections || [];
+        const names = secNames(song), all = ideasIn(song, byId), total = all.reduce((a, q) => a + (q.memo.secs || 0), 0);
+        const nameIn = h('input', {class: 'cr-in cx-songname', value: song.name, 'aria-label': 'Song name'});
+        nameIn.addEventListener('change', async () => { song.name = nameIn.value.trim() || song.name; await saveSong(song); draw(); });
+        const playAll = h('button', {class: 'cx-play cx-playall', type: 'button', 'aria-label': 'Play the song', html: PLAY, disabled: !all.length, on: {click: () => {
+          if (now && now.parts) { stopPlay(); return; }
+          playParts(all.map(q => q.memo), {onPart: i => { if (now && now.parts) { now.at = i; padUI.sync(); } }, onDone: () => { now = null; padUI.sync(); }});
+          now = {parts: true, at: -1, song: song.id}; padUI.sync(); }}});
+        const capos = h('div', {class: 'cr-capos cx-capos', role: 'group', 'aria-label': 'Capo'}, CAPOS.map(n => h('button', {type: 'button', 'data-v': n, 'aria-pressed': n === (song.capo || 0) ? 'true' : 'false',
+          on: {click: async () => { song.capo = n; await saveSong(song); draw(); }}}, String(n))));
+        const more = drop('⋯', close => { let armed = false;
+          const del = h('button', {class: 'cr-del', on: {click: async () => {
+            if (!armed) { armed = true; del.textContent = 'Tap again to delete'; del.classList.add('armed'); return; }
+            close(); stopPlay(); await DB.removeSong(song.id); open.song = null; sel.view = 'memo'; draw(); }}}, 'Delete song');
+          return h('div', {class: 'ddlist'}, all.length ? h('button', {on: {click: () => { close(); share(filesOf(all.map(q => q.memo)), song.name); }}}, 'Save to Files') : '', del);
+        }, {cls: 'cr-dd cx-more', caret: false, aria: 'Song options'});
+        const keysIn = [...new Set(all.map(q => keyLabel(q.memo)).filter(x => x && x !== 'reading…'))];
+        const head = h('div', {class: 'cx-shead'}, playAll, h('div', {class: 'cx-mtitle'}, nameIn,
+          h('span', {class: 'cx-when'}, [all.length ? `${all.length} part${all.length === 1 ? '' : 's'} · ${len(total)}` : 'empty', keysIn.length ? keysIn.join(', ') : ''].filter(Boolean).join(' · '))),
+          h('div', {class: 'cx-field cx-scapo'}, h('span', {class: 'pad-label'}, 'Capo'), capos), more);
+        // the sections, in order: drag a section by its grip to move it
+        const list = h('div', {class: 'cx-secs'});
+        let flat = 0;
+        song.sections.forEach((c, si) => {
+          const [nm, col] = SEC[c.kind] || SEC.verse, secs = c.ideas.reduce((a, id) => a + ((byId[id] || {}).secs || 0), 0);
+          const kindDd = drop(names[c.id], close => h('div', {class: 'ddlist'}, Object.entries(SEC).map(([kk, [n2, c2]]) => h('button', {type: 'button', class: kk === c.kind ? 'on' : '', style: `--c:${c2}`,
+            on: {click: async () => { close(); c.kind = kk; await saveSong(song); draw(); }}}, h('i', {class: 'cx-sw'}), n2))), {cls: 'cr-dd cx-kind', aria: 'Section'});
+          const secMore = drop('⋯', close => h('div', {class: 'ddlist'},
+            h('button', {on: {click: async () => { close(); song.sections.splice(si + 1, 0, {id: newId(), kind: c.kind, ideas: [...c.ideas]}); await saveSong(song); draw(); }}}, `Repeat this ${nm.toLowerCase()}`),
+            h('button', {on: {click: async () => { close(); song.sections.splice(si, 1); await saveSong(song); draw(); }}}, 'Remove section')), {cls: 'cr-dd cx-more', caret: false, aria: 'Section options'});
+          const tiles = h('div', {class: 'cx-tiles'}, c.ideas.map((id, i) => { const x = byId[id]; if (!x) return '';
+            const at = flat++;
+            const tp = h('button', {class: 'cx-tplay', type: 'button', 'aria-label': 'Play', html: PLAY, on: {click: e => { e.stopPropagation();
+              if (now && !now.parts && now.tile === `${c.id}:${i}`) { stopPlay(); return; }
+              playMemo(x, () => { now = null; padUI.sync(); }); now = {id: x.id, tile: `${c.id}:${i}`}; padUI.sync(); }}});
+            const t = h('div', {class: 'cx-tile', 'data-sec': c.id, 'data-i': i, 'data-at': at, 'data-tile': `${c.id}:${i}`},
+              tp, h('div', {class: 'cx-tmid'}, h('b', {}, labelOf(x)), h('span', {}, [keyLabel(x), chordsShort(x)].filter(Boolean).join(' · ') || len(x.secs))),
+              h('button', {class: 'cx-x', type: 'button', 'aria-label': 'Take out', on: {click: async e => { e.stopPropagation(); c.ideas.splice(i, 1); await saveSong(song); draw(); }}}, '×'));
+            t.addEventListener('click', () => { if (!t.dataset.dragged) pickMemo(x.id); });
+            draggable(t, {memo: x.id, from: {song: song.id, sec: c.id, i}}, ghostOf(x)); return t; }),
+            c.ideas.length ? '' : h('span', {class: 'cx-drophint'}, 'Drop a memo here'));
+          list.append(h('div', {class: 'cx-sec', 'data-drop': 'sec', 'data-sec': c.id, style: `--c:${col}`},
+            h('div', {class: 'cx-slab'}, h('span', {class: 'cx-sgrip', 'aria-label': 'Drag to move the section'}, '≡'), kindDd, h('span', {class: 'cx-slen'}, secs ? len(secs) : '')), tiles, secMore));
+        });
+        sortSections(list, async order => { song.sections.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); await saveSong(song); draw(); });
+        const adds = h('div', {class: 'cx-adds'}, h('span', {class: 'pad-label'}, 'Add a section'), ...Object.entries(SEC).map(([kk, [n2, c2]]) => h('button', {class: 'cx-add', type: 'button', 'data-drop': 'newsec', 'data-kind': kk, style: `--c:${c2}`,
+          on: {click: async () => { song.sections.push({id: newId(), kind: kk, ideas: []}); await saveSong(song); draw(); }}}, '+ ' + n2)));
+        stage.append(head, h('div', {class: 'cx-formwrap'}, formBar(song, byId, false)), list, adds,
+          all.length ? '' : h('p', {class: 'cx-songhint'}, 'Drag memos from the list on the right into a section. Each section plays in order, top to bottom.'));
+      }
+
+      // what sounds is lit wherever it shows
       padUI = {
         sync() {
-          box.querySelectorAll('.cr-item').forEach(e => { e.classList.toggle('on', e.dataset.id === sel.memo); e.classList.toggle('playing', !!now && now.id === e.dataset.id); });
-          const on = !!now && !now.parts && !!m && now.id === m.id, p = stage.querySelector('.cr-stplay'), line = stage.querySelector('.cr-pos i');
+          const p = stage.querySelector('.cx-mstage .cx-play, .cx-mhead .cx-play'), on = !!now && !now.parts && !!m && now.id === m.id && !now.tile;
           if (p) { p.classList.toggle('on', on); p.innerHTML = on ? STOP : PLAY; p.setAttribute('aria-label', on ? 'Stop' : 'Play'); }
-          if (line && !on) line.style.width = '0';
-          const all = box.querySelector('.cr-playall'), going = !!now && !!now.parts;
-          if (all) { all.classList.toggle('on', going); all.textContent = going ? 'Stop' : 'Play all'; }
+          if (!on) { const w = stage.querySelector('.cx-wave'); if (w && w.paint) w.paint(0); }
+          const all = stage.querySelector('.cx-playall'), going = !!now && !!now.parts;
+          if (all) { all.classList.toggle('on', going); all.innerHTML = going ? STOP : PLAY; }
+          stage.querySelectorAll('.cx-tile').forEach(t => { const lit = !!now && (now.parts ? +t.dataset.at === now.at : now.tile === t.dataset.tile); t.classList.toggle('playing', lit);
+            const b = t.querySelector('.cx-tplay'); if (b) b.innerHTML = lit && !now.parts ? STOP : PLAY; });
+          stage.querySelectorAll('.cx-seg').forEach(g => g.classList.toggle('playing', !!now && now.parts && g.dataset.from <= now.at && now.at < g.dataset.to));
         },
-        time(id, f) { const line = stage.dataset.id === id && stage.querySelector('.cr-pos i'); if (line) line.style.width = (Math.max(0, Math.min(1, f)) * 100).toFixed(1) + '%'; },
-        part(id) { choose(id); padUI.sync(); },
+        time(id, f) { const w = stage.dataset.id === id && stage.querySelector('.cx-wave'); if (w && w.paint) w.paint(f); },
+        part() {},
       };
-      box.replaceChildren(stage, h('div', {class: 'pad-rail cr-rail'}, shelfEl, wheelEl));
-      fillShelf(); fillStage(); padUI.sync();
+      if (song) songStage(); else memoStage();
+      box.replaceChildren(stage, h('div', {class: 'pad-rail cx-rail'}, rec, memoP, songP));
+      padUI.sync();
       if (typing && typing.id === sel.memo) { const e = box.querySelector('input.' + typing.cls); if (e) { e.value = typing.v; e.focus(); } }     // a memo read while a name is being typed
+    }
+
+    // Record, on the iPad: the take's time large, and while it records a live meter of what the microphone hears
+    function padRecorder() {
+      const mine = take.on;
+      const time = h('span', {class: 'cr-time cx-rtime'}, mine ? len((performance.now() - take.t0) / 1000) : '');
+      const btn = h('button', {class: 'cr-rec cx-recbtn' + (mine ? ' on' : ''), type: 'button', 'aria-pressed': mine ? 'true' : 'false'},
+        h('span', {class: 'cx-ring'}, h('i', {class: 'cr-dot'})),
+        h('span', {class: 'cx-rlab'}, h('b', {}, mine ? 'Recording' : 'Record an idea'), h('small', {}, mine ? 'tap to stop and keep it' : 'Fretloom listens for the key, chords and notes')),
+        time);
+      const meterEl = h('canvas', {class: 'cx-meter', 'aria-hidden': 'true'}), msg = h('span', {class: 'cr-msg'});
+      btn.addEventListener('click', async () => {
+        if (Mic.recording) { btn.disabled = true; Mic.stopRecording(); return; }
+        msg.textContent = ''; stopPlay(); arm(); btn.disabled = true;
+        const ok = await Mic.start(); btn.disabled = false;
+        if (!ok) { disarm(); msg.textContent = 'No microphone.'; return; }
+        if (!btn.isConnected) { Mic.stop(); return; }
+        const done = took => { Mic.stop(); take.on = false; meterStop(); disarm(); clearInterval(take.tick); redrawPage(null); keepTake(took, null); };
+        if (!Mic.record(done)) { Mic.stop(); disarm(); msg.textContent = 'Recording is not available here.'; return; }
+        take.on = true; take.t0 = performance.now(); take.song = null; meterStart();
+        take.tick = setInterval(() => { const t = document.querySelector('.cx-rtime'); if (t) t.textContent = len((performance.now() - take.t0) / 1000); }, 250);
+        redrawPage(null);
+      });
+      return h('div', {class: 'cx-recbox' + (mine ? ' on' : '')}, btn, mine ? meterEl : '', msg);
     }
 
     return draw();
