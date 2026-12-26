@@ -46,3 +46,9 @@ Built file only (index.html). Copy into the source at the PC. Each spot is marke
 - CSS: a new block before the sideways block styles `.ch-flow .ch-bigcell` (span 2×2, align-self stretch, height 100%, panel background, 2px ink inset,
   tight 3px padding, facts hidden, name 34px), `.ch-stylebar` and the upright rows: Open `1fr / .85fr`; Barre `1fr auto auto` with the Shapes list
   in 2 columns, names only, and Slide-it-to rows 44px.
+
+## Round 5: the stage box is one size on every page
+- With flow, `--n` is fixed: 5 upright, 7 sideways (Open, Barre, Styles). `chFlowCols` is no longer used.
+- `.ch-fit.ch-flow{grid-auto-rows:156px;align-content:start;overflow-y:auto}`: fixed rows, so the 2×2 box is always 316×318 upright and 326×318 sideways.
+  A long group scrolls inside its grid.
+- Open upright: pad rows `auto minmax(0,1fr)`, with the grid `flex:0 1 auto;max-height:480px` (three rows).

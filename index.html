@@ -768,6 +768,9 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ch-flow .ch-bigcell .cbox{flex:1 1 0;padding:0;gap:0;background:transparent;box-shadow:none}
   .ch-flow .ch-bigcell .cbox .nm{font-size:34px}
   .ch-flowpad .pad-stage{gap:0}
+  /* fixed columns (5 upright, 7 sideways, set by the script) and fixed rows: the 2×2 stage box is one size whatever the group holds;
+     a group with more cards than fit scrolls inside its grid */
+  .ch-fit.ch-flow{grid-auto-rows:156px;align-content:start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .pad-open.ch-styles{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"stage"}
   .pad-open.ch-styles .pad-stage{grid-area:stage;flex-direction:column;gap:12px}
   .ch-stylebar{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
@@ -777,7 +780,8 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .ch-stylebar button[aria-pressed="true"]{background:var(--panel);border-color:var(--ink);border-left-color:var(--c);box-shadow:inset 0 0 0 1px var(--ink)}
 }
 @media (min-width:760px) and (orientation:portrait){
-  .pad-open.ch-flowpad:not(.ch-styles){grid-template-rows:minmax(0,1fr) minmax(0,.85fr)}
+  .pad-open.ch-flowpad:not(.ch-styles){grid-template-rows:auto minmax(0,1fr)}
+  .pad-open.ch-flowpad:not(.ch-styles) .ch-flow{flex:0 1 auto;max-height:480px}
   .pad-barre.ch-flowpad{grid-template-rows:minmax(0,1fr) auto auto}
   .pad-barre.ch-flowpad .ch-fams .pad-list{grid-template-columns:1fr 1fr;gap:2px 6px} .pad-barre.ch-flowpad .ch-fams .pad-list button{min-height:38px;padding:3px 8px;font-size:14.5px} .pad-barre.ch-flowpad .ch-fams .pad-list button small{display:none}
   .pad-barre.ch-flowpad .ch-slides{grid-auto-rows:44px;flex:none}
@@ -6989,7 +6993,7 @@ function padOpen(v, tools, opt = {}) {   // KOA-SESSION PORT: opt {fams, key, la
       h('div', {class: 'pad-panel ch-same'}, sameLab, same),
       h('div', {class: 'pad-panel ch-key'}, keyLab, inkey)));
   v.append(pad);
-  grid.style.setProperty('--n', flow ? chFlowCols(grid, cards.length) : cols(grid, cards.length, CH_WIDE.matches ? .85 : 1.3));   // KOA-SESSION PORT: the cards fit the box they have
+  grid.style.setProperty('--n', flow ? (CH_WIDE.matches ? 7 : 5) : cols(grid, cards.length, CH_WIDE.matches ? .85 : 1.3));   // KOA-SESSION PORT: a fixed grid, so the stage's box is one size on every page   // KOA-SESSION PORT: the cards fit the box they have
   choose(f.chords[st.sel], 'fam');
   const run = (f.travis ? travisPlay : cycleChords)(chFollow(cards, i => stage(f.chords[i])), f.chords);
   setFocus({label: `cycle ${f.title.toLowerCase()} chords`, play: (bpm, onStop, onBeat) => run(bpm, () => { stage(cur); onStop(); }, onBeat)});
@@ -7058,7 +7062,7 @@ function padBarre(v, tools) {
       chPanel('ch-fams', 'Shapes', chList(D.barre.map((b, i) => [i, b.title, b.mood]), fi, x => { st.fam = +x; st.move = 0; st.sel = 0; save(); redraw(); })),
       slides ? chPanel('ch-slide', 'Slide it to', h('div', {class: 'chips ch-slides'}, slides)) : null),
     chPanel('ch-roots', 'Root · 6th and 5th strings', neck)));
-  if (flow) grid.style.setProperty('--n', chFlowCols(grid, cards.length));
+  if (flow) grid.style.setProperty('--n', 5);   // KOA-SESSION PORT: the same fixed grid as Open
   stage(here);
   const run = cycleChords(chFollow(cards, stage), shown.map(x => x.c));
   setFocus({label: `cycle the ${f.title}`, play: (bpm, onStop, onBeat) => run(bpm, () => { stage(here); onStop(); }, onBeat)});
