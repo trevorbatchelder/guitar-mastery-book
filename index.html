@@ -488,7 +488,8 @@ table.t td.l{font-weight:800}
 .gb-btn small{font-size:10px;font-weight:800;letter-spacing:.04em;white-space:nowrap} .gb-btn:disabled{opacity:.35;cursor:default}
 .gb-back{font-size:14px;font-weight:900;flex-direction:row}
 .music-chip.gb-music{margin:0;width:44px;height:44px;padding:7px;border-width:2px}
-@media (max-width:820px){ .gb-btn small,.gb-stat small,.gb-prog-t small{display:none} .gb-prog{min-width:90px} .pbar.gamebar{gap:6px} }
+@media (max-width:900px){ .gb-btn small,.gb-stat small,.gb-prog-t small{display:none} .gb-prog{min-width:90px} .pbar.gamebar{gap:6px} }
+@media (max-width:759px){ .pbar.gamebar>.arrow,.pbar.gamebar .gb-hearts{display:none} .pbar.gamebar{gap:4px} .pbar.gamebar .gb-prog{min-width:0;flex:1 1 0} .pbar.gamebar .gb-prog-t b{font-size:13px} .pbar.gamebar .gb-btn{padding:3px 6px;min-width:0} .pbar.gamebar .gb-stat b{font-size:14px} }   /* KOA-SESSION PORT: the phone's game bar fits */
 /* Book mode / Learn mode on the cover */
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .book-doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
@@ -2045,6 +2046,106 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
   .cx-wave{height:80px}
   .cx-sec{grid-template-columns:112px minmax(0,1fr) auto}
 }
+/* KOA-SESSION PORT: the Tab to staff diagram in Learn */
+.ln-ts{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ln-ts-big{overflow-x:auto;background:var(--panel);border-radius:12px;padding:8px 10px}
+.ln-ts-big svg{display:block;width:auto;max-width:100%;height:auto;max-height:230px;margin:0 auto}
+.ln-ts-row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}.ln-ts-row .ln-ts-caps{flex:1 1 220px;min-width:0}
+.ln-ts-one{flex-wrap:nowrap!important}
+.ln-ts-neck .chip{height:26px!important;min-height:0!important;min-width:0!important}
+.ln-ts-neck>div{grid-template-columns:auto repeat(5,34px)!important;gap:3px!important}
+.ln-ts-card svg{width:130px;height:auto}
+.ln-ts-caps{display:flex;flex-direction:column;gap:4px}.ln-ts-caps p{margin:0;font-size:12.5px;line-height:1.35;color:var(--ink2)}.ln-ts-caps b{color:var(--teal)}
+.ln-ts-k{margin:0 0 6px}
+.ln-ts-one{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.ln-ts-card{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--panel);border-radius:12px;padding:6px 14px 10px}
+.ln-ts-card b{font-size:22px;font-weight:900}.ln-ts-card span{font-size:12.5px;color:var(--mute);font-weight:700}
+.ln-ts-lay{flex-wrap:wrap}
+.ln-ts-neck{overflow-x:auto}
+/* ================================================================ KOA-SESSION PORT: Quest (pwa/src/quest.css)
+   the streak card, the new kinds of question, and the battle laid out for the iPad */
+.qc{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;align-items:center;background:var(--panel);border:1.5px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:12px 16px;box-sizing:border-box}
+.qc-streak{display:flex;align-items:center;gap:8px}
+.qc-flame{display:inline-block;width:30px;height:30px;line-height:0}.qc-flame svg{width:100%;height:100%;image-rendering:pixelated}
+.qc.zero .qc-flame{filter:grayscale(1);opacity:.45}
+.qc-streak b{font-size:34px;font-weight:900;line-height:1}
+.qc-streak span:last-child{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);max-width:7em;line-height:1.15}
+.qc-week{display:flex;gap:5px;grid-column:1/2;grid-row:2}
+.qc-week i{font-style:normal;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--panel2);color:var(--mute)}
+.qc-week i.on{background:#e0602a;color:#fff}
+.qc-week i.today{box-shadow:0 0 0 2px var(--ink)}
+.qc-say{grid-column:2;grid-row:1/3;font-weight:800;font-size:15px;display:flex;flex-direction:column;gap:3px}
+.qc-say small{font-weight:700;color:var(--mute);font-size:12.5px}
+.qc.done .qc-say{color:var(--sage)}
+.qc-go{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:12px;padding:10px 16px;background:var(--ink);color:var(--bg);cursor:pointer;max-width:260px}
+.qc-go span{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.qc-go b{font-size:16px;font-weight:900;line-height:1.15}.qc-go small{font-size:12px;opacity:.75;font-weight:700}
+.qc-go.done{background:var(--sage)}
+.qc-map{margin:0 auto 12px;max-width:1100px;width:100%}
+.qc-learn{grid-template-columns:1fr;align-content:start;gap:12px}
+.qc-learn .qc-week,.qc-learn .qc-say,.qc-learn .qc-go{grid-column:auto;grid-row:auto}
+.qc-learn .qc-go{max-width:none;width:100%}
+.qc-learn::before{content:"Quest";font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.qc-phone{margin-top:14px}
+@media (max-width:759px){
+  .qc-map{grid-template-columns:auto 1fr;padding:10px 12px}
+  .qc-map .qc-say{grid-column:2;grid-row:1/2;font-size:13.5px}
+  .qc-map .qc-week{grid-column:1/-1;grid-row:2;justify-content:space-between}
+  .qc-map .qc-go{grid-column:1/-1;grid-row:3;max-width:none}
+}
+.qz-day{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 16px;border-radius:999px;background:var(--panel);font-weight:800}
+.qz-day b{font-size:18px}.qz-day span:last-child{color:var(--mute);font-size:14px}
+.qz-day .qc-flame{width:26px;height:26px}
+.qz-vis{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qz-vis:empty{display:none}
+.qz-staff{background:var(--panel);border-radius:14px;padding:6px 16px;line-height:0}
+.qz-staff svg{width:200px}
+.qz-card{pointer-events:auto}
+.qz-hear{font-size:17px;min-height:52px;padding:8px 22px}
+.qz-neck{max-width:760px;margin:0 auto}
+.qz-neck.short{max-width:340px}
+.qz-neck td button{padding:12px 0;min-height:20px;font-size:13px}
+.qz-neck td.good{background:var(--sage);color:var(--onacc)}
+.qz-neck td.bad{background:var(--rust);color:var(--onacc)}
+.qz-opts:has(.qz-neck){display:block!important}
+@media (min-width:760px){
+  .qz{max-width:1120px!important;gap:14px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;padding-bottom:12px}
+  .qz>*{grid-column:1/-1}
+  .qz .arena{max-width:none;border-radius:18px}
+  .qz .arena-name{font-size:13px;top:12px;left:14px;padding:4px 11px}
+  .qz .arena-hearts{top:12px;right:14px;transform:scale(1.25);transform-origin:top right}
+  .qz-count{font-size:14px;letter-spacing:.04em}
+  .qz-q{font-size:30px!important;line-height:1.2;max-width:28ch;justify-self:center}
+  .qz-opts{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important}
+  .qz-opts>.btn{max-width:none!important;min-height:86px!important;font-size:22px!important;border-radius:18px;padding:10px 22px!important}
+  .qz.has-vis:not(.is-tap) .qz-vis{grid-column:1;align-self:center}
+  .qz.has-vis:not(.is-tap) .qz-opts{grid-column:2;grid-template-columns:1fr;align-self:center}
+  .qz.has-vis:not(.is-tap) .qz-opts>.btn{min-height:64px!important}
+  .qz.is-tap .qz-vis:not(:empty){grid-column:1;align-self:center}
+  .qz.is-tap .qz-vis:not(:empty)~.qz-opts{grid-column:2;align-self:center}
+  .qz-staff svg{width:250px}
+  .qz-vis .cbox{transform:scale(1.35);margin:30px}
+  .qz-neck{max-width:none}
+  .qz-neck td button{padding:16px 0;font-size:15px}
+  .qz-neck th{font-size:12px}
+  .qz-book,.qz-hint{justify-self:center}
+  .qz-fb{font-size:17px}
+  .qz-fb .lede{font-size:16px!important;max-width:64ch!important}
+  .qz-fb .btn.acc{min-height:56px;font-size:18px;padding:8px 40px}
+}
+@media (min-width:760px) and (min-aspect-ratio:1/1){   /* landscape: the scene gives back height to the question */
+  .qz .arena{max-width:860px;justify-self:center;width:100%}
+  .qz-neck td button{padding:10px 0}
+  .qz-q{font-size:27px!important}
+}
+@media (min-width:760px) and (max-aspect-ratio:1/1){   /* upright: the room below goes to bigger answers */
+  .qz{gap:20px!important}
+  .qz-q{font-size:34px!important;margin-top:10px}
+  .qz-opts>.btn{min-height:120px!important;font-size:26px!important}
+  .qz.has-vis:not(.is-tap) .qz-opts>.btn{min-height:84px!important}
+  .qz-neck td button{padding:20px 0}
+  .qz-staff svg{width:300px}
+}
 </style>
 </head><body><div class="book">
   <header class="top" id="top"></header>
@@ -2577,7 +2678,7 @@ const keep = (k, v) => store.set('pg.' + k, v);
 /* ---------------- the frame (1.0): five tabs and a header (the mark, Fretloom, the tuner, day or night). No cover:
    the book opens on the page used last. Chords, Scales and Right Hand are the playing pages: what you play from and one
    mood line, with every picker and setting in a drop-down. Everything that is read lives in Learn (pwa/src/learn.js). */
-const TABS = ['chords', 'scales', 'righthand', 'create', 'learn'];
+const TABS = ['chords', 'scales', 'righthand', 'create', 'learn', 'game'];   // KOA-SESSION PORT: the game is the Quest tab
 const PLAYING = new Set(['chords', 'scales', 'righthand']);
 // pages the book used to have, and where Learn holds each now: [subject, 'tool' | 'idea' | 'col' | 'term', its id].
 // The game's doors (DOORS) still name the old pages and set the old pages' own settings to say which part they mean;
@@ -2660,10 +2761,9 @@ function safeDraw(p, v) { try { p.draw(v); placePills(v); } catch (err) { consol
     h('p', {class: 'lede'}, 'Pick another tab. The rest of the book is fine.'))); } }
 function page(i, back = false, game = false) {
   Seq.stop(); if (tunerStop) tunerStop(); clearInterval(timer60); ddClose();
-  if (!game && (PAGES[(i + PAGES.length) % PAGES.length] || {}).id === 'game') i += back ? -1 : 1;   // the game is not a tab: only its row on Learn opens it
   at = (i + PAGES.length) % PAGES.length; focus = null;
   const p = PAGES[at]; store.set('page', p.id); const v = view(); v.className = 'pg' + (back ? ' back' : ''); void v.offsetWidth; v.innerHTML = '';   // fit() manages the frame's 'scrollable' class
-  $$('#nav button').forEach(b => { const on = b.dataset.id === (p.id === 'game' ? 'learn' : p.id); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  $$('#nav button').forEach(b => { const on = b.dataset.id === p.id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   document.documentElement.style.setProperty('--acc', p.acc || 'var(--rust)');
   pageScroll = false; safeDraw(p, v); materialize(v); $('#page').scrollTop = 0; drawBar(); fitSoon(); Music.sync(); battleChip();
   if (!PLAYING.has(p.id)) { const sp = seenPages(); if (!sp[p.id]) { sp[p.id] = 1; store.set('seen.pages', sp); } }   // the game's found/unfound count stays off the playing pages
@@ -4745,10 +4845,113 @@ function buildQuiz(primary, review, n) {
     const pool = useReview ? review : primary, tp = pool[rnd(pool.length)], facs = QBANK[tp];
     if (!facs || !facs.length) continue;
     const Q = facs[rnd(facs.length)]();
-    if (!Q || seen.has(Q.q)) continue; seen.add(Q.q); Q.topic = tp; if (useReview) Q.review = true; out.push(Q);
+    if (!Q || seen.has(Q.key || Q.q)) continue; seen.add(Q.key || Q.q); Q.topic = tp; if (useReview) Q.review = true; out.push(Q);
   }
   return shuffle(out);
 }
+
+/* ================================================================ KOA-SESSION PORT: Quest (pwa/src/quest.js)
+   The game is its own tab now. A day counts when a battle is won; days in a row are the streak, and a streak that
+   reaches 3, 7, 14, 30, 60 or 100 days pays turquoise once. The card (on the map and in Learn's tenth place) shows the
+   streak, the last seven days, whether today is done, and the next battle one tap away. */
+const QUEST_MILES = [[3, 1], [7, 2], [14, 3], [30, 5], [60, 8], [100, 12]];
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const questDays = () => store.get('quest.days', {});
+const questToday = () => questDays()[dayKey()] || 0;
+function questStreak() { const D = questDays(), d = new Date(); let n = 0; if (!D[dayKey(d)]) d.setDate(d.getDate() - 1); while (D[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
+function questWin() {
+  const D = questDays(), k = dayKey(), first = !D[k]; D[k] = (D[k] || 0) + 1; store.set('quest.days', D);
+  const n = questStreak(); store.set('quest.best', Math.max(store.get('quest.best', 0), n));
+  let gems = 0, mile = 0;
+  if (first) { const got = store.get('quest.miles', {}); for (const [d, g] of QUEST_MILES) if (n >= d && !got[d]) { got[d] = 1; gems += g; mile = d; } store.set('quest.miles', got);
+    if (gems) store.set('course.gems', store.get('course.gems', 0) + gems); }
+  return {first, n, gems, mile};
+}
+function questWeek() { const D = questDays(), out = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); out.push({l: 'SMTWTFS'[d.getDay()], done: !!D[dayKey(d)], today: i === 0}); } return out; }
+const questNextAt = () => { const got = courseGot(), i = LESSONS.findIndex(l => !got[chapKey(l)]); return i; };
+function questGo(i) { const s = state('course', {}); s.open = i; s.challenge = -1; keep('course', s); page(pageAt('game'), false, true); }
+const FLAME = '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#e0602a" d="M7 1h2v2h1v2h1v1h1v2h1v4h-1v2h-1v1H5v-1H4v-2H3V8h1V6h1V5h1V3h1z"/><path fill="#f4b030" d="M7 7h2v1h1v2h1v2h-1v1H6v-1H5v-2h1V8h1z"/><path fill="#fff1b0" d="M7 10h2v2H7z"/></svg>';
+// the streak card: wide on the map's head, a tall card in Learn's tenth place
+function questCard(cls = '') {
+  const n = questStreak(), today = questToday(), best = store.get('quest.best', 0), at = questNextAt(), L = at >= 0 ? LESSONS[at] : null;
+  const next = QUEST_MILES.find(([d]) => d > n);
+  return h('div', {class: 'qc ' + cls + (n ? '' : ' zero') + (today ? ' done' : '')},
+    h('div', {class: 'qc-streak'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, String(n)), h('span', {}, n === 1 ? 'day in a row' : 'days in a row')),
+    h('div', {class: 'qc-week', 'aria-label': 'The last seven days'}, questWeek().map(d => h('i', {class: (d.done ? 'on' : '') + (d.today ? ' today' : '')}, d.l))),
+    h('div', {class: 'qc-say'}, today ? `Today is done${today > 1 ? ` · ${today} battles won` : ''}. Come back tomorrow.` : n ? 'Win a battle today to keep it going.' : 'Win a battle to start a streak.',
+      next ? h('small', {}, `${next[0]} days in a row earns ${next[1]} ✦`) : '', best > n ? h('small', {}, `Best: ${best}`) : ''),
+    L ? h('button', {class: 'qc-go', type: 'button', on: {click: () => questGo(at)}}, h('span', {}, 'Next battle'), h('b', {}, L.name), h('small', {}, `World ${L.mod + 1} · ${L.modName}`))
+      : h('div', {class: 'qc-go done'}, h('b', {}, 'Every world cleared'), h('small', {}, 'Replay any battle to keep the streak')));
+}
+
+/* ---- more kinds of question: tap the neck, listen and name it, read the staff, name the shape.
+   A question can carry pic() (what to look at), listen() (what to hear: played as it opens, again on a tap) and tap
+   ({frets, lit, good(s, f)}: answered on a neck instead of with buttons). */
+const QZ_SN = ['low E', 'A', 'D', 'G', 'B', 'high E'];
+const NAT_PC = [0, 2, 4, 5, 7, 9, 11];
+function qNeck(T, onTap) {
+  const F = T.frets || 12, t = h('table', {class: 'ln-neck qz-neck' + (F < 6 ? ' short' : '')});
+  t.append(h('tr', {}, h('th', {}), Array.from({length: F + 1}, (_, f) => h('th', {class: [3, 5, 7, 9, 12].includes(f) ? 'mk' : ''}, String(f)))));
+  for (let s = 5; s >= 0; s--) t.append(h('tr', {}, h('td', {class: 'k'}, 'EADGBe'[s]), Array.from({length: F + 1}, (_, f) => {
+    const lit = T.lit && T.lit[0] === s && T.lit[1] === f, pc = (OPEN_PC[s] + f) % 12;
+    return h('td', {class: lit ? 'lit' : '', 'data-s': s, 'data-f': f}, h('button', {type: 'button', 'aria-label': `string ${6 - s}, fret ${f}`, on: {click: () => {
+      if (t.dataset.done) return; audio(); playMidi(OPEN_MIDI[s] + f, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); onTap(s, f); }}}, lit ? SH[pc] : '')); })));
+  t.reveal = (s, f, ok) => { t.dataset.done = '1';
+    t.querySelectorAll('td[data-s]').forEach(td => { const ss = +td.dataset.s, ff = +td.dataset.f, pc = (OPEN_PC[ss] + ff) % 12;
+      if (T.good(ss, ff)) { td.classList.add('good'); td.firstChild.textContent = SH[pc]; }
+      if (ss === s && ff === f && !ok) { td.classList.add('bad'); td.firstChild.textContent = SH[pc]; } }); };
+  return t;
+}
+const pickOf = a => a[rnd(a.length)];
+const QZ_EXTRA = {
+  // the neck: find a note
+  tapNote: () => { const s = rnd(6), pc = pickOf(NAT_PC), f = (pc - OPEN_PC[s] + 12) % 12;
+    return {q: `Tap ${/^[AEIOU]/.test(SH[pc]) ? 'an' : 'a'} ${SH[pc]} on the ${QZ_SN[s]} string`, a: `fret ${f}${f ? '' : ' (open) or 12'} on the ${QZ_SN[s]} string`,
+      tap: {frets: 12, good: (ss, ff) => ss === s && (OPEN_PC[ss] + ff) % 12 === pc}, hint: `Count up the ${QZ_SN[s]} string from its open note, ${SH[OPEN_PC[s]]}.`,
+      why: `The open ${QZ_SN[s]} string is ${SH[OPEN_PC[s]]}; each fret is a half step, so ${SH[pc]} is ${f} fret${f === 1 ? '' : 's'} up. Fret 12 starts the names over.`}; },
+  tapAny: () => { const pc = pickOf(NAT_PC);
+    return {q: `Tap any ${SH[pc]} on the neck`, a: `any ${SH[pc]}: they are lit in green`, tap: {frets: 12, good: (s, f) => (OPEN_PC[s] + f) % 12 === pc},
+      hint: 'Pick the string you know best and count up from its open note.', why: `Every string has its ${SH[pc]}: the lit ones show them all, once below fret 12 and again an octave up.`}; },
+  tapOctave: () => { const s = rnd(4), f = rnd(8), pc = (OPEN_PC[s] + f) % 12, m = OPEN_MIDI[s] + f + 12;
+    return {q: `This is ${SH[pc]}. Tap the ${SH[pc]} one octave higher`, a: `two strings over and ${s >= 2 ? 'three' : 'two'} frets up, or twelve frets up the same string`,
+      tap: {frets: 12, lit: [s, f], good: (ss, ff) => OPEN_MIDI[ss] + ff === m}, hint: 'The octave shape: skip a string and go two frets up (three when the shape crosses the B string).',
+      why: `An octave up is the same note twelve half steps higher: two strings over and ${s >= 2 ? 'three frets up, because the B string is tuned a half step lower than the rest' : 'two frets up'}, or twelve frets up the same string.`}; },
+  // the ear
+  hearQuality: () => { const roots = [0, 2, 4, 7, 9], r = pickOf(roots), minor = Math.random() < .5, sh = shapeOf(r, minor ? 'm' : '') || shapeOf(r, '');
+    const isMin = minor && shapeOf(r, 'm');
+    return {key: 'hq' + r + isMin, q: 'Listen. Is this chord major or minor?', a: isMin ? 'Minor' : 'Major', opts: ['Major', 'Minor'], listen: () => playChord(sh.frets),
+      hint: 'Major sounds bright and settled; minor sounds darker.', why: `It was ${SH[r]}${isMin ? 'm' : ''}. A minor chord lowers the third by a half step, and that one note turns the colour from bright to dark.`}; },
+  hearSeventh: () => { const r = pickOf([0, 2, 4, 7, 9]), kinds = [['7', 'Dominant 7', 'bluesy, wants to move'], ['maj7', 'Major 7', 'dreamy, floating'], ['m7', 'Minor 7', 'soft, mellow']];
+    const ok = kinds.filter(k => shapeOf(r, k[0])); const k = pickOf(ok.length ? ok : kinds);
+    const sh = shapeOf(r, k[0]) || shapeOf(0, '7');
+    return {key: 'h7' + r + k[0], q: 'Listen. Which seventh chord is this?', a: k[1], opts: kinds.map(x => x[1]), listen: () => playChord(sh.frets),
+      hint: 'Dominant 7 leans forward, major 7 floats, minor 7 is soft.', why: `${k[1]}: ${k[2]}.`}; },
+  hearInterval: () => { const set = [[3, 'Minor 3rd'], [4, 'Major 3rd'], [5, 'Perfect 4th'], [7, 'Perfect 5th'], [12, 'Octave']], [n, nm] = pickOf(set), lo = 48 + rnd(8);
+    return {key: 'hi' + n + lo, q: 'Listen. How far apart are the two notes?', a: nm, opts: shuffle([nm, ...shuffle(set.filter(x => x[1] !== nm)).slice(0, 3).map(x => x[1])]), listen: () => { audio(); const t = A.ctx.currentTime + .05; playMidi(lo, t, {kind: 'note', gain: .4}); playMidi(lo + n, t + .55, {kind: 'note', gain: .4}); },
+      hint: 'Sing them back: an octave is the same note higher, a fifth is the "power chord" jump, thirds are small.', why: `${n} half steps: a ${nm.toLowerCase()}.`}; },
+  // the staff: guitar music is written an octave above how it sounds; first position, naturals
+  staffName: () => { const L = 'CDEFGAB', notes = []; for (let o = 3; o <= 5; o++) for (let i = 0; i < 7; i++) { const dn = o * 7 + i; if (dn >= 3 * 7 + 2 && dn <= 5 * 7 + 4) notes.push({dn, l: L[i], o}); }
+    const n = pickOf(notes), step = n.dn - (4 * 7 + 2), wrong = shuffle([...L].filter(x => x !== n.l)).slice(0, 3);
+    return {key: 'sn' + step, q: 'Name this note', a: n.l, opts: shuffle([n.l, ...wrong]), pic: () => h('div', {class: 'qz-staff', html: gStaffCard(step, '')}),
+      hint: 'Lines bottom to top: E G B D F. Spaces: F A C E.', why: `It is ${n.l}. Count the lines (E G B D F) and spaces (F A C E) up from the bottom${step < 0 ? ', then keep going below on the ledger lines' : ''}.`}; },
+  staffTap: () => { const L = 'CDEFGAB', notes = []; for (let o = 3; o <= 5; o++) for (let i = 0; i < 7; i++) { const dn = o * 7 + i; if (dn >= 3 * 7 + 2 && dn <= 5 * 7 + 0) notes.push({dn, i, o}); }
+    const n = pickOf(notes), step = n.dn - (4 * 7 + 2), pc = NAT_PC[n.i], midi = (n.o + 1) * 12 + pc - 12;   // written octave up: sounds a twelve lower
+    return {key: 'st' + step, q: 'Tap where this note lives in first position', a: L[n.i], pic: () => h('div', {class: 'qz-staff', html: gStaffCard(step, '')}),
+      tap: {frets: 4, good: (s, f) => OPEN_MIDI[s] + f === midi}, hint: 'Name it first (E G B D F on the lines), then find it in the first four frets.',
+      why: `It is ${L[n.i]}. In first position every natural note is on an open string or in the first three frets.`}; },
+  // the shape: name what the box shows
+  nameShape: () => { const pool = [[0, ''], [2, ''], [4, ''], [7, ''], [9, ''], [5, ''], [9, 'm'], [4, 'm'], [2, 'm'], [11, '7'], [7, '7'], [2, '7'], [4, '7']].filter(([r, q]) => shapeOf(r, q));
+    const [r, q] = pickOf(pool), sh = shapeOf(r, q), name = SH[r] + q, others = shuffle(pool.filter(([r2, q2]) => SH[r2] + q2 !== name)).slice(0, 3).map(([r2, q2]) => SH[r2] + q2);
+    return {key: 'ns' + name, q: 'Which chord is this?', a: name, opts: shuffle([name, ...others]), pic: () => h('button', {class: 'cbox qz-card', type: 'button', 'aria-label': 'Hear the chord', on: {click: () => playChord(sh.frets)},
+        html: chordSVG(sh, {color: 'var(--navy)'}).replace(/<text[^>]*font-size="11\.5"[^>]*>[^<]*<\/text>/g, '')}),
+      hint: 'Find the root: the lowest string played usually names the chord.', why: `It is ${name}. Tap the box to hear it.`}; },
+};
+const QZ_FOR = {neck: ['tapNote', 'tapNote', 'tapAny'], notes: ['tapNote', 'tapAny'], frets: ['tapAny'], strings: ['tapNote'], accidentals: ['tapNote'], landmarks: ['tapOctave', 'tapAny'], octaves: ['tapOctave', 'tapOctave'],
+  halfsteps: ['tapNote'], fretboard: ['tapNote', 'tapAny'], triads: ['hearQuality'], qualities: ['hearQuality'], majmin: ['hearQuality', 'hearQuality'], colours: ['hearQuality'], sevenths: ['hearSeventh', 'hearSeventh'],
+  interval: ['hearInterval', 'hearInterval'], intervalname: ['hearInterval'], intervals: ['hearInterval'], intervalquality: ['hearInterval'], notation: ['staffName', 'staffTap'], tabread: ['staffName'],
+  diagrams: ['nameShape', 'nameShape'], barre: ['nameShape'], chordsinkey: ['nameShape'], basics: ['tapNote']};
+Object.entries(QZ_FOR).forEach(([tp, ks]) => { if (QBANK[tp]) ks.forEach(k => QBANK[tp].push(QZ_EXTRA[k])); });
 
 /* ---------------- the overworld's regions: each module's stretch of road takes on its world's ground and props,
    so the map shows the journey the battles take — meadow, dunes, giant garden, shoals, clouds, snow, copperworks,
@@ -5195,18 +5398,20 @@ function quizView(v, ch, idx) {
   // ---- the battle: you have HEARTS hearts; the critter has one HP per right answer you need. A right answer is your
   // spell landing (−1 HP); a wrong one is the critter's attack landing on you (−1 heart). Clear its HP to win; run out
   // of hearts and the battle is lost. Points from right answers (and streaks) buy hints.
-  const wrap = h('div', {style: 'max-width:720px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px'});
+  const wrap = h('div', {class: 'qz', style: 'max-width:720px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px'});   // KOA-SESSION PORT: .qz is the iPad's battle layout
   v.append(wrap);
   const sage = h('div', {style: 'text-align:center'}, mageTile(0, 72));
-  const counter = h('div', {class: 'muted', style: 'text-align:center;font-weight:800;min-height:1.3em'});
-  const qh = h('div', {style: 'font-size:21px;font-weight:800;min-height:1.4em;text-align:center'});
-  const opts = h('div', {style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center'});
+  const counter = h('div', {class: 'muted qz-count', style: 'text-align:center;font-weight:800;min-height:1.3em'});
+  const qh = h('div', {class: 'qz-q', style: 'font-size:21px;font-weight:800;min-height:1.4em;text-align:center'});
+  const vis = h('div', {class: 'qz-vis'});
+  const opts = h('div', {class: 'qz-opts', style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center'});
   const hintRow = h('div', {style: 'text-align:center;min-height:1.6em'});
-  const bookBtn = h('button', {class: 'btn small', style: 'align-self:center', on: {click: () => showBook(current())}}, '📖 Open the book');
-  const fb = h('div', {'aria-live': 'polite', style: 'min-height:40px;text-align:center'});
+  const bookBtn = h('button', {class: 'btn small qz-book', style: 'align-self:center', on: {click: () => showBook(current())}}, '📖 Open the book');
+  const fb = h('div', {class: 'qz-fb', 'aria-live': 'polite', style: 'min-height:40px;text-align:center'});
   const ar = arena(ch.mod, sage);
   const showPts = (gain = 0) => { GAME_GAIN = gain; drawBar(); };
-  wrap.append(ar, counter, qh, opts, bookBtn, hintRow, fb);
+  hintRow.classList.add('qz-hint');
+  wrap.append(ar, counter, qh, vis, opts, bookBtn, hintRow, fb);
 
   const qs = buildQuiz(primary, review, ch.exam ? 16 : 12);
   // the recall bonus: every chapter past Module 1 ends (once the critter is beaten) with one question pulled back from
@@ -5237,12 +5442,16 @@ function quizView(v, ch, idx) {
     counter.textContent = Q.bonus ? `★ Bonus · a memory from ${Q.from} · worth a turquoise ✦`
       : `Question ${i + 1} · ${foeMax - right} hit${foeMax - right === 1 ? '' : 's'} to win` + (streak > 1 ? ` · ${streak} in a row` : '') + (Q.review ? ' · review' : '');
     qh.textContent = Q.q;
-    opts.replaceChildren(...Q.opts.map(o => h('button', {class: 'btn', style: 'font-size:16px;min-height:52px;padding:8px 18px;white-space:normal;max-width:320px', on: {click: () => pick(o, Q)}}, String(o))));
+    vis.replaceChildren(); wrap.classList.toggle('has-vis', !!(Q.pic || Q.listen || Q.tap)); wrap.classList.toggle('is-tap', !!Q.tap);
+    if (Q.pic) vis.append(Q.pic());
+    if (Q.listen) { vis.append(h('button', {class: 'btn qz-hear', type: 'button', on: {click: () => { audio(); Q.listen(); }}}, '🔊 Hear it again')); setTimeout(() => { if (current() === Q) { audio(); Q.listen(); } }, 350); }
+    if (Q.tap) opts.replaceChildren(qNeck(Q.tap, (s, f) => pick({s, f}, Q)));
+    else opts.replaceChildren(...Q.opts.map(o => h('button', {class: 'btn', style: 'font-size:16px;min-height:52px;padding:8px 18px;white-space:normal;max-width:320px', on: {click: () => pick(o, Q)}}, String(o))));
     hintRow.replaceChildren(); hintShown = false; bookBtn.style.visibility = '';
     fb.textContent = ''; drawBar(); }
   function pick(o, Q) { if (answered) return; answered = true; bookBtn.style.visibility = 'hidden';
-    const ok = String(o) === String(Q.a);
-    [...opts.children].forEach(btn => { btn.disabled = true; if (btn.textContent === String(Q.a)) btn.classList.add('acc'); else if (btn.textContent === String(o) && !ok) btn.style.opacity = '.45'; });
+    const ok = Q.tap ? Q.tap.good(o.s, o.f) : String(o) === String(Q.a);
+    if (Q.tap) opts.firstChild.reveal(o.s, o.f, ok); else [...opts.children].forEach(btn => { btn.disabled = true; if (btn.textContent === String(Q.a)) btn.classList.add('acc'); else if (btn.textContent === String(o) && !ok) btn.style.opacity = '.45'; });
     hintRow.replaceChildren();
     let gain = 0;
     if (Q.bonus) { if (ok) { store.set('course.gems', gems() + 1); addPoints(PTS_BONUS); gain = PTS_BONUS; } Music.fx(ok ? 'coin' : 'bump'); }
@@ -5255,7 +5464,8 @@ function quizView(v, ch, idx) {
       h('div', {style: `font-weight:800;font-size:16px;color:var(--${ok ? 'sage' : 'rust'})`, html: Q.bonus ? (ok ? '✓ Remembered! <b>+1 turquoise ✦</b>' : `✗ No turquoise this time — it was <b>${Q.a}</b>.`)
         : ok ? `✓ Right! Your spell hits${gain ? ` · <b>+${gain} ◆</b>` : ''}` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < HEARTS ? ` ${HEARTS - hits} heart${HEARTS - hits === 1 ? '' : 's'} left.` : ''}`}),
       Q.why ? h('div', {class: 'lede', style: 'font-size:14px;margin:6px auto 0;max-width:54ch'}, Q.why) : '',
-      h('button', {class: 'btn acc', style: 'margin-top:12px', on: {click: () => next(Q, over)}}, Q.bonus || over ? 'See result' : 'Next')); if (!gain) drawBar(); }
+      h('button', {class: 'btn acc', style: 'margin-top:12px', on: {click: () => next(Q, over)}}, Q.bonus || over ? 'See result' : 'Next')); if (!gain) drawBar();
+    requestAnimationFrame(() => fb.scrollIntoView({block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'})); }
   function next(Q, over) {
     $('#page') && ($('#page').scrollTop = 0);
     if (Q.bonus) return finish(true);
@@ -5265,15 +5475,18 @@ function quizView(v, ch, idx) {
     const best = store.get('course.best', {}); best[id] = Math.max(best[id] || 0, right); store.set('course.best', best);
     let bonus = 0;
     if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
+    const day = won ? questWin() : null;   // KOA-SESSION PORT: Quest streaks
     Music.fx(won ? 'win' : 'lose'); finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
     sage.replaceChildren(mageTile(won ? 2 : 0, 72)); ar.beaten(won); counter.textContent = ''; hintRow.replaceChildren();
-    qh.textContent = won ? (hits ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); bookBtn.remove();
+    qh.textContent = won ? (hits ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
     fb.replaceChildren(h('div', {style: 'font-size:18px', html: won
         ? `${right} spells landed${hits ? `, ${hits} hit taken` : ', not a scratch'}. <b>+${bonus} ◆</b> — ${ch.challenge ? `all of ${MODULES[ch.mod].name} is open, and everything it unlocks` : 'the next chapter is open'}.`
         : `The ${ARENAS[Math.min(ARENAS.length - 1, ch.mod)].name.replace(/^The /, '').toLowerCase()} critter got you after ${right} hit${right === 1 ? '' : 's'}. Read the explanations and try again.`}),
+      day && day.first ? h('div', {class: 'qz-day'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, `${day.n}-day streak`), day.gems ? h('span', {}, `${day.mile} days in a row · +${day.gems} turquoise ✦`) : h('span', {}, 'Today counts.')) : '',
       h('div', {style: 'margin-top:16px;display:flex;gap:12px;justify-content:center'},
         h('button', {class: 'btn', on: {click: again}}, 'Try again'),
-        h('button', {class: 'btn acc', on: {click: back}}, 'Back to the map'))); }
+        h('button', {class: 'btn' + (won && questNextAt() >= 0 ? '' : ' acc'), on: {click: back}}, 'Back to the map'),
+        won && questNextAt() >= 0 ? h('button', {class: 'btn acc', on: {click: () => { LIVE = null; questGo(questNextAt()); }}}, `Next battle · ${LESSONS[questNextAt()].name} →`) : '')); }
   render();
   LIVE = {id, el: wrap, game: GAME, done: false};
 }
@@ -5396,7 +5609,7 @@ function roadView(v) {
   const colL = h('div', {class: 'wcol wcol-l'}), colR = h('div', {class: 'wcol wcol-r'});
   const map = h('div', {class: 'wmap' + (narrow ? ' one' : '')}, narrow ? colR : colL, narrow ? '' : colR);
   scene.append(pixelTitle(night), cv, map);
-  v.append(scene);
+  v.append(questCard('qc-map'), scene);   // KOA-SESSION PORT: Quest streaks
   let gi = 0, wizHolder = null;
   const nodeEls = [], nodeSts = [], isles = [];
   MODULES.forEach((m, mi) => {
@@ -5504,7 +5717,7 @@ function paintWorld(ctx, W, H, lands, night) {
 }
 
 // the Learn page: the course road (with the Index still reachable until it moves to the cover)
-PAGES.push({id: 'game', no: '🎮', name: 'The Game', blurb: 'the course · a world of lessons', acc: 'var(--navy)', draw(v) {
+PAGES.push({id: 'game', no: '🎮', name: 'Quest', blurb: 'the course · a world of lessons', acc: 'var(--navy)', draw(v) {
   pageScroll = false;
   Music.sync();   // a day/night flip or a new world swaps the song
   const s = state('course', {open: -1});
@@ -7899,6 +8112,13 @@ function stylesView(v, tools) {
    (learnAt, learnTerm, learnShow), where "play it" goes (learnGo) and how the two courses open (learnCourse). */
 const LN = D.learn;
 const LN_SUB = Object.fromEntries(LN.subjects.map(s => [s.id, s]));
+// KOA-SESSION PORT: From Tab to Staff is a diagram in Notes & intervals now, not a course (pwa/src/learn.js)
+if (LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.notes.tools.push({id: 'tabstaff', name: 'Tab to staff', line: 'the same music written two ways'});
+// KOA-SESSION PORT: trimmed repeats. Rhythm said "keep the strumming hand moving" twice, How chords move said V goes to I
+// twice, the capo said "each fret is a semitone" twice; the two reading ideas move beside the Tab to staff diagram.
+(() => { const drop = (sub, t) => { const S = LN_SUB[sub]; if (S) S.ideas = S.ideas.filter(d => d.t !== t); };
+  drop('rhythm', 'The strumming hand'); drop('moves', 'The V wants to go home'); drop('tunings', 'Each fret is a semitone');
+  const R = LN_SUB.rhythm, N = LN_SUB.notes; if (R && N) ['Tab and staff together', 'Guitar sounds an octave low'].forEach(t => { const d = R.ideas.find(x => x.t === t); if (d) { R.ideas = R.ideas.filter(x => x !== d); N.ideas.push(d); } }); })();
 const LN_C = Object.fromEntries((D.concepts || []).map(c => [c.id, c]));
 const LN_HOME = {}; LN.subjects.forEach(s => s.terms.forEach(t => { LN_HOME[t] = s.id; }));
 const LN_PAGE = {chords: 'Chords', scales: 'Scales', righthand: 'Right Hand'};
@@ -8031,6 +8251,29 @@ const LN_TOOLS = {
     for (const s of D.scales) t.append(h('tr', {}, h('td', {class: 'k'}, h('button', {type: 'button', 'aria-label': `Hear ${s.name}`, on: {click: () => { const t0 = lnNow(); [...s.steps, 12].forEach((x, i) => playMidi(48 + x, t0 + i * .26, {kind: 'note', gain: .4})); }}}, s.name)),
       CH.map((c, i) => { const j = s.steps.indexOf(i); return h('td', {class: j >= 0 ? 'on' : ''}, j >= 0 ? s.degrees[j] : ''); })));
     return {grow: 'x1.5', body: t, line: 'degrees from the root · tap a name to hear it · one note separates Dorian from natural minor', go: {page: 'scales', mode: 'shapes', set: {}}};
+  },
+  tabstaff() {   // a tune in layers (tab, rhythm, names, staff, bars, key), and one note: tap the neck, see it on the staff
+    const ST = D.staff || [], T = LS.t, li = Math.min(T.tsl || 0, ST.length - 1), L = ST[li];
+    const lay = T.tsly = Object.assign({tab: 1, rhythm: 1, names: 0, staff: 1, bars: 1, key: 1}, T.tsly); lay.tab = 1;
+    const big = h('div', {class: 'ln-ts-big'}), draw = lit => { big.innerHTML = tabStaffSVG(L, {lay, lit}); }; draw(-1);
+    const layers = h('div', {class: 'ln-seg ln-ts-lay', role: 'group', 'aria-label': 'Layers'}, STAFF_LAYERS.filter(([k]) => k !== 'tab').map(([k, lab]) =>
+      h('button', {type: 'button', 'aria-pressed': lay[k] ? 'true' : 'false', on: {click: () => { lay[k] = lay[k] ? 0 : 1; lnSave(); lnRender(); }}}, lab)));
+    const caps = h('div', {class: 'ln-ts-caps'}, STAFF_LAYERS.filter(([k]) => lay[k] && L.captions[k]).map(([k, lab]) => h('p', {}, h('b', {}, lab), ' ', L.captions[k])));
+    // one note: the first five frets; the tapped one is drawn on the staff (written an octave above how it sounds)
+    const one = h('div', {class: 'ln-ts-one'}), card = h('div', {class: 'ln-ts-card'});
+    const showNote = (s, f) => { const w = OPEN_MIDI[s] + f + 12, pc = w % 12, nm = SH[pc], li2 = 'CDEFGAB'.indexOf(nm[0]), step = (Math.floor(w / 12) - 1) * 7 + li2 - 30;
+      card.replaceChildren(h('div', {html: gStaffCard(step, nm[1] || '')}), h('b', {}, nm), h('span', {}, `${['low E', 'A', 'D', 'G', 'B', 'high E'][s]} string · ${f ? 'fret ' + f : 'open'}`));
+      neck.replaceWith(neck = gNeck(tap, {litKey: s + ':' + f})); };
+    const tap = (s, f) => { T.tsn = s + ':' + f; lnSave(); audio(); playMidi(OPEN_MIDI[s] + f, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); showNote(s, f); };
+    let neck = gNeck(tap); one.append(h('div', {class: 'ln-ts-neck'}, neck), card);
+    const [s0, f0] = String(T.tsn || '2:2').split(':').map(Number); showNote(s0, f0);
+    return {grow: 'x1.8', ctl: [lnPick('Tune', ST.map((x, i) => [i, x.title]), li, x => lnSet('t', 'tsl', +x), {cls: 'ln-name'}), layers],
+      line: `${L.title} · ${L.blurb} · tap any layer to add it`,
+      body: h('div', {class: 'ln-ts'}, big, h('div', {class: 'ln-ts-row'}, h('div', {class: 'ln-ts-onebox'}, h('p', {class: 'ln-k ln-ts-k'}, 'One note · tap a fret'), one), caps)),
+      play: ['Read along', done => { const q = 60 / lnBpm(); let acc = 0; const ev = [];
+        L.notes.forEach((n, k) => { ev.push({at: acc * q, fn: n.rest ? undefined : (t => playMidi(OPEN_MIDI[n.s] + n.f, t, {kind: 'note', gain: .4, dur: n.beats * q * .92})), ui: () => draw(k)}); acc += n.beats; });
+        for (let b = 0; b < Math.round(acc); b++) ev.push({at: b * q, fn: t => click(t, b % L.beatsPerBar === 0)});
+        ev.sort((a, b) => a.at - b.at); Seq.run(ev, acc * q, () => { draw(-1); done(); }); }]};
   },
   grooves() {
     const G = LN.grooves, i = Math.min(LS.t.groove, G.length - 1), [nm, lo, hi] = G[i], mid = Math.round((lo + hi) / 2);
@@ -8302,11 +8545,9 @@ function lnHome() {
       s.tools.length ? [h('span', {class: 'ln-k'}, s.tools.length > 1 ? 'Tools' : 'Tool'), h('div', {}, s.tools.map((t, i) => jump(s, 'tool', i, h('span', {}, t.name))))] : null,
       h('span', {class: 'ln-k'}, 'Ideas'), h('div', {}, s.ideas.slice(from, from + k).map((d, j) => jump(s, 'idea', from + j, h('i', {class: from + j === at ? 'on' : ''}, String(from + j + 1)), h('span', {}, d.t)))),
       s.cols.length ? [h('span', {class: 'ln-k'}, 'Try'), h('div', {}, s.cols.map((c, i) => jump(s, 'col', i, h('span', {}, c.name), h('small', {}, String(LN.counts[c.id])))))] : null); };
-  const courses = () => h('div', {class: 'ln-courses'}, h('span', {class: 'ln-k'}, 'Courses'), Object.keys(LN_COURSE).map(c => h('button', {type: 'button', 'data-course': c, on: {click: () => learnCourse(c)}},
-    h('b', {}, LN_COURSE[c][0]), h('span', {}, LN_COURSE[c][1]), h('small', {}, lnCourseAt(c)))));
   const grid = lnWide ? h('div', {class: 'ln-grid'}, LN.subjects.map(s => h('div', {class: 'ln-card', 'data-sub': s.id},
       h('button', {class: 'ln-card-go', type: 'button', on: {click: () => lnOpen(s.id)}}, h('span', {class: 'ln-emb', html: s.emblem}), h('b', {}, s.name), h('span', {class: 'ln-line'}, s.line)),
-      inside(s), h('button', {class: 'ln-card-all', type: 'button', on: {click: () => lnOpen(s.id)}}, `${s.ideas.length} ideas · ${s.terms.length} terms`))), courses())
+      inside(s), h('button', {class: 'ln-card-all', type: 'button', on: {click: () => lnOpen(s.id)}}, `${s.ideas.length} ideas · ${s.terms.length} terms`))), questCard('qc-learn'))   // KOA-SESSION PORT: Quest in the tenth place
     : h('div', {class: 'ln-grid'}, LN.subjects.map(s => h('button', {class: 'ln-card', type: 'button', 'data-sub': s.id, on: {click: () => lnOpen(s.id)}},
     h('span', {class: 'ln-emb', html: s.emblem}), h('b', {}, s.name), h('span', {class: 'ln-line'}, s.line))));
   const results = h('div', {class: 'ln-results', hidden: true});
@@ -8324,8 +8565,7 @@ function lnHome() {
         last ? h('button', {class: 'ln-cont', type: 'button', on: {click: () => lnOpen(last.S.id, last.at)}}, h('span', {class: 'ln-k'}, 'Continue'), h('span', {class: 'ln-emb', html: last.S.emblem}), h('b', {}, last.title), h('small', {}, `${last.S.name} · ${last.kind}`)) : null),
       az, results, grid); }
   return h('div', {class: 'ln ln-home'}, h('div', {class: 'ln-top'}, box), results, grid,
-    h('div', {class: 'ln-courses'}, h('span', {}, 'Courses'), h('button', {type: 'button', 'data-course': 'adventure', on: {click: () => learnCourse('adventure')}}, 'Adventure Mode'),
-      h('button', {type: 'button', 'data-course': 'staff', on: {click: () => learnCourse('staff')}}, 'From Tab to Staff')));
+    questCard('qc-learn qc-phone'));
 }
 
 /* ---------------------------------------------------------------- drawing */
@@ -9852,7 +10092,7 @@ function rhFingerPad(v, {tools, title, mood, tab, groups, cur, open, S, P0, P, c
 }
 
 // the tabs in their order; the game sits outside them, opened from Learn
-const PAGE_ORDER = [...TABS, 'game'];
+const PAGE_ORDER = [...TABS];
 PAGES.sort((a, b) => PAGE_ORDER.indexOf(a.id) - PAGE_ORDER.indexOf(b.id));
 buildTop();
 // open on the #page asked for (old names still work), else the page used last, else Chords
