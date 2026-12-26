@@ -14,3 +14,6 @@ Built file only. Copy at the PC; each spot is marked `KOA-SESSION PORT`.
 ## pwa/src/righthand.js, `rhView`
 - `RHV_PHONE = matchMedia('(max-width: 759px)')`. On a phone the svg's viewBox starts at x=300 (the 4th fret to the bridge), so the guitar,
   pick and fingers draw about twice as large. A cream strip with the string names sits at the cut.
+
+## Header tabs on a phone
+- In the header block's `@media (max-width:760px)` rule (CHANGES-NAV.md): `.nav{justify-content:space-between}` and `.nav button{flex:1 1 auto;min-width:0;padding:0 2px;font-size:clamp(12px,3.6vw,15px);letter-spacing:-.01em}`, with the underline inset 4px. The text-tab rule had been overriding the phone sizing, so the labels overlapped.
