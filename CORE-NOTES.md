@@ -27,7 +27,14 @@ each app at its own URL.
   shared theory banks drop any question that names guitar strings.
 - Not yet on the core: Sunburst (a fork from before the core; its regions would be its curriculum, data, skin and
   course voice). The CAGED, Anchors and "Find the root" tools are guitar-only; an app hides them (`chordModes`).
-- After changing the core: rebuild every app (`node core/build.mjs koa ~/ukulele-mastery-book`), bump each sw.js.
+- An app picks its tab bar (`tabs`), its playing pages (`playing`), the page it opens on (`home`) and what Create writes
+  (`writes`: 'tab', or 'melody' for a voice); its own pages go in the `pages` region. Each app keeps Create's
+  recordings in its own IndexedDB (`<id>-memos`; Fretloom's stays `fretloom-memos`): the family shares one origin.
+- Kindred (`core/apps/kindred/`, 27 Dec 2026): the voice, no game (Trevor). Tabs Voice · Breathe · Together · Create ·
+  Learn; `pages.js` holds the three voice pages, the sung tone (`singTone`), the mic follower (`Listen`) and the voice
+  meter that replaces the tuner. `voice.json` is the first Kindred's D, kept under `D.voice`; `gen-data.mjs` adds it to
+  the core's theory and rewrites Learn for a voice. The string pages are built but off the tab bar.
+- After changing the core: rebuild every app (`node core/build.mjs koa ~/ukulele-mastery-book`, `node core/build.mjs kindred ~/vocal-mastery-book`), bump each sw.js.
 
 ## What the core must handle (by instrument)
 - Ukulele: re-entrant tuning (high g: the 4th string is not the lowest note), four strings, low-G option.

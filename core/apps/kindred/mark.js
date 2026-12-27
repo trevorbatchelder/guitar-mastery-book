@@ -1,0 +1,2 @@
+// Kindred's mark: two voices, a gold circle and a teal one, overlapping inside two rings (the first Kindred's icon)
+const MARK = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".55"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--gold)" stroke-width="2.4" opacity=".8"/><circle cx="25" cy="32" r="12.5" fill="var(--gold)"/><circle cx="39" cy="32" r="12.5" fill="var(--teal)" opacity=".85"/></svg>`;

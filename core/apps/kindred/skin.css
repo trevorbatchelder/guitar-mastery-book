@@ -1,0 +1,73 @@
+/* Kindred's look (from the first Kindred): warm paper by day, deep dusk blue by night; gold and teal for the two voices.
+   Only the theme's variables, the brand and the voice pages' own pieces change: the frame is the core's. */
+:root{
+  --bg:#fbf1e1; --panel:#f3e4cc; --panel2:#e9d5b5; --ink:#2b2420; --ink2:#4a3d33; --mute:#7f7162; --rule:#dcc8a8;
+  --rust:#c0632e; --gold:#b8862b; --wire:#cdb68f; --str:#4a3d33; --onacc:#fff8ec; --dark:#2b2420; --ondark:#fff8ec;
+  --p1:#2f8f86; --p2:#7a8f3a; --p3:#c0632e; --p4:#8a5a2a; --p5:#3a5a9c;
+  --teal:#2f8f86; --sage:#7a8f3a; --plum:#8a4a6a; --navy:#3a5a9c;
+  --ok:#3d8a5a; --warn:#b8862b; --bad:#c2443a; --acc:var(--teal);
+  --display:'Iowan Old Style','Palatino','Georgia',serif;
+  --title:'Iowan Old Style','Palatino','Georgia',serif;
+}
+:root[data-theme="moon"]{
+  --bg:#141a24; --panel:#1b2330; --panel2:#232d3d; --ink:#f4ead8; --ink2:#ddd0b8; --mute:#9aa3b0; --rule:#2c3747;
+  --rust:#f08a5a; --gold:#e8b44f; --wire:#33405a; --str:#e9dcc8; --onacc:#141a24; --dark:#0b0f16; --ondark:#f4ead8;
+  --p1:#5fc0b5; --p2:#a6c36a; --p3:#f08a5a; --p4:#d89a6a; --p5:#7aa6d0;
+  --teal:#5fc0b5; --sage:#a6c36a; --plum:#d891b0; --navy:#7aa6d0;
+  --ok:#7cc89a; --warn:#e8b44f; --bad:#ff7a6b; --acc:#5fc0b5; color-scheme:dark;
+}
+.brand b{font-family:var(--display);font-weight:700;letter-spacing:.01em}
+/* ---------------- the voice pages */
+.kv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;padding:4px 2px 12px}
+.kv-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kv-rail{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:900px){.kv{grid-template-columns:minmax(0,1fr)}}
+.kv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kv-title{font-family:var(--display);font-size:30px;line-height:1.1;margin:2px 0 0;font-weight:700}
+.kv-theory{font-size:15px;color:var(--ink2);line-height:1.4}
+.kv-theory b{color:var(--teal)}
+.kv-card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.kv-card h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.kv-lane{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--rule);border-radius:14px;touch-action:none}
+.kv-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kv-btn{font:inherit;font-weight:700;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);padding:9px 16px;cursor:pointer;min-height:42px}
+.kv-btn.on,.kv-btn.go{background:var(--teal);border-color:var(--teal);color:var(--onacc)}
+.kv-btn.big{font-size:18px;padding:12px 26px}
+.kv-btn:disabled{opacity:.45}
+.kv-steps{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.kv-steps button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px}
+.kv-steps button.now{background:var(--panel2);font-weight:800}
+.kv-steps .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal);flex:none}
+.kv-steps .done .dot{background:var(--teal)}
+.kv-steps small{margin-left:auto;color:var(--mute);font-weight:600}
+.kv-week{display:flex;gap:8px;align-items:flex-end}
+.kv-week span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);font-weight:700}
+.kv-week i{width:22px;height:22px;border-radius:50%;border:2px solid var(--rule);display:block}
+.kv-week i.on{background:var(--gold);border-color:var(--gold)}
+.kv-week i.today{outline:2px solid var(--teal);outline-offset:2px}
+.kv-stat{display:flex;gap:16px;flex-wrap:wrap}
+.kv-stat div{display:flex;flex-direction:column}
+.kv-stat b{font-family:var(--display);font-size:26px;line-height:1}
+.kv-stat small{color:var(--mute);font-size:12px;font-weight:700}
+.kv-how ol{margin:6px 0;padding-left:20px;line-height:1.45}
+.kv-how p{margin:6px 0;line-height:1.45}
+.kv-how details{margin-top:4px}
+.kv-how summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.kv-score{font-family:var(--display);font-size:22px;font-weight:700;color:var(--teal)}
+.kv-clock{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.kv-ring{display:block;margin:0 auto;width:min(340px,80vw);height:auto}
+.kv-big{font-family:var(--display);font-size:44px;text-align:center;line-height:1.1;margin:4px 0}
+.kv-mid{text-align:center;color:var(--ink2);font-size:16px}
+.kv-list{display:flex;flex-direction:column;gap:6px}
+.kv-list button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border-radius:12px;border:1px solid var(--rule);background:var(--bg)}
+.kv-list button.on{border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.kv-list b{display:block}
+.kv-list small{color:var(--mute)}
+.kv-sing{font-size:14px;color:var(--mute);font-weight:700}
+.kv-sing.hit{color:var(--ok)}
+.kv-meter{font-family:var(--display);font-size:56px;text-align:center;line-height:1}
+.kv-melody{width:100%;height:auto;display:block}
+.kv-lock{color:var(--mute);font-size:13px}
+/* Create for a voice: no capo, and the chords heard by name and numeral, not as guitar boxes */
+.cx-field:has(.cx-capos),.cr-lab:has(.cr-capo),.cx-capos,.capodd{display:none!important}
+.cx-chordsb svg{display:none}

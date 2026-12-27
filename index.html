@@ -2578,6 +2578,10 @@ const APP = {
   range: null,                                                     // the reader's note range (null: from the tuning)
   said: ['low E', 'A', 'D', 'G', 'B', 'high e'],                    // the strings' names in a sentence
   chordModes: null,                                                // the Chords page's sides ({open: 'Open', …}; null: all)
+  tabs: ['game', 'chords', 'scales', 'righthand', 'create', 'learn'],  // the tab bar, in order (an app's own pages come from its pages region)
+  playing: ['chords', 'scales', 'righthand'],                       // the playing pages (no Learn foot, not counted as found)
+  home: 'game',                                                    // the page the app opens on, and the logo goes to
+  writes: 'tab',                                                   // what Create writes a heard line as: 'tab', or 'melody' (notes and solfège, for a voice)
   pima: {home: {i: 3, m: 4, a: 5}, thumb: 2, say: 'p takes the bass strings; i, m and a take the G, B and high e — one finger per string.'},   // the picking hand's home strings
 };
 /*@end:profile*/
@@ -3106,8 +3110,8 @@ const keep = (k, v) => store.set('pg.' + k, v);
 /* ---------------- the frame (1.0): five tabs and a header (the mark, Fretloom, the tuner, day or night). No cover:
    the book opens on the page used last. Chords, Scales and Right Hand are the playing pages: what you play from and one
    mood line, with every picker and setting in a drop-down. Everything that is read lives in Learn (pwa/src/learn.js). */
-const TABS = ['game', 'chords', 'scales', 'righthand', 'create', 'learn'];   // KOA-SESSION PORT: the game is Home, the first tab
-const PLAYING = new Set(['chords', 'scales', 'righthand']);
+const TABS = APP.tabs;   // KOA-SESSION PORT: the game is Home, the first tab
+const PLAYING = new Set(APP.playing);
 // pages the book used to have, and where Learn holds each now: [subject, 'tool' | 'idea' | 'col' | 'term', its id].
 // The game's doors (DOORS) still name the old pages and set the old pages' own settings to say which part they mean;
 // those settings are read here once and cleared, so a bare #cover or #index opens Learn's home.
@@ -3130,7 +3134,7 @@ function pageAt(id) {
 const IC_TUNER = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.5 2v6a3.5 3.5 0 0 0 7 0V2M10 11.5V18"/></svg>';
 function buildTop() {
   $('#top').append(h('button', {class: 'brand', type: 'button', 'aria-label': APP.name + ': go to Home', title: 'Home',   // KOA-SESSION PORT: the logo goes Home (and back to the map from a battle)
-    on: {click: () => { const c = state('course', {}); if (c.open >= 0 || c.challenge >= 0) { LIVE = null; c.open = -1; c.challenge = -1; keep('course', c); } page(pageAt('game')); }}},
+    on: {click: () => { const c = state('course', {}); if (APP.home === 'game' && (c.open >= 0 || c.challenge >= 0)) { LIVE = null; c.open = -1; c.challenge = -1; keep('course', c); } page(pageAt(APP.home)); }}},
     h('span', {class: 'mk', html: MARK, 'aria-hidden': 'true'}), h('b', {}, APP.name)),
     h('nav', {class: 'nav', id: 'nav', 'aria-label': 'Sections'}, TABS.map(id => h('button', {'data-id': id, on: {click: () => page(pageAt(id))}}, PAGES.find(p => p.id === id).name))),
     h('button', {class: 'icon', id: 'tunerbtn', 'aria-label': 'Tuner', html: IC_TUNER, on: {click: openTuner}}),
@@ -9371,7 +9375,7 @@ function stylesView(v, tools) {
 const LN = D.learn;
 const LN_SUB = Object.fromEntries(LN.subjects.map(s => [s.id, s]));
 // KOA-SESSION PORT: From Tab to Staff is a diagram in Notes & intervals now, not a course (pwa/src/learn.js)
-if (LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.notes.tools.push({id: 'tabstaff', name: 'Tab to staff', line: 'the same music written two ways'});
+if (APP.writes === 'tab' && LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.notes.tools.push({id: 'tabstaff', name: 'Tab to staff', line: 'the same music written two ways'});
 // KOA-SESSION PORT: trimmed repeats. Rhythm said "keep the strumming hand moving" twice, How chords move said V goes to I
 // twice, the capo said "each fret is a semitone" twice; the two reading ideas move beside the Tab to staff diagram.
 (() => { const drop = (sub, t) => { const S = LN_SUB[sub]; if (S) S.ideas = S.ideas.filter(d => d.t !== t); };
@@ -10326,7 +10330,7 @@ function createGo(pageId, settings) {
              so the hand moves least (a path through every place each note can be played), on a sixteenth-note grid
              when a steady beat is found, else spaced as heard. */
 const Transcribe = (() => {
-  const STYLES = [['chords', 'Rhythm'], ['finger', 'Fingerstyle'], ['lead', 'Lead']];
+  const STYLES = APP.writes === 'melody' ? [['lead', 'Melody']] : [['chords', 'Rhythm'], ['finger', 'Fingerstyle'], ['lead', 'Lead']];   // a voice sings one line
   const MAXF = 15;
 
   function style(tl) {
@@ -10524,7 +10528,7 @@ const Create = (() => {
 
   const DB = (() => {
     let dbp = null;                                  // one connection for the session; a failure lets the next call try again
-    const db = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open('fretloom-memos', 1);
+    const db = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open(APP.id === 'fretloom' ? 'fretloom-memos' : APP.id + '-memos', 1);   // each app its own: the family shares one origin
       r.onupgradeneeded = () => { r.result.createObjectStore('memos', {keyPath: 'id'}); r.result.createObjectStore('songs', {keyPath: 'id'}); };
       r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }).catch(e => { dbp = null; throw e; }));
     const tx = async (store, mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction(store, mode), out = fn(t.objectStore(store));
@@ -10629,10 +10633,11 @@ const Create = (() => {
   }
   /* ---------------------------------------------------------------- chords or a line, and its tab (Transcribe)
      Heard as: the reading's own judgement, which you can change (m.style keeps your choice). The tab follows it. */
-  const styleOf = m => m.style || Transcribe.style(m.read && m.read.tl);
+  const styleOf = m => APP.writes === 'melody' ? 'lead' : m.style || Transcribe.style(m.read && m.read.tl);
   function tabBlock(m, K, capo, {width = 560, onChange = () => {}} = {}) {
     const r = m.read, box = h('div', {class: 'tr-block'});
     if (!r || r.failed) return box;
+    if (APP.writes === 'melody') return melodyBlock(m, r, box, width);
     if (!r.tl) { box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Tab')),
         h('div', {class: 'tr-old'}, h('span', {}, 'Read before tab was written.'), h('button', {class: 'cr-btn', type: 'button', on: {click: () => { readMemo(m); onChange(); }}}, 'Listen again'))); return box; }
     const heard = Transcribe.style(r.tl), st = styleOf(m);
@@ -10655,6 +10660,39 @@ const Create = (() => {
       const open = OPEN_MIDI.map(x => x + capo); c.sf.forEach(([s, f], k) => playMidi(open[s] + f, A.ctx.currentTime + .02 + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .4})); lightUp(+g.dataset.i); });
     box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Tab'), h('span', {class: 'tr-meta'}, [T.grid ? `♩ = ${T.grid.bpm}` : 'spaced as played', capo ? `capo ${capo}` : ''].filter(Boolean).join(' · '))),
       pic, h('div', {class: 'tr-acts'}, playBtn, copyBtn));
+    return box;
+  }
+  /* a voice's line written down (APP.writes 'melody'): the notes heard, on a pitch lane in time, each with its name and its
+     solfège in the key, the chords over them; Play sings it back (the app's singTone if it has one), Copy gives it as text */
+  function melodyBlock(m, r, box, width) {
+    const tl = r.tl, notes = tl && tl.notes ? tl.notes.filter(n => n[2] >= 90) : (r.notes || []).map((x, i) => [x, i * 400, 380]);
+    const tonic = r.key ? r.key.tonic : notes.length ? notes[0][0] % 12 : 0, minor = r.key && r.key.mode === 'minor', SOL = ['do', 'di', 're', 'me', 'mi', 'fa', 'fi', 'sol', 'le', 'la', 'te', 'ti'];
+    const sol = x => SOL[((x - tonic) % 12 + 12) % 12], nm = x => SH[((x % 12) + 12) % 12] + (Math.floor(x / 12) - 1);
+    box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Melody'), h('span', {class: 'tr-meta'}, [r.key ? `${SH[tonic]} ${minor ? 'minor' : 'major'}` : '', `${notes.length} notes`].filter(Boolean).join(' · '))));
+    if (!notes.length) { box.append(h('p', {class: 'cx-none'}, 'No notes clear enough to write down.')); return box; }
+    const t0 = notes[0][1], t1 = Math.max(...notes.map(n => n[1] + n[2])), ms = notes.map(n => n[0]), lo = Math.min(...ms) - 2, hi = Math.max(...ms) + 2;
+    const W = Math.max(width, Math.min(2400, (t1 - t0) / 1000 * 110)), H = 60 + (hi - lo) * 10 + 34, X = t => 30 + (t - t0) / Math.max(1, t1 - t0) * (W - 50), Y = x => 34 + (hi - x) * 10;
+    const o = [`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="${NS}" role="img" aria-label="the melody heard">`];
+    for (let x = lo; x <= hi; x++) if (((x - tonic) % 12 + 12) % 12 === 0) o.push(`<line x1="26" x2="${W}" y1="${Y(x)}" y2="${Y(x)}" stroke="var(--rule)" stroke-width="1.3"/><text x="22" y="${Y(x) + 4}" font-size="10" text-anchor="end" fill="var(--mute)">${nm(x)}</text>`);
+    const K = keyOfRead(r); let lastC = '';
+    (tl && tl.chords || []).forEach(([root, q, at]) => { const name = chordLabel({root, quality: q}, K); if (name === lastC || at < t0 - 200) return; lastC = name; o.push(`<text x="${X(Math.max(at, t0))}" y="14" font-size="12" font-weight="800" fill="var(--teal)">${name}</text>`); });
+    notes.forEach(([x, at, dur], i) => { const x0 = X(at), x1 = Math.max(x0 + 12, X(at + dur) - 2);
+      o.push(`<g class="tr-col" data-i="${i}"><rect x="${x0}" y="${Y(x) - 6}" width="${x1 - x0}" height="12" rx="6" fill="var(--teal)" opacity=".85"/><text x="${x0}" y="${Y(x) - 9}" font-size="10" font-weight="700" fill="var(--ink)">${SH[((x % 12) + 12) % 12]}</text><text x="${x0}" y="${H - 8}" font-size="10" fill="var(--mute)">${sol(x)}</text></g>`); });
+    o.push('</svg>');
+    const pic = h('div', {class: 'tr-pic', style: 'overflow-x:auto', html: o.join('')});
+    const tone = (x, t, d) => typeof singTone === 'function' ? singTone(x, t, d, {gain: .3}) : playMidi(x, t, {kind: 'note', gain: .4, dur: d});
+    let timers = [];
+    const lightUp = i => pic.querySelectorAll('.tr-col').forEach(g => g.classList.toggle('on', +g.dataset.i === i));
+    const playBtn = h('button', {class: 'cr-btn tr-play', type: 'button', on: {click: () => {
+      if (timers.length) { timers.forEach(clearTimeout); timers = []; playBtn.textContent = 'Sing it back'; lightUp(-1); return; }
+      stopPlay(); const ctx = audio(), t = ctx.currentTime + .08; playBtn.textContent = 'Stop';
+      notes.forEach(([x, at, dur], i) => { tone(x, t + (at - t0) / 1000, Math.max(.12, dur / 1000)); timers.push(setTimeout(() => lightUp(i), (at - t0))); });
+      timers.push(setTimeout(() => { timers = []; playBtn.textContent = 'Sing it back'; lightUp(-1); }, t1 - t0 + 300)); }}}, 'Sing it back');
+    const copyBtn = h('button', {class: 'cr-btn tr-copy', type: 'button', on: {click: async () => {
+      const txt = `${labelOf(m)}\n${r.key ? `Key: ${SH[tonic]} ${minor ? 'minor' : 'major'}\n` : ''}${notes.map(n => nm(n[0])).join(' ')}\n${notes.map(n => sol(n[0])).join(' ')}${lastC ? '\nChords: ' + [...new Set((tl.chords || []).map(c => chordLabel({root: c[0], quality: c[1]}, K)))].join(' ') : ''}`;
+      try { await navigator.clipboard.writeText(txt); toast('Melody copied.'); } catch (e) { share([new File([txt], fileSafe(labelOf(m)) + ' melody.txt', {type: 'text/plain'})], labelOf(m)); } }}}, 'Copy as text');
+    pic.addEventListener('click', e => { const g = e.target.closest('.tr-col'); if (!g) return; const n = notes[+g.dataset.i]; tone(n[0], audio().currentTime + .02, Math.max(.3, n[2] / 1000)); lightUp(+g.dataset.i); });
+    box.append(pic, h('div', {class: 'tr-acts'}, playBtn, copyBtn));
     return box;
   }
   function readMemo(m) {
@@ -11123,7 +11161,7 @@ const Create = (() => {
       const pickSong = id => { stopPlay(); open.song = id; sel.view = 'song'; draw(); };
       const keyLabel = x => reading.has(x.id) ? 'reading…' : x.read && !x.read.failed && x.read.key ? keyOf(x.read.key).label : '';
       const chordsShort = x => { const r = x.read; if (!r || r.failed) return ''; const st = styleOf(x), tag = st ? Object.fromEntries(Transcribe.STYLES)[st] : '';
-        if (!r.chords.length) return tag ? tag + ' · tab' : ''; const K = keyOfRead(r), out = [];
+        if (!r.chords.length) return tag ? tag + (APP.writes === 'melody' ? '' : ' · tab') : ''; const K = keyOfRead(r), out = [];
         r.chords.forEach(c => { const n = chordLabel(c, K); if (out[out.length - 1] !== n) out.push(n); }); return (tag ? tag + ' · ' : '') + out.slice(0, 6).join(' ') + (out.length > 6 ? ' …' : ''); };
       const where = x => songs.flatMap(s => (s.sections || []).filter(c => c.ideas.includes(x.id)).map(c => ({s, c})));
 
@@ -11184,7 +11222,7 @@ const Create = (() => {
         row.addEventListener('click', () => { if (!row.dataset.dragged) pickMemo(x.id); });
         row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickMemo(x.id); } });
         draggable(row, {memo: x.id}, ghostOf(x)); return row; }));
-      if (!memos.length) memoList.append(h('p', {class: 'cx-empty'}, 'Your ideas land here. Record a riff, a strum, a sung or hummed line: anything.'));
+      if (!memos.length) memoList.append(h('p', {class: 'cx-empty'}, APP.writes === 'melody' ? 'Your ideas land here. Sing or hum a line, a hook, a verse: anything.' : 'Your ideas land here. Record a riff, a strum, a sung or hummed line: anything.'));
       memoP.append(h('div', {class: 'cx-phead'}, h('span', {class: 'pad-label'}, 'Ideas'), h('span', {class: 'cx-count'}, memos.length ? String(memos.length) : '')), memoList);
 
       const newSong = h('button', {class: 'cx-new', type: 'button', on: {click: async () => {
@@ -11352,7 +11390,7 @@ const Create = (() => {
       const time = h('span', {class: 'cr-time cx-rtime'}, mine ? len((performance.now() - take.t0) / 1000) : '');
       const btn = h('button', {class: 'cr-rec cx-recbtn' + (mine ? ' on' : ''), type: 'button', 'aria-pressed': mine ? 'true' : 'false'},
         h('span', {class: 'cx-ring'}, h('i', {class: 'cr-dot'})),
-        h('span', {class: 'cx-rlab'}, h('b', {}, mine ? 'Recording' : 'Record an idea'), h('small', {}, mine ? 'tap to stop and keep it' : 'play or sing: Fretloom hears the key, chords and notes')),
+        h('span', {class: 'cx-rlab'}, h('b', {}, mine ? 'Recording' : 'Record an idea'), h('small', {}, mine ? 'tap to stop and keep it' : APP.writes === 'melody' ? `sing: ${APP.name} hears the key, the chords under it and the tune` : `play or sing: ${APP.name} hears the key, chords and notes`)),
         time);
       const meterEl = h('canvas', {class: 'cx-meter', 'aria-hidden': 'true'}), msg = h('span', {class: 'cr-msg'});
       btn.addEventListener('click', async () => {
@@ -11603,14 +11641,17 @@ function rhFingerPad(v, {tools, title, mood, tab, groups, cur, open, S, P0, P, c
   rhShow(lib);
 }
 
+/*@core:pages*/
+/*@end:pages*/
 // the tabs in their order; the game sits outside them, opened from Learn
 const PAGE_ORDER = [...TABS];
-PAGES.sort((a, b) => PAGE_ORDER.indexOf(a.id) - PAGE_ORDER.indexOf(b.id));
+const pageRank = p => { const i = PAGE_ORDER.indexOf(p.id); return i < 0 ? PAGE_ORDER.length : i; };   // pages off the tab bar go last
+PAGES.sort((a, b) => pageRank(a) - pageRank(b));
 buildTop();
 // open on the #page asked for (old names still work), else Home. KOA-SESSION PORT: the app opens on Home, on the map
 const start = (location.hash || '').slice(1);
 if (!knownPage(start) || start === 'game') { const s0 = state('course', {}); s0.open = -1; s0.challenge = -1; keep('course', s0); }
-page(Math.max(0, pageAt(knownPage(start) ? start : 'game')));
+page(Math.max(0, pageAt(knownPage(start) ? start : APP.home)));
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!knownPage(id)) return; const i = pageAt(id); if (i !== at || MOVED[id]) page(i); });
 matchMedia('(max-width:600px)').addEventListener('change', () => { if (PAGES[at].id === 'righthand') redraw(); });   // the strum grid is laid out by width
 RH_PAD.addEventListener('change', () => { if (PAGES[at].id === 'righthand') redraw(); });   // Right Hand: the phone's page or the iPad's (pwa/src/righthand.js)

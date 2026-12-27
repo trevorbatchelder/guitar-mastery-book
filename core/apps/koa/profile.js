@@ -7,6 +7,7 @@ const APP = {
   inlays: [5, 7, 10, 12, 15], frets: 15, capos: [0, 1, 2, 3, 4, 5],
   samples: {dir: '../guitar-mastery-book/samples', sets: ['nylon'], borrow: true, electric: false, what: 'nylon strings'},
   range: [55, 93],
+  tabs: ['game', 'chords', 'scales', 'righthand', 'create', 'learn'], playing: ['chords', 'scales', 'righthand'], home: 'game', writes: 'tab',
   chordModes: {open: 'Open', barre: 'Up the neck', changes: 'Changes', styles: 'Styles'},
   pima: {home: {i: 2, m: 3}, thumb: 1, say: 'The thumb takes the g and C strings; the index the E, the middle the A — one finger per string.'},
 };
