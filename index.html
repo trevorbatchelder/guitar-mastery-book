@@ -2602,10 +2602,29 @@ const APP = {
   home: 'game',                                                    // the page the app opens on, and the logo goes to
   writes: 'tab',                                                   // what Create writes a heard line as: 'tab', or 'melody' (notes and solfège, for a voice)
   pima: {home: {i: 3, m: 4, a: 5}, thumb: 2, say: 'p takes the bass strings; i, m and a take the G, B and high e — one finger per string.'},   // the picking hand's home strings
+  short: null,                                                     // a string that starts up the neck: {string: the fret it starts at} (a banjo's 5th, {0: 5})
+  gaps: 5,                                                         // the spaces between strings a diagram leaves room for (the strings less one fits it exactly)
+  dots: [3, 5, 7, 9, 15],                                          // the single dots drawn on a neck (12 has two)
+  roots: {strings: [0, 1], names: ['6th', '5th'], line: 'count up to your key · E-shape on the 6th, A-shape on the 5th'},   // the strings that name a movable chord
 };
 /*@end:profile*/
 const OPEN_MIDI = APP.tuning, OPEN_PC = OPEN_MIDI.map(m => m % 12), NC = OPEN_MIDI.length;   // NC: strings (courses); everything drawn from it
 const LOW_S = OPEN_MIDI.indexOf(Math.min(...OPEN_MIDI));   // the string with the lowest open note (0 on a guitar, 1 on a high-g ukulele)
+/* A short string (APP.short; only string 0 can be one): frets are always counted from the nut, as tab counts them, so on a
+   string that starts at fret 5 fret 0 is the open string, 1–5 do not exist and 6 is a half step up. Every pitch goes through
+   midiAt/pcAt, every fret drawn or offered through onNeck and seat (where the note sits on the neck: an open short string
+   at its peg). On an instrument with no short string all of these are the plain sums they replace. */
+const SHORT = APP.short || {}, GAPS = APP.gaps || 5, HAS_SHORT = Object.keys(SHORT).length > 0;
+const midiAt = (s, f, open = OPEN_MIDI) => open[s] + (SHORT[s] && f ? f - SHORT[s] : f);
+const pcAt = (s, f, open = OPEN_PC) => ((midiAt(s, f, open) % 12) + 12) % 12;
+const onNeck = (s, f) => !SHORT[s] || f === 0 || f > SHORT[s];
+const seat = (s, f) => SHORT[s] && f === 0 ? SHORT[s] : f;
+const upNeck = (s, f, k) => k && SHORT[s] && f === 0 ? 99 : f + k;   // a note's copy k frets up: an open short string has none
+const lowRow = w => { let s = 0; while (SHORT[s] > w) s++; return s; };   // the lowest-numbered string the fret wire w crosses
+const midY = sy => GAPS === 5 ? (sy(2) + sy(3)) / 2 : (sy(0) + sy(NC - 1)) / 2, highDot = GAPS === 5 ? 4 : NC - 2;   // where a neck's dots sit
+// the fretboard behind a neck drawing (x0: the nut, fw: a fret's width): narrower below the fret where a short string starts
+const neckBoard = (x0, fw, sy, maxf, low = 10) => { const y = sy(NC - 1) - 10, b = sy(0) + low, w = maxf * fw; if (!HAS_SHORT) return `<rect x="${x0}" y="${y}" width="${w}" height="${b - y}" fill="var(--panel)" rx="3"/>`;
+  const at = SHORT[0], x1 = x0 + (at - 1) * fw, u = sy(1) + low; return `<path d="M${x0} ${y}H${x0 + w}V${b}H${x1 + fw * .3}Q${x1} ${b} ${x1} ${(b + u) / 2}Q${x1} ${u} ${x1 - fw * .3} ${u}H${x0}Z" fill="var(--panel)"/>`; };
 const NAT = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11}, LET = 'CDEFGAB';
 const SH = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const POS = ['--p1','--p2','--p3','--p4','--p5'];
@@ -2742,18 +2761,54 @@ function pluck2(midi, kind, s, el = false) {   // KOA-SESSION PORT: el = an elec
   for (let i = 0; i < len; i++) y[i] *= lvl * (i < rin ? i / rin : 1) * (len - 1 - i < fade ? (len - 1 - i) / fade : 1);
   A.cache.set(key, buf); return buf;
 }
+/* A string over a skin head (a banjo), from the numbers in APP.samples.modelled. The bridge stands on a drum, so the string
+   gives its energy away at once: a loud, bright pluck that falls fast (one loop) over a thinner ring (the other), with the
+   head's own short thump under it and its resonances over both. m: ring [the open string's seconds to -60 dB, how much
+   shorter an octave up], bark (the fast loop's share of that time) and sing (the slow loop's level), high (the seconds the
+   partials near 3 kHz last), pick (where it is struck, a share of the string), bright (the pick's cutoff, Hz), thump
+   [Hz, level, seconds], low (Hz: nothing under it), body [[Hz, Q, dB], …]. It carries its own body, so it goes where the
+   recordings go, past the guitar's box. */
+function pluckHead(midi, kind, s, m) {
+  const key = 'h' + m.id + midi + kind + s; if (A.cache.has(key)) return A.cache.get(key);
+  const sr = A.ctx.sampleRate, f0 = 440 * Math.pow(2, (midi - 69) / 12), mute = kind === 'mute', TAU = 2 * Math.PI;
+  const T = (mute ? .22 : 1) * m.ring[0] * Math.pow(m.ring[1], (midi - 50) / 12), dur = mute ? .3 : Math.min(2.4, T * 1.1 + .2), len = Math.floor(sr * dur);
+  const buf = A.ctx.createBuffer(1, len, sr), y = buf.getChannelData(0);
+  let z = midi * 7919 + s * 104729 + 11 | 0; const rnd = () => ((z = z * 1664525 + 1013904223 | 0) >>> 8) / 8388608 - 1;
+  const cut = 1 - Math.exp(-TAU * (mute ? m.bright * .5 : m.bright) / sr);
+  for (let v = 0; v < 2; v++) {
+    const f = f0 * (v ? Math.pow(2, .9 / 1200) : 1), w = TAU * f / sr, t60 = T * (v ? 1 : m.bark), t3 = Math.min(t60, m.high * (mute ? .35 : v ? 1 : .7)), rho = Math.pow(10, -3 / (f * t60));
+    const q = Math.max(0, 2 * (6.91 / t3 - 6.91 / t60) * sr * sr / (f * Math.pow(TAU * 3000, 2))), a = q ? ((2 * q + 1) - Math.sqrt(4 * q + 1)) / (2 * q) : 0;
+    const P = sr / f - Math.atan2(a * Math.sin(w), 1 - a * Math.cos(w)) / w; let N = Math.floor(P - .1), d = P - N; if (N < 2) { N = 2; d = .1; }
+    const eta = Math.sin((1 - d) * w / 2) / Math.sin((1 + d) * w / 2), line = new Float32Array(N), ex = new Float32Array(N), M = Math.max(1, Math.round(m.pick * N));
+    let lp = 0, l2 = 0; for (let i = 0; i < 2 * N; i++) { lp += cut * (rnd() - lp); l2 += cut * (lp - l2); line[i % N] = l2; }
+    let e = 0; for (let i = 0; i < N; i++) { ex[i] = line[i] - line[(i - M + N) % N]; e += ex[i] * ex[i]; }
+    const g = (v ? m.sing : 1) / Math.sqrt(e / N + 1e-12); for (let i = 0; i < N; i++) line[i] = ex[i] * g;
+    let k = 0, l1 = 0, x1 = 0, a1 = 0;
+    for (let i = 0; i < len; i++) { const o = line[k]; y[i] += o; l1 = (1 - a) * o + a * l1; a1 = eta * (l1 - a1) + x1; x1 = l1; line[k] = rho * a1; if (++k === N) k = 0; }
+  }
+  const pass = (b0, b1, b2, a1, a2) => { let p1 = 0, p2 = 0, q1 = 0, q2 = 0; for (let i = 0; i < len; i++) { const x = y[i], o = b0 * x + b1 * p1 + b2 * p2 - a1 * q1 - a2 * q2; p2 = p1; p1 = x; q2 = q1; q1 = o; y[i] = o; } };
+  { const w = TAU * m.low / sr, c = Math.cos(w), al = Math.sin(w) / 1.42, a0 = 1 + al; pass((1 + c) / 2 / a0, -(1 + c) / a0, (1 + c) / 2 / a0, -2 * c / a0, (1 - al) / a0); }
+  for (const [hz, q, db] of m.body) { const G = Math.pow(10, db / 40), w = TAU * hz / sr, c = Math.cos(w), al = Math.sin(w) / (2 * q), a0 = 1 + al / G; pass((1 + al * G) / a0, -2 * c / a0, (1 - al * G) / a0, -2 * c / a0, (1 - al / G) / a0); }
+  const e0 = Math.min(len, Math.floor(sr * .1)); let e = 0; for (let i = 0; i < e0; i++) e += y[i] * y[i]; const rms = Math.sqrt(e / e0 + 1e-12);
+  const [th, tl, ts] = m.thump; for (let i = 0; i < Math.min(len, sr * ts * 5); i++) { const t = i / sr; y[i] += rms * tl * Math.sin(TAU * th * t * (1 + .25 * Math.exp(-t / .012))) * Math.exp(-t / ts); }
+  const lvl = .36 * Math.pow(10, -(midi - 50) * .12 / 20) / rms * (mute ? .8 : 1), rin = Math.floor(sr * .0005), fade = Math.floor(sr * (mute ? .04 : .12)); let pk = 0;
+  for (let i = 0; i < len; i++) { y[i] *= lvl * (i < rin ? i / rin : 1) * (len - 1 - i < fade ? (len - 1 - i) / fade : 1); pk = Math.max(pk, Math.abs(y[i])); }
+  if (pk > 2.2) for (let i = 0; i < len; i++) y[i] *= 2.2 / pk;
+  A.cache.set(key, buf); return buf;
+}
 /* ================================================================ KOA-SESSION PORT: recorded guitar (belongs in pwa/src/audio.js)
    Steel-string and nylon recordings (samples/, CC0, Meta Open Sound): every string, frets 0–17, two strengths.
    A note plays the recording of its own string at its own fret; a missing fret borrows the nearest one, retuned.
    Until a set has loaded, the synthesised strings above play instead; Electric plays them through the amp in audio(). */
-const SM_SETS = Object.fromEntries([...APP.samples.sets, ...(APP.samples.electric === false ? [] : ['electric'])].map(k => [k, {steel: 'Steel', nylon: 'Nylon', electric: 'Electric'}[k]]));
+const SM_SETS = Object.fromEntries([...APP.samples.sets, ...(APP.samples.electric === false ? [] : ['electric'])].map(k => [k, {steel: 'Steel', nylon: 'Nylon', electric: 'Electric', ...(APP.samples.names || {})}[k]]));
+const MODELLED = APP.samples.modelled || {};   // voices with no recordings: {voice: the numbers pluckHead() makes the string from}
 // borrowed recordings (an instrument with none of its own plays the guitar's): the guitar string and fret a note is on
 const SM_TUNE = APP.samples.borrow ? [40, 45, 50, 55, 59, 64] : OPEN_MIDI;
 const smString = (midi, s) => { if (!APP.samples.borrow) return s; let g = 0; for (let i = 1; i < 6; i++) if (midi >= SM_TUNE[i] && midi - SM_TUNE[i - 1] > 4) g = i; return g; };   // KOA-SESSION PORT: Electric replaces Synth (played by pluck2 through the amp)
 if (store.get('voice', '') === 'synth') store.set('voice', 'electric');
 const SM = {voice: SM_SETS[store.get('voice', APP.samples.sets[0])] ? store.get('voice', APP.samples.sets[0]) : APP.samples.sets[0], bufs: new Map(), loading: new Set(), done: new Set(), got: {}, err: {}};   // got/err: per set, for the status line in ⋯
 function smLoad(v) {
-  if (v === 'electric' || !A.ctx || SM.done.has(v) || SM.loading.has(v)) return;
+  if (v === 'electric' || MODELLED[v] || !A.ctx || SM.done.has(v) || SM.loading.has(v)) return;
   SM.loading.add(v);
   const jobs = []; for (let s = 0; s < 6; s++) for (let f = 0; f <= 17; f++) for (const l of 'sh') if (!APP.samples.borrow || SM_TUNE[s] + f >= Math.min(...OPEN_MIDI) - 1) jobs.push([s, f, l]);
   const decode = ab => new Promise((ok, no) => { const p = A.ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
@@ -2774,12 +2829,12 @@ function smLoad(v) {
     SM.loading.delete(v); SM.done.add(v); smStatus(); });
 }
 // the Sound row's status line: whether the recordings are playing, or the synthesised strings stand in for them
-function smStatus() { const v = SM.voice, n = SM.got[v] || 0, text = v === 'electric' ? 'Electric: modelled strings through an amp'
+function smStatus() { const v = SM.voice, n = SM.got[v] || 0, text = MODELLED[v] ? MODELLED[v].say : v === 'electric' ? 'Electric: modelled strings through an amp'
     : !A.ctx ? `Recorded ${APP.samples.what}: loads at your first tap` : SM.done.has(v) ? (n >= (SM.total && SM.total[v] || 216) * .93 ? `Recorded ${SM_SETS[v].toLowerCase()} ${APP.samples.what}: ready (${n} notes)` : `Recordings didn't load (${n} of ${SM.total && SM.total[v] || 216}${SM.err[v] ? ', ' + SM.err[v] : ''}): playing the synth`)
     : `Loading recorded ${SM_SETS[v].toLowerCase()} ${APP.samples.what}… ${n} of ${SM.total && SM.total[v] || 216}`;
-  document.querySelectorAll('.sm-status').forEach(el => { el.textContent = text; el.classList.toggle('bad', SM.done.has(v) && v !== 'electric' && n < (SM.total && SM.total[v] || 216) * .93); }); }
+  document.querySelectorAll('.sm-status').forEach(el => { el.textContent = text; el.classList.toggle('bad', SM.done.has(v) && v !== 'electric' && !MODELLED[v] && n < (SM.total && SM.total[v] || 216) * .93); }); }
 function smPick(midi, s, kind, gain) {
-  if (SM.voice === 'electric') return null;
+  if (SM.voice === 'electric' || MODELLED[SM.voice]) return null;
   s = smString(midi, s); const fret = midi - SM_TUNE[s]; if (fret < 0) return null;
   const l = gain >= .36 ? 'h' : 's';
   for (let d = 0; d <= 4; d++) for (const g of d ? [fret - d, fret + d] : [fret]) {
@@ -2803,8 +2858,8 @@ function playMidi(midi, t, {gain = .35, kind = 'ring', string = -1, dur} = {}) {
       if (string >= 0) { const v = A.voices[string]; if (v && v.t < t) { v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + .03); try { v.s.stop(t + .05); } catch (e) {} } A.voices[string] = {s: src, g, t}; }
       return src; } }
   const ctx = A.ctx, src = ctx.createBufferSource(), g = ctx.createGain(), s = string >= 0 ? string : stringOf(midi);
-  const el = SM.voice === 'electric' && A.ein;   // KOA-SESSION PORT: electric guitar
-  src.buffer = GUITAR_VOICE === 1 ? pluck(midi, kind) : pluck2(midi, kind, s, !!el); g.gain.value = gain; src.connect(g); g.connect(el ? (A.ebus ? A.ebus[s] : A.ein) : A.bus ? A.bus[s] : A.out); src.start(t);
+  const el = SM.voice === 'electric' && A.ein, md = MODELLED[SM.voice];   // KOA-SESSION PORT: electric guitar
+  src.buffer = md ? pluckHead(midi, kind, s, md) : GUITAR_VOICE === 1 ? pluck(midi, kind) : pluck2(midi, kind, s, !!el); g.gain.value = gain; src.connect(g); g.connect(md && A.sbus ? A.sbus[s] : el ? (A.ebus ? A.ebus[s] : A.ein) : A.bus ? A.bus[s] : A.out); src.start(t);
   if (dur) { g.gain.setValueAtTime(gain, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .06); src.stop(t + dur + .08); }
   if (string >= 0) { const v = A.voices[string]; if (v && v.t < t) { v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + .03); try { v.s.stop(t + .05); } catch (e) {} } A.voices[string] = {s: src, g, t}; }
   return src;
@@ -2821,15 +2876,15 @@ function chuck(t, gain = .25) {          // a muted scratch: filtered noise
 function strum(frets, kind, t, gap = .011) {
   const strs = frets.map((f, s) => f >= 0 ? s : -1).filter(s => s >= 0);
   if (kind === 'x') return chuck(t);
-  if (kind === 'B') { const s = strs[0]; return playMidi(OPEN_MIDI[s] + frets[s], t, {gain: .42, string: s}); }
+  if (kind === 'B') { const s = HAS_SHORT && strs.length > 1 ? strs.find(x => !SHORT[x]) : strs[0]; return playMidi(midiAt(s, frets[s]), t, {gain: .42, string: s}); }
   let order = strs, gain = .27;
   if (kind === 'U') { order = strs.filter(s => s >= NC - 4).reverse(); gain = .2; }   // the top four (a ukulele's all four)
   if (kind === 'X') gain = .4;
   const mk = kind === 'M' ? 'mute' : 'ring';
-  if (GUITAR_VOICE === 1) return order.forEach((s, i) => playMidi(OPEN_MIDI[s] + frets[s], t + i * gap * (kind === 'M' ? .6 : 1), {gain: gain * (kind === 'M' ? 1.1 : 1), kind: mk, string: s}));
+  if (GUITAR_VOICE === 1) return order.forEach((s, i) => playMidi(midiAt(s, frets[s]), t + i * gap * (kind === 'M' ? .6 : 1), {gain: gain * (kind === 'M' ? 1.1 : 1), kind: mk, string: s}));
   // a hand, not a machine: the pick crosses the strings a little unevenly, digs into the first ones and eases off the last
   let at = t; order.forEach((s, i) => { const v = (1.08 - .16 * i / Math.max(1, order.length - 1)) * (.92 + .16 * Math.random());
-    playMidi(OPEN_MIDI[s] + frets[s], at, {gain: gain * (kind === 'M' ? 1.1 : 1) * v, kind: mk, string: s}); at += gap * (kind === 'M' ? .6 : 1) * (.75 + .5 * Math.random()); });
+    playMidi(midiAt(s, frets[s]), at, {gain: gain * (kind === 'M' ? 1.1 : 1) * v, kind: mk, string: s}); at += gap * (kind === 'M' ? .6 : 1) * (.75 + .5 * Math.random()); });
 }
 function click(t, accent) {
   const ctx = A.ctx, o = ctx.createOscillator(), g = ctx.createGain();
@@ -2885,9 +2940,10 @@ function chordSVG(c, {rootPc = null, names = null, color = 'var(--rust)', anchor
   const maxf = played.length ? Math.max(...played) : 0, minf = played.length ? Math.min(...played) : 0;
   const base = maxf <= 5 ? 1 : minf, L = base > 1 ? 34 : 20, T = 30, dx = 22, dy = 26, W = L + dx * (NC - 1) + 18;
   const o = [`<svg viewBox="0 0 ${W} ${T + dy * 5 + 30}" xmlns="${NS}" role="img" aria-label="chord diagram">`];
-  for (let i = 0; i < NC; i++) o.push(`<line x1="${L + i * dx}" y1="${T}" x2="${L + i * dx}" y2="${T + dy * 5}" stroke="var(--str)" stroke-width="${1.6 - i * .1}"/>`);
-  for (let j = 0; j <= 5; j++) o.push(`<line x1="${L}" y1="${T + j * dy}" x2="${L + dx * (NC - 1)}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
-  if (base === 1) o.push(`<rect x="${L - 1.5}" y="${T - 5}" width="${dx * (NC - 1) + 3}" height="6" fill="var(--ink)"/>`);
+  const wire = j => T + j * dy, top = i => SHORT[i] ? Math.max(0, Math.min(5, SHORT[i] - base + 1)) : 0;   // a short string is drawn from the fret it starts at
+  for (let i = 0; i < NC; i++) o.push(`<line x1="${L + i * dx}" y1="${wire(top(i))}" x2="${L + i * dx}" y2="${T + dy * 5 + (top(i) === 5 ? 9 : 0)}" stroke="var(--str)" stroke-width="${1.6 - i * .1}"/>`);
+  for (let j = 0; j <= 5; j++) o.push(`<line x1="${L + lowRow(base - 1 + j) * dx}" y1="${T + j * dy}" x2="${L + dx * (NC - 1)}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
+  if (base === 1) o.push(`<rect x="${L + lowRow(0) * dx - 1.5}" y="${T - 5}" width="${dx * (NC - 1 - lowRow(0)) + 3}" height="6" fill="var(--ink)"/>`);
   else o.push(`<text x="${L - 9}" y="${T + dy / 2 + 5}" font-size="14" font-weight="800" text-anchor="end" fill="var(--ink)">${base}</text>`);
   // barres: one finger flat across 2+ strings at the same fret
   const bars = {};
@@ -2899,12 +2955,12 @@ function chordSVG(c, {rootPc = null, names = null, color = 'var(--rust)', anchor
     for (let s = a; s <= b; s++) if (fr[s] === f) barred.add(s); }
   fr.forEach((f, s) => {
     const x = L + s * dx;
-    if (f < 0) o.push(`<text x="${x}" y="${T - 10}" font-size="15" text-anchor="middle" fill="var(--bad)" font-weight="700">×</text>`);
-    else if (f === 0) o.push(`<circle cx="${x}" cy="${T - 14}" r="5.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`);
-    else if (!barred.has(s)) { const y = T + (f - base + .5) * dy, isRoot = rootPc != null && (OP[s] + f) % 12 === rootPc;
+    if (f < 0) o.push(`<text x="${x}" y="${wire(top(s)) - (top(s) ? 6 : 10)}" font-size="15" text-anchor="middle" fill="var(--bad)" font-weight="700">×</text>`);
+    else if (f === 0) o.push(`<circle cx="${x}" cy="${wire(top(s)) - (top(s) ? 11 : 14)}" r="5.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`);
+    else if (!barred.has(s)) { const y = T + (f - base + .5) * dy, isRoot = rootPc != null && pcAt(s, f, OP) === rootPc;
       o.push(`<circle cx="${x}" cy="${y}" r="10" fill="${isRoot ? color : 'var(--ink)'}"${anchor.includes(s) ? ' stroke="var(--gold)" stroke-width="3" stroke-dasharray="3 2"' : ''}/>`);
       if (fi[s]) o.push(`<text x="${x}" y="${y + 5}" font-size="13" font-weight="800" text-anchor="middle" fill="var(--onacc)">${fi[s] === 5 ? 'T' : fi[s]}</text>`); }
-    if (f >= 0) { const pc = (OP[s] + f) % 12, nm = names && names[pc] ? names[pc] : SH[pc];
+    if (f >= 0) { const pc = pcAt(s, f, OP), nm = names && names[pc] ? names[pc] : SH[pc];
       o.push(`<text x="${x}" y="${T + dy * 5 + 20}" font-size="11.5" font-weight="${pc === rootPc ? 900 : 500}" text-anchor="middle" fill="${pc === rootPc ? color : 'var(--mute)'}">${nm}</text>`); }
   });
   return o.join('') + '</svg>';
@@ -2976,7 +3032,7 @@ function ring(frac, label) {
 function playChord(frets, kind = 'D') { audio(); strum(frets, kind, A.ctx.currentTime + .02); }
 function playRun(box, bpm, onLit, onDone) {
   const up = box.run.map(([s, f], i) => ({s, f, i})), seq = up.concat(up.slice(0, -1).reverse()), step = 60 / bpm / 2;
-  Seq.run(seq.map((n, k) => ({ at: k * step, fn: t => playMidi(OPEN_MIDI[n.s] + n.f, t, {kind: 'note', gain: .4, dur: step * 1.6}), ui: () => onLit(n.i) }))
+  Seq.run(seq.map((n, k) => ({ at: k * step, fn: t => playMidi(midiAt(n.s, n.f), t, {kind: 'note', gain: .4, dur: step * 1.6}), ui: () => onLit(n.i) }))
     .concat([{ at: seq.length * step, ui: () => onLit(-1) }]), 0, onDone);
 }
 
@@ -3480,7 +3536,7 @@ function chordCard(c, {color = 'var(--rust)', sub = '', tuningMidi = null, onpla
   return b;
 }
 function strumMidi(frets, midi, kind, t) { const s = frets.map((f, i) => f >= 0 ? i : -1).filter(i => i >= 0);
-  const order = kind === 'U' ? s.filter(i => i >= 2).reverse() : s; order.forEach((i, k) => playMidi(midi[i] + frets[i], t + k * .012, {gain: .26, string: i})); }
+  const order = kind === 'U' ? s.filter(i => i >= 2).reverse() : s; order.forEach((i, k) => playMidi(midiAt(i, frets[i], midi), t + k * .012, {gain: .26, string: i})); }
 // cycle a list of chords, four strums each, highlighting the one sounding
 function cycleChords(cards, chords, {midi = null} = {}) {
   return (bpm, onStop, onBeat) => { const step = 60 / bpm, ev = [];
@@ -3491,7 +3547,7 @@ function cycleChords(cards, chords, {midi = null} = {}) {
 function tabPlay(notes, draw, grid = {div: 2, per: 2}, say) {   // notes: [[s,f,...]] or steps [{notes:[[s,f]],rh}]; grid and say: the pattern's own (the export), else eighths
   return (bpm, onStop, onBeat) => { const step = 60 / bpm / grid.div, ev = [], bar = grid.bar || notes.length;
     notes.forEach((n, i) => { const grp = n.notes || [n];
-      ev.push({at: i * step, fn: t => grp.forEach(([s, f]) => playMidi(OPEN_MIDI[s] + f, t, {kind: 'note', gain: .38, dur: step * 1.8, string: s})), ui: () => { draw(i); if (i % grid.per === 0) onBeat(i / grid.per); }});
+      ev.push({at: i * step, fn: t => grp.forEach(([s, f]) => playMidi(midiAt(s, f), t, {kind: 'note', gain: .38, dur: step * 1.8, string: s})), ui: () => { draw(i); if (i % grid.per === 0) onBeat(i / grid.per); }});
       if (i % grid.per === 0) ev.push({at: i * step, fn: t => click(t, i % bar === 0)}); });
     ev.push({at: notes.length * step, ui: () => draw(-1)});
     counted(ev, say || notes.map((_, i) => i % 2 ? '&' : String((i >> 1) % M.beats + 1)), step, grid);
@@ -3500,17 +3556,17 @@ function tabPlay(notes, draw, grid = {div: 2, per: 2}, say) {   // notes: [[s,f,
 // tab with stacked notes and p i m a under it (fingerstyle), or finger numbers (practice)
 function tabSVG2(steps, {color = 'var(--plum)', lit = -1, rh = true, scale = 1, count = null} = {}) {   // count: a label over every step (1 & 2 &), lit with it
   const dx = 40, L = 26, T = count ? 40 : 16, dy = 18, W = L + steps.length * dx + 14;
-  const o = [`<svg viewBox="0 0 ${W} ${T + dy * 5 + (rh ? 60 : 34)}" width="${Math.round(W * scale)}" style="max-width:100%;height:auto" xmlns="${NS}" role="img" aria-label="tab">`];
+  const o = [`<svg viewBox="0 0 ${W} ${T + dy * GAPS + (rh ? 60 : 34)}" width="${Math.round(W * scale)}" style="max-width:100%;height:auto" xmlns="${NS}" role="img" aria-label="tab">`];
   for (let i = 0; i < NC; i++) o.push(`<line x1="${L - 12}" x2="${W - 4}" y1="${T + i * dy}" y2="${T + i * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
-  o.push(`<text x="4" y="${T + dy * 2.9}" font-size="15" font-weight="800" fill="var(--mute)">T</text>`);
+  o.push(`<text x="4" y="${T + dy * (GAPS / 2 + .4)}" font-size="15" font-weight="800" fill="var(--mute)">T</text>`);
   const RC = {p: 'var(--rust)', i: 'var(--navy)', m: 'var(--teal)', a: 'var(--plum)'};
   steps.forEach((st, k) => { const x = L + (k + .5) * dx, grp = st.notes || [st];
     const on = k === lit;
     if (count) o.push(`<text class="tab-ct${on ? ' now' : ''}" x="${x}" y="17" font-size="${/\d/.test(count[k]) ? 16 : 14}" font-weight="${on || /\d/.test(count[k]) ? 900 : 700}" text-anchor="middle" fill="${on ? 'var(--rust)' : /\d/.test(count[k]) ? 'var(--ink)' : 'var(--mute)'}">${count[k]}</text>`);
-    if (on) o.push(`<rect class="tab-lit" x="${x - 18}" y="${T - 13}" width="36" height="${dy * 5 + 26}" rx="7" fill="var(--gold)" fill-opacity=".5"/>`);
+    if (on) o.push(`<rect class="tab-lit" x="${x - 18}" y="${T - 13}" width="36" height="${dy * GAPS + 26}" rx="7" fill="var(--gold)" fill-opacity=".5"/>`);
     grp.forEach(([s, f]) => { const y = T + (NC - 1 - s) * dy; o.push(`<rect x="${x - 12}" y="${y - 10}" width="24" height="20" fill="${on ? 'var(--ink)' : 'var(--bg)'}" rx="4"/><text x="${x}" y="${y + 5.5}" font-size="${on ? 17 : 15}" font-weight="900" text-anchor="middle" fill="${on ? 'var(--bg)' : 'var(--ink)'}">${f}</text>`); });
-    if (rh && st.rh) st.rh.forEach((r, j) => o.push(`<text x="${x}" y="${T + dy * 5 + 24 + j * 17}" font-size="16" font-weight="900" text-anchor="middle" fill="${RC[r] || color}">${r}</text>`));
-    else if (!rh && st[2]) o.push(`<text x="${x}" y="${T + dy * 5 + 26}" font-size="15" font-weight="800" text-anchor="middle" fill="${color}">${st[2]}</text>`); });
+    if (rh && st.rh) st.rh.forEach((r, j) => o.push(`<text x="${x}" y="${T + dy * GAPS + 24 + j * 17}" font-size="16" font-weight="900" text-anchor="middle" fill="${RC[r] || color}">${r}</text>`));
+    else if (!rh && st[2]) o.push(`<text x="${x}" y="${T + dy * GAPS + 26}" font-size="15" font-weight="800" text-anchor="middle" fill="${color}">${st[2]}</text>`); });
   return o.join('') + '</svg>';
 }
 const cols = n => n > 7 ? Math.ceil(n / 2) : Math.max(4, n);
@@ -3599,7 +3655,7 @@ const TERM_LIST = (() => {
     'compound time': 'compound-time', 'simple time': 'compound-time', 'harmonic minor': 'harmonic-minor', 'melodic minor': 'melodic-minor', 'natural minor': 'natural-minor',
     'blues scale': 'blues-scale', 'borrowed chords': 'borrowed-chord', 'sus4': 'sus-chord', 'sus2': 'sus-chord', 'tritones': 'tritone', 'leading tone': 'leading-tone',
     'travis': 'travis-picking', 'alternating bass': 'alternating-bass', 'palm mute': 'palm-muting', 'bends': 'bend',
-  });
+  }, D.aliases || {});
   return Object.keys(map).sort((a, b) => b.length - a.length).map(k => [k, map[k]]);
 })();
 const TERM_MAP = Object.fromEntries(TERM_LIST);
@@ -3681,9 +3737,10 @@ PAGES.push({id: 'chords', name: 'Chords', acc: 'var(--rust)', draw(v) {
 
 function slide(c, d) {   // move a closed shape up d frets; names re-spelled, and the notes re-checked against the original quality
   const frets = c.frets.map(f => f < 0 ? f : f + d); if (Math.max(...frets) > 17) { frets.forEach((f, i) => { if (f >= 0) frets[i] = f - 12; }); if (Math.min(...frets.filter(f => f >= 0)) < 1) return null; }
+  if (!frets.every((f, s) => f < 0 || onNeck(s, f))) return null;
   const root = (c.root + d) % 12, q = c.name.replace(/^[A-G][♯♭]?/, '');
-  const before = c.frets.map((f, s) => f >= 0 ? ((OPEN_PC[s] + f - c.root) % 12 + 12) % 12 : null).filter(x => x !== null);
-  const after = frets.map((f, s) => f >= 0 ? ((OPEN_PC[s] + f - root) % 12 + 12) % 12 : null).filter(x => x !== null);
+  const before = c.frets.map((f, s) => f >= 0 ? ((pcAt(s, f) - c.root) % 12 + 12) % 12 : null).filter(x => x !== null);
+  const after = frets.map((f, s) => f >= 0 ? ((pcAt(s, f) - root) % 12 + 12) % 12 : null).filter(x => x !== null);
   if (before.join() !== after.join()) { console.error('slide changed the chord', c.name); return null; }
   return {name: SH[root] + q, frets, fingers: c.fingers, root, names: null, sub: c.sub};
 }
@@ -3695,13 +3752,17 @@ function slide(c, d) {   // move a closed shape up d frets; names re-spelled, an
    finger for each; the gold dots are the root. Neighbouring shapes share notes (a dashed ring), and the second view
    teaches the join from one shape into the next: the shared notes, a run that slides across, and the same pattern in both. */
 const shapeCol = n => `var(${POS[n - 1]})`;
-const pitchOf = ([s, f]) => OPEN_MIDI[s] + f;
+const pitchOf = ([s, f]) => midiAt(s, f);
 // a shape moved up `up` frets (the next shape's copy that sits just above this one)
-const lifted = (sh, up) => up ? {...sh, lo: sh.lo + up, hi: sh.hi + up, notes: sh.notes.map(([s, f, k]) => [s, f + up, k])} : sh;
+const lifted = (sh, up) => up && HAS_SHORT && sh.lo === 0 ? liftedShort(sh, up) : up ? {...sh, lo: sh.lo + up, hi: sh.hi + up, notes: sh.notes.map(([s, f, k]) => [s, f + up, k])} : sh;
+// with a short string, first position moved up the neck: its open note stays behind (and the path is told where the others
+// went), and the frets that were the nut's are held now, so the hand is counted again from the index
+const liftedShort = (sh, up) => { const kept = sh.notes.map((n, i) => i).filter(i => upNeck(sh.notes[i][0], sh.notes[i][1], up) !== 99);
+  return {...sh, lo: sh.lo + up, hi: sh.hi + up, notes: kept.map(i => { const [s, f] = sh.notes[i], above = kept.filter(j => sh.notes[j][0] === s && sh.notes[j][1] > f).length; return [s, f + up, Math.min(f + 1, 4 - above)]; }), path: sh.path.map(i => kept.indexOf(i)).filter(i => i >= 0)}; };
 const nextShape = (kd, sh) => lifted(kd.shapes[sh.join.to - 1], sh.join.up);
 // a dot's label: its finger, its note name or its scale degree
 function dotLabel(label, s, f, finger, kd, scale) {
-  const pc = (OPEN_PC[s] + f) % 12;
+  const pc = pcAt(s, f);
   if (label === 'name') return kd.names[pc] || SH[pc];
   if (label === 'deg') { const i = scale.steps.indexOf((pc - pcof(kd.key) + 12) % 12); return i >= 0 ? scale.degrees[i] : ''; }
   return String(finger);
@@ -3710,21 +3771,21 @@ function dotLabel(label, s, f, finger, kd, scale) {
    a note in both groups is split between their colours; ring: notes that also belong to a neighbouring shape (dashed);
    lit: the note sounding now. */
 function shapeSVG(groups, kd, scale, {label = 'fin', ring = [], lit = null, mini = false} = {}) {   // mini: the dots alone, for a small thumbnail
-  const all = groups.flatMap(g => g.notes), lo = Math.min(...all.map(n => n[1])), hi = Math.max(...all.map(n => n[1]));
+  const all = groups.flatMap(g => g.notes), lo = Math.min(...all.map(n => n[1])), hi = Math.max(...all.map(n => seat(n[0], n[1])));
   const opens = lo === 0, first = opens ? 1 : lo, cols = Math.max(4, hi - first + 1), keyPc = pcof(kd.key);
   const L = mini ? (opens ? 38 : 8) : opens ? 54 : 24, T = 14, dx = groups.length > 1 ? 30 : 36, dy = 26, W = L + cols * dx + (mini ? 8 : 10);
-  const o = [`<svg viewBox="0 0 ${W} ${T + dy * 5 + (mini ? 14 : 32)}" xmlns="${NS}" role="img" aria-label="scale shape, frets ${lo} to ${hi}">`];
-  for (let s = 0; s < NC; s++) { const y = T + (NC - 1 - s) * dy;
-    o.push(`<line x1="${opens ? L - 30 : L}" y1="${y}" x2="${L + cols * dx}" y2="${y}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
+  const o = [`<svg viewBox="0 0 ${W} ${T + dy * GAPS + (mini ? 14 : 32) + (HAS_SHORT ? 6 : 0)}" xmlns="${NS}" role="img" aria-label="scale shape, frets ${lo} to ${hi}">`];
+  const xOf = f => f === 0 && opens ? L - 16 : L + (f - first + .5) * dx, key = (s, f) => s + ':' + f, yOf = s => T + (NC - 1 - s) * dy;
+  for (let s = 0; s < NC; s++) { const y = T + (NC - 1 - s) * dy; if (SHORT[s] > first + cols - 1) continue;   // a short string that starts above this window
+    o.push(`<line x1="${SHORT[s] >= first ? xOf(SHORT[s]) : opens ? L - 30 : L}" y1="${y}" x2="${L + cols * dx}" y2="${y}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
     if (!mini) o.push(`<text x="4" y="${y + 4}" font-size="11" fill="var(--mute)" font-weight="700">${APP.names[s]}</text>`); }
-  for (let k = 0; k <= cols; k++) o.push(`<line x1="${L + k * dx}" y1="${T}" x2="${L + k * dx}" y2="${T + dy * 5}" stroke="${k === 0 && opens ? 'var(--ink)' : 'var(--wire)'}" stroke-width="${k === 0 && opens ? 5 : 1.4}"/>`);
-  for (let k = 0; k < cols && !mini; k++) { const f = first + k, mk = [3, 5, 7, 9, 12, 15, 17].includes(f);
-    o.push(`<text x="${L + (k + .5) * dx}" y="${T + dy * 5 + 22}" font-size="13" text-anchor="middle" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f}</text>`); }
-  const xOf = f => f === 0 && opens ? L - 16 : L + (f - first + .5) * dx, key = (s, f) => s + ':' + f;
+  for (let k = 0; k <= cols; k++) o.push(`<line x1="${L + k * dx}" y1="${T}" x2="${L + k * dx}" y2="${HAS_SHORT ? yOf(lowRow(first + k - 1)) : T + dy * GAPS}" stroke="${k === 0 && opens ? 'var(--ink)' : 'var(--wire)'}" stroke-width="${k === 0 && opens ? 5 : 1.4}"/>`);
+  for (let k = 0; k < cols && !mini; k++) { const f = first + k, mk = [...APP.dots, 12, 17].includes(f);
+    o.push(`<text x="${L + (k + .5) * dx}" y="${T + dy * GAPS + (HAS_SHORT ? 30 : 22)}" font-size="13" text-anchor="middle" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f}</text>`); }
   const owners = new Map(); groups.forEach(g => g.notes.forEach(([s, f, k]) => { const id = key(s, f); if (!owners.has(id)) owners.set(id, {s, f, k, ns: [], ks: []}); owners.get(id).ns.push(g.n); owners.get(id).ks.push(k); }));
   const rings = new Set(ring.map(([s, f]) => key(s, f)));
   for (const {s, f, k, ns, ks} of owners.values()) {
-    const x = xOf(f), y = T + (NC - 1 - s) * dy, root = (OPEN_PC[s] + f) % 12 === keyPc, open = f === 0, r = 12.5;
+    const x = xOf(seat(s, f)), y = T + (NC - 1 - s) * dy, root = pcAt(s, f) === keyPc, open = f === 0, r = 12.5;
     if (lit && lit[0] === s && lit[1] === f) o.push(`<circle cx="${x}" cy="${y}" r="${r + 9}" fill="var(--gold)" fill-opacity=".55"/>`);
     if (rings.has(key(s, f))) o.push(`<circle cx="${x}" cy="${y}" r="${r + 3.5}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 2.4"/>`);
     if (root) o.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--gold)"/>`);
@@ -3738,7 +3799,7 @@ function shapeSVG(groups, kd, scale, {label = 'fin', ring = [], lit = null, mini
     o.push(`<text x="${x}" y="${y + 4.5}" font-size="${t.length > 2 ? 10 : 12.5}" font-weight="800" text-anchor="middle" fill="${root ? 'var(--ink)' : open ? shapeCol(ns[0]) : 'var(--onacc)'}">${t}</text>`);
   }
   // the note sounding now: a ring over the dot, so it reads on a gold root as well as a coloured one
-  if (lit && owners.has(key(lit[0], lit[1]))) o.push(`<circle class="lit-ring" cx="${xOf(lit[1])}" cy="${T + (5 - lit[0]) * dy}" r="16.5" fill="none" stroke="var(--ink)" stroke-width="3.5"/>`);
+  if (lit && owners.has(key(lit[0], lit[1]))) o.push(`<circle class="lit-ring" cx="${xOf(seat(lit[0], lit[1]))}" cy="${T + (GAPS - lit[0]) * dy}" r="16.5" fill="none" stroke="var(--ink)" stroke-width="3.5"/>`);
   return o.join('') + '</svg>';
 }
 // the whole neck, frets 0–15: the scale's notes everywhere, each shape outlined where it sits (and its copy 12 frets on), the chosen one solid
@@ -3746,13 +3807,13 @@ function shapesNeckSVG(kd, focus, {pair = null, lit = null} = {}) {
   const MAXF = 15, FW = 50, X0 = 36, Y0 = 34, SHh = 24, W = X0 + (MAXF + 1) * FW + 6, keyPc = pcof(kd.key);
   const cx = f => X0 + (f + .5) * FW, sy = s => Y0 + (NC - 1 - s) * SHh;
   const o = [`<svg viewBox="0 0 ${W} ${Y0 + (NC - 1) * SHh + 40}" xmlns="${NS}" role="img" aria-label="the whole neck">`];
-  o.push(`<rect x="${X0 + FW}" y="${sy(NC - 1) - 10}" width="${MAXF * FW}" height="${(NC - 1) * SHh + 20}" fill="var(--panel)" rx="3"/>`);
-  for (const f of [3, 5, 7, 9, 15]) o.push(`<circle cx="${cx(f)}" cy="${(sy(2) + sy(3)) / 2}" r="4.5" fill="var(--rule)"/>`);
-  for (const y of [sy(1) + SHh / 2, sy(4) - SHh / 2]) o.push(`<circle cx="${cx(12)}" cy="${y}" r="4.5" fill="var(--rule)"/>`);
-  for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
-  o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 20}" fill="var(--ink)"/>`);
-  for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
+  o.push(neckBoard(X0 + FW, FW, sy, MAXF));
+  for (const f of APP.dots) o.push(`<circle cx="${cx(f)}" cy="${midY(sy)}" r="4.5" fill="var(--rule)"/>`);
+  for (const y of [sy(1) + SHh / 2, sy(highDot) - SHh / 2]) o.push(`<circle cx="${cx(12)}" cy="${y}" r="4.5" fill="var(--rule)"/>`);
+  for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(lowRow(f)) + 10}" stroke="var(--wire)" stroke-width="2"/>`);
+  o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1 - lowRow(0)) * SHh + 20}" fill="var(--ink)"/>`);
+  for (let s = 0; s < NC; s++) { o.push(`<line x1="${SHORT[s] ? cx(SHORT[s]) : X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
+    o.push(`<text x="${(SHORT[s] ? cx(SHORT[s]) - 8 : X0) - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) { const mk = APP.inlays.includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 32}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
   const on = new Set(pair || [focus]);
   // the outlines: every copy that fits on the neck
@@ -3760,18 +3821,18 @@ function shapesNeckSVG(kd, focus, {pair = null, lit = null} = {}) {
     o.push(`<rect x="${X0 + lo * FW + 3}" y="6" width="${(hi - lo + 1) * FW - 6}" height="${sy(0) + 14 - 6}" rx="10" data-shape="${sh.num}" fill="${shapeCol(sh.num)}" fill-opacity="${sel ? .16 : .04}" stroke="${shapeCol(sh.num)}" stroke-width="${sel ? 3 : 1.4}" stroke-opacity="${sel ? 1 : .45}" stroke-dasharray="${sel ? '' : '5 4'}"/>`);
     o.push(`<circle cx="${X0 + (lo + .5) * FW}" cy="15" r="10" fill="${shapeCol(sh.num)}" fill-opacity="${sel ? 1 : .5}"/><text x="${X0 + (lo + .5) * FW}" y="19.5" text-anchor="middle" font-size="12" font-weight="900" fill="var(--onacc)">${sh.num}</text>`); } });
   // the notes: the chosen shape's solid in its colour, the rest of the scale faint, so the neck reads as one scale
-  const mine = new Map(); kd.shapes.filter(sh => on.has(sh.num)).forEach(sh => { for (const k of [0, 12]) sh.notes.forEach(([s, f]) => { if (f + k <= MAXF) mine.set(s + ':' + (f + k), sh.num); }); });
+  const mine = new Map(); kd.shapes.filter(sh => on.has(sh.num)).forEach(sh => { for (const k of [0, 12]) sh.notes.forEach(([s, f]) => { if (upNeck(s, f, k) <= MAXF) mine.set(s + ':' + (f + k), sh.num); }); });
   const pcs = new Set(Object.keys(kd.names).map(Number));
-  for (let s = 0; s < NC; s++) for (let f = 0; f <= MAXF; f++) { const pc = (OPEN_PC[s] + f) % 12; if (!pcs.has(pc)) continue;
+  for (let s = 0; s < NC; s++) for (let f = 0; f <= MAXF; f++) { const pc = pcAt(s, f); if (!pcs.has(pc) || !onNeck(s, f)) continue;
     const n = mine.get(s + ':' + f), root = pc === keyPc;
-    o.push(`<circle cx="${cx(f)}" cy="${sy(s)}" r="${n ? 8.5 : 5.5}" fill="${root ? 'var(--gold)' : n ? shapeCol(n) : 'var(--ink2)'}" fill-opacity="${n ? 1 : .3}"/>`); }
-  if (lit && lit[1] <= MAXF) o.push(`<circle cx="${cx(lit[1])}" cy="${sy(lit[0])}" r="13" fill="var(--gold)" fill-opacity=".5"/><circle class="lit-ring" cx="${cx(lit[1])}" cy="${sy(lit[0])}" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/>`);
+    o.push(`<circle cx="${cx(seat(s, f))}" cy="${sy(s)}" r="${n ? 8.5 : 5.5}" fill="${root ? 'var(--gold)' : n ? shapeCol(n) : 'var(--ink2)'}" fill-opacity="${n ? 1 : .3}"/>`); }
+  if (lit && lit[1] <= MAXF) o.push(`<circle cx="${cx(seat(lit[0], lit[1]))}" cy="${sy(lit[0])}" r="13" fill="var(--gold)" fill-opacity=".5"/><circle class="lit-ring" cx="${cx(seat(lit[0], lit[1]))}" cy="${sy(lit[0])}" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/>`);
   return o.join('') + '</svg>';
 }
 // the notes of a shape low to high, and the same notes "in threes" over its first octave from the root
 const lowToHigh = sh => [...sh.notes].sort((a, b) => pitchOf(a) - pitchOf(b));
 function inThrees(sh, keyPc) {
-  const ns = lowToHigh(sh), i0 = ns.findIndex(n => (OPEN_PC[n[0]] + n[1]) % 12 === keyPc), top = pitchOf(ns[i0]) + 12;
+  const ns = lowToHigh(sh), i0 = ns.findIndex(n => pcAt(n[0], n[1]) === keyPc), top = pitchOf(ns[i0]) + 12;
   const oct = ns.slice(i0).filter(n => pitchOf(n) <= top), out = [];
   for (let i = 0; i + 2 < oct.length; i++) out.push(oct[i], oct[i + 1], oct[i + 2]);
   return out;
@@ -4149,7 +4210,7 @@ PAGES.push({id: 'righthand', name: 'Right Hand', acc: 'var(--rust)', draw(v) {
     // KOA-SESSION PORT: how it moves (the strings, p i m a, ‹ Step › Slow and the cues) over the tab
     const tvf = !(ch.fingers && ch.fingers.length) && D.travis.chords.find(c => c.name === ch.name && c.frets.join() === P.chord.join());
     const grd = P.grid || {div: 2, per: 2}, rhv = rhView({frets: P.chord, fingers: (ch.fingers && ch.fingers.length ? ch.fingers : tvf ? tvf.fingers : []), steps: P.steps, grid: grd});
-    const rhc = rhControls(rhv, P.steps.length, grd, {play: j => { const t = audio().currentTime + .02; P.steps[j].notes.forEach(([s, f]) => playMidi(OPEN_MIDI[s] + f, t, {kind: 'note', gain: .38, dur: .7, string: s})); },
+    const rhc = rhControls(rhv, P.steps.length, grd, {play: j => { const t = audio().currentTime + .02; P.steps[j].notes.forEach(([s, f]) => playMidi(midiAt(s, f), t, {kind: 'note', gain: .38, dur: .7, string: s})); },
       lite: j => draw(j), cues: rhCues(P, true, S.title)});
     if (pad) rhFingerPad(v, {tools, title, mood, tab, groups, cur: all[here].join('|'), open, S, P0, P, ch, known, setChord: x => { st.chord = x; keep('finger', st); redraw(); }, view: rhv.el, ctl: rhc});
     else v.append(tools, title, mood, rhv.el, rhc,
@@ -4172,7 +4233,7 @@ function tabStaffSVG(L, {lay, lit = -1} = {}) {
   const timeX = clefX + 34 + ksig.length * 11;                                  // the time signature sits after the key signature
   const Lx = Math.max(88, timeX + 18);                                          // first note clears the clef, key and time
   const N = L.notes, nb = L.nbars, W = Lx + N.length * dx + (nb - 1) * GAP + rPad;
-  const tabTop = 150, tabBot = tabTop + 5 * dyT;
+  const tabTop = 150, tabBot = tabTop + GAPS * dyT;
   // each layer under the tab claims its own band only when it is on, so nothing collides and the default stays compact
   let yb = tabBot + 2, namesY = 0, rhyBase = 0, countY = 0;
   if (lay.names) { yb += 17; namesY = yb; }
@@ -4186,7 +4247,7 @@ function tabStaffSVG(L, {lay, lit = -1} = {}) {
   const headX = 6.2, up = st => st < 4;                                         // stem up below the middle line
   const o = [`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" xmlns="${NS}" role="img" aria-label="${L.title} as tab and staff">`];
   // cursor: one gold column lighting the same beat on the staff and the tab
-  if (lit >= 0) { const n = N[lit], x = colX(n); o.push(`<rect x="${x - 15}" y="${sTop - 14}" width="30" height="${(lay.staff ? (H - 24) : (tabTop + 5 * dyT + 14 - sTop)) }" rx="7" fill="var(--gold)" fill-opacity=".22"/>`); }
+  if (lit >= 0) { const n = N[lit], x = colX(n); o.push(`<rect x="${x - 15}" y="${sTop - 14}" width="30" height="${(lay.staff ? (H - 24) : (tabTop + GAPS * dyT + 14 - sTop)) }" rx="7" fill="var(--gold)" fill-opacity=".22"/>`); }
   // ---- the staff ----
   if (lay.staff) {
     for (let i = 0; i < 5; i++) o.push(`<line x1="${x0}" x2="${x1}" y1="${sTop + i * SLG}" y2="${sTop + i * SLG}" stroke="var(--wire)" stroke-width="1.3"/>`);
@@ -4231,7 +4292,7 @@ function tabStaffSVG(L, {lay, lit = -1} = {}) {
   }
   // ---- the tab (always on) ----
   for (let i = 0; i < NC; i++) o.push(`<line x1="${x0}" x2="${x1}" y1="${tabY(NC - 1 - i)}" y2="${tabY(NC - 1 - i)}" stroke="var(--wire)" stroke-width="1.3"/>`);
-  o.push(`<text x="${clefX - 6}" y="${tabTop + dyT * 2.7}" font-size="14" font-weight="800" letter-spacing=".1em" fill="var(--mute)">TAB</text>`);
+  o.push(`<text x="${clefX - 6}" y="${tabTop + dyT * (GAPS / 2 + .2)}" font-size="14" font-weight="800" letter-spacing=".1em" fill="var(--mute)">TAB</text>`);
   N.forEach((n, k) => { if (n.rest) return; const x = colX(n), y = tabY(n.s);
     o.push(`<rect x="${x - 11}" y="${y - 9}" width="22" height="18" fill="var(--bg)" rx="3"/><text x="${x}" y="${y + 5.5}" font-size="15" font-weight="900" text-anchor="middle" fill="var(--ink)">${n.f}</text>`);
     if (lay.names) o.push(`<text x="${x}" y="${namesY}" font-size="13" font-weight="800" text-anchor="middle" fill="var(--teal)">${n.name}</text>`);
@@ -4260,7 +4321,7 @@ function tabStaffSVG(L, {lay, lit = -1} = {}) {
   // ---- bar lines + counts ----
   if (lay.bars) {
     for (let b = 1; b < nb; b++) { const first = N.find(n => n.bar === b), x = colX(first) - dx / 2 - GAP / 2;
-      const yb = lay.staff ? sTop : tabTop, yl = tabTop + 5 * dyT;
+      const yb = lay.staff ? sTop : tabTop, yl = tabTop + GAPS * dyT;
       o.push(`<line x1="${x}" x2="${x}" y1="${yb}" y2="${yl}" stroke="var(--ink2)" stroke-width="1.4"/>`); }
     N.forEach(n => { if (n.count) o.push(`<text x="${colX(n)}" y="${countY}" font-size="13" font-weight="${/^\d/.test(n.count) ? 900 : 700}" text-anchor="middle" fill="${/^\d/.test(n.count) ? 'var(--ink)' : 'var(--mute)'}">${n.count}</text>`); });
   }
@@ -4284,8 +4345,8 @@ function gStaffCard(step, show) {
   return o.join('') + '</svg>';
 }
 function gNeck(onTap, opts = {}) {
-  const names = ['E', 'A', 'D', 'G', 'B', 'E'], rows = [5, 4, 3, 2, 1, 0];
-  const cell = (s, f) => { const key = s + ':' + f, midi = OPEN_MIDI[s] + f; let extra = '';
+  const names = NC === 6 ? ['E', 'A', 'D', 'G', 'B', 'E'] : APP.names, rows = [...Array(NC).keys()].reverse();
+  const cell = (s, f) => { if (!onNeck(s, f)) return h('span'); const key = s + ':' + f, midi = midiAt(s, f); let extra = '';
     if (opts.correctMidi != null && midi === opts.correctMidi) extra = ';background:var(--sage);border-color:var(--sage);color:var(--onacc)';
     else if (opts.picked === key) extra = ';background:var(--rust);border-color:var(--rust);color:var(--onacc)';
     else if (opts.litKey === key) extra = ';background:var(--gold);border-color:var(--gold);color:var(--onacc)';
@@ -4325,7 +4386,7 @@ function readingView(v, bar, ch) {
       h('div', {style: 'font-size:13.5px;line-height:1.3'}, h('b', {style: 'color:var(--teal)'}, lab + ' · '), h('span', {class: 'muted'}, L.captions[k]))));
     v.append(h('div', {class: 'body', style: 'grid-template-columns:minmax(0,1fr);align-items:start'}, sec2(L.title, L.blurb, 'var(--teal)', big, caps)));
     setFocus({label: `${L.title} · read along`, play: (bpm, onStop, onBeat) => { const q = 60 / bpm; let acc = 0; const ev = [];
-      L.notes.forEach((n, k) => { ev.push({at: acc * q, fn: n.rest ? undefined : (t => playMidi(OPEN_MIDI[n.s] + n.f, t, {kind: 'note', gain: .4, dur: n.beats * q * .92})), ui: () => draw(k)}); acc += n.beats; });
+      L.notes.forEach((n, k) => { ev.push({at: acc * q, fn: n.rest ? undefined : (t => playMidi(midiAt(n.s, n.f), t, {kind: 'note', gain: .4, dur: n.beats * q * .92})), ui: () => draw(k)}); acc += n.beats; });
       const total = Math.round(acc); for (let b = 0; b < total; b++) ev.push({at: b * q, fn: t => click(t, b % L.beatsPerBar === 0), ui: () => onBeat(b)});
       ev.push({at: acc * q, ui: () => draw(-1)}); ev.sort((a, b) => a.at - b.at);
       Seq.run(ev, 0, () => { draw(-1); onStop(); }); }});
@@ -4363,7 +4424,7 @@ function readingView(v, bar, ch) {
         h('div', {style: 'display:flex;flex-direction:column;align-items:center'}, h('div', {class: 'muted', style: 'font-weight:800;margin-bottom:6px'}, 'Where does this note live? Tap the fret.'), qc),
         board), fb);
       const ask = () => { answered = false; target = pickNote(); qc.innerHTML = gStaffCard(target.step, target.show); board.replaceChildren(gNeck((s, f) => answer(s, f))); fb.textContent = ''; };
-      const answer = (s, f) => { if (answered) return; answered = true; const ok = (OPEN_MIDI[s] + f) === target.midi; grade(target.midi, ok); roundTick(ok); streak = ok ? streak + 1 : 0; upd();
+      const answer = (s, f) => { if (answered) return; answered = true; const ok = midiAt(s, f) === target.midi; grade(target.midi, ok); roundTick(ok); streak = ok ? streak + 1 : 0; upd();
         fb.classList.remove('gm-right', 'gm-wrong'); void fb.offsetWidth; fb.classList.add(ok ? 'gm-right' : 'gm-wrong');
         board.replaceChildren(gNeck(null, {picked: s + ':' + f, correctMidi: ok ? null : target.midi}));
         fb.replaceChildren(h('span', {style: `color:var(--${ok ? 'sage' : 'rust'})`}, ok ? `Right — that’s ${target.name}.` : `Not quite — ${target.name} is the green fret.`),
@@ -8741,7 +8802,7 @@ function chKey(pc, minor) {
 // the stage: the chord large, and under it what it is made of
 function chBig(c, {color, sub = ''} = {}) {
   const card = (c.pick ? travisCard : chordCard)(c, {color, sub}); card.classList.add('ch-bigcard');
-  const pcs = [...new Set(c.frets.map((f, s) => f >= 0 ? (OPEN_PC[s] + f) % 12 : null).filter(x => x !== null))].sort((a, b) => (a - c.root + 12) % 12 - (b - c.root + 12) % 12);
+  const pcs = [...new Set(c.frets.map((f, s) => f >= 0 ? pcAt(s, f) : null).filter(x => x !== null))].sort((a, b) => (a - c.root + 12) % 12 - (b - c.root + 12) % 12);
   const row = (k, cells) => [h('dt', {}, k), h('dd', {}, cells.map(x => h('span', {}, String(x))))];
   return [card, h('dl', {class: 'ch-facts'},
     ...row('Notes', pcs.map(pc => (c.names && c.names[pc]) || SH[pc])),
@@ -8826,22 +8887,23 @@ function chSamePhone(v, f, cards) {
 
 /* ---------------------------------------------------------------- Barre */
 // the 6th and 5th strings name every barre chord: their notes fret by fret, the stage chord's root lit on both, and the chord where it sits
+const ROOT_SAY = APP.roots.names.join(' and ') + ' strings';
 function chRootNeck(c) {
   const MAXF = 15, FW = 50, X0 = 36, Y0 = 22, SHh = 26, W = X0 + (MAXF + 1) * FW + 6;
-  const cx = f => X0 + (f + .5) * FW, sy = s => Y0 + (NC - 1 - s) * SHh;
-  const o = [`<svg viewBox="0 0 ${W} ${Y0 + (NC - 1) * SHh + 42}" xmlns="${NS}" role="img" aria-label="${SH[c.root]} on the 6th and 5th strings">`];
-  o.push(`<rect x="${X0 + FW}" y="${sy(NC - 1) - 10}" width="${MAXF * FW}" height="${(NC - 1) * SHh + 22}" fill="var(--panel)" rx="3"/>`);
-  for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(0) + 12}" stroke="var(--wire)" stroke-width="2"/>`);
-  o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1) * SHh + 22}" fill="var(--ink)"/>`);
-  for (let s = 0; s < NC; s++) { o.push(`<line x1="${X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}" stroke-opacity="${s < 2 ? 1 : .45}"/>`);
-    o.push(`<text x="${X0 - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="${s < 2 ? 900 : 600}" fill="${s < 2 ? 'var(--ink)' : 'var(--mute)'}">${APP.names[s]}</text>`); }
+  const isR = s => APP.roots.strings.includes(s), cx = f => X0 + (f + .5) * FW, sy = s => Y0 + (NC - 1 - s) * SHh;
+  const o = [`<svg viewBox="0 0 ${W} ${Y0 + (NC - 1) * SHh + 42}" xmlns="${NS}" role="img" aria-label="${SH[c.root]} on the ${ROOT_SAY}">`];
+  o.push(neckBoard(X0 + FW, FW, sy, MAXF, 12));
+  for (let f = 1; f <= MAXF; f++) o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${sy(NC - 1) - 10}" y2="${sy(lowRow(f)) + 12}" stroke="var(--wire)" stroke-width="2"/>`);
+  o.push(`<rect x="${X0 + FW - 3}" y="${sy(NC - 1) - 10}" width="6" height="${(NC - 1 - lowRow(0)) * SHh + 22}" fill="var(--ink)"/>`);
+  for (let s = 0; s < NC; s++) { o.push(`<line x1="${SHORT[s] ? cx(SHORT[s]) : X0}" x2="${W - 6}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}" stroke-opacity="${isR(s) ? 1 : .45}"/>`);
+    o.push(`<text x="${(SHORT[s] ? cx(SHORT[s]) - 8 : X0) - 12}" y="${sy(s) + 4}" text-anchor="middle" font-size="12" font-weight="${isR(s) ? 900 : 600}" fill="${isR(s) ? 'var(--ink)' : 'var(--mute)'}">${APP.names[s]}</text>`); }
   for (let f = 0; f <= MAXF; f++) { const mk = APP.inlays.includes(f); o.push(`<text x="${cx(f)}" y="${sy(0) + 34}" text-anchor="middle" font-size="13" font-weight="${mk ? 900 : 500}" fill="${mk ? 'var(--ink)' : 'var(--mute)'}">${f === 0 ? 'open' : f}</text>`); }
   // the chord on the stage, where the hand is
   const fr = c.frets.filter(f => f > 0), lo = Math.min(...fr), hi = Math.max(...fr);
   if (hi <= MAXF) { o.push(`<rect x="${X0 + lo * FW + 3}" y="4" width="${(hi - lo + 1) * FW - 6}" height="${sy(0) + 16 - 4}" rx="10" fill="var(--teal)" fill-opacity=".14" stroke="var(--teal)" stroke-width="2.5"/>`);
-    c.frets.forEach((f, s) => { if (f > 0 && s > 1) o.push(`<circle cx="${cx(f)}" cy="${sy(s)}" r="7" fill="${(OPEN_PC[s] + f) % 12 === c.root ? 'var(--gold)' : 'var(--teal)'}"/>`); }); }
+    c.frets.forEach((f, s) => { if (f > 0 && !isR(s)) o.push(`<circle cx="${cx(f)}" cy="${sy(s)}" r="7" fill="${pcAt(s, f) === c.root ? 'var(--gold)' : 'var(--teal)'}"/>`); }); }
   // the two root strings: every note named, the naturals strong, this chord's root filled
-  for (const s of [0, 1]) for (let f = 0; f <= MAXF; f++) { const pc = (OPEN_PC[s] + f) % 12, on = pc === c.root, nat = SH[pc].length === 1, x = cx(f), y = sy(s);
+  for (const s of APP.roots.strings) for (let f = 0; f <= MAXF; f++) { const pc = pcAt(s, f), on = pc === c.root, nat = SH[pc].length === 1, x = cx(f), y = sy(s);
     const held = c.frets[s] === f && f > 0;   // a note of the chord itself: ringed in the chord's colour
     o.push(`<g data-pc="${pc}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="11.5" fill="${on ? 'var(--gold)' : 'var(--bg)'}" stroke="${held ? 'var(--teal)' : on ? 'var(--ink)' : nat ? 'var(--ink2)' : 'var(--rule)'}" stroke-width="${held ? 3.4 : on ? 2.2 : 1.2}"/>`
       + `<text x="${x}" y="${y + 4.3}" text-anchor="middle" font-size="${SH[pc].length > 1 ? 10.5 : 12.5}" font-weight="${on || nat ? 900 : 600}" fill="${on || nat ? 'var(--ink)' : 'var(--mute)'}">${SH[pc]}</text></g>`); }
@@ -8871,7 +8933,7 @@ function padBarre(v, tools) {
     h('div', {class: 'pad-rail'},
       chPanel('ch-fams', 'Shapes', chList(D.barre.map((b, i) => [i, b.title, b.mood]), fi, x => { st.fam = +x; st.move = 0; st.sel = 0; save(); redraw(); })),
       slides ? chPanel('ch-slide', 'Slide it to', h('div', {class: 'chips ch-slides'}, slides)) : null),
-    chPanel('ch-roots', 'Root · 6th and 5th strings', neck)));
+    chPanel('ch-roots', 'Root · ' + ROOT_SAY, neck)));
   if (flow) grid.style.setProperty('--n', 5);   // KOA-SESSION PORT: the same fixed grid as Open
   stage(here);
   const run = cycleChords(chFollow(cards, stage), shown.map(x => x.c));
@@ -9128,9 +9190,9 @@ function cgCard(c, strings) {
 // the fingers that stay down, alone on a first-position diagram (the cards' own geometry): what the hand never lets go of
 function cgHeldSVG(g) {
   const L = 20, T = 30, dx = 22, dy = 26, W = L + dx * (NC - 1) + 18, o = [`<svg viewBox="0 0 ${W} ${T + dy * 4 + 12}" xmlns="${NS}" role="img" aria-label="${g.held}">`];
-  for (let i = 0; i < NC; i++) o.push(`<line x1="${L + i * dx}" y1="${T}" x2="${L + i * dx}" y2="${T + dy * 4}" stroke="var(--str)" stroke-width="${1.6 - i * .1}"/>`);
-  for (let j = 0; j <= 4; j++) o.push(`<line x1="${L}" y1="${T + j * dy}" x2="${L + dx * (NC - 1)}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
-  o.push(`<rect x="${L - 1.5}" y="${T - 5}" width="${dx * (NC - 1) + 3}" height="6" fill="var(--ink)"/>`);
+  for (let i = lowRow(0); i < NC; i++) o.push(`<line x1="${L + i * dx}" y1="${T}" x2="${L + i * dx}" y2="${T + dy * 4}" stroke="var(--str)" stroke-width="${1.6 - i * .1}"/>`);
+  for (let j = 0; j <= 4; j++) o.push(`<line x1="${L + lowRow(0) * dx}" y1="${T + j * dy}" x2="${L + dx * (NC - 1)}" y2="${T + j * dy}" stroke="var(--wire)" stroke-width="1.4"/>`);
+  o.push(`<rect x="${L + lowRow(0) * dx - 1.5}" y="${T - 5}" width="${dx * (NC - 1 - lowRow(0)) + 3}" height="6" fill="var(--ink)"/>`);
   g.anchors.forEach(([s, f, n]) => { const x = L + s * dx, y = T + (f - .5) * dy;
     o.push(`<circle class="cg-anchor" cx="${x}" cy="${y}" r="10"/><text class="cg-anchor-n" x="${x}" y="${y + 5}" font-size="13" font-weight="800" text-anchor="middle">${n}</text>`); });
   return o.join('') + '</svg>';
@@ -9183,7 +9245,7 @@ function changesView(v, tools) {
    travisOver() is the link the other way: a Travis pattern of Right Hand · Fingerstyle played over any of these chords. */
 const tvNote = (p, t, step) => { const d = p.dir, ns = d === 'U' ? [...p.notes].reverse() : p.notes;   // KOA-SESSION PORT: p.dir (a strum) and p.mute (a damped hit's length)
   if (p.mute && p.mute < .1) { chuck(t, .3); return; }   // X: a chuck, the scratch Right Hand uses
-  ns.forEach(([s, f], k) => playMidi(OPEN_MIDI[s] + f, t + (d ? k * .008 : 0), p.mute ? {kind: 'mute', gain: .42, string: s}   // d: palm-muted, the book's muted sound
+  ns.forEach(([s, f], k) => playMidi(midiAt(s, f), t + (d ? k * .008 : 0), p.mute ? {kind: 'mute', gain: .42, string: s}   // d: palm-muted, the book's muted sound
     : {kind: 'note', gain: d ? (d === 'U' ? .24 : .32) : .38, dur: step * 1.8, string: s})); };
 
 function travisCard(c, {color, sub = ''} = {}) {
@@ -9495,9 +9557,9 @@ function lnNeck(pcs, midi, names, lit, onLit, {moved = [], dots = null} = {}) {
   const t = h('table', {class: 'ln-neck'});
   t.append(h('tr', {}, h('th', {}), Array.from({length: 13}, (_, f) => h('th', {class: APP.inlays.includes(f) ? 'mk' : ''}, String(f)))));
   const paint = pc => t.querySelectorAll('td[data-pc]').forEach(td => td.classList.toggle('lit', +td.dataset.pc === pc));
-  for (let s = 5; s >= 0; s--) t.append(h('tr', {}, h('td', {class: 'k' + (moved[s] ? ' moved' : '')}, names[s]), Array.from({length: 13}, (_, f) => { const pc = (pcs[s] + f) % 12;
+  for (let s = NC - 1; s >= 0; s--) t.append(h('tr', {}, h('td', {class: 'k' + (moved[s] ? ' moved' : '')}, names[s]), Array.from({length: 13}, (_, f0) => { const f = f0 === SHORT[s] ? 0 : f0; if (SHORT[s] > f0) return h('td', {class: 'none'}); const pc = pcAt(s, f, pcs);   // a short string: its open note at the fret it starts at
     return h('td', {'data-pc': pc, class: (SH[pc].length === 1 ? '' : 'acc') + (dots ? (dots.some(([a, b]) => a === s && b === f) ? ' lit' : '') : pc === lit ? ' lit' : '')},
-      h('button', {type: 'button', 'aria-label': `${SH[pc]}, string ${NC - s}, fret ${f}`, on: {click: () => { playMidi(midi[s] + f, lnNow(), {kind: 'note', gain: .4}); if (!dots) { paint(pc); onLit(pc); } }}}, SH[pc])); })));
+      h('button', {type: 'button', 'aria-label': `${SH[pc]}, string ${NC - s}, fret ${f}`, on: {click: () => { playMidi(midiAt(s, f, midi), lnNow(), {kind: 'note', gain: .4}); if (!dots) { paint(pc); onLit(pc); } }}}, SH[pc])); })));
   return t;
 }
 
@@ -9508,10 +9570,10 @@ const LN_TOOLS = {
   roots() {
     const t = h('table', {class: 'ln-neck roots'});
     t.append(h('tr', {}, h('th', {}), Array.from({length: 13}, (_, f) => h('th', {}, String(f)))));
-    [[0, '6th'], [1, '5th']].forEach(([s, nm]) => t.append(h('tr', {}, h('td', {class: 'k'}, nm), Array.from({length: 13}, (_, f) => { const pc = (OPEN_PC[s] + f) % 12;
-      return h('td', {class: SH[pc].length === 1 ? 'nat s' + s : 'acc'}, h('button', {type: 'button', on: {click: () => playMidi(OPEN_MIDI[s] + f, lnNow(), {kind: 'note', gain: .4})}}, SH[pc])); }))));
+    APP.roots.strings.forEach((s, k) => t.append(h('tr', {}, h('td', {class: 'k'}, APP.roots.names[k]), Array.from({length: 13}, (_, f) => { const pc = pcAt(s, f);
+      return h('td', {class: SH[pc].length === 1 ? 'nat s' + k : 'acc'}, h('button', {type: 'button', on: {click: () => playMidi(midiAt(s, f), lnNow(), {kind: 'note', gain: .4})}}, SH[pc])); }))));
     return {grow: 'x1.7', body: t,   /* KOA-SESSION PORT: no second fretboard under it: the neck's ideas draw one */
-      line: 'count up to your key · E-shape on the 6th, A-shape on the 5th', go: {page: 'chords', mode: 'barre', set: {fam: 0}}};
+      line: APP.roots.line, go: {page: 'chords', mode: 'barre', set: {fam: 0}}};
   },
   intervals() {
     return {grow: 'x1.35', body: h('div', {class: 'ln-ivs'}, D.intervals.map(([n, nm, d]) => h('button', {class: 'ln-iv', type: 'button', 'aria-label': `Hear a ${nm}`,
@@ -9580,17 +9642,17 @@ const LN_TOOLS = {
     const caps = h('div', {class: 'ln-ts-caps'}, STAFF_LAYERS.filter(([k]) => lay[k] && L.captions[k]).map(([k, lab]) => h('p', {}, h('b', {}, lab), ' ', L.captions[k])));
     // one note: the first five frets; the tapped one is drawn on the staff (written an octave above how it sounds)
     const one = h('div', {class: 'ln-ts-one'}), card = h('div', {class: 'ln-ts-card'});
-    const showNote = (s, f) => { const w = OPEN_MIDI[s] + f + 12, pc = w % 12, nm = SH[pc], li2 = 'CDEFGAB'.indexOf(nm[0]), step = (Math.floor(w / 12) - 1) * 7 + li2 - 30;
+    const showNote = (s, f) => { const w = midiAt(s, f) + 12, pc = w % 12, nm = SH[pc], li2 = 'CDEFGAB'.indexOf(nm[0]), step = (Math.floor(w / 12) - 1) * 7 + li2 - 30;
       card.replaceChildren(h('div', {html: gStaffCard(step, nm[1] || '')}), h('b', {}, nm), h('span', {}, `${APP.said[s].replace('high e', 'high E')} string · ${f ? 'fret ' + f : 'open'}`));
       neck.replaceWith(neck = gNeck(tap, {litKey: s + ':' + f})); };
-    const tap = (s, f) => { T.tsn = s + ':' + f; lnSave(); audio(); playMidi(OPEN_MIDI[s] + f, A.ctx.currentTime + .02, {kind: 'note', gain: .4}); showNote(s, f); };
+    const tap = (s, f) => { T.tsn = s + ':' + f; lnSave(); audio(); playMidi(midiAt(s, f), A.ctx.currentTime + .02, {kind: 'note', gain: .4}); showNote(s, f); };
     let neck = gNeck(tap); one.append(h('div', {class: 'ln-ts-neck'}, neck), card);
     const [s0, f0] = String(T.tsn || '2:2').split(':').map(Number); showNote(s0, f0);
     return {grow: 'x1.8', ctl: [lnPick('Tune', ST.map((x, i) => [i, x.title]), li, x => lnSet('t', 'tsl', +x), {cls: 'ln-name'}), layers],
       line: `${L.title} · ${L.blurb} · tap any layer to add it`,
       body: h('div', {class: 'ln-ts'}, big, h('div', {class: 'ln-ts-row'}, h('div', {class: 'ln-ts-onebox'}, h('p', {class: 'ln-k ln-ts-k'}, 'One note · tap a fret'), one), caps)),
       play: ['Read along', done => { const q = 60 / lnBpm(); let acc = 0; const ev = [];
-        L.notes.forEach((n, k) => { ev.push({at: acc * q, fn: n.rest ? undefined : (t => playMidi(OPEN_MIDI[n.s] + n.f, t, {kind: 'note', gain: .4, dur: n.beats * q * .92})), ui: () => draw(k)}); acc += n.beats; });
+        L.notes.forEach((n, k) => { ev.push({at: acc * q, fn: n.rest ? undefined : (t => playMidi(midiAt(n.s, n.f), t, {kind: 'note', gain: .4, dur: n.beats * q * .92})), ui: () => draw(k)}); acc += n.beats; });
         for (let b = 0; b < Math.round(acc); b++) ev.push({at: b * q, fn: t => click(t, b % L.beatsPerBar === 0)});
         ev.sort((a, b) => a.at - b.at); Seq.run(ev, acc * q, () => { draw(-1); done(); }); }]};
   },
@@ -10447,7 +10509,7 @@ const Transcribe = (() => {
       if (i === midis.length) { const fr = cur.filter(x => x[1] > 0).map(x => x[1]);
         const lo = fr.length ? Math.min(...fr) : 0, hi = fr.length ? Math.max(...fr) : 0;
         if (hi - lo <= 4) out.push({sf: cur.map(x => x.slice()), pos: fr.length ? (lo + hi) / 2 : null, lo, span: hi - lo, open: cur.length - fr.length}); return; }
-      for (let s = 0; s < open.length; s++) { const f = midis[i] - open[s];
+      for (let s = 0; s < open.length; s++) { const f = midis[i] - open[s]; if (SHORT[s] && f) continue;   // a tab written for you leaves a short string open
         if (f < 0 || f > MAXF || cur.some(x => x[0] === s)) continue;
         cur.push([s, f]); go(i + 1); cur.pop(); }
     };
@@ -10463,7 +10525,7 @@ const Transcribe = (() => {
   // cost nothing; moving it costs a shift, less after a longer gap; a lower position is liked a little, a stretch not.
   function fingering(cols, open) {
     const opts = cols.map(c => { let p = places(c.midi, open);
-      if (!p.length) { const fit = c.midi.filter(m => m >= open[0] && m <= open[open.length - 1] + MAXF); p = fit.length ? places(fit, open) : []; }
+      if (!p.length) { const fit = c.midi.filter(m => m >= open[HAS_SHORT ? LOW_S : 0] && m <= open[open.length - 1] + MAXF); p = fit.length ? places(fit, open) : []; }
       return p.length ? p : [{sf: [], pos: null, lo: 0, span: 0, open: 0}]; });
     // the states of a column: each place with each hand position that reaches all its fretted notes
     const states = opts.map(ps => ps.flatMap((p, k) => { const fr = p.sf.map(x => x[1]).filter(f => f > 0);
@@ -10560,7 +10622,7 @@ const Transcribe = (() => {
     audio(); const t0 = A.ctx.currentTime + .08, open = OPEN_MIDI.map(m => m + capo), timers = [];
     const step = T.grid ? 60 / T.grid.bpm / 4 : 0, first = T.cols[0];
     T.cols.forEach((c, i) => { const t = T.grid ? (c.step - first.step) * step : (c.at - first.at) / 1000;
-      c.sf.forEach(([s, f], k) => playMidi(open[s] + f, t0 + t + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .35}));
+      c.sf.forEach(([s, f], k) => playMidi(midiAt(s, f, open), t0 + t + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .35}));
       timers.push(setTimeout(() => onCol(i), (t + .08) * 1000)); });
     const last = T.cols[T.cols.length - 1], end = (T.grid ? (last.step - first.step) * step : (last.at - first.at) / 1000) + 1.2;
     timers.push(setTimeout(() => onCol(-1), end * 1000));
@@ -10706,7 +10768,7 @@ const Create = (() => {
       const txt = `${labelOf(m)}\n${Transcribe.text(T, capo)}`;
       try { await navigator.clipboard.writeText(txt); toast('Tab copied.'); } catch (e) { share([new File([txt], fileSafe(labelOf(m)) + ' tab.txt', {type: 'text/plain'})], labelOf(m)); } }}}, 'Copy as text');
     pic.addEventListener('click', e => { const g = e.target.closest('.tr-col'); if (!g) return; const c = T.cols[+g.dataset.i]; audio();
-      const open = OPEN_MIDI.map(x => x + capo); c.sf.forEach(([s, f], k) => playMidi(open[s] + f, A.ctx.currentTime + .02 + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .4})); lightUp(+g.dataset.i); });
+      const open = OPEN_MIDI.map(x => x + capo); c.sf.forEach(([s, f], k) => playMidi(midiAt(s, f, open), A.ctx.currentTime + .02 + (T.style === 'chords' ? k * .018 : 0), {kind: 'note', gain: .4})); lightUp(+g.dataset.i); });
     box.append(h('div', {class: 'tr-head'}, h('span', {class: 'pad-label'}, 'Tab'), h('span', {class: 'tr-meta'}, [T.grid ? `♩ = ${T.grid.bpm}` : 'spaced as played', capo ? `capo ${capo}` : ''].filter(Boolean).join(' · '))),
       pic, h('div', {class: 'tr-acts'}, playBtn, copyBtn));
     return box;
@@ -10902,15 +10964,15 @@ const Create = (() => {
   // an open string a ring, the key note gold; a dot plays its note
   function noteStrip(midis, K, capo) {
     const openM = OPEN_MIDI.map(x => x + capo), spots = [];
-    for (const mdi of [...new Set(midis)].sort((a, b) => a - b)) { let s = 5; while (s >= 0 && openM[s] > mdi) s--; if (s >= 0 && mdi - openM[s] <= 12) spots.push([s, mdi - openM[s], mdi]); }
-    const F = Math.max(7, ...spots.map(x => x[1])), FW = 528 / (F + 1), X0 = 26, Y0 = 16, SG = 26, W = X0 + 528 + 4, H = Y0 + 5 * SG + 34;
+    for (const mdi of [...new Set(midis)].sort((a, b) => a - b)) { let s = NC - 1; while (s >= 0 && openM[s] > mdi) s--; if (s >= 0 && mdi - openM[s] <= 12) spots.push([s, mdi - openM[s], mdi]); }
+    const F = Math.max(7, ...spots.map(x => x[1])), FW = 528 / (F + 1), X0 = 26, Y0 = 16, SG = 26, W = X0 + 528 + 4, H = Y0 + GAPS * SG + 34;
     const fx = f => X0 + (f + .5) * FW, sy = s => Y0 + (NC - 1 - s) * SG, o = [`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The notes heard, on the neck">`];
-    o.push(`<rect x="${X0 + FW}" y="${Y0 - 9}" width="${F * FW}" height="${5 * SG + 18}" fill="var(--panel)" rx="3"/>`);
+    o.push(HAS_SHORT ? neckBoard(X0 + FW, FW, sy, F, 9) : `<rect x="${X0 + FW}" y="${Y0 - 9}" width="${F * FW}" height="${5 * SG + 18}" fill="var(--panel)" rx="3"/>`);
     for (let f = 1; f <= F; f++) { const real = f + capo, mark = [3, 5, 7, 9, 12, 15, 17, 19].includes(real);
-      o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${Y0 - 9}" y2="${sy(0) + 9}" stroke="var(--wire)" stroke-width="2"/>`,
+      o.push(`<line x1="${X0 + (f + 1) * FW}" x2="${X0 + (f + 1) * FW}" y1="${Y0 - 9}" y2="${sy(lowRow(f)) + 9}" stroke="var(--wire)" stroke-width="2"/>`,
         `<text x="${fx(f)}" y="${sy(0) + 30}" text-anchor="middle" font-size="13" font-weight="${mark ? 900 : 500}" fill="${mark ? 'var(--ink)' : 'var(--mute)'}">${real}</text>`); }
-    o.push(`<rect x="${X0 + FW - 3}" y="${Y0 - 9}" width="6" height="${5 * SG + 18}" fill="var(--ink)"/>`);
-    for (let s = 0; s < NC; s++) o.push(`<line x1="${X0 + FW}" x2="${W - 4}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
+    o.push(`<rect x="${X0 + FW - 3}" y="${Y0 - 9}" width="6" height="${HAS_SHORT ? (NC - 1 - lowRow(0)) * SG + 18 : 5 * SG + 18}" fill="var(--ink)"/>`);
+    for (let s = 0; s < NC; s++) o.push(`<line x1="${SHORT[s] ? fx(SHORT[s]) : X0 + FW}" x2="${W - 4}" y1="${sy(s)}" y2="${sy(s)}" stroke="var(--str)" stroke-width="${1 + (NC - 1 - s) * .3}"/>`);
     for (const [s, f, mdi] of spots) { const pc = (mdi % 12 + 12) % 12, nm = KeyFinder.spell(pc, K), home = pc === K.tonic, col = home ? 'var(--gold)' : 'var(--teal)';
       o.push(`<g class="cr-spot" data-midi="${mdi}" role="button" aria-label="${nm}"><circle cx="${fx(f)}" cy="${sy(s)}" r="12" fill="${f ? col : 'var(--bg)'}" stroke="${col}" stroke-width="2.4"/>`
         + `<text x="${fx(f)}" y="${sy(s) + 4.4}" text-anchor="middle" font-size="${nm.length > 1 ? 11 : 12.5}" font-weight="800" fill="${f ? 'var(--onacc)' : 'var(--ink)'}">${nm}</text></g>`); }
@@ -11487,16 +11549,16 @@ addEventListener('resize', () => { if (spRetab && (PAGES[at] || {}).id === 'scal
 
 // the tab of a run in one line: a fret number on its string for each note, the finger under it, the note sounding lit
 function spTabSVG(seq, lit, width) {
-  const n = seq.length, L = 24, R = 8, dx = Math.max(15, Math.min(34, (width - L - R) / n)), T = 12, dy = 15, W = L + n * dx + R, H = T + dy * 5 + 27;
+  const n = seq.length, L = 24, R = 8, dx = Math.max(15, Math.min(34, (width - L - R) / n)), T = 12, dy = 15, W = L + n * dx + R, H = T + dy * GAPS + 27;
   const o = [`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="${NS}" role="img" aria-label="tab of the run">`];
   for (let s = 0; s < NC; s++) { const y = T + (NC - 1 - s) * dy;
     o.push(`<line x1="${L - 6}" x2="${W - 2}" y1="${y}" y2="${y}" stroke="var(--wire)" stroke-width="1.3"/>`);
     o.push(`<text x="3" y="${y + 3.6}" font-size="10" font-weight="700" fill="var(--mute)">${APP.names[s]}</text>`); }
   seq.forEach(([s, f, k], i) => { const x = L + (i + .5) * dx, y = T + (NC - 1 - s) * dy, on = i === lit, w = Math.min(dx - 1, String(f).length > 1 ? 19 : 14);
-    if (on) o.push(`<rect class="tab-lit" x="${x - dx / 2 + .5}" y="${T - 10}" width="${dx - 1}" height="${dy * 5 + 20}" rx="6" fill="var(--gold)" fill-opacity=".5"/>`);
+    if (on) o.push(`<rect class="tab-lit" x="${x - dx / 2 + .5}" y="${T - 10}" width="${dx - 1}" height="${dy * GAPS + 20}" rx="6" fill="var(--gold)" fill-opacity=".5"/>`);
     o.push(`<rect x="${x - w / 2}" y="${y - 8.5}" width="${w}" height="17" rx="3.5" fill="${on ? 'var(--ink)' : 'var(--bg)'}"/>`);
     o.push(`<text x="${x}" y="${y + 4.8}" font-size="13.5" font-weight="900" text-anchor="middle" fill="${on ? 'var(--bg)' : 'var(--ink)'}">${f}</text>`);
-    if (k) o.push(`<text x="${x}" y="${T + dy * 5 + 23}" font-size="11.5" font-weight="800" text-anchor="middle" fill="var(--mute)">${k}</text>`); });
+    if (k) o.push(`<text x="${x}" y="${T + dy * GAPS + 23}" font-size="11.5" font-weight="800" text-anchor="middle" fill="var(--mute)">${k}</text>`); });
   return o.join('') + '</svg>';
 }
 
@@ -11557,7 +11619,7 @@ function scalesPad(v, {st, set, scale, kd, sh, nx, join, groups, ring, seq, labe
     if (join) { const r = i >= 0 ? all.at(i)[0] : st.step; if (r !== shown) { shown = r; $$('.sp-run', runRow).forEach((b, j) => b.setAttribute('aria-pressed', String(j === r))); } }
     big.innerHTML = shapeSVG(groups, kd, scale, {label: st.label, ring, lit});
     neckBox.innerHTML = shapesNeckSVG(kd, sh.num, {pair: join ? [sh.num, nx.num] : null, lit});
-    contents.light(lit ? (OPEN_PC[lit[0]] + lit[1]) % 12 : null); tab(); };
+    contents.light(lit ? pcAt(lit[0], lit[1]) : null); tab(); };
   draw(-1); spRetab = tab;
   setFocus({label: join ? `${scale.name} in ${kd.key}: the join, shape ${sh.num} to ${nx.num}` : label, play: tabPlay(all.seq, draw)});
 }

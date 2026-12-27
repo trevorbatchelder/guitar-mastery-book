@@ -10,4 +10,6 @@ const APP = {
   chordModes: null,
   tabs: ['practice', 'chant', 'harmony', 'create', 'learn'], playing: ['practice', 'chant', 'harmony'], home: 'practice', writes: 'melody',
   pima: {home: {i: 3, m: 4, a: 5}, thumb: 2, say: ''},
+  short: null, gaps: 5, dots: [3, 5, 7, 9, 15],
+  roots: {strings: [0, 1], names: ['6th', '5th'], line: 'count up to your key · E-shape on the 6th, A-shape on the 5th'},
 };

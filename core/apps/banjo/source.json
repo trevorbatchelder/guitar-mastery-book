@@ -1,0 +1,8421 @@
+{
+"concepts": [
+{
+"id": "banjo",
+"term": "Five-string banjo",
+"short": "A drum with a neck: four long strings and one short one, tuned to an open G chord, with the skin head doing what a wooden top does on a guitar.",
+"more": "The short 5th string, its own peg partway up the neck and its high-pitched drone are what make the instrument; everything else turns on it.",
+"see": [
+"fifth-string",
+"head",
+"tuning"
+]
+},
+{
+"id": "fifth-string",
+"term": "The 5th string",
+"short": "The short string with its own peg at fret 5. It is tuned to a high g, above the 1st string, not below the 4th, and starts at fret 5, so fret n on it sounds g + (n − 5).",
+"more": "It is rarely fretted: it drones open under everything. Fretted at 5 it is the same note as open, the quickest tuning check. A capo on the long strings needs the 5th string raised too.",
+"see": [
+"fifth-string-peg",
+"spikes",
+"drone",
+"tuning"
+]
+},
+{
+"id": "head",
+"term": "The head",
+"short": "The drum skin stretched over the pot. Tight and dry it rings like a banjo; slack it thuds like a drum. Mylar on most banjos; calfskin on old-time instruments.",
+"more": "",
+"see": [
+"pot",
+"bridge",
+"tone-ring"
+]
+},
+{
+"id": "pot",
+"term": "The pot (rim)",
+"short": "The round wooden body the head is stretched over, held by a tension hoop and hooks. The neck bolts to it.",
+"more": "",
+"see": [
+"head",
+"tone-ring",
+"resonator"
+]
+},
+{
+"id": "tone-ring",
+"term": "Tone ring",
+"short": "A metal ring between the rim and the head on a bluegrass banjo: louder, brighter, heavier. Open-back banjos often have none.",
+"more": "",
+"see": [
+"pot",
+"resonator",
+"open-back"
+]
+},
+{
+"id": "resonator",
+"term": "Resonator",
+"short": "The wooden bowl on the back of a bluegrass banjo that throws the sound forward. Clawhammer players usually leave it off.",
+"more": "",
+"see": [
+"open-back",
+"tone-ring"
+]
+},
+{
+"id": "open-back",
+"term": "Open-back banjo",
+"short": "A banjo with no resonator: quieter, plunkier, the old-time choice. Many players stuff a cloth in the pot to soften it further.",
+"more": "",
+"see": [
+"resonator",
+"clawhammer"
+]
+},
+{
+"id": "bridge",
+"term": "Bridge",
+"short": "The small wooden piece the strings cross on the head, held only by string tension. Move it and the intonation moves.",
+"more": "If the note fretted at 12 does not match the harmonic at 12, the bridge has crept. The 5th string crosses it too.",
+"see": [
+"intonation",
+"head",
+"nut"
+]
+},
+{
+"id": "tailpiece",
+"term": "Tailpiece",
+"short": "The metal piece at the rim the strings hook into, past the bridge. Tilting it down presses the bridge harder and brightens the tone.",
+"more": "",
+"see": [
+"bridge"
+]
+},
+{
+"id": "nut",
+"term": "Nut",
+"short": "The slotted bar at the top of the neck the four long strings pass over: fret 0. The 5th string has its own small nut at fret 5.",
+"more": "",
+"see": [
+"fret",
+"fifth-string-peg"
+]
+},
+{
+"id": "fret",
+"term": "Fret",
+"short": "The metal bars across the neck; pressing just behind one shortens the string by one half step per fret. Fret 12 is the octave of the open string.",
+"more": "",
+"see": [
+"half-step",
+"octave",
+"landmark"
+]
+},
+{
+"id": "fretboard",
+"term": "Fretboard (fingerboard)",
+"short": "The strip of hardwood on the face of the neck the frets are set into. A 5-string banjo has 22 frets; the 5th string reaches only the top 17 of them.",
+"more": "",
+"see": [
+"fret",
+"landmark"
+]
+},
+{
+"id": "position-markers",
+"term": "Position markers",
+"short": "The dots at frets 3, 5, 7, 10, 12, 15 and 17. Fret 12 gets two. Fret 5 is where the 5th string begins, so that dot is the one you look for first.",
+"more": "",
+"see": [
+"landmark",
+"fret"
+]
+},
+{
+"id": "landmark",
+"term": "Landmarks",
+"short": "Frets you find without counting: 5 (the 5th string starts, and the 4th string becomes G), 7 (the 1st and 5th strings meet on A), 12 (the octave).",
+"more": "",
+"see": [
+"fret",
+"octave",
+"fifth-string"
+]
+},
+{
+"id": "headstock",
+"term": "Headstock (peghead)",
+"short": "The end of the neck carrying four tuning pegs: the 5th string’s peg is not here but on the side of the neck at fret 5.",
+"more": "",
+"see": [
+"fifth-string-peg",
+"tuning"
+]
+},
+{
+"id": "fifth-string-peg",
+"term": "The 5th-string peg",
+"short": "The tuner set into the side of the neck just above fret 5, where the short string begins. Often a geared peg; on old banjos a friction one.",
+"more": "",
+"see": [
+"fifth-string",
+"headstock"
+]
+},
+{
+"id": "spikes",
+"term": "Railroad spikes (5th-string capo)",
+"short": "Tiny HO-gauge model-railway spikes driven in beside the 5th string at frets 7, 8, 9 and 10: hook the string under one and it is fretted there. A sliding 5th-string capo does the same job.",
+"more": "With a capo at 2 on the long strings the 5th string must go up two as well: spike it at 7. Capo 3, spike 8. The capo chart has the whole arithmetic.",
+"see": [
+"capo",
+"fifth-string"
+]
+},
+{
+"id": "capo",
+"term": "Capo",
+"short": "A clamp across the long strings that raises every open string the same number of frets, so G shapes play in A at fret 2, B♭ at 3, B at 4, C at 5.",
+"more": "The 5th string needs the same rise: spikes or a 5th-string capo. Bluegrass banjo lives at capo 2 (A) and capo 4 (B) as often as in open G.",
+"see": [
+"spikes",
+"transpose",
+"fiddle-keys"
+]
+},
+{
+"id": "strings",
+"term": "The strings",
+"short": "Four long strings (4th to 1st: D G B D) and the short 5th (g). Light-gauge steel; the 4th string is wound. The 1st and 5th strings are usually the same gauge.",
+"more": "",
+"see": [
+"string-numbers",
+"tuning",
+"fifth-string"
+]
+},
+{
+"id": "string-numbers",
+"term": "String numbers",
+"short": "Counted from the highest long string: the 1st is the D nearest the floor, the 2nd B, the 3rd G, the 4th D nearest your chin; and then the short one is the 5th, above the 4th.",
+"more": "Tab follows the same numbers: the 1st string is the top line, the 5th the bottom line.",
+"see": [
+"strings",
+"tab",
+"fifth-string"
+]
+},
+{
+"id": "open-string",
+"term": "Open string",
+"short": "A string sounded with no finger on it. On the banjo that is most of the music: the open strings are a G chord, and the 5th string is almost always open.",
+"more": "",
+"see": [
+"tuning",
+"drone",
+"open-chord"
+]
+},
+{
+"id": "action",
+"term": "Action",
+"short": "The height of the strings above the frets. Banjos run low; a high bridge or a tight head raises it. Buzzing means too low, or a high fret.",
+"more": "",
+"see": [
+"bridge",
+"head"
+]
+},
+{
+"id": "intonation",
+"term": "Intonation",
+"short": "Whether a fretted note is in tune with the open string. Set by where the floating bridge sits: compare fret 12 with the harmonic at 12.",
+"more": "",
+"see": [
+"bridge",
+"tuner"
+]
+},
+{
+"id": "tuner",
+"term": "Tuner",
+"short": "Open it from the fork in the header. Or tune by ear: 4th at 5 = 3rd, 3rd at 4 = 2nd, 2nd at 3 = 1st, 1st at 5 = 5th.",
+"more": "",
+"see": [
+"tuning",
+"relative-tuning"
+]
+},
+{
+"id": "relative-tuning",
+"term": "Tuning by ear",
+"short": "Fret the 4th string at 5 and it should match the open 3rd; the 3rd at 4 matches the 2nd; the 2nd at 3 matches the 1st; and the 1st at 5 matches the open 5th. Tune each string to the one below it.",
+"more": "",
+"see": [
+"tuner",
+"tuning",
+"fifth-string"
+]
+},
+{
+"id": "picks",
+"term": "Picks",
+"short": "Bluegrass: a plastic thumb pick and two metal fingerpicks, worn with the blade under the fingertip. Clawhammer: bare fingers and one nail; fingerpicks point the wrong way for a downstroke.",
+"more": "",
+"see": [
+"fingerpicks",
+"thumb-pick",
+"clawhammer"
+]
+},
+{
+"id": "fingerpicks",
+"term": "Fingerpicks",
+"short": "Metal picks on the index and middle fingers, bent to fit, the blade pointing the way the finger plucks: upward. The bright, loud Scruggs sound comes from these.",
+"more": "",
+"see": [
+"picks",
+"thumb-pick",
+"roll"
+]
+},
+{
+"id": "thumb-pick",
+"term": "Thumb pick",
+"short": "A plastic pick that wraps the thumb. It plays the 3rd, 4th and 5th strings in the rolls and is the loudest voice on the banjo.",
+"more": "",
+"see": [
+"picks",
+"thumb"
+]
+},
+{
+"id": "armrest",
+"term": "Armrest",
+"short": "The metal bar on the rim where the forearm rests. Without it the arm damps the head.",
+"more": "",
+"see": [
+"pot"
+]
+},
+{
+"id": "strap",
+"term": "Strap",
+"short": "Hooked to brackets on the rim, not to buttons: the banjo is heavy, and standing with one is the bluegrass way.",
+"more": "",
+"see": [
+"pot"
+]
+},
+{
+"id": "tuning",
+"term": "Open G tuning (g D G B D)",
+"short": "The standard tuning: 4th to 1st D3 G3 B3 D4, and the short 5th string g4. Strum it open and you have a G major chord.",
+"more": "Every other chord is a change from that. The intervals between the long strings are a fourth, a third and a minor third, nothing like the guitar’s even fourths, which is why banjo shapes are their own.",
+"see": [
+"open-g",
+"fifth-string",
+"open-chord",
+"relative-tuning"
+]
+},
+{
+"id": "open-g",
+"term": "Open tuning",
+"short": "A tuning whose open strings make a chord. Open G is the banjo’s home; double C, open D and sawmill are the others worth knowing.",
+"more": "",
+"see": [
+"tuning",
+"double-c",
+"sawmill",
+"open-d"
+]
+},
+{
+"id": "double-c",
+"term": "Double C tuning (g C G C D)",
+"short": "The 4th string down to C and the 2nd up to C: the clawhammer favourite for tunes in C, and with a capo at 2 for D.",
+"more": "",
+"see": [
+"open-g",
+"sawmill",
+"clawhammer"
+]
+},
+{
+"id": "sawmill",
+"term": "Sawmill tuning (g D G C D)",
+"short": "Open G with the 2nd string raised to C. No third, so neither major nor minor: the modal tuning for the old haunted tunes; Shady Grove, Cluck Old Hen.",
+"more": "",
+"see": [
+"modal",
+"open-g",
+"dorian"
+]
+},
+{
+"id": "open-d",
+"term": "Open D tuning (f♯ D F♯ A D)",
+"short": "Every string retuned to a D chord, the 5th down to f♯. Bright and mournful; Reuben and the old blues live here.",
+"more": "",
+"see": [
+"open-g"
+]
+},
+{
+"id": "long-neck",
+"term": "Long-neck banjo",
+"short": "Pete Seeger’s design: three extra frets below the nut, so the open tuning is E and a capo at 3 gives G. Folk singers’ instrument.",
+"more": "",
+"see": [
+"banjo",
+"capo"
+]
+},
+{
+"id": "tenor-banjo",
+"term": "Tenor and plectrum banjos",
+"short": "Four-string banjos, no short string: the tenor is tuned in fifths and played with a flatpick in Irish and jazz music. A different instrument.",
+"more": "",
+"see": [
+"banjo"
+]
+},
+{
+"id": "roll",
+"term": "Roll",
+"short": "A repeating eight-note pattern for thumb, index and middle, one note per eighth, the melody hidden inside it. The engine of Scruggs-style banjo.",
+"more": "The thumb takes the 3rd, 4th and 5th strings (and the 2nd in the Foggy Mountain roll); the index the 2nd or 3rd; the middle only the 1st. No finger plays twice in a row. Learn the forward roll first.",
+"see": [
+"forward-roll",
+"backward-roll",
+"alternating-thumb-roll",
+"thumb"
+]
+},
+{
+"id": "forward-roll",
+"term": "Forward roll",
+"short": "T I M T I M T I on strings 3 2 1 5 2 1 5 2: the fingers circle in one direction, the thumb dropping to the 5th every other time. The first roll, and the most used.",
+"more": "",
+"see": [
+"roll",
+"backward-roll",
+"forward-reverse-roll"
+]
+},
+{
+"id": "backward-roll",
+"term": "Backward roll",
+"short": "M I T M I T M I on strings 1 2 5 1 2 5 1 2: the forward roll turned around, led by the middle finger. The Scruggs backup sound.",
+"more": "",
+"see": [
+"roll",
+"forward-roll"
+]
+},
+{
+"id": "alternating-thumb-roll",
+"term": "Alternating thumb roll",
+"short": "T I T M T I T M on 3 2 5 1 4 2 5 1: the thumb lands on every beat and the fingers answer in between. The oldest of the rolls.",
+"more": "",
+"see": [
+"roll",
+"thumb"
+]
+},
+{
+"id": "forward-reverse-roll",
+"term": "Forward-reverse roll",
+"short": "T I M T M I T M on 3 2 1 5 1 2 3 1: forward for four notes, back for four. Fills a bar of a break.",
+"more": "",
+"see": [
+"roll",
+"forward-roll"
+]
+},
+{
+"id": "foggy-mountain-roll",
+"term": "Foggy Mountain roll",
+"short": "I M T M T I M T on strings 2 1 2 1 5 2 1 5: the index leads and the thumb comes across to the 2nd string on the third note. The roll of Foggy Mountain Breakdown, usually with a 2-to-3 hammer-on on the 2nd string.",
+"more": "",
+"see": [
+"roll",
+"hammer-on",
+"thumb"
+]
+},
+{
+"id": "thumb",
+"term": "The thumb",
+"short": "The loudest finger. It plays the 3rd, 4th and 5th strings in the rolls, drops to the inner strings in clawhammer, and reaches the 2nd only in the Foggy Mountain roll.",
+"more": "",
+"see": [
+"roll",
+"thumb-pick",
+"drop-thumb"
+]
+},
+{
+"id": "index",
+"term": "The index finger",
+"short": "In the rolls it plays the 2nd or 3rd string. In clawhammer it is the striking finger, or the middle is: one nail, striking down.",
+"more": "",
+"see": [
+"roll",
+"middle",
+"clawhammer"
+]
+},
+{
+"id": "middle",
+"term": "The middle finger",
+"short": "In the rolls it plays only the 1st string. Its fingerpick is the brightest sound in a roll.",
+"more": "",
+"see": [
+"roll",
+"index"
+]
+},
+{
+"id": "pinch",
+"term": "Pinch",
+"short": "Thumb and a finger (or two) plucking together: a chord struck as one. The first beat of many Scruggs phrases, and the whole of the vamp.",
+"more": "",
+"see": [
+"vamp",
+"roll"
+]
+},
+{
+"id": "vamp",
+"term": "Vamp (the chop)",
+"short": "Bluegrass backup: a closed chord pinched on beats 2 and 4 and muted at once by relaxing the fretting hand, with the thumb on a bass note on 1 and 3. The banjo as the band’s snare drum.",
+"more": "It only works with a moveable chord, no open strings, because an open string cannot be muted by the fretting hand.",
+"see": [
+"backbeat",
+"moveable-chord",
+"pinch",
+"backup"
+]
+},
+{
+"id": "backbeat",
+"term": "Backbeat",
+"short": "Beats 2 and 4 in 4/4 (the “and” of each beat in cut time): where the vamp lands and the audience claps.",
+"more": "",
+"see": [
+"vamp",
+"beat",
+"cut-time"
+]
+},
+{
+"id": "clawhammer",
+"term": "Clawhammer",
+"short": "The old-time way: the hand hangs in a loose claw and the back of a fingernail strikes down through a string; the thumb catches the 5th string on the way out. Nothing is ever plucked upward.",
+"more": "Also called frailing, down-picking, knocking. The basic unit is the bum-ditty; melody comes from where the bum lands and from the drop-thumb.",
+"see": [
+"bum-ditty",
+"frail",
+"drop-thumb",
+"down-stroke-only"
+]
+},
+{
+"id": "bum-ditty",
+"term": "Bum-ditty",
+"short": "The basic clawhammer bar: BUM (one string, on the beat), DIT (a brush across the top strings), TY (the thumb on the 5th). A quarter and two eighths; twice to a bar of 4/4.",
+"more": "",
+"see": [
+"clawhammer",
+"brush",
+"thumb"
+]
+},
+{
+"id": "frail",
+"term": "Frailing",
+"short": "Another name for clawhammer: some players say frailing for the brushier, strummier style and clawhammer for the melodic one. Same hand, same downstroke.",
+"more": "",
+"see": [
+"clawhammer",
+"brush"
+]
+},
+{
+"id": "brush",
+"term": "Brush",
+"short": "The striking finger falling across the top three strings together instead of one: the “dit” of the bum-ditty, and the strum of the basic strum.",
+"more": "",
+"see": [
+"bum-ditty",
+"clawhammer",
+"basic-strum"
+]
+},
+{
+"id": "drop-thumb",
+"term": "Drop-thumb",
+"short": "In clawhammer, the thumb leaving the 5th string to pick an inner string on the off-beat, then returning. It is how clawhammer plays melody that the striking finger cannot reach.",
+"more": "",
+"see": [
+"clawhammer",
+"thumb",
+"double-thumb"
+]
+},
+{
+"id": "double-thumb",
+"term": "Double thumbing",
+"short": "Nail, thumb, nail, thumb: the thumb on the 5th string on every “and”, no brush at all. The drone becomes the rhythm.",
+"more": "",
+"see": [
+"drop-thumb",
+"clawhammer"
+]
+},
+{
+"id": "down-stroke-only",
+"term": "The down-only stroke",
+"short": "The structural fact of clawhammer: every stroke moves toward the floor. The wrist and forearm flick, the finger stays still, the thumb lands after. Up-strokes belong to the other styles.",
+"more": "",
+"see": [
+"clawhammer",
+"up-picking"
+]
+},
+{
+"id": "up-picking",
+"term": "Up-picking (two-finger)",
+"short": "An older banjo style: the index picks up on the melody string, the thumb drops on the 5th and bass strings. Between clawhammer and the rolls; Pete Seeger’s way.",
+"more": "",
+"see": [
+"basic-strum",
+"clawhammer",
+"roll"
+]
+},
+{
+"id": "basic-strum",
+"term": "The basic strum",
+"short": "Seeger’s folk strum: a melody note with the index, a brush down with the back of the fingers, the thumb on the 5th. Bum-ditty with an up-picked bum.",
+"more": "",
+"see": [
+"up-picking",
+"brush"
+]
+},
+{
+"id": "scruggs-style",
+"term": "Scruggs style",
+"short": "Three-finger bluegrass banjo as Earl Scruggs played it: rolls with picks, the melody inside the roll, the 2–3 slide, hammer-ons and pull-offs, the vamp behind the singer.",
+"more": "",
+"see": [
+"roll",
+"earl-scruggs",
+"slide",
+"vamp"
+]
+},
+{
+"id": "melodic-style",
+"term": "Melodic (Keith) style",
+"short": "Bill Keith’s way of playing a fiddle tune note for note: rolls arranged so that consecutive scale notes fall on different strings, open strings against fretted ones.",
+"more": "",
+"see": [
+"bill-keith",
+"roll",
+"scruggs-style"
+]
+},
+{
+"id": "single-string",
+"term": "Single-string style",
+"short": "Don Reno’s way: thumb and index alternating on one string, like a flatpicker, for runs and blues lines. Not a roll at all.",
+"more": "",
+"see": [
+"melodic-style",
+"scruggs-style"
+]
+},
+{
+"id": "kickoff",
+"term": "Kickoff",
+"short": "The instrumental intro that sets the key and tempo before the singing: often the last line of the tune, or a lick.",
+"more": "",
+"see": [
+"tag",
+"lick",
+"break"
+]
+},
+{
+"id": "tag",
+"term": "Tag (tag lick)",
+"short": "A short ending phrase after the last chorus: shave-and-a-haircut in banjo clothes. The usual one hammers 0 to 2 on the 3rd string and pulls 1 to 0 on the 2nd.",
+"more": "",
+"see": [
+"lick",
+"kickoff"
+]
+},
+{
+"id": "break",
+"term": "Break",
+"short": "A solo over one time through the song. In bluegrass the banjo break usually comes after the first chorus, built from rolls and licks on the chord shapes.",
+"more": "",
+"see": [
+"kickoff",
+"lick",
+"backup"
+]
+},
+{
+"id": "backup",
+"term": "Backup",
+"short": "What the banjo does when someone else has the melody: the vamp, a quiet backward roll up the neck, or a bum-ditty under the fiddle.",
+"more": "",
+"see": [
+"vamp",
+"break",
+"backward-roll"
+]
+},
+{
+"id": "lick",
+"term": "Lick",
+"short": "A short stock phrase that fits a chord: the G lick, the tag lick, the Foggy Mountain lick. Breaks are made of licks and rolls.",
+"more": "",
+"see": [
+"g-lick",
+"tag",
+"break"
+]
+},
+{
+"id": "g-lick",
+"term": "The G lick",
+"short": "The Scruggs signature: slide 2 to 3 on the 3rd string, then roll over the open 2nd, 1st and 5th. Degrees 2 ♭3 3 5 1 3 5 1: the blue ♭3 against the chord’s own B.",
+"more": "",
+"see": [
+"lick",
+"slide",
+"blue-note"
+]
+},
+{
+"id": "syncopation",
+"term": "Syncopation",
+"short": "A note landing between the beats, or an accent off the beat. Rolls are full of it: the melody note falls wherever the roll puts it, not always on the beat.",
+"more": "",
+"see": [
+"offbeat",
+"roll",
+"accent"
+]
+},
+{
+"id": "shuffle",
+"term": "Shuffle (swing)",
+"short": "Eighths played long-short instead of even. Old-time tunes shuffle a little; bluegrass rolls are nearly straight.",
+"more": "",
+"see": [
+"syncopation",
+"note-values"
+]
+},
+{
+"id": "groove",
+"term": "Groove",
+"short": "The steady feel a band locks into. For the banjo it is an even roll or an even bum-ditty: one lumpy bar breaks it more than a wrong note.",
+"more": "",
+"see": [
+"beat",
+"backbeat"
+]
+},
+{
+"id": "accent",
+"term": "Accent",
+"short": "A note played louder. In a roll the melody notes are accented so the tune rises out of the stream; in clawhammer the bum is heavier than the ditty.",
+"more": "",
+"see": [
+"dynamics",
+"roll",
+"bum-ditty"
+]
+},
+{
+"id": "downbeat",
+"term": "Downbeat",
+"short": "Beat 1 of the bar, the heaviest. The thumb usually lands on it.",
+"more": "",
+"see": [
+"beat",
+"offbeat",
+"backbeat"
+]
+},
+{
+"id": "offbeat",
+"term": "Offbeat",
+"short": "The “and” between beats. The 5th string rings there in the double thumb, and the vamp sits there in cut time.",
+"more": "",
+"see": [
+"downbeat",
+"syncopation"
+]
+},
+{
+"id": "dynamics",
+"term": "Dynamics",
+"short": "Loud and soft. Fingerpicks make it hard to play quietly; backup is played near the neck with a lighter touch.",
+"more": "",
+"see": [
+"accent",
+"backup"
+]
+},
+{
+"id": "count-in",
+"term": "Count-in",
+"short": "The spoken count before a tune starts, “one, two, three, four”, or a kickoff that does the same job.",
+"more": "",
+"see": [
+"kickoff",
+"tempo"
+]
+},
+{
+"id": "anchor",
+"term": "Anchoring",
+"short": "In Scruggs style the ring and little fingers rest on the head near the bridge so the hand has a fixed place to roll from. Clawhammer players anchor lightly or not at all.",
+"more": "",
+"see": [
+"roll",
+"clawhammer"
+]
+},
+{
+"id": "open-chord",
+"term": "Open chord",
+"short": "A chord using open strings, near the nut: G (nothing fretted), C, D, D7, Em, Am and their families.",
+"more": "",
+"see": [
+"moveable-chord",
+"chord-box",
+"tuning"
+]
+},
+{
+"id": "moveable-chord",
+"term": "Moveable chord (the three forms)",
+"short": "A chord with no open string, so it slides to any key: the barre, the F shape and the D shape. Every major chord on the neck is one of the three somewhere.",
+"more": "The root sits on the 3rd string under the barre, on the 4th and 1st strings in the F shape, on the 4th string in the D shape. Minor and seventh versions move one finger.",
+"see": [
+"barre",
+"f-shape",
+"d-shape",
+"vamp",
+"up-the-neck"
+]
+},
+{
+"id": "barre",
+"term": "Barre",
+"short": "One finger across all four long strings: a major chord with the root on the 3rd string. Fret 5 is C, fret 7 is D, fret 12 is G again. At fret 0 it is the open G.",
+"more": "",
+"see": [
+"moveable-chord",
+"f-shape",
+"d-shape"
+]
+},
+{
+"id": "f-shape",
+"term": "The F shape",
+"short": "The open F chord (3 2 1 3) slid up the neck: root on the 4th and 1st strings, which is why it is the bluegrass backup shape; the thumb has the root under it.",
+"more": "",
+"see": [
+"moveable-chord",
+"barre",
+"d-shape"
+]
+},
+{
+"id": "d-shape",
+"term": "The D shape",
+"short": "The open D chord (0 2 3 4) slid up with the 4th string fretted: root on the 4th string under the index. A stretch, and the brightest of the three.",
+"more": "",
+"see": [
+"moveable-chord",
+"barre",
+"f-shape"
+]
+},
+{
+"id": "chord-box",
+"term": "Chord box",
+"short": "The diagram: four vertical lines are the long strings, 4th on the left to 1st on the right; a dot is a fretted note with its finger number; ○ an open string. The 5th string is left off because it drones open.",
+"more": "",
+"see": [
+"finger-numbers",
+"open-chord",
+"fifth-string"
+]
+},
+{
+"id": "finger-numbers",
+"term": "Finger numbers",
+"short": "1 index, 2 middle, 3 ring, 4 little, for the fretting hand. The right hand uses letters: T I M.",
+"more": "",
+"see": [
+"chord-box",
+"roll"
+]
+},
+{
+"id": "closed-position",
+"term": "Closed position",
+"short": "A hand position with no open strings, so everything under it moves with the hand. The moveable forms and the position scale shapes.",
+"more": "",
+"see": [
+"moveable-chord",
+"up-the-neck",
+"position-shift"
+]
+},
+{
+"id": "first-position",
+"term": "First position",
+"short": "The hand at the nut: index on fret 1 or 2, little finger reaching 4 or 5, open strings ringing. The G scale, the open chords and most of the first tunes live here.",
+"more": "",
+"see": [
+"closed-position",
+"open-chord"
+]
+},
+{
+"id": "up-the-neck",
+"term": "Up the neck",
+"short": "Playing above fret 5: the moveable forms, the backup vamp, the high breaks. The 5th string keeps droning its g wherever the hand goes.",
+"more": "",
+"see": [
+"moveable-chord",
+"closed-position",
+"capo"
+]
+},
+{
+"id": "position-shift",
+"term": "Position shift",
+"short": "Moving the whole hand to a new fret: from an F shape at 5 to a D shape at 7, say. The three forms are a map of where to shift.",
+"more": "",
+"see": [
+"closed-position",
+"moveable-chord"
+]
+},
+{
+"id": "slide",
+"term": "Slide",
+"short": "Fret a note, pick it, and push the finger up the string while it rings so the pitch climbs. The 2-to-3 slide on the 3rd string is the bluegrass banjo sound.",
+"more": "",
+"see": [
+"hammer-on",
+"pull-off",
+"g-lick"
+]
+},
+{
+"id": "hammer-on",
+"term": "Hammer-on",
+"short": "Sound a higher note by slamming a fretting finger down, without picking again. Open 3rd string hammered at 2 (G to A); open 2nd hammered at 1 in C (B to C).",
+"more": "",
+"see": [
+"pull-off",
+"slide",
+"legato"
+]
+},
+{
+"id": "pull-off",
+"term": "Pull-off",
+"short": "The hammer-on reversed: pluck the fretting finger off sideways so the lower note sounds. 2nd string 1 to 0 in C; 3rd string 2 to 0 in G.",
+"more": "",
+"see": [
+"hammer-on",
+"slide",
+"foggy-mountain-roll"
+]
+},
+{
+"id": "choke",
+"term": "Choke (bend)",
+"short": "Push a fretted string sideways so its pitch rises, then let it back. Scruggs chokes the 2nd string at fret 10 in Foggy Mountain Breakdown.",
+"more": "",
+"see": [
+"slide",
+"blue-note"
+]
+},
+{
+"id": "muted-note",
+"term": "Muted note",
+"short": "A string struck while the fretting hand damps it: a thud, not a note. The vamp is a chord muted the instant it is struck.",
+"more": "",
+"see": [
+"vamp",
+"moveable-chord"
+]
+},
+{
+"id": "drone",
+"term": "Drone",
+"short": "A note that rings under everything. The open 5th string is the banjo’s drone: a high g over every chord, in tune with G and C, rubbing against D7; and played anyway.",
+"more": "",
+"see": [
+"fifth-string",
+"open-string",
+"modal"
+]
+},
+{
+"id": "harmonics",
+"term": "Harmonics (chimes)",
+"short": "Touch a string lightly over fret 12, 7 or 5 and pick: a bell-like note. At 12 it is the octave, and it is how you check the bridge.",
+"more": "",
+"see": [
+"intonation",
+"octave"
+]
+},
+{
+"id": "arpeggio",
+"term": "Arpeggio",
+"short": "A chord played one note at a time. A roll over a chord is an arpeggio with a rhythm.",
+"more": "",
+"see": [
+"roll",
+"chord-tone"
+]
+},
+{
+"id": "legato",
+"term": "Legato",
+"short": "Notes joined smoothly. Hammer-ons, pull-offs and slides are the banjo’s legato: one pick stroke, two notes.",
+"more": "",
+"see": [
+"hammer-on",
+"pull-off",
+"slide"
+]
+},
+{
+"id": "vibrato",
+"term": "Vibrato",
+"short": "A fretted note wavered by rocking the finger. Rare on the banjo, the notes are too short, but it lives in a held choke.",
+"more": "",
+"see": [
+"choke"
+]
+},
+{
+"id": "note",
+"term": "Note",
+"short": "A single pitch, named with the letters A to G.",
+"more": "",
+"see": [
+"half-step",
+"octave",
+"musical-alphabet"
+]
+},
+{
+"id": "musical-alphabet",
+"term": "The musical alphabet",
+"short": "A B C D E F G, then A again. Between most letters there is one fret with a sharp or flat name; between B–C and E–F there is none.",
+"more": "",
+"see": [
+"note",
+"half-step",
+"natural"
+]
+},
+{
+"id": "half-step",
+"term": "Half step",
+"short": "One fret. The smallest move in Western music; twelve of them make an octave.",
+"more": "",
+"see": [
+"whole-step",
+"fret"
+]
+},
+{
+"id": "whole-step",
+"term": "Whole step",
+"short": "Two frets. The major scale is whole steps with two half steps in it: W W H W W W H.",
+"more": "",
+"see": [
+"half-step",
+"major-scale"
+]
+},
+{
+"id": "chromatic",
+"term": "Chromatic scale",
+"short": "All twelve notes in a row, one per fret. Walk any string from open to 12 and you have played it.",
+"more": "",
+"see": [
+"half-step",
+"musical-alphabet"
+]
+},
+{
+"id": "natural",
+"term": "Natural (♮)",
+"short": "A plain letter name with no sharp or flat; also the sign that cancels one.",
+"more": "",
+"see": [
+"sharp",
+"flat",
+"accidental"
+]
+},
+{
+"id": "sharp",
+"term": "Sharp (♯)",
+"short": "One half step higher: one fret up. Sharps arrive in the order F C G D A E B: G has one, D two, A three.",
+"more": "",
+"see": [
+"flat",
+"key-signature"
+]
+},
+{
+"id": "flat",
+"term": "Flat (♭)",
+"short": "One half step lower: one fret down. Flats arrive B E A D G C F.",
+"more": "",
+"see": [
+"sharp",
+"key-signature"
+]
+},
+{
+"id": "accidental",
+"term": "Accidental",
+"short": "A sharp, flat or natural written beside a note for that bar only, outside the key signature. The blue ♭3 in a G tune is one.",
+"more": "",
+"see": [
+"sharp",
+"flat",
+"natural",
+"key-signature"
+]
+},
+{
+"id": "enharmonic",
+"term": "Enharmonic",
+"short": "Two names for one fret: F♯ and G♭, B♭ and A♯. The key decides which to write.",
+"more": "",
+"see": [
+"sharp",
+"flat"
+]
+},
+{
+"id": "octave",
+"term": "Octave",
+"short": "The same note higher: twelve frets. On the banjo the 5th string is the 3rd string’s octave; fret 12 on any string is its open note again.",
+"more": "",
+"see": [
+"note",
+"fret",
+"fifth-string"
+]
+},
+{
+"id": "unison",
+"term": "Unison",
+"short": "Two strings on the same note: the 1st string at fret 5 and the open 5th string; the 4th at 5 and the open 3rd.",
+"more": "",
+"see": [
+"relative-tuning",
+"octave"
+]
+},
+{
+"id": "interval",
+"term": "Interval",
+"short": "The distance between two notes, counted in letters and measured in frets. The tuning is intervals: D to G a fourth, G to B a third, B to D a minor third.",
+"more": "",
+"see": [
+"third",
+"fourth",
+"fifth",
+"octave"
+]
+},
+{
+"id": "interval-quality",
+"term": "Interval quality",
+"short": "Major, minor, perfect, diminished, augmented: the exact size of an interval in frets once its letter-count is known. A third is four frets (major) or three (minor).",
+"more": "",
+"see": [
+"interval",
+"perfect-interval",
+"third"
+]
+},
+{
+"id": "perfect-interval",
+"term": "Perfect intervals",
+"short": "Unison, fourth, fifth and octave: the ones that are neither major nor minor. The banjo’s D to G is a perfect fourth, G to D a perfect fifth.",
+"more": "",
+"see": [
+"interval-quality",
+"fourth",
+"fifth"
+]
+},
+{
+"id": "third",
+"term": "Third",
+"short": "Two letters up: four frets is major (bright), three is minor (soft). The 3rd and 2nd strings are a major third apart, G to B, which is why the tuning is a major chord.",
+"more": "",
+"see": [
+"interval",
+"major-chord",
+"minor-chord"
+]
+},
+{
+"id": "fourth",
+"term": "Perfect fourth",
+"short": "Five frets: D to G, the 4th string to the 3rd. Fret 5 on a string is a fourth above it.",
+"more": "",
+"see": [
+"interval",
+"fifth"
+]
+},
+{
+"id": "fifth",
+"term": "Perfect fifth",
+"short": "Seven frets: G to D, the 3rd string to the 1st. The 5th string g sits a perfect fourth above the 1st string’s D, five frets, not a fifth; the string’s number is a count, not an interval.",
+"more": "The fifth is the chord’s frame: root and fifth, with the third deciding major or minor.",
+"see": [
+"interval",
+"fourth",
+"triad"
+]
+},
+{
+"id": "sixth",
+"term": "Sixth",
+"short": "Nine frets (major) or eight (minor): a third turned over. The 4th string to the 2nd is a major sixth, D to B.",
+"more": "",
+"see": [
+"third",
+"interval"
+]
+},
+{
+"id": "tritone",
+"term": "Tritone",
+"short": "Six frets: the restless interval between the third and seventh of a dominant chord. In D7 it is F♯ and C, and it is why D7 pulls to G.",
+"more": "",
+"see": [
+"dominant-seventh",
+"interval"
+]
+},
+{
+"id": "augmented",
+"term": "Augmented",
+"short": "A perfect or major interval stretched one fret wider; an augmented triad has a sharp fifth.",
+"more": "",
+"see": [
+"interval-quality",
+"diminished"
+]
+},
+{
+"id": "diminished",
+"term": "Diminished",
+"short": "A perfect or minor interval shrunk one fret; a diminished triad (vii° in a key) has a flat fifth. Gdim7 slides every three frets and is still Gdim7.",
+"more": "",
+"see": [
+"augmented",
+"diminished-seventh"
+]
+},
+{
+"id": "inversion",
+"term": "Inversion",
+"short": "A chord with a note other than its root at the bottom. The barre form has its root on the 3rd string, so the 4th string D under a G barre is a fifth: the chord is inverted and nobody minds.",
+"more": "",
+"see": [
+"chord",
+"root",
+"voicing"
+]
+},
+{
+"id": "transpose",
+"term": "Transpose",
+"short": "Move a tune to another key. The banjo transposes with a capo (and the 5th string spiked up the same amount) or by sliding a moveable form.",
+"more": "",
+"see": [
+"capo",
+"moveable-chord",
+"key"
+]
+},
+{
+"id": "scale",
+"term": "Scale",
+"short": "A home note and its family, in order. A tune draws its notes from one.",
+"more": "",
+"see": [
+"major-scale",
+"pentatonic",
+"mode",
+"key"
+]
+},
+{
+"id": "scale-degree",
+"term": "Scale degree",
+"short": "A note’s number in its scale: 1 is the root, 5 the fifth. Think of a lick in degrees and it moves to any key.",
+"more": "",
+"see": [
+"scale",
+"tonic",
+"root"
+]
+},
+{
+"id": "diatonic",
+"term": "Diatonic",
+"short": "Belonging to the key: a diatonic note is in the scale, a diatonic chord is built from it. The blue ♭3 is not diatonic, and that is its charm.",
+"more": "",
+"see": [
+"scale",
+"key",
+"blue-note"
+]
+},
+{
+"id": "major-scale",
+"term": "Major scale",
+"short": "W W H W W W H: do re mi. In G it runs G A B C D E F♯ G: on the banjo, 3rd string open and 2, 2nd open and 1, 1st open 2 4 5.",
+"more": "",
+"see": [
+"scale",
+"key",
+"whole-step"
+]
+},
+{
+"id": "minor-scale",
+"term": "Minor scale",
+"short": "The darker cousin: ♭3 ♭6 ♭7. Natural minor is the major scale started from its 6th note; most “minor” banjo tunes are Dorian or in sawmill tuning.",
+"more": "",
+"see": [
+"natural-minor",
+"relative-minor",
+"dorian"
+]
+},
+{
+"id": "natural-minor",
+"term": "Natural minor (Aeolian)",
+"short": "The relative minor’s own scale: E minor has G major’s notes, starting on E. Wayfaring Stranger.",
+"more": "",
+"see": [
+"minor-scale",
+"relative-minor",
+"aeolian"
+]
+},
+{
+"id": "harmonic-minor",
+"term": "Harmonic minor",
+"short": "Natural minor with the 7th raised so the V chord pulls home. The step-and-a-half gap is the sound. Rare on the banjo.",
+"more": "",
+"see": [
+"natural-minor",
+"leading-tone"
+]
+},
+{
+"id": "pentatonic",
+"term": "Pentatonic",
+"short": "Five notes, no half steps. The major pentatonic is a Scruggs break; the minor pentatonic is the blues. Nothing in them clashes with the chord.",
+"more": "",
+"see": [
+"major-pentatonic",
+"blues-scale",
+"scale"
+]
+},
+{
+"id": "major-pentatonic",
+"term": "Major pentatonic",
+"short": "Degrees 1 2 3 5 6: the major scale without its 4 and 7. Cumberland Gap is all of it; so are most bluegrass fills.",
+"more": "",
+"see": [
+"pentatonic",
+"cumberland-gap"
+]
+},
+{
+"id": "blues-scale",
+"term": "Blues scale",
+"short": "Minor pentatonic with the ♭5 added. The Scruggs slide from 2 to ♭3 on the 3rd string is the first blue note every banjo player learns.",
+"more": "",
+"see": [
+"blue-note",
+"pentatonic",
+"slide"
+]
+},
+{
+"id": "blue-note",
+"term": "Blue note",
+"short": "A ♭3, ♭5 or ♭7 played against a major chord: B♭ in a G tune. On the banjo it arrives by slide or choke, usually on the way to the proper note.",
+"more": "",
+"see": [
+"blues-scale",
+"slide",
+"choke"
+]
+},
+{
+"id": "mode",
+"term": "Mode",
+"short": "The major scale started on a different note: same notes, different home. Old-time tunes use two of them constantly.",
+"more": "",
+"see": [
+"mixolydian",
+"dorian",
+"modal"
+]
+},
+{
+"id": "ionian",
+"term": "Ionian",
+"short": "The major scale under its old name: the first mode.",
+"more": "",
+"see": [
+"mode",
+"major-scale"
+]
+},
+{
+"id": "dorian",
+"term": "Dorian",
+"short": "Minor with a bright 6th: the fiddle’s minor. Shady Grove, Cold Frosty Morning. On the banjo, sawmill tuning puts it under the fingers.",
+"more": "",
+"see": [
+"mode",
+"sawmill",
+"modal"
+]
+},
+{
+"id": "mixolydian",
+"term": "Mixolydian",
+"short": "Major with a flat 7th: Old Joe Clark, Cluck Old Hen, June Apple. The tune sounds major but never resolves; the chord under the ♭7 is the ♭VII.",
+"more": "",
+"see": [
+"mode",
+"modal",
+"borrowed-chord"
+]
+},
+{
+"id": "aeolian",
+"term": "Aeolian",
+"short": "Natural minor under its modal name: the sixth mode.",
+"more": "",
+"see": [
+"natural-minor",
+"mode"
+]
+},
+{
+"id": "modal",
+"term": "Modal tunes",
+"short": "Old-time tunes in Mixolydian or Dorian rather than plain major or minor, often played in sawmill or double C tuning with the 5th string droning through.",
+"more": "",
+"see": [
+"mixolydian",
+"dorian",
+"sawmill",
+"drone"
+]
+},
+{
+"id": "key",
+"term": "Key",
+"short": "The home note of a tune plus its scale. Open G is the banjo’s home; C and D are played with open shapes; A, B♭ and B with a capo and G shapes.",
+"more": "Bluegrass keys follow the singer: G, A, B♭, B, C, D. The fiddle keys are G, D and A.",
+"see": [
+"key-signature",
+"circle-of-fifths",
+"fiddle-keys",
+"capo"
+]
+},
+{
+"id": "key-signature",
+"term": "Key signature",
+"short": "The sharps or flats at the start of the staff that belong to the key. None is C, one sharp is G, two is D, three is A.",
+"more": "",
+"see": [
+"key",
+"sharp",
+"flat"
+]
+},
+{
+"id": "tonic",
+"term": "Tonic",
+"short": "The home note of a key: where a tune comes to rest. Degree 1.",
+"more": "",
+"see": [
+"key",
+"scale-degree"
+]
+},
+{
+"id": "supertonic",
+"term": "Supertonic (ii)",
+"short": "The second degree and the minor chord on it: Am in G.",
+"more": "",
+"see": [
+"scale-degree",
+"roman-numerals"
+]
+},
+{
+"id": "mediant",
+"term": "Mediant (iii)",
+"short": "The third degree and its minor chord: Bm in G.",
+"more": "",
+"see": [
+"scale-degree",
+"roman-numerals"
+]
+},
+{
+"id": "subdominant",
+"term": "Subdominant (IV)",
+"short": "The fourth degree and its major chord: C in G. The chord most songs go to first.",
+"more": "",
+"see": [
+"three-chord-song",
+"roman-numerals"
+]
+},
+{
+"id": "dominant",
+"term": "Dominant (V)",
+"short": "The fifth degree and its major chord: D in G. Add the seventh and it pulls home harder.",
+"more": "",
+"see": [
+"dominant-seventh",
+"three-chord-song",
+"roman-numerals"
+]
+},
+{
+"id": "submediant",
+"term": "Submediant (vi)",
+"short": "The sixth degree and its minor chord: Em in G, the relative minor.",
+"more": "",
+"see": [
+"relative-minor",
+"roman-numerals"
+]
+},
+{
+"id": "leading-tone",
+"term": "Leading tone",
+"short": "The seventh degree, one fret under the tonic: F♯ in G. It leans home.",
+"more": "",
+"see": [
+"scale-degree",
+"dominant-seventh"
+]
+},
+{
+"id": "circle-of-fifths",
+"term": "Circle of fifths",
+"short": "The twelve keys in a ring, each a fifth up from the last, each adding a sharp. A key’s V is one step clockwise, its IV one step back; the three touching keys are the three chords most tunes use.",
+"more": "",
+"see": [
+"key",
+"fifth",
+"relative-minor"
+]
+},
+{
+"id": "relative-minor",
+"term": "Relative minor",
+"short": "The minor key sharing a major key’s notes, a minor third below: E minor for G, B minor for D, A minor for C.",
+"more": "",
+"see": [
+"natural-minor",
+"key"
+]
+},
+{
+"id": "parallel-key",
+"term": "Parallel key",
+"short": "The major and minor keys on the same tonic: G and G minor. Sawmill tuning sits between them with no third at all.",
+"more": "",
+"see": [
+"relative-minor",
+"sawmill"
+]
+},
+{
+"id": "modulation",
+"term": "Modulation",
+"short": "Changing key inside a song. Bluegrass bands do it by capoing up a fret for the last chorus: the banjo re-spikes the 5th string.",
+"more": "",
+"see": [
+"key",
+"capo"
+]
+},
+{
+"id": "fiddle-keys",
+"term": "The fiddle keys",
+"short": "G, D and A: the keys fiddle tunes live in because of the fiddle’s open strings. The banjo plays G open, D from the open 4th string, and A at capo 2 with the 5th string at 7.",
+"more": "",
+"see": [
+"key",
+"capo",
+"spikes"
+]
+},
+{
+"id": "root",
+"term": "Root",
+"short": "The note a chord is named after and built up from. The three forms differ in which string the root sits on.",
+"more": "",
+"see": [
+"chord",
+"triad",
+"moveable-chord"
+]
+},
+{
+"id": "chord",
+"term": "Chord",
+"short": "Three or more notes sounding together. On the banjo the four long strings play it and the 5th string adds a g on top whether or not it belongs.",
+"more": "",
+"see": [
+"triad",
+"root",
+"open-chord",
+"fifth-string"
+]
+},
+{
+"id": "triad",
+"term": "Triad",
+"short": "The basic three-note chord: root, third, fifth. The open strings D G B D are a G triad with the D doubled.",
+"more": "",
+"see": [
+"chord",
+"third",
+"fifth"
+]
+},
+{
+"id": "chord-quality",
+"term": "Chord quality",
+"short": "What kind of chord it is: major, minor, seventh, diminished. Set by the third and the seventh.",
+"more": "",
+"see": [
+"major-chord",
+"minor-chord",
+"seventh-chord"
+]
+},
+{
+"id": "major-chord",
+"term": "Major chord",
+"short": "A triad with a major third: bright. G, C, D, A. The open tuning is one.",
+"more": "",
+"see": [
+"triad",
+"third",
+"minor-chord"
+]
+},
+{
+"id": "minor-chord",
+"term": "Minor chord",
+"short": "A triad with a minor third: darker. One fret separates it from major: lower the third. E (2 1 0 2) becomes Em (2 0 0 2).",
+"more": "",
+"see": [
+"triad",
+"third",
+"major-chord"
+]
+},
+{
+"id": "seventh-chord",
+"term": "Seventh chord",
+"short": "A triad with a seventh on top. D7 is the one every G tune comes home from; G7 leans toward C.",
+"more": "",
+"see": [
+"dominant-seventh",
+"major-seventh",
+"minor-seventh"
+]
+},
+{
+"id": "dominant-seventh",
+"term": "Dominant seventh (V7)",
+"short": "A major triad plus the flat seventh: D7 in G, G7 in C. The tritone inside it pulls to the I chord.",
+"more": "",
+"see": [
+"seventh-chord",
+"tritone",
+"cadence"
+]
+},
+{
+"id": "major-seventh",
+"term": "Major seventh",
+"short": "A major triad plus the major seventh: Gmaj7 (0 0 0 4), Dmaj7. Soft and unresolved; more songs than breakdowns.",
+"more": "",
+"see": [
+"seventh-chord"
+]
+},
+{
+"id": "minor-seventh",
+"term": "Minor seventh",
+"short": "A minor triad plus the flat seventh: Em7 (0 0 0 2), which is also G6; the same four notes.",
+"more": "",
+"see": [
+"seventh-chord",
+"minor-chord"
+]
+},
+{
+"id": "sus-chord",
+"term": "Suspended chord",
+"short": "The third replaced by the fourth (sus4) or second (sus2): Gsus4 (0 0 1 0), Csus4. Sawmill tuning is Gsus4 as a tuning.",
+"more": "",
+"see": [
+"chord",
+"sawmill"
+]
+},
+{
+"id": "add9",
+"term": "Add9",
+"short": "A major triad with the second added on top: Cadd9 (0 0 1 2), the open D ringing inside a C chord. The folk-song colour.",
+"more": "",
+"see": [
+"chord",
+"major-chord"
+]
+},
+{
+"id": "diminished-seventh",
+"term": "Diminished seventh",
+"short": "Four notes a minor third apart: Gdim7 (2 3 2 5) is also B♭dim7, D♭dim7 and Edim7, so the shape slides every three frets and stays the same chord.",
+"more": "",
+"see": [
+"diminished",
+"moveable-chord"
+]
+},
+{
+"id": "chord-tone",
+"term": "Chord tone",
+"short": "A note that belongs to the chord underneath: root, third, fifth or seventh. The safe notes for a break; the roll plays nothing else.",
+"more": "",
+"see": [
+"chord",
+"arpeggio",
+"roll"
+]
+},
+{
+"id": "voicing",
+"term": "Voicing",
+"short": "Which notes of a chord sit on which strings. G open, G barre at 12, G in the F shape at 5 and G in the D shape at 5 are four voicings of one chord.",
+"more": "",
+"see": [
+"moveable-chord",
+"inversion"
+]
+},
+{
+"id": "roman-numerals",
+"term": "Roman numerals",
+"short": "Chords named by their place in the key: I IV V major, ii iii vi minor, vii° diminished. A progression written this way works in any key, and at any capo.",
+"more": "",
+"see": [
+"progression",
+"nashville-numbers",
+"key"
+]
+},
+{
+"id": "nashville-numbers",
+"term": "Nashville numbers",
+"short": "The same idea with Arabic numerals, 1 4 5, as session players write charts. Capo 2 and the numbers do not change.",
+"more": "",
+"see": [
+"roman-numerals",
+"capo"
+]
+},
+{
+"id": "progression",
+"term": "Progression",
+"short": "The sequence of chords under a tune. I IV V is most of bluegrass; I and ♭VII is most of Old Joe Clark.",
+"more": "",
+"see": [
+"three-chord-song",
+"roman-numerals",
+"cadence"
+]
+},
+{
+"id": "three-chord-song",
+"term": "The three-chord song",
+"short": "I, IV and V: G, C and D in G. Learn those three and D7 and you can sit in on hundreds of songs tonight.",
+"more": "",
+"see": [
+"progression",
+"subdominant",
+"dominant"
+]
+},
+{
+"id": "cadence",
+"term": "Cadence",
+"short": "How a phrase lands: V to I is finished; ending on V hangs. The last two bars of every tune part are a cadence; the tag lick is one.",
+"more": "",
+"see": [
+"authentic-cadence",
+"half-cadence",
+"tag"
+]
+},
+{
+"id": "authentic-cadence",
+"term": "Authentic cadence",
+"short": "V (or V7) to I: D7 to G. The full stop.",
+"more": "",
+"see": [
+"cadence",
+"dominant-seventh"
+]
+},
+{
+"id": "plagal-cadence",
+"term": "Plagal cadence",
+"short": "IV to I: C to G, the “amen”. Softer than V to I.",
+"more": "",
+"see": [
+"cadence",
+"subdominant"
+]
+},
+{
+"id": "half-cadence",
+"term": "Half cadence",
+"short": "A phrase ending on V, like a comma. The first half of a fiddle tune’s A part usually does this.",
+"more": "",
+"see": [
+"cadence",
+"dominant"
+]
+},
+{
+"id": "deceptive-cadence",
+"term": "Deceptive cadence",
+"short": "V going to vi instead of I: D to Em. The surprise.",
+"more": "",
+"see": [
+"cadence",
+"submediant"
+]
+},
+{
+"id": "resolution",
+"term": "Resolution",
+"short": "The tension of V letting go into I. The tritone in D7, F♯ and C, closes to G and B.",
+"more": "",
+"see": [
+"cadence",
+"tritone"
+]
+},
+{
+"id": "turnaround",
+"term": "Turnaround",
+"short": "The last bars of a section that lead back to the top: I IV V I, or the tag lick leading into the next verse.",
+"more": "",
+"see": [
+"progression",
+"tag"
+]
+},
+{
+"id": "twelve-bar-blues",
+"term": "Twelve-bar blues",
+"short": "I I I I · IV IV I I · V IV I V, twelve bars round and round. Salty Dog and most bluegrass blues use pieces of it.",
+"more": "",
+"see": [
+"progression",
+"blues-scale"
+]
+},
+{
+"id": "borrowed-chord",
+"term": "Borrowed chord",
+"short": "A chord from outside the key: the ♭VII (F in G) under a Mixolydian tune, the minor iv for a sweet turn.",
+"more": "",
+"see": [
+"mixolydian",
+"progression"
+]
+},
+{
+"id": "harmony",
+"term": "Harmony",
+"short": "Notes that agree with the melody: a second voice a third above, or the chord under the tune. The roll supplies harmony automatically: the melody rides on chord tones.",
+"more": "",
+"see": [
+"chord-tone",
+"third",
+"roll"
+]
+},
+{
+"id": "beat",
+"term": "Beat",
+"short": "The steady pulse you tap your foot to. In a roll the thumb mostly lands on it; in clawhammer the bum does.",
+"more": "",
+"see": [
+"downbeat",
+"tempo",
+"time-signature"
+]
+},
+{
+"id": "bar",
+"term": "Bar (measure)",
+"short": "A group of beats between two bar lines: four in 4/4, three in a waltz. One roll fills one bar.",
+"more": "",
+"see": [
+"beat",
+"time-signature",
+"roll"
+]
+},
+{
+"id": "tempo",
+"term": "Tempo (BPM)",
+"short": "How fast the beat goes, in beats per minute. The practice bar sets it; the metronome keeps it. Breakdowns run past 120 in cut time.",
+"more": "",
+"see": [
+"beat",
+"cut-time"
+]
+},
+{
+"id": "time-signature",
+"term": "Time signature",
+"short": "Beats per bar and which note gets a beat: 4/4 for most tunes, 2/2 (cut time) for bluegrass songs, 2/4 for breakdowns, 3/4 for waltzes.",
+"more": "",
+"see": [
+"beat",
+"cut-time",
+"bar"
+]
+},
+{
+"id": "cut-time",
+"term": "Cut time (2/2)",
+"short": "Two half-note beats a bar: the bluegrass feel. The same notes as 4/4 but counted in two, with the vamp on the “and” of each big beat.",
+"more": "",
+"see": [
+"time-signature",
+"backbeat",
+"vamp"
+]
+},
+{
+"id": "compound-time",
+"term": "Compound time",
+"short": "Beats that divide in three, as in 6/8. Rare in banjo music; Irish jigs on the tenor banjo live there.",
+"more": "",
+"see": [
+"time-signature",
+"tenor-banjo"
+]
+},
+{
+"id": "note-values",
+"term": "Note values",
+"short": "Whole (4 beats), half (2), quarter (1), eighth (½), sixteenth (¼). A roll is eighths; a bum-ditty is a quarter and two eighths.",
+"more": "",
+"see": [
+"beat",
+"rest",
+"dotted-note"
+]
+},
+{
+"id": "rest",
+"term": "Rest",
+"short": "A silence of a note’s length, with its own sign. Rare in rolls, which never stop.",
+"more": "",
+"see": [
+"note-values"
+]
+},
+{
+"id": "beam",
+"term": "Beam",
+"short": "The bar joining the stems of eighths or sixteenths: a grouping for the eye, one beat at a time.",
+"more": "",
+"see": [
+"note-values"
+]
+},
+{
+"id": "dotted-note",
+"term": "Dotted note",
+"short": "A dot after a note adds half its length: a dotted quarter is a beat and a half.",
+"more": "",
+"see": [
+"note-values",
+"shuffle"
+]
+},
+{
+"id": "tie",
+"term": "Tie",
+"short": "A curve joining two notes of the same pitch into one longer note. Not a slur: a slur between different notes is a hammer-on or pull-off in tab.",
+"more": "",
+"see": [
+"note-values",
+"hammer-on"
+]
+},
+{
+"id": "pickup-notes",
+"term": "Pickup notes",
+"short": "Notes before the first full bar: a kickoff into the tune.",
+"more": "",
+"see": [
+"bar",
+"kickoff"
+]
+},
+{
+"id": "repeat-sign",
+"term": "Repeat sign",
+"short": "Two dots at a double bar: go back. Fiddle tunes repeat each part.",
+"more": "",
+"see": [
+"aabb",
+"endings"
+]
+},
+{
+"id": "endings",
+"term": "First and second endings",
+"short": "A bracket marked 1 over the last bar the first time through and 2 the second: the repeat takes a different exit.",
+"more": "",
+"see": [
+"repeat-sign",
+"aabb"
+]
+},
+{
+"id": "staff",
+"term": "The staff",
+"short": "Five lines music is written on. The banjo reads the treble clef, written an octave above where it sounds: lines E G B D F, spaces F A C E, the open 4th string just under the bottom line.",
+"more": "",
+"see": [
+"clef",
+"tab",
+"written-pitch"
+]
+},
+{
+"id": "clef",
+"term": "Clef",
+"short": "The sign at the start of the staff. Banjo music uses the treble clef (𝄞), like the guitar.",
+"more": "",
+"see": [
+"staff"
+]
+},
+{
+"id": "tab",
+"term": "Tab (tablature)",
+"short": "Five lines, one per string, the 1st string on top and the short 5th string at the bottom; a number is the fret to play. Letters under it say which finger: T I M, or n br T for clawhammer. Tab says where, not how long: read the rhythm from the stems or the staff.",
+"more": "",
+"see": [
+"staff",
+"string-numbers",
+"fret"
+]
+},
+{
+"id": "ledger-line",
+"term": "Ledger line",
+"short": "A short extra line for notes above or below the staff. The 5th string’s g sits just above the staff; the 4th string’s D just below.",
+"more": "",
+"see": [
+"staff"
+]
+},
+{
+"id": "written-pitch",
+"term": "Written an octave up",
+"short": "Banjo and guitar music is written an octave higher than it sounds so it fits the treble staff. The open 4th string sounds D3 and is written D4.",
+"more": "",
+"see": [
+"staff",
+"octave"
+]
+},
+{
+"id": "triplet",
+"term": "Triplet",
+"short": "Three notes in the time of two. A tag often ends with one.",
+"more": "",
+"see": [
+"note-values",
+"tag"
+]
+},
+{
+"id": "fiddle-tune",
+"term": "Fiddle tune",
+"short": "A dance tune, reel, breakdown, hornpipe, waltz, passed on by ear, in AABB form, played round and round. The banjo doubles the fiddle or rolls under it.",
+"more": "",
+"see": [
+"aabb",
+"reel",
+"breakdown"
+]
+},
+{
+"id": "breakdown",
+"term": "Breakdown",
+"short": "A fast bluegrass instrumental, usually a fiddle tune at speed, with a break for each instrument: Foggy Mountain Breakdown, Earl’s Breakdown.",
+"more": "",
+"see": [
+"fiddle-tune",
+"break",
+"foggy-mountain-breakdown"
+]
+},
+{
+"id": "reel",
+"term": "Reel",
+"short": "A dance tune in 4/4 (or 2/4): straight eighths, a lean on 1 and 3. Most old-time tunes are reels whether anyone calls them that.",
+"more": "",
+"see": [
+"fiddle-tune",
+"time-signature"
+]
+},
+{
+"id": "waltz",
+"term": "Waltz",
+"short": "A tune in 3/4: ONE two three. The banjo plays bass on 1 and brushes 2 and 3: Kentucky Waltz, Tennessee Waltz.",
+"more": "",
+"see": [
+"time-signature",
+"brush"
+]
+},
+{
+"id": "hornpipe",
+"term": "Hornpipe",
+"short": "A 4/4 tune played dotted, long-short, with a swagger. Sailor’s Hornpipe is the melodic-style showpiece.",
+"more": "",
+"see": [
+"reel",
+"dotted-note",
+"melodic-style"
+]
+},
+{
+"id": "march",
+"term": "March",
+"short": "A tune in 2/4 or 4/4 with a steady step, slower than a reel. Some old-time tunes are marches in disguise.",
+"more": "",
+"see": [
+"reel",
+"time-signature"
+]
+},
+{
+"id": "modal-tune",
+"term": "Modal tune",
+"short": "An old-time tune in Mixolydian or Dorian, often in sawmill tuning: Cluck Old Hen, Shady Grove, Pretty Polly.",
+"more": "",
+"see": [
+"modal",
+"sawmill"
+]
+},
+{
+"id": "aabb",
+"term": "AABB form",
+"short": "Almost every fiddle tune: an 8-bar A part twice, an 8-bar B part twice, 32 bars a time through. Learn the A part and you know a quarter of the tune.",
+"more": "",
+"see": [
+"fiddle-tune",
+"repeat-sign"
+]
+},
+{
+"id": "verse-chorus",
+"term": "Verse and chorus",
+"short": "The song shapes behind bluegrass singing: verses tell the story, the chorus repeats. The banjo vamps under the verse and takes its break over one.",
+"more": "",
+"see": [
+"break",
+"backup"
+]
+},
+{
+"id": "session",
+"term": "Jam (session)",
+"short": "Players in a circle trading tunes. An old-time jam plays the tune in unison, round and round; a bluegrass jam passes breaks round the circle while the rest vamp.",
+"more": "",
+"see": [
+"fiddle-tune",
+"break",
+"vamp"
+]
+},
+{
+"id": "cripple-creek",
+"term": "Cripple Creek",
+"short": "The first tune in both styles: a G tune with an A part that climbs down from the high D. Scruggs rolls it; clawhammer bum-dittys it.",
+"more": "",
+"see": [
+"fiddle-tune",
+"scruggs-style",
+"clawhammer"
+]
+},
+{
+"id": "cumberland-gap",
+"term": "Cumberland Gap",
+"short": "The clawhammer tune that lives on the 5th-string drone: all pentatonic, mostly one chord, the thumb everywhere.",
+"more": "",
+"see": [
+"fiddle-tune",
+"major-pentatonic",
+"drone"
+]
+},
+{
+"id": "boil-them-cabbage",
+"term": "Boil Them Cabbage Down",
+"short": "Three notes and three chords, I IV I V. The tune everyone learns to roll over first, because the roll does the work.",
+"more": "",
+"see": [
+"three-chord-song",
+"roll"
+]
+},
+{
+"id": "foggy-mountain-breakdown",
+"term": "Foggy Mountain Breakdown",
+"short": "Earl Scruggs’s 1949 showpiece: the Foggy Mountain roll with a hammer-on on the 2nd string, the choke at fret 10, Em in a G tune. The sound of a banjo to most of the world.",
+"more": "",
+"see": [
+"foggy-mountain-roll",
+"choke",
+"earl-scruggs"
+]
+},
+{
+"id": "earl-scruggs",
+"term": "Earl Scruggs",
+"short": "The North Carolina player who brought the three-finger roll to Bill Monroe’s band in 1945 and made it bluegrass banjo. Scruggs style is named for him.",
+"more": "",
+"see": [
+"scruggs-style",
+"roll",
+"foggy-mountain-breakdown"
+]
+},
+{
+"id": "bill-keith",
+"term": "Bill Keith",
+"short": "The player who, in the 1960s, worked out how to play fiddle tunes note for note inside the rolls: the melodic style. Also invented the D-tuner pegs.",
+"more": "",
+"see": [
+"melodic-style",
+"roll"
+]
+},
+{
+"id": "clawhammer-masters",
+"term": "The clawhammer tradition",
+"short": "Uncle Dave Macon, Clarence Ashley, Hobart Smith, Kyle Creed, Fred Cockerham: the old-time players whose records are the clawhammer canon.",
+"more": "",
+"see": [
+"clawhammer",
+"modal-tune"
+]
+}
+],
+"aliases": {
+"five-string": "banjo",
+"5-string": "banjo",
+"fifth string": "fifth-string",
+"5th string": "fifth-string",
+"short string": "fifth-string",
+"drum head": "head",
+"skin": "head",
+"rim": "pot",
+"tone rings": "tone-ring",
+"resonators": "resonator",
+"open-backs": "open-back",
+"frets": "fret",
+"neck": "fretboard",
+"fingerboard": "fretboard",
+"dots": "position-markers",
+"landmarks": "landmark",
+"peghead": "headstock",
+"railroad spikes": "spikes",
+"spike": "spikes",
+"fifth-string capo": "spikes",
+"5th-string capo": "spikes",
+"capos": "capo",
+"string": "strings",
+"open strings": "open-string",
+"thumb pick": "thumb-pick",
+"thumbpick": "thumb-pick",
+"finger picks": "fingerpicks",
+"fingerpick": "fingerpicks",
+"open g": "tuning",
+"g tuning": "tuning",
+"open tunings": "open-g",
+"double c": "double-c",
+"modal tuning": "sawmill",
+"g modal": "sawmill",
+"open d": "open-d",
+"rolls": "roll",
+"rolling": "roll",
+"forward rolls": "forward-roll",
+"backward rolls": "backward-roll",
+"alternating thumb": "alternating-thumb-roll",
+"forward-reverse": "forward-reverse-roll",
+"foggy mountain": "foggy-mountain-roll",
+"thumbs": "thumb",
+"pinches": "pinch",
+"vamping": "vamp",
+"vamps": "vamp",
+"chop": "vamp",
+"chops": "vamp",
+"the chop": "vamp",
+"backbeats": "backbeat",
+"frailing": "frail",
+"frailed": "frail",
+"brushes": "brush",
+"brushing": "brush",
+"drop thumb": "drop-thumb",
+"drop-thumbing": "drop-thumb",
+"double thumbing": "double-thumb",
+"double thumb": "double-thumb",
+"downstroke": "down-stroke-only",
+"downstrokes": "down-stroke-only",
+"down-stroke": "down-stroke-only",
+"two-finger": "up-picking",
+"up-pick": "up-picking",
+"basic strum": "basic-strum",
+"scruggs": "scruggs-style",
+"bluegrass style": "scruggs-style",
+"three-finger": "scruggs-style",
+"melodic": "melodic-style",
+"keith style": "melodic-style",
+"single string": "single-string",
+"kickoffs": "kickoff",
+"tags": "tag",
+"tag lick": "tag",
+"breaks": "break",
+"licks": "lick",
+"g lick": "g-lick",
+"syncopated": "syncopation",
+"swing": "shuffle",
+"swung": "shuffle",
+"accents": "accent",
+"downbeats": "downbeat",
+"offbeats": "offbeat",
+"count in": "count-in",
+"anchored": "anchor",
+"open chords": "open-chord",
+"moveable": "moveable-chord",
+"moveable chords": "moveable-chord",
+"moveable forms": "moveable-chord",
+"three forms": "moveable-chord",
+"the forms": "moveable-chord",
+"barre chord": "barre",
+"barred": "barre",
+"f shape": "f-shape",
+"d shape": "d-shape",
+"chord boxes": "chord-box",
+"closed": "closed-position",
+"first position": "first-position",
+"up the neck": "up-the-neck",
+"position shifts": "position-shift",
+"slides": "slide",
+"sliding": "slide",
+"hammer-ons": "hammer-on",
+"hammer": "hammer-on",
+"hammers": "hammer-on",
+"pull-offs": "pull-off",
+"pull off": "pull-off",
+"pulls": "pull-off",
+"chokes": "choke",
+"bend": "choke",
+"bends": "choke",
+"muted": "muted-note",
+"drones": "drone",
+"droning": "drone",
+"harmonic": "harmonics",
+"chimes": "harmonics",
+"arpeggios": "arpeggio",
+"notes": "note",
+"half steps": "half-step",
+"semitone": "half-step",
+"semitones": "half-step",
+"whole steps": "whole-step",
+"chromatic": "chromatic",
+"naturals": "natural",
+"sharps": "sharp",
+"flats": "flat",
+"accidentals": "accidental",
+"octaves": "octave",
+"intervals": "interval",
+"thirds": "third",
+"major third": "third",
+"minor third": "third",
+"fourths": "fourth",
+"perfect fourth": "fourth",
+"fifths": "fifth",
+"perfect fifth": "fifth",
+"sixths": "sixth",
+"tritones": "tritone",
+"inversions": "inversion",
+"transposing": "transpose",
+"transposed": "transpose",
+"scales": "scale",
+"degree": "scale-degree",
+"degrees": "scale-degree",
+"scale degrees": "scale-degree",
+"major scale": "major-scale",
+"minor scale": "minor-scale",
+"natural minor": "natural-minor",
+"harmonic minor": "harmonic-minor",
+"pentatonics": "pentatonic",
+"major pentatonic": "major-pentatonic",
+"blues scale": "blues-scale",
+"blue notes": "blue-note",
+"modes": "mode",
+"modal": "modal",
+"keys": "key",
+"key signature": "key-signature",
+"key signatures": "key-signature",
+"circle of fifths": "circle-of-fifths",
+"relative minor": "relative-minor",
+"parallel minor": "parallel-key",
+"modulate": "modulation",
+"fiddle keys": "fiddle-keys",
+"root note": "root",
+"chords": "chord",
+"triads": "triad",
+"major chord": "major-chord",
+"minor chord": "minor-chord",
+"seventh chord": "seventh-chord",
+"seventh chords": "seventh-chord",
+"dominant seventh": "dominant-seventh",
+"v7": "dominant-seventh",
+"major seventh": "major-seventh",
+"minor seventh": "minor-seventh",
+"sus4": "sus-chord",
+"sus2": "sus-chord",
+"suspended": "sus-chord",
+"diminished seventh": "diminished-seventh",
+"dim7": "diminished-seventh",
+"chord tone": "chord-tone",
+"chord tones": "chord-tone",
+"voicings": "voicing",
+"roman numerals": "roman-numerals",
+"nashville number system": "nashville-numbers",
+"progressions": "progression",
+"three chords": "three-chord-song",
+"cadences": "cadence",
+"turnarounds": "turnaround",
+"12-bar": "twelve-bar-blues",
+"twelve-bar": "twelve-bar-blues",
+"borrowed": "borrowed-chord",
+"harmonies": "harmony",
+"beats": "beat",
+"bars": "bar",
+"measure": "bar",
+"measures": "bar",
+"bpm": "tempo",
+"time signatures": "time-signature",
+"cut time": "cut-time",
+"compound": "compound-time",
+"note value": "note-values",
+"quarter note": "note-values",
+"quarter notes": "note-values",
+"eighth note": "note-values",
+"eighth notes": "note-values",
+"eighths": "note-values",
+"rests": "rest",
+"beams": "beam",
+"beamed": "beam",
+"dotted": "dotted-note",
+"ties": "tie",
+"tied": "tie",
+"pickup": "pickup-notes",
+"pickups": "pickup-notes",
+"anacrusis": "pickup-notes",
+"repeat signs": "repeat-sign",
+"first ending": "endings",
+"second ending": "endings",
+"treble clef": "clef",
+"tablature": "tab",
+"ledger lines": "ledger-line",
+"written pitch": "written-pitch",
+"triplets": "triplet",
+"fiddle tunes": "fiddle-tune",
+"breakdowns": "breakdown",
+"reels": "reel",
+"waltzes": "waltz",
+"hornpipes": "hornpipe",
+"marches": "march",
+"modal tunes": "modal-tune",
+"verse": "verse-chorus",
+"chorus": "verse-chorus",
+"jam": "session",
+"jams": "session",
+"sessions": "session",
+"boil them cabbage down": "boil-them-cabbage",
+"foggy mountain breakdown": "foggy-mountain-breakdown",
+"scruggs’s": "earl-scruggs",
+"keith": "bill-keith"
+},
+"facts": [
+{
+"t": "A drum with a neck",
+"b": "The banjo’s body is a drum: a skin head over a wooden rim, with a floating bridge standing on it. That is why it is loud, bright and short: the head rings fast and dies fast, and a note is gone almost as soon as it is played. Rolls exist to fill that silence.",
+"tag": "instrument"
+},
+{
+"t": "The 5th string",
+"b": "The short string has its own peg at fret 5 and is tuned to a high g, above the 1st string. It starts at fret 5, so a capo on the long strings leaves it behind: raise it by the same number of frets with a spike or a 5th-string capo. Fretted at 5 it is the same as open: the quickest tuning check there is.",
+"tag": "instrument"
+},
+{
+"t": "Open G is a chord",
+"b": "g D G B D: strum the open strings and you have played G major. Every other chord is a change from that, which is why G, C and D7 come so easily and why E♭ does not.",
+"tag": "instrument"
+},
+{
+"t": "Picks or nails",
+"b": "Scruggs style wears a thumb pick and two fingerpicks, blades under the fingertips, because the fingers pluck upward. Clawhammer uses bare fingers and one nail, because the hand only moves down: a fingerpick points the wrong way. The two hands are different instruments on the same banjo.",
+"tag": "instrument"
+},
+{
+"t": "Tune the strings to each other",
+"b": "4th at 5 is the 3rd; 3rd at 4 is the 2nd; 2nd at 3 is the 1st; 1st at 5 is the 5th. The intervals are a fourth, a major third, a minor third and a fourth: nothing like the guitar’s even fourths, which is why banjo shapes are their own.",
+"tag": "neck"
+},
+{
+"t": "Fret 5 and fret 7",
+"b": "Fret 5 is where the 5th string begins and where the 4th string becomes G. Fret 7 is where the 1st string and the 5th string meet on A: the first place up the neck to look for a chord.",
+"tag": "neck"
+},
+{
+"t": "The 5th string is the 3rd string’s octave",
+"b": "G3 on the open 3rd, g4 on the open 5th. Fret 12 on the 3rd string is the open 5th; fret 17 on the 5th string is its own octave. Up the neck the drone keeps ringing g whatever the hand does.",
+"tag": "neck"
+},
+{
+"t": "Fewest fingers first",
+"b": "G needs none, C and D7 three, Em two. With G, C, D7 and Em you can play along with most of a jam tonight; the rest of the chords can wait for the rolls.",
+"tag": "chords"
+},
+{
+"t": "Three forms, every major chord",
+"b": "The barre (root on the 3rd string), the F shape (root on the 4th and 1st) and the D shape (root on the 4th) each slide to every key. Minor and seventh versions move one finger. Learn where each form keeps its root and you can find any chord by counting frets.",
+"tag": "chords"
+},
+{
+"t": "Why moveable chords have no open string",
+"b": "A chord with an open string cannot be muted by relaxing the fretting hand, and it cannot slide. Closed forms give you both: the vamp’s bark on 2 and 4, and every key.",
+"tag": "chords"
+},
+{
+"t": "Drop the third one fret",
+"b": "E becomes Em, D becomes Dm, the F shape becomes its minor: lower the third one fret. The third is the only note that decides major from minor; the root and fifth stay put.",
+"tag": "chords"
+},
+{
+"t": "The capo arithmetic",
+"b": "Capo n plays G shapes in the key n frets above G: 2 is A, 3 is B♭, 4 is B, 5 is C. The 5th string must rise the same n: spike it at 5 + n. Capo 2, spike 7; capo 3, spike 8; capo 4, spike 9.",
+"tag": "upneck"
+},
+{
+"t": "Bluegrass keys",
+"b": "G, A, B♭, B, C and D, chosen for the singer. The banjo plays G open and capos for A, B♭ and B; C and D have their own open shapes or sit at capo 5 and capo 7. The guitar does the same with its capo; the mandolin slides closed chords instead.",
+"tag": "upneck"
+},
+{
+"t": "Vamp up the neck",
+"b": "Backup lives above fret 5: an F shape or a D shape pinched on 2 and 4 and muted at once. The chords are close together there, G at 5 in the F shape, C at 5 in the barre, D at 7 in the barre, so the hand hardly moves.",
+"tag": "upneck"
+},
+{
+"t": "The roll is the instrument",
+"b": "Eight eighth notes a bar, thumb, index and middle, never the same finger twice in a row. The melody rides inside the roll on the thumb and the accents; the rest is a shimmer of chord tones. Scruggs did not play tunes with rolls underneath: the roll is the tune.",
+"tag": "righthand"
+},
+{
+"t": "The thumb owns three strings",
+"b": "In a roll the thumb plays the 3rd, 4th and 5th strings, the index the 2nd or 3rd, the middle only the 1st. Every roll in the book obeys this, so a roll is a string pattern as much as a finger pattern.",
+"tag": "righthand"
+},
+{
+"t": "Bum-ditty",
+"b": "One string on the beat, a brush across the top, the thumb on the 5th: a quarter and two eighths, twice a bar. Every clawhammer tune is this bar with the bum moved to the melody and the thumb dropping to inner strings. Count it aloud and it fixes itself.",
+"tag": "righthand"
+},
+{
+"t": "The hand only moves down",
+"b": "Clawhammer has no upstroke. The striking finger falls through the string like a hammer and the thumb catches the 5th string on the way out. The three faults are plucking upward, a silent thumb and rushing the ditty.",
+"tag": "righthand"
+},
+{
+"t": "The slide from 2 to 3",
+"b": "Pick the 3rd string at fret 2 and push to 3: A to B♭, the blue ♭3 against the G chord’s own B. It is the first lick every bluegrass banjo player learns and the one that says Scruggs. The clean version goes on to 4.",
+"tag": "righthand"
+},
+{
+"t": "First position in G",
+"b": "G A B C D E F♯ G: the 3rd string open and 2, the 2nd open and 1, the 1st open 2 4 5. The whole scale fits under one hand, and the 5th string drones its g through all of it.",
+"tag": "scales"
+},
+{
+"t": "The pentatonic break",
+"b": "Drop the 4 and the 7 and nothing clashes: five safe notes, the shape of most Scruggs fills and all of Cumberland Gap. Add the ♭3 as a slide and it turns blue.",
+"tag": "scales"
+},
+{
+"t": "Positions follow the forms",
+"b": "A one-octave scale fits inside the box each moveable chord form sits in. Fret the form, play the scale around it, and a break stays under the hand instead of chasing the neck.",
+"tag": "scales"
+},
+{
+"t": "The old-time modes",
+"b": "Old Joe Clark sounds major but has an F natural: Mixolydian, major with a ♭7. Shady Grove sounds minor but has a bright sixth: Dorian. Sawmill tuning puts both under the fingers by removing the third from the open chord.",
+"tag": "scales"
+},
+{
+"t": "Chords in a key",
+"b": "Build a triad on each note of the major scale and the pattern is always major, minor, minor, major, major, minor, diminished: I ii iii IV V vi vii°. In G: G Am Bm C D Em F♯°. Most tunes use I, IV and V.",
+"tag": "keys"
+},
+{
+"t": "G D A are the fiddle keys",
+"b": "The fiddle’s open strings make G, D and A the dance keys. The banjo plays G open, D from the open 4th string and A at capo 2 with the 5th string spiked at 7.",
+"tag": "keys"
+},
+{
+"t": "Relative minor",
+"b": "E minor has exactly G major’s notes, so the Em chord sits inside the key of G and most minor-sounding bluegrass songs are really G songs that lean on Em.",
+"tag": "keys"
+},
+{
+"t": "Tab says where, the stems say when",
+"b": "Five lines, the 1st string on top and the short 5th at the bottom; a number is a fret. Tab has no rhythm of its own, so the stems underneath (or the staff above) say how long each note is. The letters under the tab say which finger.",
+"tag": "reading"
+},
+{
+"t": "Written an octave up",
+"b": "Banjo music is written in the treble clef an octave above where it sounds, like guitar music. The open 4th string sounds D3 and sits just under the bottom line as D4; the 5th string’s g sits just above the staff.",
+"tag": "reading"
+},
+{
+"t": "A roll is a bar of eighths",
+"b": "Eight eighth notes fill a bar of 4/4, and that is exactly one roll. Read a bar of eighths on the staff and you are reading a roll; the question is only which string each note lands on.",
+"tag": "reading"
+},
+{
+"t": "Cut time",
+"b": "Bluegrass songs feel in two: two big beats a bar, the vamp on the “and” of each. Written 2/2, it looks like 4/4 and goes twice as fast as it reads.",
+"tag": "reading"
+},
+{
+"t": "AABB",
+"b": "Almost every fiddle tune is an 8-bar A part played twice and an 8-bar B part played twice. Learn the A part of Cripple Creek and you already have a quarter of it.",
+"tag": "tunes"
+},
+{
+"t": "Two traditions, one instrument",
+"b": "Bluegrass (Scruggs) and old-time (clawhammer) share the banjo and the tunes and almost nothing about the right hand. Neither is the older or the better one to start with; the book teaches both and lets you choose.",
+"tag": "tunes"
+},
+{
+"t": "The first tunes",
+"b": "Cripple Creek, Boil Them Cabbage Down and Cumberland Gap: three chords or fewer, the melody on open strings and the first five frets, playable in a roll or a bum-ditty. Every banjo player’s first month.",
+"tag": "tunes"
+},
+{
+"t": "Kickoffs and tags",
+"b": "A break starts with a kickoff, often the tune’s last line, and the song ends with a tag: hammer the 3rd string, roll across, pull the 2nd string off, land on G. Shave-and-a-haircut.",
+"tag": "tunes"
+}
+],
+"chords": [
+[
+"G",
+[
+0,
+0,
+0,
+0
+],
+""
+],
+[
+"C",
+[
+2,
+0,
+1,
+2
+],
+""
+],
+[
+"D",
+[
+0,
+2,
+3,
+4
+],
+""
+],
+[
+"A",
+[
+2,
+2,
+2,
+2
+],
+""
+],
+[
+"E",
+[
+2,
+1,
+0,
+2
+],
+""
+],
+[
+"F",
+[
+3,
+2,
+1,
+3
+],
+""
+],
+[
+"B♭",
+[
+0,
+3,
+3,
+3
+],
+""
+],
+[
+"A♭",
+[
+1,
+1,
+1,
+1
+],
+""
+],
+[
+"Em",
+[
+2,
+0,
+0,
+2
+],
+""
+],
+[
+"Am",
+[
+2,
+2,
+1,
+2
+],
+""
+],
+[
+"Dm",
+[
+0,
+2,
+3,
+3
+],
+""
+],
+[
+"Bm",
+[
+0,
+4,
+0,
+4
+],
+""
+],
+[
+"Cm",
+[
+1,
+0,
+1,
+1
+],
+""
+],
+[
+"F♯m",
+[
+4,
+2,
+2,
+4
+],
+""
+],
+[
+"Gm",
+[
+0,
+3,
+3,
+5
+],
+""
+],
+[
+"G7",
+[
+0,
+0,
+0,
+3
+],
+""
+],
+[
+"C7",
+[
+2,
+3,
+1,
+2
+],
+"no 5th"
+],
+[
+"D7",
+[
+0,
+2,
+1,
+4
+],
+""
+],
+[
+"A7",
+[
+2,
+2,
+2,
+5
+],
+""
+],
+[
+"E7",
+[
+0,
+1,
+0,
+2
+],
+""
+],
+[
+"B7",
+[
+1,
+2,
+0,
+4
+],
+""
+],
+[
+"F7",
+[
+1,
+2,
+1,
+3
+],
+""
+],
+[
+"Gmaj7",
+[
+0,
+0,
+0,
+4
+],
+""
+],
+[
+"Cmaj7",
+[
+2,
+5,
+0,
+5
+],
+""
+],
+[
+"Dmaj7",
+[
+0,
+2,
+2,
+4
+],
+""
+],
+[
+"Em7",
+[
+0,
+0,
+0,
+2
+],
+"= G6"
+],
+[
+"Dm7",
+[
+0,
+2,
+1,
+3
+],
+""
+],
+[
+"Bm7",
+[
+0,
+2,
+0,
+4
+],
+""
+],
+[
+"Gsus4",
+[
+0,
+0,
+1,
+0
+],
+""
+],
+[
+"Csus4",
+[
+3,
+0,
+1,
+3
+],
+""
+],
+[
+"Cadd9",
+[
+0,
+0,
+1,
+2
+],
+""
+],
+[
+"Gdim7",
+[
+2,
+3,
+2,
+5
+],
+"= B♭°7 D♭°7 E°7"
+]
+],
+"claw": [
+{
+"id": "bumditty",
+"name": "Bum-ditty",
+"ev": [
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 1
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 1
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "the basic bar: BUM (one string, on the beat), DIT (a brush across the top three), TY (the thumb on the 5th) — twice a bar",
+"how": "say it out loud: bum-dit-ty, bum-dit-ty. The nail falls on the 2nd string for the bum; the hand drops again for the brush; the thumb catches the 5th on the way out. Count 1, 2 &, 3, 4 &.",
+"tag": "claw",
+"marks": [],
+"count": [
+"1",
+"2",
+"&",
+"3",
+"4",
+"&"
+]
+},
+{
+"id": "melodybum",
+"name": "Melody bum",
+"ev": [
+{
+"snum": [
+1
+],
+"s": [
+3
+],
+"f": [
+2
+],
+"midi": [
+64
+],
+"fin": "n",
+"dur": 1
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 1
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "the bum carries the tune: here it lands on the 1st string at fret 2 (an E), then falls back to the open 2nd",
+"how": "the only thing that changes is where the first stroke lands. Every melody note in clawhammer is a bum; the ditty stays the same underneath.",
+"tag": "claw",
+"marks": [],
+"count": [
+"1",
+"2",
+"&",
+"3",
+"4",
+"&"
+]
+},
+{
+"id": "doublethumb",
+"name": "Double thumb",
+"ev": [
+{
+"snum": [
+1
+],
+"s": [
+3
+],
+"f": [
+0
+],
+"midi": [
+62
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+1
+],
+"s": [
+3
+],
+"f": [
+2
+],
+"midi": [
+64
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "the thumb on every “and”: nail, thumb, nail, thumb — the 5th string rings on every off-beat",
+"how": "no brush at all. The nail strikes a melody string on each beat and the thumb answers on the 5th every time. The drone becomes the rhythm.",
+"tag": "claw",
+"marks": [],
+"count": [
+"1",
+"&",
+"2",
+"&",
+"3",
+"&",
+"4",
+"&"
+]
+},
+{
+"id": "dropthumb",
+"name": "Drop-thumb",
+"ev": [
+{
+"snum": [
+1
+],
+"s": [
+3
+],
+"f": [
+0
+],
+"midi": [
+62
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+1
+],
+"s": [
+3
+],
+"f": [
+2
+],
+"midi": [
+64
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+0
+],
+"midi": [
+55
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "the thumb drops off the 5th string onto an inner string to pick up a melody note, then goes back to the 5th",
+"how": "the thumb is still landing on every “and”, but now it sometimes lands on the 2nd or 3rd string instead of the 5th. That is where clawhammer melody comes from.",
+"tag": "claw",
+"marks": [],
+"count": [
+"1",
+"&",
+"2",
+"&",
+"3",
+"&",
+"4",
+"&"
+]
+},
+{
+"id": "brushonly",
+"name": "Brush only",
+"ev": [
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "accompaniment: brush, thumb, brush, thumb — a strum with the thumb on the 5th",
+"how": "when someone else has the tune, brush the chord on the beat and let the thumb keep time on the 5th. The simplest clawhammer backup.",
+"tag": "claw",
+"marks": [],
+"count": [
+"1",
+"&",
+"2",
+"&",
+"3",
+"&",
+"4",
+"&"
+]
+},
+{
+"id": "hammeron",
+"name": "Hammer-on",
+"ev": [
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+0
+],
+"midi": [
+55
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+2
+],
+"midi": [
+57
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+2
+],
+"midi": [
+62,
+59,
+57
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+0
+],
+"midi": [
+55
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+2
+],
+"midi": [
+57
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+2
+],
+"midi": [
+62,
+59,
+57
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "strike the open 3rd string, then slam a finger down at fret 2 to sound the A without striking again",
+"how": "the hammer lands on the “and” of the bum. The ditty follows as usual.",
+"tag": "clawornament",
+"marks": [
+[
+0,
+"h"
+],
+[
+4,
+"h"
+]
+],
+"count": [
+"1",
+"&",
+"2",
+"&",
+"3",
+"&",
+"4",
+"&"
+]
+},
+{
+"id": "pulloff",
+"name": "Pull-off",
+"ev": [
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+2
+],
+"midi": [
+61
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+2
+],
+"midi": [
+61
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+2
+],
+"s": [
+2
+],
+"f": [
+0
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+0
+],
+"midi": [
+62,
+59,
+55
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "fret the 2nd string at 2, strike it, then snap the finger off so the open B sounds",
+"how": "the pull is a tiny sideways pluck by the fretting finger. It is the “and” of the bum, like the hammer.",
+"tag": "clawornament",
+"marks": [
+[
+0,
+"p"
+],
+[
+4,
+"p"
+]
+],
+"count": [
+"1",
+"&",
+"2",
+"&",
+"3",
+"&",
+"4",
+"&"
+]
+},
+{
+"id": "slide",
+"name": "Slide",
+"ev": [
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+2
+],
+"midi": [
+57
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+4
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+4
+],
+"midi": [
+62,
+59,
+59
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+2
+],
+"midi": [
+57
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+3
+],
+"s": [
+1
+],
+"f": [
+4
+],
+"midi": [
+59
+],
+"fin": "n",
+"dur": 0.5
+},
+{
+"snum": [
+1,
+2,
+3
+],
+"s": [
+3,
+2,
+1
+],
+"f": [
+0,
+0,
+4
+],
+"midi": [
+62,
+59,
+59
+],
+"fin": "br",
+"dur": 0.5
+},
+{
+"snum": [
+5
+],
+"s": [
+4
+],
+"f": [
+0
+],
+"midi": [
+67
+],
+"fin": "T",
+"dur": 0.5
+}
+],
+"blurb": "strike the 3rd string at 2 and carry the finger up to 4 while it rings: A to B",
+"how": "keep the pressure on through the slide, and let the brush fall on the fret you arrive at.",
+"tag": "clawornament",
+"marks": [
+[
+0,
+"/"
+],
+[
+4,
+"/"
+]
+],
+"count": [
+"1",
+"&",
+"2",
+"&",
+"3",
+"&",
+"4",
+"&"
+]
+}
+],
+"licks": [
+{
+"id": "glick",
+"name": "The G lick",
+"key": "G",
+"notes": [
+{
+"s": 1,
+"f": 2,
+"midi": 57,
+"fin": "T",
+"snum": 3,
+"deg": "2"
+},
+{
+"s": 1,
+"f": 3,
+"midi": 58,
+"fin": "T",
+"snum": 3,
+"deg": "♭3"
+},
+{
+"s": 2,
+"f": 0,
+"midi": 59,
+"fin": "I",
+"snum": 2,
+"deg": "3"
+},
+{
+"s": 3,
+"f": 0,
+"midi": 62,
+"fin": "M",
+"snum": 1,
+"deg": "5"
+},
+{
+"s": 4,
+"f": 0,
+"midi": 67,
+"fin": "T",
+"snum": 5,
+"deg": "1"
+},
+{
+"s": 2,
+"f": 0,
+"midi": 59,
+"fin": "I",
+"snum": 2,
+"deg": "3"
+},
+{
+"s": 3,
+"f": 0,
+"midi": 62,
+"fin": "M",
+"snum": 1,
+"deg": "5"
+},
+{
+"s": 1,
+"f": 0,
+"midi": 55,
+"fin": "T",
+"snum": 3,
+"deg": "1"
+}
+],
+"marks": [
+[
+0,
+"/"
+]
+],
+"blurb": "the Scruggs signature: the 2-to-3 slide on the 3rd string, then the roll spills over the open strings. Degrees 2 ♭3 3 5 1 3 5 1 — the blue ♭3 against the chord’s own B.",
+"degrees": [
+"2",
+"♭3",
+"3",
+"5",
+"1",
+"3",
+"5",
+"1"
+]
+},
+{
+"id": "tag",
+"name": "The tag lick",
+"key": "G",
+"notes": [
+{
+"s": 1,
+"f": 0,
+"midi": 55,
+"fin": "T",
+"snum": 3,
+"deg": "1"
+},
+{
+"s": 1,
+"f": 2,
+"midi": 57,
+"fin": "T",
+"snum": 3,
+"deg": "2"
+},
+{
+"s": 2,
+"f": 0,
+"midi": 59,
+"fin": "I",
+"snum": 2,
+"deg": "3"
+},
+{
+"s": 3,
+"f": 0,
+"midi": 62,
+"fin": "M",
+"snum": 1,
+"deg": "5"
+},
+{
+"s": 4,
+"f": 0,
+"midi": 67,
+"fin": "T",
+"snum": 5,
+"deg": "1"
+},
+{
+"s": 2,
+"f": 1,
+"midi": 60,
+"fin": "I",
+"snum": 2,
+"deg": "4"
+},
+{
+"s": 2,
+"f": 0,
+"midi": 59,
+"fin": "I",
+"snum": 2,
+"deg": "3"
+},
+{
+"s": 1,
+"f": 0,
+"midi": 55,
+"fin": "T",
+"snum": 3,
+"deg": "1"
+}
+],
+"marks": [
+[
+0,
+"h"
+],
+[
+5,
+"p"
+]
+],
+"blurb": "the ending: hammer the 3rd string 0 to 2, roll across, then pull the 2nd string 1 to 0 and land on the open G. Shave-and-a-haircut in banjo clothes.",
+"degrees": [
+"1",
+"2",
+"3",
+"5",
+"1",
+"4",
+"3",
+"1"
+]
+}
+],
+"staff": [
+{
+"id": "open",
+"title": "The staff & the open strings",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 66,
+"blurb": "where D G B D and the high g live on the staff",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Your five open strings, low to high: D G B D, then the short g above them all.",
+"staff": "Lines bottom to top: E G B D F. Spaces: F A C E. The open 4th string D sits just under the bottom line; G is the second line; B the third; the 1st string D the fourth line; the 5th string g is the space above the staff.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 0,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 50,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 3,
+"step": -1,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 4,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 3,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 5
+}
+],
+"nbars": 2
+},
+{
+"id": "naturals",
+"title": "First position in G",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 72,
+"blurb": "the G major scale on the long strings · each note on the staff and the neck at once",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "One sharp, F♯, which is fret 4 on the 1st string. Everything else is natural. Fingers 1 2 3 4 fall on frets 1 2 3 4.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 3,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 3,
+"f": 4,
+"dur": "q",
+"beats": 1.0,
+"midi": 66,
+"name": "F♯",
+"letter": "F",
+"acc": "♯",
+"oct": 4,
+"step": 8,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 3,
+"f": 5,
+"dur": "q",
+"beats": 1.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+},
+{
+"c": 3,
+"f": 4,
+"dur": "q",
+"beats": 1.0,
+"midi": 66,
+"name": "F♯",
+"letter": "F",
+"acc": "♯",
+"oct": 4,
+"step": 8,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 8
+},
+{
+"c": 3,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 9
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 10
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 2,
+"count": "4",
+"col": 11
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 12
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "2",
+"col": 13
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 14
+}
+],
+"nbars": 4
+},
+{
+"id": "steps",
+"title": "Steps & skips",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 84,
+"blurb": "read the shape of the line, not one note at a time",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Check yourself with the names, but try to feel the rise and fall before you read them.",
+"staff": "A step moves to the very next line or space. A skip jumps over one — line to line, or space to space. Readers follow this shape first and name notes second.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 8
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 9
+},
+{
+"c": 3,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 10
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 2,
+"count": "4",
+"col": 11
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 12
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 3,
+"count": "2",
+"col": 13
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 14
+}
+],
+"nbars": 4
+},
+{
+"id": "rhythm",
+"title": "Note lengths & rests",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 72,
+"blurb": "whole · half · quarter · eighth · and the silences between",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "A whole note fills a bar, a half is two beats, a quarter one, an eighth half a beat — one stroke of a roll. A rest is a silence of the same length.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "The same lengths as notes on the staff: a hollow head is a half or whole; a filled head with a stem is a quarter; beamed heads are eighths.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "w",
+"beats": 4.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 1
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 2
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 3
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 4
+},
+{
+"c": 1,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 5
+},
+{
+"c": 1,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "&",
+"col": 6
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "4",
+"col": 7
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 8
+},
+{
+"rest": true,
+"dur": "q",
+"beats": 1.0,
+"bar": 3,
+"count": "2",
+"col": 9
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 10
+},
+{
+"rest": true,
+"dur": "q",
+"beats": 1.0,
+"bar": 3,
+"count": "4",
+"col": 11
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 4,
+"count": "1",
+"col": 12
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 4,
+"count": "2",
+"col": 13
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 4,
+"count": "3",
+"col": 14
+},
+{
+"c": 3,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 4,
+"count": "4",
+"col": 15
+},
+{
+"c": 3,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 5,
+"count": "1",
+"col": 16
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 5,
+"count": "3",
+"col": 17
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 5,
+"count": "4",
+"col": 18
+}
+],
+"nbars": 6
+},
+{
+"id": "eighths",
+"title": "Eighth notes & the roll",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 88,
+"blurb": "two to a beat · a bar of eighths is one roll · the beam groups them for your eye",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "Two eighths share one beat — count \"1 & 2 &\". Eight of them fill a bar: that is exactly one Scruggs roll, so a roll is a bar of eighths with the melody inside it.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "The & between the numbers is the second eighth of each beat. Say the count out loud as you play.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 2,
+"f": 1,
+"dur": "e",
+"beats": 0.5,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 0,
+"count": "&",
+"col": 3
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 4
+},
+{
+"c": 3,
+"f": 2,
+"dur": "e",
+"beats": 0.5,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 5
+},
+{
+"c": 3,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "&",
+"col": 6
+},
+{
+"c": 2,
+"f": 1,
+"dur": "e",
+"beats": 0.5,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 7
+},
+{
+"c": 2,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 1,
+"count": "&",
+"col": 8
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 9
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 10
+},
+{
+"c": 1,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 11
+},
+{
+"c": 2,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "&",
+"col": 12
+},
+{
+"c": 3,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 13
+},
+{
+"c": 2,
+"f": 0,
+"dur": "e",
+"beats": 0.5,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "&",
+"col": 14
+},
+{
+"c": 3,
+"f": 5,
+"dur": "h",
+"beats": 2.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 15
+}
+],
+"nbars": 3
+},
+{
+"id": "waltz",
+"title": "A waltz in 3/4",
+"key": "G",
+"ts": [
+3,
+4
+],
+"bpm": 120,
+"blurb": "three beats to a bar · bass, brush, brush",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Three quarter-note beats to a bar. Count \"1 2 3\", leaning on the 1 — the thumb takes the bass note there and the fingers brush 2 and 3.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 3.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 3
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 4
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 5
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 6
+},
+{
+"c": 0,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 52,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 3,
+"step": 0,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 7
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 8
+},
+{
+"c": 1,
+"f": 2,
+"dur": "h",
+"beats": 2.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 9
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 10
+}
+],
+"nbars": 4
+},
+{
+"id": "cuttime",
+"title": "Cut time: the bluegrass feel",
+"key": "G",
+"ts": [
+2,
+2
+],
+"bpm": 60,
+"blurb": "two big beats a bar · the same notes as 4/4, felt in two",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The quarter notes now fall on the beat and the \"and\"; the eighths are twice as quick as they look. Same page, half the beats.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Cut time counts two half-note beats a bar: \"1 & 2 &\". A bluegrass song feels this way — the vamp lands on each \"&\", which is beats 2 and 4 if you count in four.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 0,
+"count": "&",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 2
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 0,
+"count": "&",
+"col": 3
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 3,
+"f": 2,
+"dur": "e",
+"beats": 0.5,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 1,
+"count": "&",
+"col": 5
+},
+{
+"c": 3,
+"f": 4,
+"dur": "e",
+"beats": 0.5,
+"midi": 66,
+"name": "F♯",
+"letter": "F",
+"acc": "♯",
+"oct": 4,
+"step": 8,
+"show": "",
+"bar": 1,
+"count": "a",
+"col": 6
+},
+{
+"c": 3,
+"f": 5,
+"dur": "h",
+"beats": 2.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 7
+}
+],
+"nbars": 2
+},
+{
+"id": "keyG",
+"title": "Key of G — one sharp",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 96,
+"blurb": "the same eight-note climb · watch the key signature",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "G major has one sharp, F♯, on the top line. Every F in the tune is played sharp without a mark of its own: on the banjo that is fret 4 on the 1st string and fret 4 on the 4th string."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 3,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 3,
+"f": 4,
+"dur": "q",
+"beats": 1.0,
+"midi": 66,
+"name": "F♯",
+"letter": "F",
+"acc": "♯",
+"oct": 4,
+"step": 8,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 3,
+"f": 5,
+"dur": "q",
+"beats": 1.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+}
+],
+"nbars": 2
+},
+{
+"id": "keyC",
+"title": "Key of C — no sharps or flats",
+"key": "C",
+"ts": [
+4,
+4
+],
+"bpm": 96,
+"blurb": "up to the sixth and home · an empty key signature",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "C major has an empty key signature: every note natural. On the banjo that means the 1st string plays fret 3 (F) instead of fret 4, and the C chord rather than G."
+},
+"sig": {},
+"keysig": [],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 3,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 3,
+"f": 3,
+"dur": "q",
+"beats": 1.0,
+"midi": 65,
+"name": "F",
+"letter": "F",
+"acc": "",
+"oct": 4,
+"step": 8,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 3,
+"f": 5,
+"dur": "q",
+"beats": 1.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 3,
+"f": 7,
+"dur": "q",
+"beats": 1.0,
+"midi": 69,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 4,
+"step": 10,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 3,
+"f": 5,
+"dur": "q",
+"beats": 1.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+}
+],
+"nbars": 2
+},
+{
+"id": "keyD",
+"title": "Key of D — two sharps",
+"key": "D",
+"ts": [
+4,
+4
+],
+"bpm": 96,
+"blurb": "the same eight-note climb · watch the key signature",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "D major adds C♯ to the F♯. Two sharps at the front: the fiddler’s favourite key. The banjo plays it from the open 4th string, or capos 2 and plays C shapes."
+},
+"sig": {
+"F": "♯",
+"C": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+},
+{
+"acc": "♯",
+"step": 5
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 0,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 50,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 3,
+"step": -1,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 0,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 52,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 3,
+"step": 0,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 0,
+"f": 4,
+"dur": "q",
+"beats": 1.0,
+"midi": 54,
+"name": "F♯",
+"letter": "F",
+"acc": "♯",
+"oct": 3,
+"step": 1,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 2,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 61,
+"name": "C♯",
+"letter": "C",
+"acc": "♯",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+}
+],
+"nbars": 2
+},
+{
+"id": "cripple",
+"title": "Cripple Creek (A part)",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 100,
+"blurb": "traditional · key of G · the first tune",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "One sharp at the front. The A part runs down from the 1st string D through B and G to the low E on the 4th string.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 0,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 52,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 3,
+"step": 0,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 8
+},
+{
+"c": 3,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 62,
+"name": "D",
+"letter": "D",
+"acc": "",
+"oct": 4,
+"step": 6,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 9
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 10
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "4",
+"col": 11
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 12
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "2",
+"col": 13
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 14
+}
+],
+"nbars": 4
+},
+{
+"id": "cabbage",
+"title": "Boil Them Cabbage Down",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 100,
+"blurb": "traditional · key of G · three notes, three chords",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "All quarters until the last bar. Read the chord changes as much as the notes: I IV I V.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "Bar lines group the beats; the time signature says how many to a bar. Count along underneath.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 2
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 3
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 4
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 5
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 6
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 1,
+"count": "4",
+"col": 7
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 8
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 9
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 10
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "4",
+"col": 11
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 12
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "2",
+"col": 13
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 14
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "4",
+"col": 15
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 4,
+"count": "1",
+"col": 16
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 4,
+"count": "2",
+"col": 17
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 4,
+"count": "3",
+"col": 18
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 4,
+"count": "4",
+"col": 19
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 5,
+"count": "1",
+"col": 20
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 5,
+"count": "2",
+"col": 21
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 5,
+"count": "3",
+"col": 22
+},
+{
+"c": 2,
+"f": 1,
+"dur": "q",
+"beats": 1.0,
+"midi": 60,
+"name": "C",
+"letter": "C",
+"acc": "",
+"oct": 4,
+"step": 5,
+"show": "",
+"bar": 5,
+"count": "4",
+"col": 23
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 6,
+"count": "1",
+"col": 24
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 6,
+"count": "2",
+"col": 25
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 6,
+"count": "3",
+"col": 26
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 6,
+"count": "4",
+"col": 27
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 7,
+"count": "1",
+"col": 28
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 7,
+"count": "3",
+"col": 29
+},
+{
+"rest": true,
+"dur": "q",
+"beats": 1.0,
+"bar": 7,
+"count": "4",
+"col": 30
+}
+],
+"nbars": 8
+},
+{
+"id": "gap",
+"title": "Cumberland Gap (A-part shape)",
+"key": "G",
+"ts": [
+4,
+4
+],
+"bpm": 100,
+"blurb": "traditional · key of G · pentatonic, one chord",
+"captions": {
+"tab": "You already read this: five lines are the five strings, the 1st string on top and the short 5th string at the bottom; each number is a fret.",
+"rhythm": "The stems under the tab show how long each note is held: a bare stem is a quarter, two joined by a beam are eighths, a hollow head is a half.",
+"names": "Each fret number is also a note name, spelled for the key.",
+"staff": "Higher on the staff = higher pitch. Banjo music is written an octave above where it sounds, like guitar music: the open 4th string sits just under the bottom line, the open 1st string on the fourth line.",
+"bars": "A quarter and two eighths, then quarters: the eighths are where the thumb drops in clawhammer, or where the roll catches the 5th string.",
+"key": "The key signature sits at the front of the line and holds for the whole piece."
+},
+"sig": {
+"F": "♯"
+},
+"keysig": [
+{
+"acc": "♯",
+"step": 8
+}
+],
+"beatsPerBar": 4.0,
+"notes": [
+{
+"c": 3,
+"f": 5,
+"dur": "q",
+"beats": 1.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 0,
+"count": "1",
+"col": 0
+},
+{
+"c": 3,
+"f": 5,
+"dur": "e",
+"beats": 0.5,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 0,
+"count": "2",
+"col": 1
+},
+{
+"c": 3,
+"f": 2,
+"dur": "e",
+"beats": 0.5,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 0,
+"count": "&",
+"col": 2
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 0,
+"count": "3",
+"col": 3
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 0,
+"count": "4",
+"col": 4
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "1",
+"col": 5
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 1,
+"count": "2",
+"col": 6
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 1,
+"count": "3",
+"col": 7
+},
+{
+"c": 3,
+"f": 5,
+"dur": "q",
+"beats": 1.0,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 2,
+"count": "1",
+"col": 8
+},
+{
+"c": 3,
+"f": 5,
+"dur": "e",
+"beats": 0.5,
+"midi": 67,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 4,
+"step": 9,
+"show": "",
+"bar": 2,
+"count": "2",
+"col": 9
+},
+{
+"c": 3,
+"f": 2,
+"dur": "e",
+"beats": 0.5,
+"midi": 64,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 4,
+"step": 7,
+"show": "",
+"bar": 2,
+"count": "&",
+"col": 10
+},
+{
+"c": 2,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 59,
+"name": "B",
+"letter": "B",
+"acc": "",
+"oct": 3,
+"step": 4,
+"show": "",
+"bar": 2,
+"count": "3",
+"col": 11
+},
+{
+"c": 1,
+"f": 0,
+"dur": "q",
+"beats": 1.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 2,
+"count": "4",
+"col": 12
+},
+{
+"c": 1,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 57,
+"name": "A",
+"letter": "A",
+"acc": "",
+"oct": 3,
+"step": 3,
+"show": "",
+"bar": 3,
+"count": "1",
+"col": 13
+},
+{
+"c": 0,
+"f": 2,
+"dur": "q",
+"beats": 1.0,
+"midi": 52,
+"name": "E",
+"letter": "E",
+"acc": "",
+"oct": 3,
+"step": 0,
+"show": "",
+"bar": 3,
+"count": "2",
+"col": 14
+},
+{
+"c": 1,
+"f": 0,
+"dur": "h",
+"beats": 2.0,
+"midi": 55,
+"name": "G",
+"letter": "G",
+"acc": "",
+"oct": 3,
+"step": 2,
+"show": "",
+"bar": 3,
+"count": "3",
+"col": 15
+}
+],
+"nbars": 4
+}
+],
+"tunes": [
+{
+"id": "cripple",
+"name": "Cripple Creek (A part)",
+"key": "G",
+"meter": "4/4",
+"scale": "major",
+"notes": [
+{
+"midi": 62,
+"name": "D",
+"course": 3,
+"fret": 0,
+"step": 6,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "5"
+},
+{
+"midi": 62,
+"name": "D",
+"course": 3,
+"fret": 0,
+"step": 6,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "5"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "3"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "1"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "1"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "2"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "1"
+},
+{
+"midi": 52,
+"name": "E",
+"course": 0,
+"fret": 2,
+"step": 0,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "6"
+},
+{
+"midi": 62,
+"name": "D",
+"course": 3,
+"fret": 0,
+"step": 6,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "5"
+},
+{
+"midi": 62,
+"name": "D",
+"course": 3,
+"fret": 0,
+"step": 6,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "5"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "3"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "1"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 2,
+"bar": 3,
+"deg": "1"
+}
+],
+"chords": [
+"I",
+"I",
+"I",
+"V"
+],
+"bars": 4,
+"beats": 4,
+"blurb": "the banjo’s first tune in both styles: the A part climbs down from the high D and lands on A over the D chord",
+"tradition": "old-time"
+},
+{
+"id": "cabbage",
+"name": "Boil Them Cabbage Down",
+"key": "G",
+"meter": "4/4",
+"scale": "major",
+"notes": [
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "3"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "4"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "4"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "4"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "4"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "3"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 4,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 4,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 4,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 4,
+"deg": "3"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 5,
+"deg": "4"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 5,
+"deg": "4"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 5,
+"deg": "4"
+},
+{
+"midi": 60,
+"name": "C",
+"course": 2,
+"fret": 1,
+"step": 5,
+"acc": "",
+"dur": 1,
+"bar": 5,
+"deg": "4"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 6,
+"deg": "3"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 6,
+"deg": "3"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 6,
+"deg": "2"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 6,
+"deg": "2"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 2,
+"bar": 7,
+"deg": "1"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 7,
+"deg": "1"
+},
+{
+"rest": true,
+"dur": 1,
+"bar": 7
+}
+],
+"chords": [
+"I",
+"IV",
+"I",
+"V",
+"I",
+"IV",
+"I",
+"I"
+],
+"bars": 8,
+"beats": 4,
+"blurb": "three notes and three chords: the tune everyone learns to roll over first",
+"tradition": "bluegrass"
+},
+{
+"id": "gap",
+"name": "Cumberland Gap (A-part shape)",
+"key": "G",
+"meter": "4/4",
+"scale": "majpent",
+"notes": [
+{
+"midi": 67,
+"name": "G",
+"course": 3,
+"fret": 5,
+"step": 9,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "1"
+},
+{
+"midi": 67,
+"name": "G",
+"course": 3,
+"fret": 5,
+"step": 9,
+"acc": "",
+"dur": 0.5,
+"bar": 0,
+"deg": "1"
+},
+{
+"midi": 64,
+"name": "E",
+"course": 3,
+"fret": 2,
+"step": 7,
+"acc": "",
+"dur": 0.5,
+"bar": 0,
+"deg": "6"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "3"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 0,
+"deg": "1"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "1"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 1,
+"deg": "2"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 2,
+"bar": 1,
+"deg": "1"
+},
+{
+"midi": 67,
+"name": "G",
+"course": 3,
+"fret": 5,
+"step": 9,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "1"
+},
+{
+"midi": 67,
+"name": "G",
+"course": 3,
+"fret": 5,
+"step": 9,
+"acc": "",
+"dur": 0.5,
+"bar": 2,
+"deg": "1"
+},
+{
+"midi": 64,
+"name": "E",
+"course": 3,
+"fret": 2,
+"step": 7,
+"acc": "",
+"dur": 0.5,
+"bar": 2,
+"deg": "6"
+},
+{
+"midi": 59,
+"name": "B",
+"course": 2,
+"fret": 0,
+"step": 4,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "3"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 1,
+"bar": 2,
+"deg": "1"
+},
+{
+"midi": 57,
+"name": "A",
+"course": 1,
+"fret": 2,
+"step": 3,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "2"
+},
+{
+"midi": 52,
+"name": "E",
+"course": 0,
+"fret": 2,
+"step": 0,
+"acc": "",
+"dur": 1,
+"bar": 3,
+"deg": "6"
+},
+{
+"midi": 55,
+"name": "G",
+"course": 1,
+"fret": 0,
+"step": 2,
+"acc": "",
+"dur": 2,
+"bar": 3,
+"deg": "1"
+}
+],
+"chords": [
+"I",
+"I",
+"I",
+"I"
+],
+"bars": 4,
+"beats": 4,
+"blurb": "all pentatonic, all on one chord: the clawhammer tune that lives on the 5th-string drone",
+"tradition": "old-time"
+}
+]
+}

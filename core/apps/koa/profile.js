@@ -10,4 +10,6 @@ const APP = {
   tabs: ['game', 'chords', 'scales', 'righthand', 'create', 'learn'], playing: ['chords', 'scales', 'righthand'], home: 'game', writes: 'tab',
   chordModes: {open: 'Open', barre: 'Up the neck', changes: 'Changes', styles: 'Styles'},
   pima: {home: {i: 2, m: 3}, thumb: 1, say: 'The thumb takes the g and C strings; the index the E, the middle the A — one finger per string.'},
+  short: null, gaps: 5, dots: [3, 5, 7, 9, 15],   // as before the core knew these; gaps: 3 and dots: [5, 7, 10, 15] would fit four strings exactly
+  roots: {strings: [0, 1], names: ['6th', '5th'], line: 'count up to your key · E-shape on the 6th, A-shape on the 5th'},
 };

@@ -34,11 +34,21 @@ each app at its own URL.
   Learn; `pages.js` holds the three voice pages, the sung tone (`singTone`), the mic follower (`Listen`) and the voice
   meter that replaces the tuner. `voice.json` is the first Kindred's D, kept under `D.voice`; `gen-data.mjs` adds it to
   the core's theory and rewrites Learn for a voice. The string pages are built but off the tab bar.
-- After changing the core: rebuild every app (`node core/build.mjs koa ~/ukulele-mastery-book`, `node core/build.mjs kindred ~/vocal-mastery-book`), bump each sw.js.
+- The banjo (`core/apps/banjo/`, 27 Dec 2026, working name Banjo): no game, opens on Right Hand. `gen-data.mjs` makes and asserts its D
+  (`source.json` holds the first banjo book's words, tunes and clawhammer bars); `pages.js` replaces Right Hand (Rolls · Clawhammer ·
+  Licks & tunes, patterns in `D.hand`) and Learn's right-hand pictures; the game page is taken out of PAGES there.
+- **A short string** (`APP.short`, {string: the fret it starts at}): frets are counted from the nut everywhere, so on a banjo's 5th
+  string 0 is open, 1–5 do not exist and 6 is a half step up. Never write `OPEN_MIDI[s] + f`: use `midiAt(s, f)` / `pcAt(s, f)`,
+  `onNeck(s, f)` when offering frets, `seat(s, f)` for where a note is drawn. `neckBoard` narrows the neck below the short string.
+- Four profile keys came with it, every app names them: `short`, `gaps` (spaces between strings a diagram leaves room for), `dots`
+  (inlays drawn on a neck) and `roots` (the strings that name a movable chord). Koa keeps the guitar's values so nothing moved; `gaps: 3`,
+  `dots: [5, 7, 10, 15]` and its own `roots` would fit it better.
+- A voice with no recordings: `samples.modelled` ({voice: numbers}), played by `pluckHead()`, a string over a skin head.
+- After changing the core: rebuild every app (`node core/build.mjs koa ~/ukulele-mastery-book`, `node core/build.mjs kindred ~/vocal-mastery-book`, `node core/build.mjs banjo ~/banjo-mastery-book`), bump each sw.js.
 
 ## What the core must handle (by instrument)
 - Ukulele: re-entrant tuning (high g: the 4th string is not the lowest note), four strings, low-G option.
-- Banjo: a short 5th string that starts at fret 5, re-entrant; rolls and clawhammer.
+- Banjo: done (above). Create's reader hears the drone's g as an overtone of the 3rd string at times, and leaves the 5th string open in every tab it writes.
 - Metal edition: 7 or 8 strings, drop tunings, distortion and palm-mute sounds, its own skin.
 - Octave mandolin: long scale, wider stretches (fingerings differ from Sunburst's).
 - Bass: bass clef, single notes, different pages (arpeggios and grooves instead of strummed chords).

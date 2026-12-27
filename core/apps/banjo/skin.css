@@ -1,0 +1,88 @@
+/* The banjo's look: the instrument's own materials. By day a frosted drumhead, ebony and nickel, with denim and barn red;
+   by night the porch: blue-black, steel and a lantern. The header is the peghead, ebony with pearl letters, day and night.
+   Wood-type letters (Superclarendon is on every iPad and iPhone), square-shouldered buttons, nickel edges. */
+:root{
+  --bg:#f0f1ee; --panel:#e3e6e2; --panel2:#d2d7d3; --ink:#1c2329; --ink2:#3d4850; --mute:#64707a; --rule:#c2c9c8;
+  --rust:#a63a2a; --gold:#d09a2e; --wire:#a9b3b6; --str:#4a555d; --onacc:#fbfbf8; --dark:#1c2329; --ondark:#f0f1ee;
+  --p1:#2a5a86; --p2:#2e7566; --p3:#a63a2a; --p4:#6d4c86; --p5:#8a6414;
+  --teal:#2e7566; --sage:#5c7a3a; --plum:#6d4c86; --navy:#2a5a86;
+  --ok:#2e7566; --warn:#b9831f; --bad:#a63a2a; --acc:var(--navy);
+  --display:'Superclarendon','Rockwell','Clarendon','Roboto Slab','Georgia',serif;
+  --title:'Superclarendon','Rockwell','Clarendon','Georgia',serif;
+  --peg:#1c2329; --pearl:#f3f1e8; --nickel:#b9c1c4;
+}
+:root[data-theme="moon"]{
+  --bg:#10161d; --panel:#18212a; --panel2:#222e39; --ink:#e9edea; --ink2:#c3ccd0; --mute:#8b99a3; --rule:#2b3843;
+  --rust:#e58262; --gold:#efb24c; --wire:#40505d; --str:#c9d2d6; --onacc:#10161d; --dark:#070a0e; --ondark:#e9edea;
+  --p1:#7fb0dc; --p2:#74bfa9; --p3:#e58262; --p4:#b79ad3; --p5:#d9b061;
+  --teal:#74bfa9; --sage:#a0bf76; --plum:#b79ad3; --navy:#7fb0dc;
+  --ok:#74bfa9; --warn:#efb24c; --bad:#e58262; --acc:var(--navy); --peg:#070a0e; --nickel:#6d7a83;
+  --title:'Superclarendon','Rockwell','Clarendon','Georgia',serif; color-scheme:dark;
+}
+.book{background:linear-gradient(var(--peg),var(--peg)) top/100% env(safe-area-inset-top,0px) no-repeat}
+.top{background:var(--peg);color:var(--pearl);border-bottom:3px solid var(--nickel)}
+.brand{color:var(--pearl)}
+.brand b{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.01em;text-transform:none}
+.brand .mk{width:21px}
+.nav button{color:color-mix(in srgb,var(--pearl) 66%,transparent)}
+.nav button:hover,.nav button.on{color:var(--pearl)}
+.nav button.on::after{background:var(--gold);bottom:-3px;height:4px;border-radius:0}
+.top .icon{color:var(--pearl);border-color:color-mix(in srgb,var(--pearl) 45%,transparent);border-radius:8px;background:transparent}
+.seg,.modeseg{border-radius:9px} .seg button,.modeseg button{border-radius:7px}
+.chip,.cbox{border-radius:7px} .ddpanel{border-radius:9px} .ddlist button{border-radius:6px}
+.arrow{border-radius:9px}
+.pbar .go.play{border-radius:9px}
+.steptitle,.sp-title,.ddtitle{font-family:var(--display);font-weight:700;letter-spacing:0;text-transform:none}
+.ln-card{border-radius:6px}
+.seg .seg-pill,.tr-seg,.tr-seg button,.ln-seg,.ln-seg button,.ln-tabs,.ln-tabs button,.ln-q,.ln-play,.ln-back,.ln-chip,.btn,.cr-style,.cx-new,.cx-key,.cx-add,.sp-labels .chip,.rh-count,.ch-capodd .ddbtn,.ln-iv .hear,.ddpanel .pb-tog{border-radius:8px}
+.xport .go.play,.xport .pb-step{border-radius:9px}
+.xport .pb-val .bpm,.pb-beats b,.sp-run i{font-family:var(--body);font-weight:800;font-variant-numeric:tabular-nums} .xport .pb-val .bpm{font-size:25px}
+.xport .pb-val span{letter-spacing:.05em}
+.steptitle{font-variant-numeric:lining-nums}
+.xport .pb-voice .chip{white-space:nowrap;font-size:12.5px;padding-inline:8px;width:auto;min-width:0}
+@media (min-width:760px){.pad-barre .ch-fams{min-height:0} .pad-barre:not(.ch-flowpad) .ch-fams .pad-list{flex:1 1 0;overflow-y:auto}
+  .pad-barre:not(.ch-flowpad) .ch-fams .pad-list button small{display:none}}
+@media (min-width:760px) and (orientation:landscape){.sp-group button{align-items:center!important} .pad.chp.pad-barre{grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"stage fams" "stage slide" "roots slide"} .pad.chp.pad-barre.fixed{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage fams" "roots fams"}}
+/* ---------------- the right hand */
+.bjv{width:100%;display:flex;justify-content:center;flex:none;min-width:0}
+.bjv svg{display:block;width:100%;height:auto;max-width:980px}
+.bjv .sn{font-size:19px;font-weight:900;fill:var(--ink)}
+.bjv .fn{font-size:15px;font-weight:700;fill:var(--mute)}
+:root[data-theme="moon"] .bjv .real{filter:brightness(.66) saturate(.85)}
+.bjv .str line{stroke:#aeb7bb;transition:stroke .1s}
+.bjv .str.wound line{stroke:#b08d55}
+.bjv .str.hit line{stroke:var(--gold);stroke-width:5px}
+.bjv .str.ring line{stroke:var(--gold);opacity:.55}
+.bjv .dot circle{fill:var(--navy);stroke:#f3f1e8;stroke-width:2.5}
+.bjv .dot text{fill:var(--onacc);font-size:16px;font-weight:900}
+.bjv .dot.lit circle{fill:var(--gold)} .bjv .dot.lit text{fill:#1c2329}
+.bjv .dot.pass circle{fill:var(--gold)}
+.bjv .fin circle{stroke:#f3f1e8;stroke-width:3}
+.bjv .fin text{fill:var(--onacc);font-size:19px;font-weight:900}
+.bjv .fin.idle{opacity:.25}
+.bjv .leg{font-size:16px;font-weight:700;fill:var(--ink2)}
+.bjt{width:100%;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.bjt svg{display:block;max-width:none;margin:0 auto}
+.bjt .c{font-size:13px;font-weight:700;fill:var(--mute)} .bjt .c.b{font-size:14.5px;font-weight:900;fill:var(--ink)}
+.bjt .f{font-size:15.5px;font-weight:900;fill:var(--ink)}
+.bjt .r{font-weight:900}
+.bjt .ch{font-family:var(--display);font-size:16px;font-weight:700;fill:var(--rust)}
+.bjt .m{font-size:11.5px;font-weight:800;fill:var(--mute)}
+.bjt g[data-i]{cursor:pointer}
+.bjt .now .lt{fill:var(--gold);fill-opacity:.5}
+.bj-play{display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;min-width:0}
+.pad.bj .rh-play{justify-content:flex-start;gap:8px;min-height:0}
+.pad.bj .bjv{flex:0 1 auto;min-height:0;height:min(34vh,330px)}
+.pad.bj .bjv svg{width:auto;height:100%;max-width:100%}
+.pad.bj .bjt{flex:0 1 auto;min-height:130px}
+.pad.bj .rhv-ctl{width:auto}
+@media (min-width:760px) and (orientation:portrait){.pad.bj .bjv{height:min(27vh,320px)}}
+.ln .bjt svg{margin:0}
+.ln-rolls{border-collapse:collapse;width:100%} .ln-rolls td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--rule)} .ln-rolls td:first-child{text-align:left}
+.ln-rolls button{all:unset;cursor:pointer;font-weight:800} .ln-rolls b{display:block;font-size:16px;line-height:1.1} .ln-rolls small{color:var(--mute);font-weight:700}
+.ln-rolls .now{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+.ln-table .spike td{border-top:2px solid var(--gold);font-weight:800}
+.ln-neck td.none{border-color:transparent;background:transparent}
+.bjv.small .sn{font-size:25px} .bjv.small .fn{font-size:20px} .bjv.small .leg{font-size:23px} .bjv.small .fin circle{r:20px} .bjv.small .fin text{font-size:23px}
+@media (min-width:760px) and (orientation:portrait){.pad.bj .rh-col .kicker{letter-spacing:.03em;white-space:nowrap;padding-inline:8px} .pad.bj .rh-lib{gap:0 4px}}
+.pad.bj.long .bjv{height:min(25vh,230px)}
