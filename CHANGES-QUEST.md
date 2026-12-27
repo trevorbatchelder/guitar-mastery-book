@@ -174,3 +174,11 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   streak). First visit uses the same layout (Start here, Look around first).
 - Learn: the Quest card is gone; nine subjects three by three in both orientations (landscape hides the
   "ideas · terms" footer so the lines fit).
+
+## World themes on the map; one song for battles, one for bosses, one for the last boss (27 Dec 2026)
+- The nine world themes moved from the battles to the map: `Music`'s `want()` plays the theme of the world on show, and
+  `questPanel`'s `go()` calls `Music.sync()`, so the tiles and arrows change the song. The old day and night road songs are gone.
+- Battles: `SONGS.battle` ("Crossed Picks") in every world; `SONGS.boss` ("The Gatekeeper") for a world's boss and its Test
+  out; `SONGS.final` ("The Last String") for the Final Challenge alone. `foeFor(ch, idx).boss` decides. Its first eight bars are
+  the Meadow's tune in the minor (asserted). Reading lessons are no battle and keep their world's theme.
+- World 9 has no boss of its own in the road: it ends in the Final Challenge.
