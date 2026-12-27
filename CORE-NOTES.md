@@ -34,6 +34,10 @@ each app at its own URL.
   Learn; `pages.js` holds the three voice pages, the sung tone (`singTone`), the mic follower (`Listen`) and the voice
   meter that replaces the tuner. `voice.json` is the first Kindred's D, kept under `D.voice`; `gen-data.mjs` adds it to
   the core's theory and rewrites Learn for a voice. The string pages are built but off the tab bar.
+  Redesign (27 Dec 2026): everything sung is drawn as land. `kvStage` holds a page's one picture; `kvRidge` draws a
+  melody's contour, `kvLane` a vocalise with the half steps still to climb behind it (white is the guide, gold the voice),
+  `kvBreath` a breath as a hill, `kvWater` call and answer as a hill and its reflection; Harmony is two ridges. Each page has
+  its own sky through `html[data-pg]`; the tab bar sits at the foot; choices open in `kvSheet`/`kvChoose`. The core is unchanged.
 - The banjo (`core/apps/banjo/`, 27 Dec 2026, working name Banjo): no game, opens on Right Hand. `gen-data.mjs` makes and asserts its D
   (`source.json` holds the first banjo book's words, tunes and clawhammer bars); `pages.js` replaces Right Hand (Rolls · Clawhammer ·
   Licks & tunes, patterns in `D.hand`) and Learn's right-hand pictures; the game page is taken out of PAGES there.
