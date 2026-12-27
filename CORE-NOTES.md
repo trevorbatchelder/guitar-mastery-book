@@ -30,7 +30,7 @@ each app at its own URL.
 - An app picks its tab bar (`tabs`), its playing pages (`playing`), the page it opens on (`home`) and what Create writes
   (`writes`: 'tab', or 'melody' for a voice); its own pages go in the `pages` region. Each app keeps Create's
   recordings in its own IndexedDB (`<id>-memos`; Fretloom's stays `fretloom-memos`): the family shares one origin.
-- Kindred (`core/apps/kindred/`, 27 Dec 2026): the voice, no game (Trevor). Tabs Voice · Breathe · Together · Create ·
+- Kindred (`core/apps/kindred/`, 27 Dec 2026): the voice, no game (Trevor). Tabs Practice · Chant (kirtan, mantra, breath, sit) · Harmony (ten styles) · Create ·
   Learn; `pages.js` holds the three voice pages, the sung tone (`singTone`), the mic follower (`Listen`) and the voice
   meter that replaces the tuner. `voice.json` is the first Kindred's D, kept under `D.voice`; `gen-data.mjs` adds it to
   the core's theory and rewrites Learn for a voice. The string pages are built but off the tab bar.
