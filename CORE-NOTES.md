@@ -34,6 +34,10 @@ each app at its own URL.
   Learn; `pages.js` holds the three voice pages, the sung tone (`singTone`), the mic follower (`Listen`) and the voice
   meter that replaces the tuner. `voice.json` is the first Kindred's D, kept under `D.voice`; `gen-data.mjs` adds it to
   the core's theory and rewrites Learn for a voice. The string pages are built but off the tab bar.
+  Redesign (branch kindred-redesign): everything sung is drawn as land. `kvStage` holds a page's one picture; `kvRidge` draws a
+  melody's contour, `kvLane` a vocalise with the half steps still to climb behind it (white is the guide, gold the voice),
+  `kvBreath` a breath as a hill, `kvWater` call and answer as a hill and its reflection; Harmony is two ridges. Each page has
+  its own sky through `html[data-pg]`; the tab bar sits at the foot; choices open in `kvSheet`/`kvChoose`. The core is unchanged.
 - After changing the core: rebuild every app (`node core/build.mjs koa ~/ukulele-mastery-book`, `node core/build.mjs kindred ~/vocal-mastery-book`), bump each sw.js.
 
 ## What the core must handle (by instrument)

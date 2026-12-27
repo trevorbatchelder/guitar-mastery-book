@@ -29,7 +29,7 @@ const TOOLS_OK = new Set(['cof', 'scalecontents', 'melody']);
 const sub = (S, extraTerms = []) => ({...S, tools: S.tools.filter(t => TOOLS_OK.has(t.id)), ideas: S.ideas.filter(ideaOk).map(clean),
   cols: (S.cols || []).filter(c => !['families', 'shapes', 'tunings'].includes(c.id)), terms: [...new Set([...(S.terms || []), ...extraTerms])].filter(t => have.has(t))});
 const card = (t, b, pic) => ({id: 'V:' + t, t, b, ...(pic ? {pic} : {})});
-const EMB = col => `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="15" cy="20" r="10" fill="var(--gold)" opacity=".85"/><circle cx="25" cy="20" r="10" fill="${col}" opacity=".8"/></svg>`;
+const EMB = col => `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 34V24C10 24 11 8 19 8S28 22 38 22V34Z" fill="${col}" opacity=".45"/><path d="M2 34V29C13 29 16 18 24 18S31 28 38 28V34Z" fill="${col}"/></svg>`;
 const termsBy = re => V.concepts.filter(c => !coreIds.has(c.id) && re.test(`${c.id} ${c.term}`)).map(c => c.id);
 const harmonyTerms = termsBy(/harmon|third|sixth|drone|blend|unison|parallel|contrary|oblique|similar|stack|descant|tenor|alto|soprano|bass|baritone|part|tuning|just|beat/i);
 const voiceTerms = V.concepts.filter(c => !coreIds.has(c.id) && !harmonyTerms.includes(c.id)).map(c => c.id);

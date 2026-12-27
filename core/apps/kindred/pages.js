@@ -1,9 +1,9 @@
-/* ================================================================ Kindred's own pages: Voice, Breathe, Together
+/* ================================================================ Kindred's own pages: Practice, Chant, Harmony
    In Trevor's order (24 Dec, kept 27 Dec): (1) the solo vocal exercises, (2) mantra, (3) breath and stillness, (4) harmony
    for two, (5) Create. No game (27 Dec: "build it without the interactive game element"). The exercises stand on the
    book's theory: every vocalise is named for what it is in the key (its degrees in solfège, the chord or scale it outlines,
    its widest leap), set in the singer's own range, and the theory engine builds new ones (any scale, chord or interval of
-   the book, sung). The microphone follows the voice on a lane and counts the notes landed.
+   the book, sung). The microphone draws the voice along the ridge.
    Voice data is the first Kindred's (D.voice, read here as DV); the theory is the core's (D.scales, D.qualIv). */
 const DV = D.voice;
 // Learn's "practise it" links that lead into the game or to a page off the tab bar are dropped: there is no game here
@@ -106,19 +106,6 @@ function kvLog(patch) { const all = kvDays(), d = kvDate(), day = all[d] || {min
   if (patch.done && !day.done.includes(patch.done)) day.done.push(patch.done);
   if (patch.score) { day.scores = day.scores || {}; day.scores[patch.score[0]] = Math.max(day.scores[patch.score[0]] || 0, patch.score[1]); }
   all[d] = day; const keys = Object.keys(all).sort(); while (keys.length > 400) delete all[keys.shift()]; store.set('days', all); }
-function kvWeek() {
-  const all = kvDays(), out = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = kvDate(d), day = all[k];
-    out.push({k, day: 'SMTWTFS'[d.getDay()], on: !!(day && (day.mins >= 2 || day.done.length)), mins: day ? day.mins : 0, today: i === 0}); }
-  let streak = 0; for (let i = 0; i < 400; i++) { const d = new Date(); d.setDate(d.getDate() - i); const day = all[kvDate(d)]; if (day && (day.mins >= 2 || day.done.length)) streak++; else if (i) break; }
-  return {days: out, mins: Math.round(out.reduce((a, d) => a + d.mins, 0)), streak};
-}
-function weekCard() {
-  const w = kvWeek(), best = Object.values(kvDays()).flatMap(d => Object.values(d.scores || {})), avg = best.length ? Math.round(best.slice(-20).reduce((a, b) => a + b, 0) / Math.min(20, best.length)) : null;
-  return h('div', {class: 'kv-card'}, h('h3', {}, 'This week'),
-    h('div', {class: 'kv-week'}, w.days.map(d => h('span', {}, h('i', {class: (d.on ? 'on' : '') + (d.today ? ' today' : ''), title: `${d.k} · ${Math.round(d.mins)} min`}), d.day))),
-    h('div', {class: 'kv-stat', style: 'margin-top:10px'}, h('div', {}, h('b', {}, String(w.mins)), h('small', {}, 'minutes')), h('div', {}, h('b', {}, String(w.streak)), h('small', {}, w.streak === 1 ? 'day running' : 'days running')),
-      avg != null ? h('div', {}, h('b', {}, avg + '%'), h('small', {}, 'notes landed')) : null));
-}
 
 /* ---------------------------------------------------------------- the exercises
    A vocalise is {id, name, pattern, semis, beats, syl, legato, climb, why, how}: the first Kindred's 26, plus what the
@@ -167,29 +154,143 @@ function kvPlan(id) { const p = KV_PLANS.find(x => x.id === id) || KV_PLANS.find
 const kvStepKind = id => KV_EX[id] || id.startsWith('b:') ? 'sing' : KV_BR[id] ? 'breath' : KV_DR[id] ? 'drill' : 'sing';
 const kvStepName = id => (kvExOf(id) || KV_BR[id] || KV_DR[id] || {name: id}).name;
 
-/* ---------------------------------------------------------------- the lane: target notes as bars, the voice as a line */
-function laneView() {
-  const narrow = innerWidth < 600, cv = h('canvas', {class: 'kv-lane', width: narrow ? 560 : 900, height: narrow ? 380 : 300, 'aria-label': 'pitch lane'});
-  const L = {cv, rep: null, now: -1, trace: [], ex: null,
-    draw() { const c = cv.getContext('2d'), W = cv.width, H = cv.height, css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim() || '#888';
-      c.clearRect(0, 0, W, H); const rep = this.rep; if (!rep) return;
-      const ms = rep.notes.map(n => n.m), lo = Math.min(...ms) - 3, hi = Math.max(...ms) + 3, t0 = rep.notes[0].at, t1 = rep.notes.at(-1).at + rep.notes.at(-1).dur;
-      const X = t => 40 + (t - t0) / (t1 - t0) * (W - 60), Y = m => H - 20 - (m - lo) / (hi - lo) * (H - 40);
-      c.font = '600 13px system-ui'; c.textAlign = 'right';
-      for (let m = Math.ceil(lo); m <= hi; m++) { const tonic = ((m - rep.root) % 12 + 12) % 12 === 0; c.strokeStyle = col('--rule'); c.globalAlpha = tonic ? .9 : .35; c.lineWidth = tonic ? 1.6 : 1;
-        c.beginPath(); c.moveTo(40, Y(m)); c.lineTo(W - 10, Y(m)); c.stroke(); c.globalAlpha = 1; if (tonic) { c.fillStyle = col('--mute'); c.fillText(kvName(m), 36, Y(m) + 4); } }
-      c.textAlign = 'center';
-      rep.notes.forEach((n, k) => { const x0 = X(n.at), x1 = Math.max(x0 + 14, X(n.at + n.dur) - 4), y = Y(n.m);
-        c.fillStyle = n.hit === true ? col('--ok') : n.hit === false ? col('--rust') : k === this.now ? col('--gold') : col('--teal'); c.globalAlpha = n.hit === null && k !== this.now ? .55 : .9;
-        c.beginPath(); c.roundRect ? c.roundRect(x0, y - 9, x1 - x0, 18, 9) : c.rect(x0, y - 9, x1 - x0, 18); c.fill(); c.globalAlpha = 1;
-        c.fillStyle = col('--ink'); c.font = '700 13px system-ui'; c.fillText(kvSylOf(this.ex, n.i), (x0 + x1) / 2, y - 14); });
-      if (this.trace.length) { c.strokeStyle = col('--ink'); c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); let pen = false;
-        for (const p of this.trace) { if (p.midi == null || p.t < t0 - .2 || p.t > t1 + .2) { pen = false; continue; }
-          const want = rep.notes.reduce((b, n) => Math.abs(n.at + n.dur / 2 - p.t) < Math.abs(b.at + b.dur / 2 - p.t) ? n : b, rep.notes[0]).m, m = want + kvOff(p.midi, want);
-          const x = X(p.t), y = Y(Math.max(lo, Math.min(hi, m))); if (pen) c.lineTo(x, y); else c.moveTo(x, y); pen = true; } c.stroke(); }
-      if (this.head != null && this.head >= t0 && this.head <= t1) { c.strokeStyle = col('--gold'); c.lineWidth = 2; c.beginPath(); c.moveTo(X(this.head), 8); c.lineTo(X(this.head), H - 8); c.stroke(); }
-    }};
+/* ---------------------------------------------------------------- the land: everything sung is drawn as a ridge line
+   A melody's own contour is the picture: a session is a range of hills (each hill the exercises of that part), a vocalise
+   is one ridge with the half steps still to climb behind it, a breath is a hill you go over, call and answer are a hill
+   and its reflection, and two voices are two ridges. White runs along the ridge with the guide; gold is your own voice. */
+const kvCss = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const kvLum = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const kvOn = c => kvLum(c) > .2 ? '#0a2028' : '#ffffff';   // the ink that reads on a hill
+const kvMix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const kvN = x => +x.toFixed(1);
+// notes as level ground joined by S-curves; ease is the share of each note given to the bend (.5 = a slide)
+function kvRidge(s, b, x0, x1, Y, ease = .3) {
+  const T = b.reduce((a, c) => a + c, 0) || 1, k = (x1 - x0) / T; let x = x0;
+  const N = s.map((v, i) => { const r = {a: x, b: x + b[i] * k, y: Y(v)}; x = r.b; return r; });
+  let d = `M${kvN(N[0].a)} ${kvN(N[0].y)}`;
+  N.forEach((n, i) => { const m = N[i + 1]; if (!m) { d += `L${kvN(n.b)} ${kvN(n.y)}`; return; }
+    const p = n.b - (n.b - n.a) * ease, q = m.a + (m.b - m.a) * ease, c = (p + q) / 2;
+    d += `L${kvN(p)} ${kvN(n.y)}C${kvN(c)} ${kvN(n.y)} ${kvN(c)} ${kvN(m.y)} ${kvN(q)} ${kvN(m.y)}`; });
+  return {d, N};
+}
+// a line through levels, each reached over its own time (a breath: in, hold, out)
+function kvSwell(levels, durs, x0, x1, Y) {
+  const T = durs.reduce((a, c) => a + c, 0) || 1, k = (x1 - x0) / T; let x = x0, d = `M${kvN(x)} ${kvN(Y(levels[0]))}`;
+  durs.forEach((t, i) => { const nx = x + t * k, c = (x + nx) / 2, y0 = Y(levels[i]), y1 = Y(levels[i + 1]); d += `C${kvN(c)} ${kvN(y0)} ${kvN(c)} ${kvN(y1)} ${kvN(nx)} ${kvN(y1)}`; x = nx; });
+  return d;
+}
+const kvFill = (d, floor) => `${d}V${kvN(floor)}H0Z`;
+const KV_SLIDES = new Set(['trill5', 'siren', 'straw', 'ng', 'yawn', 'cooldown', 'falsecord', 'fryscream']);
+const kvEase = ex => KV_SLIDES.has(ex.id) ? .48 : ex.legato === false ? .16 : .3;
+// how full the lungs are after each phase of a breath, 0 to 1
+function kvLungs(br) { let l = 0; const out = [0];
+  for (const [p] of br.phases) { const grows = /in|low|fill|breathe(?! out)|up/i.test(p) && !/out|hiss|sigh|release|exhale|down/i.test(p), holds = /hold|pause|rest|still/i.test(p); l = holds ? l : grows ? 1 : 0; out.push(l); }
+  return out; }
+// any step's shape, for the hills of a session
+function kvShape(id) {
+  const ex = kvExOf(id); if (ex) { const m = Math.min(...ex.semis); return {s: ex.semis.map(x => x - m), b: ex.beats}; }
+  const br = KV_BR[id]; if (br) return {s: kvLungs(br).map(l => l * 9), b: [2, ...br.phases.map(p => Math.min(6, p[1]))]};
+  return {s: [0, 2, 0], b: [2, 2, 2]};
+}
+const kvHills = n => { const all = kvCss('--hills').split(/\s+/); return Array.from({length: n}, (_, i) => all[Math.round((i + 1) * all.length / n) - 1]); };   // far to near
+
+/* a stage: the page's one picture, edge to edge, with the words above it and the controls on the near ground */
+function kvStage({head, foot, paint, cls = ''}) {
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'kr-land'); svg.setAttribute('aria-hidden', 'true');
+  const mid = h('div', {class: 'kr-mid'}), el = h('div', {class: 'kr ' + cls}, svg, head, mid, foot);
+  const st = {el, svg, mid, W: 0, H: 0, paint() { const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; st.W = W; st.H = H; st.top = mid.offsetTop; st.ground = foot.offsetTop;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); paint(st); }};
+  const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); return; } if (el.clientWidth !== st.W || el.clientHeight !== st.H || foot.offsetTop !== st.ground || mid.offsetTop !== st.top) st.paint(); });
+  ro.observe(el); ro.observe(mid); return st;
+}
+const kvGround = (st, up = 16) => { const W = st.W, y = st.ground; return `<path d="${kvSwell([.2, 1, .5], [1.1, 1], 0, W, l => y + 6 - up * l)}V${st.H}H0Z" fill="${kvCss('--ground')}"/>`; };
+// buttons that are words: the one big thing to press, and the quiet ones beside it
+const kvAct = (label, click, cls = '') => h('button', {class: 'kr-act ' + cls, type: 'button', on: {click}}, label);
+const kvQuiet = (label, click, attrs = {}) => h('button', {class: 'kr-q', type: 'button', ...attrs, on: {click}}, label);
+const kvTitle = (name, click) => { const n = name.length, cls = 'kr-title' + (n > 24 ? ' xl' : n > 15 ? ' l' : n > 11 ? ' m' : '');
+  return h('h1', {class: cls}, click ? h('button', {type: 'button', on: {click}}, ...(i => [name.slice(0, i), h('span', {class: 'kr-last'}, name.slice(i), h('span', {class: 'kr-more', 'aria-hidden': 'true'}))])(name.lastIndexOf(' ') + 1)) : name); };
+const kvTabs = (label, items, cur, pick) => h('div', {class: 'kr-tabs', role: 'group', 'aria-label': label}, items.map(([v, l]) => h('button', {type: 'button', 'aria-pressed': v === cur ? 'true' : 'false', on: {click: () => pick(v)}}, l)));
+function kvSheet(title, ...kids) { const close = modal(h('button', {class: 'cpop-x', 'aria-label': 'Close', on: {click: () => close()}}, '×'), h('h2', {class: 'ks-h'}, title), ...kids.flat()); return close; }
+// a list to choose from: names on lines, a short word after each; groups under a small heading
+function kvChoose(title, groups, cur, pick) { let close; const row = ([v, name, sub]) => h('button', {type: 'button', class: String(v) === String(cur) ? 'on' : '', on: {click: () => { close(); pick(v); }}}, h('b', {}, name), sub ? h('span', {}, sub) : null);
+  close = kvSheet(title, groups.map(([g, items]) => h('div', {class: 'ks-list'}, g ? h('h3', {}, g) : null, items.map(row))));
+  const on = $('.sheet .ks-list .on'); if (on) on.scrollIntoView({block: 'center'}); return close; }
+// the tempo, a step at a time; what is singing takes it up a moment after the last tap
+let kvAgain = 0;
+function kvTempo(restart) { const n = h('b', {}, String(M.bpm)); const by = d => { M.bpm = Math.max(30, Math.min(240, M.bpm + d)); n.textContent = M.bpm; store.set('metro', {bpm: M.bpm, beats: M.beats}); clearTimeout(kvAgain); kvAgain = setTimeout(restart, 350); };
+  return h('div', {class: 'kr-tempo', role: 'group', 'aria-label': 'tempo'}, h('button', {type: 'button', 'aria-label': 'slower', on: {click: () => by(-2)}}, '−'), n, h('button', {type: 'button', 'aria-label': 'faster', on: {click: () => by(2)}}, '+')); }
+
+/* ---------------------------------------------------------------- one vocalise as a ridge, and the voice along it */
+let kvUid = 0;
+const kvTextW = (() => { let c; return (t, px) => { c = c || document.createElement('canvas').getContext('2d'); c.font = `500 ${px}px "Alegreya Sans",sans-serif`; return c.measureText(t).width; }; })();
+// the word for each note when each has its own; else one word for all of them
+function kvWords(ex) { const n = ex.semis.length; if (ex.syl === 'solfège' || ex.id === 'leaps') return {each: ex.semis.map(kvSol)};
+  const w = (ex.syl || 'ah').split(/\s+/); if (w.length === n && n > 3 && w.every(x => /^[a-z]+$/.test(x))) return {each: w}; return {all: ex.syl || 'ah'}; }
+function kvLane() {
+  const id = 'kvl' + (++kvUid);
+  const L = {rep: null, now: -1, trace: [], ex: null, head: null, st: null, shown: null,
+    build() { const {W, H, top, ground, svg} = this.st, ex = this.ex, rep = this.rep; if (!ex || !rep) return; this.shown = rep;
+      const {start, climb} = kvStart(ex), lo = Math.min(...ex.semis), hi = Math.max(...ex.semis), span = hi - lo, y0 = ground - Math.max(74, (ground - top) * .16), px = Math.min(W > 600 ? 38 : 26, (y0 - top - 26) / Math.max(5, span + climb + .5));
+      const flat = span < 1 ? 5 : 0; this.Y = m => y0 - (m - start - lo + flat) * px; this.lo = start + lo - 3; this.hi = start + hi + climb + 3;
+      const t0 = rep.notes[0].at, t1 = rep.notes.at(-1).at + rep.notes.at(-1).dur, tr = rep.root - start; this.t0 = t0; this.t1 = t1; this.X = t => (t - t0) / (t1 - t0) * W;
+      const far = kvHills(8), o = [], syl = [], words = kvWords(ex), each = words.each || ex.semis.map(() => words.all), wide = i => ex.beats[i] / ex.beats.reduce((a, c) => a + c, 0) * W;
+      const size = (W > 600 ? [30, 26, 22, 19] : [21, 19, 17]).concat(words.each ? [16, 15] : []).find(z => each.every((w, i) => kvTextW(w, z) + 4 <= wide(i)));
+      // a narrow note keeps enough level ground for its word
+      let ease = kvEase(ex); if (size && !KV_SLIDES.has(ex.id)) ease = Math.max(.12, Math.min(ease, ...each.map((w, i) => (1 - kvTextW(w, size) / wide(i)) / 2 + .06)));
+      for (let k = climb; k > tr; k--) o.push(`<path d="${kvFill(kvRidge(ex.semis, ex.beats, 0, W, s => this.Y(start + s + k), ease).d, H)}" fill="${kvMix(far[0], far[4], 1 - (k - tr) / (climb - tr + .4))}"/>`);
+      const r = kvRidge(ex.semis, ex.beats, 0, W, s => this.Y(rep.root + s), ease), hill = far[5]; this.N = r.N;
+      o.push(`<path d="${kvFill(r.d, H)}" fill="${hill}"/><clipPath id="${id}h"><path d="${kvFill(r.d, H)}"/></clipPath><clipPath id="${id}p"><rect class="kr-head" width="0" height="${H}"/></clipPath>`,
+        `<g clip-path="url(#${id}p)"><path d="${r.d}" clip-path="url(#${id}h)" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/></g>`);
+      const on = kvOn(hill);
+      const place = (n, w, z) => { const hw = kvTextW(w, z) / 2 + 6; return Math.max(hw, Math.min(W - hw, (n.a + n.b) / 2)); };
+      if (size) { const z = size; each.forEach((w, i) => syl.push(`<text class="kr-syl" x="${kvN(place(r.N[i], w, z))}" y="${kvN(r.N[i].y + z + 21)}" font-size="${z}" text-anchor="middle" fill="${on}">${w}</text>`)); }
+      else { const w = words.all || ex.semis.map(kvSol).slice(0, Math.ceil(ex.semis.length / 2)).join(' '); let z = W > 600 ? 60 : 42; while (z > 16 && kvTextW(w, z) > W * .8) z -= 2; o.push(`<text x="${W / 2}" y="${kvN((Math.max(...r.N.map(n => n.y)) + ground) / 2 + z * .2)}" font-size="${z}" font-weight="300" text-anchor="middle" fill="${on}">${w}</text>`); }
+      o.push(`<path class="kr-case" fill="none" stroke="${kvCss('--ground')}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="kr-voice" fill="none" stroke="${kvCss('--voice')}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, ...syl, kvGround(this.st));
+      svg.innerHTML = o.join(''); this.els = {head: $('.kr-head', svg), voice: $('.kr-voice', svg), casing: $('.kr-case', svg), syl: $$('.kr-syl', svg)}; },
+    draw() { if (!this.st || !this.st.W || !this.rep) return; if (this.shown !== this.rep) this.build(); const e = this.els; if (!e) return;
+      e.head.setAttribute('width', this.head == null || this.head < this.t0 ? 0 : kvN(Math.min(this.st.W, this.X(this.head))));
+      this.rep.notes.forEach((n, i) => { const t = e.syl[i]; if (t) { t.classList.toggle('hit', n.hit === true); t.classList.toggle('now', i === this.now); } });
+      let d = '', run = []; const end = () => { if (run.length > 4) d += run.map(([t, m], i) => { const w = run.slice(Math.max(0, i - 2), i + 3); return `${i ? 'L' : 'M'}${kvN(this.X(t))} ${kvN(this.Y(w.reduce((a, q) => a + q[1], 0) / w.length))}`; }).join(''); run = []; };   // a blip shorter than a few frames is not a voice
+      for (const p of this.trace) { if (p.midi == null || p.t < this.t0 - .1 || p.t > this.t1 + .1) { end(); continue; }
+        const want = this.rep.notes.reduce((b, n) => Math.abs(n.at + n.dur / 2 - p.t) < Math.abs(b.at + b.dur / 2 - p.t) ? n : b, this.rep.notes[0]).m, m = Math.max(this.lo, Math.min(this.hi, want + kvOff(p.midi, want)));
+        if (run.length && Math.abs(run.at(-1)[1] - m) > 4) end(); run.push([p.t, m]); } end();
+      e.voice.setAttribute('d', d); e.casing.setAttribute('d', d); },
+    paint(st) { this.st = st; this.shown = null; this.els = null; this.draw(); }};
   return L;
+}
+
+// the notes of a pattern by name, each once, in the order they come
+function kvNames(semis) { const u = [...new Set(semis)]; return u.length === 1 ? 'one note' : u.every(s => s % 12 === 0) ? 'an octave' : u.map(kvSol).join(' '); }
+
+/* ---------------------------------------------------------------- one breath as a hill you go over, round after round */
+function kvBreath(br, {onDone = () => {}} = {}) {
+  const id = 'kvb' + (++kvUid), durs = br.phases.map(p => p[1]), T = durs.reduce((a, b) => a + b, 0), lungs = kvLungs(br), rounds = br.rounds || 3;
+  const word = h('div', {class: 'kr-word'}, br.phases[0][0]), count = h('div', {class: 'kr-count'}, `${rounds} rounds`), say = h('div', {class: 'kr-say'}, word, count);
+  let on = false, t0 = 0, raf = 0, st = null, last = -1;
+  const at = t => { const r = $('.kr-head', st.svg); if (r) r.setAttribute('width', kvN(t / T * st.W)); };
+  const B = {say, paint(s) { st = s; const {W, H, top, ground} = s, floor = ground - 58, tall = Math.min((ground - top) * .66, W > 600 ? 560 : 330), Y = l => floor - l * tall, far = kvHills(8), d = kvSwell(lungs, durs, 0, W, Y);
+      s.svg.innerHTML = `<path d="${kvFill(kvSwell([.5, .9, .35, .62], [1, 1.3, 1], 0, W, l => floor - l * tall * .8), H)}" fill="${far[1]}"/><path d="${kvFill(d, H)}" fill="${far[4]}"/><clipPath id="${id}h"><path d="${kvFill(d, H)}"/></clipPath><clipPath id="${id}p"><rect class="kr-head" width="0" height="${H}"/></clipPath><g clip-path="url(#${id}p)"><path d="${d}" clip-path="url(#${id}h)" fill="none" stroke="${kvCss('--voice')}" stroke-width="13"/></g>`
+        + kvGround(s); },
+    start() { on = true; t0 = performance.now(); last = -1; const tick = () => { if (!on) return; const el = (performance.now() - t0) / 1000, round = Math.floor(el / T), t = el - round * T;
+        if (round >= rounds) { on = false; at(0); word.textContent = br.phases[0][0]; count.textContent = `${rounds} rounds`; kvChime(); onDone(); return; }
+        let k = 0, a = 0; while (k < durs.length - 1 && t >= a + durs[k]) a += durs[k++]; if (k !== last) { last = k; word.textContent = br.phases[k][0]; }
+        count.textContent = `${Math.ceil(a + durs[k] - t)}`; if (st) at(t); raf = requestAnimationFrame(tick); }; tick(); },
+    stop() { on = false; cancelAnimationFrame(raf); }};
+  return B;
+}
+/* what to do with the body, a line at a time over the step's length */
+function kvDrill(id) { const d = KV_DR[id] || {}, lines = (DV.coach[id] || {}).steps || [d.how || ''], els = lines.map(l => h('p', {}, l)), say = h('div', {class: 'kr-lines'}, els); let k = -1;
+  return {say, lines, at(f) { const j = Math.max(0, Math.min(lines.length - 1, Math.floor(f * lines.length))); if (j === k) return; k = j; els.forEach((e, i) => e.classList.toggle('on', i === j)); say.classList.add('going'); },
+    rest() { k = -1; say.classList.remove('going'); },
+    paint(s) { const {W, H, ground} = s, far = kvHills(8); s.svg.innerHTML = [[1, 70, [.3, 1, .4, .8]], [3, 40, [.8, .2, .9, .1]]].map(([c, up, l]) => `<path d="${kvFill(kvSwell(l, [1, 1.2, 1], 0, W, v => ground - 8 - up * v), H)}" fill="${far[c]}"/>`).join('') + kvGround(s); }}; }
+
+/* ---------------------------------------------------------------- how to do it: the first Kindred's coaching for each step */
+function kvHow(id, ex) {
+  const c = DV.coach[id] || {}, x = ex || KV_EX[id] || KV_BR[id] || KV_DR[id] || {}, up = s => s[0].toUpperCase() + s.slice(1);
+  kvSheet(kvStepName(id) || x.name, h('div', {class: 'ks-how'}, c.steps ? h('ol', {}, c.steps.map(s => h('li', {}, s))) : c.intro ? h('p', {}, c.intro) : x.how ? h('p', {}, up(x.how)) : null,
+    c.feel ? [h('h3', {}, 'Feels like'), h('p', {}, c.feel)] : null, x.why ? [h('h3', {}, 'Why'), h('p', {}, up(x.why))] : null,
+    ex && ex.semis ? [h('h3', {}, 'In the key'), h('p', {}, (t => `${t.sol}. ${up(t.what)}${t.leap ? `, widest leap a ${t.leap}` : ''}.`)(kvTheory(ex.semis)))] : null,
+    c.faults && c.faults.length ? [h('h3', {}, 'If it goes wrong'), ...c.faults.map(([f, fix]) => h('p', {}, h('b', {}, f + '. '), fix))] : null));
 }
 
 /* ---------------------------------------------------------------- running one vocalise (Play, or a session step) */
@@ -219,120 +320,89 @@ function kvEnd(run, onScore) {
 }
 const kvStopRun = () => { if (KVR) { const r = KVR; Seq.stop(); kvEnd(r, () => {}); } };
 
-/* ---------------------------------------------------------------- how to do it: the first Kindred's coaching for each step */
-function howCard(id, ex) {
-  const c = DV.coach[id] || {}, x = ex || KV_EX[id] || KV_BR[id] || KV_DR[id] || {};
-  return h('div', {class: 'kv-card kv-how'}, h('h3', {}, 'How'),
-    c.intro ? h('p', {}, c.intro) : x.how ? h('p', {}, x.how[0].toUpperCase() + x.how.slice(1)) : null,
-    c.steps ? h('ol', {}, c.steps.map(s => h('li', {}, s))) : null,
-    c.feel ? h('p', {}, h('b', {}, 'Feels like: '), c.feel) : null,
-    x.why ? h('p', {class: 'muted'}, h('b', {}, 'Why: '), x.why) : null,
-    c.faults && c.faults.length ? h('details', {}, h('summary', {}, 'If it goes wrong'), c.faults.map(([f, fix]) => h('p', {}, h('b', {}, f + '. '), fix))) : null);
-}
+/* ================================================================ PRACTICE: the session as a range of hills, then one ridge at a time */
+let KVS = null;   // the session running: {plan, left, timer, ui}
+// a session's parts, each with the steps in it; the theory of the day stands as its own part before the cool-down
+function kvArcs(id) { const p = KV_PLANS.find(x => x.id === id) || KV_PLANS.find(x => x.id === 'daily') || KV_PLANS[0], plan = kvPlan(id), ins = Math.max(1, p.steps.length - 1);
+  const arcs = (p.arcs || [{name: p.name, steps: p.steps.map((_, i) => i)}]).map(a => ({name: a.name[0].toUpperCase() + a.name.slice(1), steps: a.steps.map(i => i >= ins ? i + 1 : i)}));
+  const at = arcs.findIndex(a => a.steps.includes(ins + 1)); arcs.splice(at < 0 ? arcs.length : at, 0, {name: kvStepName(plan.steps[ins].id), steps: [ins]});
+  return arcs.map(a => ({...a, secs: a.steps.reduce((t, i) => t + plan.steps[i].secs, 0)})); }
+const kvResume = ui => ui.resume && ui.resume.d === kvDate() && ui.resume.plan === ui.plan ? ui.resume.i : 0;
+const kvRangeName = () => { const r = kvSingers()[0].range; return r ? `${kvName(r[0])} to ${kvName(r[1])}` : 'Find your range'; };
 
-/* ---------------------------------------------------------------- a breath, on a ring that grows and empties with it */
-function breathRing(br, {onDone = () => {}, mins = 0} = {}) {
-  const wrap = h('div', {}), svg = h('div', {class: 'kv-ring-wrap'}), word = h('div', {class: 'kv-big'}, 'Ready'), sub = h('div', {class: 'kv-mid'}, `${br.rounds || 3} rounds`);
-  const ring = r => `<svg class="kv-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--rule)" stroke-width="2"/><circle cx="100" cy="100" r="${r}" fill="var(--teal)" opacity=".22"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--teal)" stroke-width="3"/></svg>`;
-  svg.innerHTML = ring(30); wrap.append(svg, word, sub);
-  let timer = 0, alive = true;
-  const grows = p => /in|low|fill|breathe(?! out)/i.test(p) && !/out|hiss|sigh|release|exhale/i.test(p), holds = p => /hold|pause|rest|still/i.test(p);
-  wrap.start = () => { let round = 0, ph = 0, left = 0, r = 30; const rounds = mins ? 999 : (br.rounds || 3), t0 = Date.now();
-    const tick = () => { if (!alive) return;
-      if (left <= 0) { if (ph >= br.phases.length) { ph = 0; round++; } if (round >= rounds || (mins && Date.now() - t0 > mins * 60000)) { word.textContent = 'Done'; sub.textContent = ''; kvChime(); onDone(); return; }
-        const [p, s] = br.phases[ph++]; word.textContent = p; left = s; wrap.cur = {p, s, from: r}; }
-      const {p, s, from} = wrap.cur, f = 1 - (left - .1) / s; r = holds(p) ? from : grows(p) ? from + (88 - from) * Math.min(1, f) : from + (30 - from) * Math.min(1, f);
-      svg.innerHTML = ring(r); sub.textContent = `${Math.ceil(left)} · round ${round + 1}${mins ? '' : ' of ' + rounds}`; left -= .1; timer = setTimeout(tick, 100); };
-    tick(); };
-  wrap.stop = () => { alive = false; clearTimeout(timer); };
-  return wrap;
-}
-
-/* ================================================================ VOICE: today's session, in your range */
-let KVS = null;   // the session running: {plan, i, left, paused, timer}
-PAGES.push({id: 'practice', name: 'Practice', acc: 'var(--teal)', draw(v) {
-  const ui = state('voice', {plan: 'daily', step: 0, mic: false, view: 'session', bk: 'scale', bw: 'Major Scale'});
-  const save = () => keep('voice', ui), plan = kvPlan(ui.plan), r = kvRange(), known = !!kvSingers()[0].range, vt = kvVoiceType(r);
-  ui.step = Math.min(ui.step, plan.steps.length - 1);
-  const today = (kvDays()[kvDate()] || {steps: []}).steps;
-  const built = ui.view === 'build' ? kvBuilt(ui.bk, ui.bw) : null;
-  const stepId = built ? built.id : plan.steps[ui.step].id, kind = built ? 'sing' : kvStepKind(stepId), ex = built || kvExOf(stepId);
-  const lane = laneView(), score = h('span', {class: 'kv-score'}), clock = h('span', {class: 'kv-clock'});
-  const lastScore = (Object.values(kvDays()).reverse().find(d => d.scores && d.scores[stepId]) || {scores: {}}).scores[stepId];
-  if (lastScore != null) score.textContent = `last ${lastScore}%`;
-
-  // the head: the session, the range, the microphone
-  const planDD = dropdown(`${plan.name} · ${Math.round(plan.total / 60)} min`, close => ddList(KV_PLANS.map(p => [p.id, p.name, `${Math.round(kvPlan(p.id).total / 60)} min · ${p.blurb || ''}`]), ui.plan,
-    id => { close(); kvSessStop(); ui.plan = id; ui.step = 0; ui.view = 'session'; save(); redraw(); }), {cls: 'kv-plan'});
-  const rangeBtn = h('button', {class: 'kv-btn', type: 'button', on: {click: openTuner}}, known ? `${kvName(r[0])}–${kvName(r[1])} · ${vt ? vt.name : ''}` : 'Find your range');
-  const micBtn = h('button', {class: 'kv-btn' + (ui.mic ? ' on' : ''), type: 'button', 'aria-pressed': ui.mic ? 'true' : 'false', on: {click: () => { ui.mic = !ui.mic; save(); kvStopRun(); redraw(); }}}, ui.mic ? '🎙 Listening' : '🎙 Listen to me');
-  const viewSeg = modeSeg('Practice', [['session', 'Today'], ['build', 'Build']], ui.view, x => { kvSessStop(); kvStopRun(); ui.view = x; save(); redraw(); });
-  const head = h('div', {class: 'kv-head tools ddrow'}, viewSeg, ui.view === 'session' ? planDD : null, rangeBtn, micBtn);
-
-  // the step on the stage
-  const title = h('h1', {class: 'kv-title'}, kvStepName(stepId));
-  const main = h('div', {class: 'kv-main'}, head, title);
-  if (kind === 'sing' && ex) {
-    const th = kvTheory(ex.semis), {start, climb} = kvStart(ex, r);
-    main.append(h('div', {class: 'kv-theory', html: `<b>${th.sol}</b> · ${th.what}${th.leap ? ` · widest leap a ${th.leap}` : ''} · on <i>${ex.syl === 'solfège' ? 'the solfège' : '“' + (ex.syl || 'ah') + '”'}</i> · from ${kvName(start)}${climb ? `, up ${climb} half step${climb > 1 ? 's' : ''} and back` : ''}`}));
-    lane.ex = ex; lane.rep = kvReps(ex, start, climb, .7).reps[0]; main.append(lane.cv); setTimeout(() => lane.draw(), 0);
-  } else if (kind === 'breath') {
-    const ringEl = breathRing(KV_BR[stepId], {onDone: () => kvSessNext()}); main.append(ringEl); main.ring = ringEl;
-  } else {
-    const d = KV_DR[stepId] || {}; main.append(h('div', {class: 'kv-card'}, h('p', {class: 'kv-mid', style: 'text-align:left;margin:0'}, d.why ? d.why[0].toUpperCase() + d.why.slice(1) : '')));
-  }
-  // what you press
-  const playOne = () => { if (KVR) { kvStopRun(); playBtn.textContent = '▶ Sing it'; return; } playBtn.textContent = '■ Stop';
-    kvRun(ex, lane, {bpm: M.bpm, mic: ui.mic, onScore: p => { score.textContent = `${p}% landed`; kvLog({step: stepId, secs: 30}); }, onStop: () => { playBtn.textContent = '▶ Sing it'; }}); };
-  const playBtn = kind === 'sing' && ex ? h('button', {class: 'kv-btn go big', type: 'button', on: {click: playOne}}, '▶ Sing it') : null;
-  const sessBtn = ui.view === 'session' ? h('button', {class: 'kv-btn big' + (KVS ? ' on' : ''), type: 'button', on: {click: () => KVS ? (kvSessStop(), redraw()) : kvSessStart(ui, main)}}, KVS ? '■ End session' : `Begin the ${plan.name.toLowerCase()} session`) : null;
-  const nextBtn = ui.view === 'session' ? h('button', {class: 'kv-btn', type: 'button', on: {click: () => KVS ? kvSessNext() : (ui.step = (ui.step + 1) % plan.steps.length, save(), redraw())}}, 'Next ›') : null;
-  main.append(h('div', {class: 'kv-row'}, sessBtn, playBtn, nextBtn, clock, score));
-  if (kind === 'sing' && ui.mic) main.append(h('div', {class: 'kv-sing'}, 'Headphones help: without them the microphone hears the guide too.'));
-  main.append(howCard(stepId, ex));
-
-  // the rail: today's steps, the week, the builder
-  const rail = h('div', {class: 'kv-rail'});
-  if (ui.view === 'session') rail.append(h('div', {class: 'kv-card'}, h('h3', {}, `Today · ${plan.name}`), h('ol', {class: 'kv-steps'}, plan.steps.map((s, i) =>
-    h('li', {class: today.includes(s.id) ? 'done' : ''}, h('button', {type: 'button', class: i === ui.step ? 'now' : '', on: {click: () => { if (KVS) return; ui.step = i; save(); redraw(); }}},
-      h('span', {class: 'dot'}), h('span', {}, kvStepName(s.id), s.id.startsWith('b:') ? h('small', {style: 'margin-left:6px'}, 'theory') : null), h('small', {}, kvClock(s.secs))))))));
-  else {
-    const kinds = [['scale', 'Scale'], ['chord', 'Arpeggio'], ['interval', 'Interval']];
-    rail.append(h('div', {class: 'kv-card'}, h('h3', {}, 'Build from the theory'),
-      h('div', {class: 'kv-row'}, chipRow(kinds, ui.bk, k => { ui.bk = k; ui.bw = KV_BUILD[k][k === 'scale' ? 3 : 0][0]; save(); redraw(); })),
-      h('div', {class: 'kv-list', style: 'margin-top:8px'}, KV_BUILD[ui.bk].map(([w, nm]) => h('button', {type: 'button', class: String(w) === String(ui.bw) ? 'on' : '', on: {click: () => { ui.bw = w; save(); redraw(); }}},
-        h('b', {}, nm), h('small', {}, kvTheory(kvBuilt(ui.bk, w).semis).sol))))));
-  }
-  rail.append(weekCard());
-  v.append(h('div', {class: 'kv'}, main, rail));
-  if (kind === 'sing' && ex) setFocus({label: 'Sing: ' + ex.name, play: (bpm, onStop) => kvRun(ex, lane, {bpm, mic: ui.mic, onScore: p => { score.textContent = `${p}% landed`; }, onStop})});
-  if (KVS) kvSessShow(main, clock);
+PAGES.push({id: 'practice', name: 'Practice', acc: 'var(--voice)', draw(v) {
+  const ui = state('voice', {plan: 'daily', step: 0, mic: false, view: 'home', bk: 'scale', bw: 'Major Scale'}), save = () => keep('voice', ui);
+  if (KVS) ui.view = 'step';
+  if (!['step', 'build'].includes(ui.view)) return kvHome(v, ui, save);
+  const plan = kvPlan(ui.plan); ui.step = Math.min(ui.step, plan.steps.length - 1);
+  const built = ui.view === 'build' ? kvBuilt(ui.bk, ui.bw) : null, id = built ? built.id : plan.steps[ui.step].id, kind = built ? 'sing' : kvStepKind(id), ex = built || kvExOf(id);
+  const arc = built ? null : kvArcs(ui.plan).find(a => a.steps.includes(ui.step)), clock = h('span', {class: 'kr-clock'});
+  const home = () => { kvSessStop(); kvStopRun(); kvBreatheStop(); ui.view = 'home'; save(); redraw(); };
+  const goTo = i => { if (KVS) return; kvStopRun(); kvBreatheStop(); ui.step = (i + plan.steps.length) % plan.steps.length; save(); redraw(); };
+  const act = kvAct('', () => {}), label = on => { act.textContent = on ? 'Stop' : kind === 'sing' ? 'Sing' : kind === 'breath' ? 'Breathe' : 'Start'; act.classList.toggle('on', on); };
+  let play, body = null, lane = null;   // play() starts the step alone; body is what fills the stage
+  if (kind === 'sing') { lane = kvLane(); lane.ex = ex; const {start, climb} = kvStart(ex); lane.rep = kvReps(ex, start, climb, .7).reps[0]; body = lane;
+    play = () => { label(true); kvRun(ex, lane, {bpm: M.bpm, mic: ui.mic, onScore: () => kvLog({step: id, secs: 30}), onStop: () => label(false)}); }; }
+  else if (kind === 'breath') { body = kvBreath(KV_BR[id], {onDone: () => { if (KVS) kvSessNext(); else { KVB = null; kvLog({step: id}); label(false); } }});
+    play = () => { label(true); body.start(); KVB = {stop: () => body.stop()}; }; }
+  else { body = kvDrill(id); play = () => { label(true); const t0 = Date.now(), len = plan.steps[ui.step].secs, tm = setInterval(() => { const f = (Date.now() - t0) / 1000 / len; clock.textContent = kvClock(Math.max(0, Math.ceil(len * (1 - f)))); if (f >= 1) { kvBreatheStop(); kvLog({step: id, secs: len}); kvChime(); body.rest(); clock.textContent = ''; label(false); } else body.at(f); }, 200);
+    body.at(0); KVB = {stop() { clearInterval(tm); }}; }; }
+  const stopSolo = () => { kvStopRun(); kvBreatheStop(); redraw(); };
+  act.addEventListener('click', () => { if (KVS) { home(); return; } if (KVR || KVB) stopSolo(); else play(); }); label(!!KVS);
+  const restart = () => { if (KVS) redraw(); else if (KVR) { kvStopRun(); play(); } };
+  const mic = kvQuiet(ui.mic ? 'Listening' : 'Listen', () => { ui.mic = !ui.mic; save(); kvStopRun(); if (ui.mic) toast('Headphones keep the guide out of the microphone.'); redraw(); }, {'aria-pressed': ui.mic ? 'true' : 'false', class: 'kr-q kr-mic' + (ui.mic ? ' on' : '')});
+  const pickStep = () => kvChoose(plan.name, kvArcs(ui.plan).map(a => [a.name, a.steps.map(i => [i, kvStepName(plan.steps[i].id), kvClock(plan.steps[i].secs)])]), ui.step, i => { if (KVS) { kvSessStop(); ui.step = +i; save(); kvSessStart(ui); } else goTo(+i); });
+  const head = h('div', {class: 'kr-headb'}, h('div', {class: 'kr-line'}, h('button', {class: 'kr-back', type: 'button', on: {click: home}}, built ? 'Practice' : plan.name), clock),
+    kvTitle(built ? built.name : kvStepName(id), built ? () => kvBuildSheet(ui, save) : pickStep), kind === 'sing' ? h('div', {class: 'kr-sub'}, kvNames(ex.semis)) : null, body.say || null);
+  const foot = h('div', {class: 'kr-foot'}, h('div', {class: 'kr-line'}, act, h('span', {class: 'kr-gap'}), built ? kvQuiet('Change', () => kvBuildSheet(ui, save)) : [KVS ? null : kvQuiet('Back', () => goTo(ui.step - 1)), kvQuiet('Next', () => KVS ? kvSessNext() : goTo(ui.step + 1))]),
+    h('div', {class: 'kr-line kr-tools'}, kind === 'sing' ? [kvTempo(restart), mic] : null, kvQuiet('How', () => kvHow(id, ex), {class: 'kr-q kr-how'})));
+  const st = kvStage({head, foot, paint: s => body.paint(s)}); v.append(st.el); st.paint();
+  if (KVS) kvSessShow(kind, body, lane, ex, clock);
 }});
-// the session: each step for its time, the vocalise looping under it, then the next; Hands-free in all but name
-function kvSessStart(ui, main) { KVS = {plan: ui.plan, left: kvPlan(ui.plan).steps[ui.step].secs, timer: 0, ui}; kvSessGo(); }
-function kvSessGo() {
-  if (!KVS) return; const ui = KVS.ui, plan = kvPlan(ui.plan), s = plan.steps[ui.step]; KVS.left = s.secs; KVS.moving = false; keep('voice', ui); redraw();
+// the opening screen: the session's name, its hills, Begin
+function kvHome(v, ui, save) {
+  const plan = kvPlan(ui.plan), arcs = kvArcs(ui.plan), done = (kvDays()[kvDate()] || {steps: []}).steps, from = kvResume(ui);
+  const pickPlan = () => { const c = kvChoose('Sessions', [['', [...KV_PLANS.map(p => [p.id, p.name, `${Math.round(kvPlan(p.id).total / 60)} min`]), ['build', 'Build one', 'scale, chord, interval']]]], ui.plan, id => { if (id === 'build') { kvBuildSheet(ui, save); return; } ui.plan = id; ui.step = 0; save(); redraw(); }); return c; };
+  const head = h('div', {class: 'kr-headb'}, kvTitle(plan.name, pickPlan), h('div', {class: 'kr-line kr-sub'}, h('span', {}, `${Math.round(plan.total / 60)} minutes`), h('button', {class: 'kr-link', type: 'button', on: {click: () => openTuner(0)}}, kvRangeName())));
+  const rows = arcs.map(a => h('button', {class: 'kr-hill', type: 'button', on: {click: () => { ui.view = 'step'; ui.step = a.steps.find(i => !done.includes(plan.steps[i].id)) ?? a.steps[0]; save(); redraw(); }}},
+    h('b', {}, a.name), h('span', {class: 'kr-names'}, a.steps.map(i => kvStepName(plan.steps[i].id)).filter(n => n !== a.name).join(', ')), h('span', {class: 'kr-t'}, a.steps.every(i => done.includes(plan.steps[i].id)) ? 'sung' : kvClock(a.secs))));
+  const foot = h('div', {class: 'kr-foot'}, h('div', {class: 'kr-line'}, kvAct(from ? 'Continue' : 'Begin', () => { ui.step = from; ui.view = 'step'; save(); kvSessStart(ui); })));
+  const st = kvStage({cls: 'kr-home', head, foot, paint: s => { const {W, H, top, ground} = s, n = arcs.length, y0 = top + Math.min(64, (ground - top) * .11), gap = (ground - y0) / n, cols = kvHills(n), o = [];
+    arcs.map((a, i) => [a, i]).reverse().forEach(([a, i], k) => { const sh = a.steps.map(j => kvShape(plan.steps[j].id)), ss = sh.flatMap(x => x.s), max = Math.max(9, ...ss), y = y0 + k * gap, peak = gap * (W > 600 ? .56 : gap < 52 ? .5 : .64), d = kvRidge(ss, sh.flatMap(x => x.b), 0, W, x => y - x / max * peak, .42).d;
+      o.push(`<path d="${kvFill(d, H)}" fill="${cols[k]}"/>`); const r = rows[i]; r.style.top = y + 'px'; r.style.height = gap + 'px'; r.style.color = kvOn(cols[k]); });
+    s.svg.innerHTML = o.join(''); }});
+  st.el.append(...rows); v.append(st.el); st.paint();
 }
-function kvSessShow(main, clock) {
-  const ui = KVS.ui, plan = kvPlan(ui.plan), s = plan.steps[ui.step], ex = kvExOf(s.id), kind = kvStepKind(s.id);
+// build from the theory: any scale, chord or interval of the book, sung
+function kvBuildSheet(ui, save) { const kinds = [['scale', 'Scales'], ['chord', 'Arpeggios'], ['interval', 'Intervals']]; let close;
+  const list = h('div', {class: 'ks-list'}), fill = k => { list.replaceChildren(...KV_BUILD[k].map(([w, nm]) => h('button', {type: 'button', class: ui.view === 'build' && k === ui.bk && String(w) === String(ui.bw) ? 'on' : '', on: {click: () => { close(); kvStopRun(); Object.assign(ui, {bk: k, bw: w, view: 'build'}); save(); redraw(); }}}, h('b', {}, nm), h('span', {}, kvNames(kvBuilt(k, w).semis)))));
+    tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', kinds[i][0] === k ? 'true' : 'false')); };
+  const tabs = kvTabs('kind', kinds, ui.bk, k => fill(k)); fill(ui.bk); close = kvSheet('Build one', tabs, list); }
+
+// the session: each step for its time, the vocalise looping under it, then the next
+function kvSessStart(ui) { KVS = {plan: ui.plan, left: kvPlan(ui.plan).steps[ui.step].secs, timer: 0, ui}; kvSessGo(); }
+function kvSessGo() {
+  if (!KVS) return; const ui = KVS.ui, plan = kvPlan(ui.plan), s = plan.steps[ui.step]; KVS.left = s.secs; KVS.moving = false; ui.view = 'step'; ui.resume = {d: kvDate(), plan: ui.plan, i: ui.step}; keep('voice', ui); redraw();
+}
+function kvSessShow(kind, body, lane, ex, clock) {
+  const ui = KVS.ui; KVS.ui.mic = state('voice', {}).mic; const secs = kvPlan(ui.plan).steps[ui.step].secs;
   clearInterval(KVS.timer);
-  if (kind === 'sing' && ex) { const lane = laneView(); const old = main.querySelector('canvas'); if (old) old.replaceWith(lane.cv);
-    kvRun(ex, lane, {bpm: M.bpm, loop: true, mic: ui.mic}); }
-  if (kind === 'breath' && main.ring) main.ring.start();
+  if (kind === 'sing') kvRun(ex, lane, {bpm: M.bpm, loop: true, mic: ui.mic});
+  if (kind === 'breath') { body.start(); KVB = {stop: () => body.stop()}; }
   const t0 = Date.now(), len = KVS.left;
-  const tick = () => { if (!KVS) return; KVS.left = len - (Date.now() - t0) / 1000; clock.textContent = kvClock(Math.ceil(KVS.left)); if (KVS.left <= 0) kvSessNext(); };
+  const tick = () => { if (!KVS) return; KVS.left = len - (Date.now() - t0) / 1000; clock.textContent = kvClock(Math.max(0, Math.ceil(KVS.left))); if (kind === 'drill') body.at(1 - KVS.left / secs); if (KVS.left <= 0) kvSessNext(); };
   tick(); KVS.timer = setInterval(tick, 250);
 }
 function kvSessNext() {
   if (!KVS || KVS.moving) return; KVS.moving = true; const ui = KVS.ui, plan = kvPlan(ui.plan), s = plan.steps[ui.step];
-  clearInterval(KVS.timer); kvStopRun(); kvLog({step: s.id, secs: Math.max(0, s.secs - Math.max(0, KVS.left))}); kvChime();
-  if (ui.step >= plan.steps.length - 1) { kvLog({done: ui.plan}); KVS = null; ui.step = 0; keep('voice', ui); redraw(); toast(`The ${plan.name.toLowerCase()} session is done.`); return; }
-  ui.step++; setTimeout(kvSessGo, 1200);
+  clearInterval(KVS.timer); kvStopRun(); kvBreatheStop(); kvLog({step: s.id, secs: Math.max(0, s.secs - Math.max(0, KVS.left))}); kvChime();
+  if (ui.step >= plan.steps.length - 1) { kvLog({done: ui.plan}); KVS = null; Object.assign(ui, {step: 0, view: 'home', resume: null}); keep('voice', ui); redraw(); toast(`The ${plan.name.toLowerCase()} session is done.`); return; }
+  ui.step++; const run = KVS; setTimeout(() => { if (KVS === run) kvSessGo(); }, 1200);
 }
-function kvSessStop() { if (!KVS) return; clearInterval(KVS.timer); kvStopRun(); KVS = null; }
+function kvSessStop() { if (!KVS) return; clearInterval(KVS.timer); kvStopRun(); kvBreatheStop(); KVS = null; }
 
-/* ================================================================ BREATHE: mantra, breath, sitting */
-let KVB = null;   // what Breathe runs now: {stop()}
+/* ================================================================ CHANT: kirtan, mantra, breath, sitting */
+let KVB = null;   // what a breath, a chant or a drill runs now: {stop()}
 /* kirtan: call and response. The book (the leader) sings a line over the drone and a soft chord; you answer it, the
    same line, in the space after. Round by round it quickens, as a kirtan does, then settles for the last time through.
    The words are the traditional mantras; the tunes are simple ones of the book's own, in scale steps above the drone. */
@@ -353,89 +423,82 @@ const KV_KIRTAN = [
     [['Om', 4, 2], ['Shan', 5, 1], ['ti', 4, 1], ['Shan', 2, 1], ['ti', 1, 1], ['Om', 0, 2]]]},
 ];
 const KV_CHANT = DV.sessions.filter(s => /^chant/.test(s.id));
-function kvBreatheStop() { if (KVB) { KVB.stop(); KVB = null; } kvDroneStop(); }
-PAGES.push({id: 'chant', name: 'Chant', acc: 'var(--gold)', draw(v) {
-  const ui = state('breathe', {mode: 'kirtan', kir: 'shiva', chant: 'om', br: 'calm', sit: 'sit', mins: 10});
-  const save = () => keep('breathe', ui), going = !!KVB;
-  const seg = modeSeg('Chant', [['kirtan', 'Kirtan'], ['mantra', 'Mantra'], ['breath', 'Breath'], ['sit', 'Sit']], ui.mode, x => { kvBreatheStop(); ui.mode = x; save(); redraw(); });
-  const minsDD = dropdown(`${ui.mins} min`, close => ddList([3, 5, 10, 15, 20].map(m => [m, `${m} minutes`]), ui.mins, m => { close(); ui.mins = +m; save(); redraw(); }));
-  const main = h('div', {class: 'kv-main'}), rail = h('div', {class: 'kv-rail'});
-  main.append(h('div', {class: 'kv-head tools ddrow'}, seg, ui.mode !== 'breath' ? minsDD : null));
-  const daysOf = id => Object.values(kvDays()).filter(d => d.done.includes(id)).length;
+function kvBreatheStop() { if (KVB) { const b = KVB; KVB = null; b.stop(); } kvDroneStop(); }
+/* a hill and its reflection: what is sung to you stands above the water, your answer lies in it, the words on the line
+   between. shape(W, Y) gives the ridge's path for a height function; at(half, x) runs the light along one half. */
+function kvWater() {
+  const id = 'kvw' + (++kvUid);
+  const L = {st: null, shape: null, notes: [], syl: [], lit: [null, null],
+    paint(st) { if (!this.shape) return; this.st = st; const {W, H, top, ground, svg} = st, room = ground - top, w = top + room * .56, tall = Math.min(room * .4, W > 600 ? 330 : 210), far = kvHills(8), rise = 26;
+      const up = this.shape(W, v => w - rise - v * tall), dn = this.shape(W, v => w + rise + v * tall * .62), size = Math.min(W > 600 ? 42 : 27, ...this.notes.map((n, i) => (n.b - n.a) * W / Math.max(1, kvTextW(this.syl[i] || '', 1.0001) + .22)));
+      const band = (k, d, col) => `<clipPath id="${id}h${k}"><path d="${d}V${w}H0Z"/></clipPath><clipPath id="${id}p${k}"><rect class="kr-p${k}" width="0" height="${H}"/></clipPath><g clip-path="url(#${id}p${k})"><path d="${d}" clip-path="url(#${id}h${k})" fill="none" stroke="${col}" stroke-width="13" stroke-linejoin="round"/></g>`;
+      svg.innerHTML = `<path d="${kvSwell([.35, .9, .3, 1, .45], [1, 1, 1.1, .9], 0, W, l => w - 20 - l * tall * .95)}V${w}H0Z" fill="${far[1]}"/><path d="${up}V${w}H0Z" fill="${far[4]}"/>${band(0, up, '#fff')}<rect y="${w}" width="${W}" height="${H - w}" fill="${kvCss('--ground')}"/><path d="${dn}V${w}H0Z" fill="${kvCss('--pool')}"/>${band(1, dn, kvCss('--voice'))}`
+        + this.notes.map((n, i) => `<text class="kr-syl" x="${kvN((n.a + n.b) / 2 * W)}" y="${kvN(w + size * .3)}" font-size="${kvN(size)}" text-anchor="middle" fill="#fff">${this.syl[i]}</text>`).join('');
+      this.lit.forEach((x, k) => this.at(k, x)); },
+    at(k, x) { this.lit[k] = x; const r = this.st && $('.kr-p' + k, this.st.svg); if (r) r.setAttribute('width', kvN((x || 0) * this.st.W)); },
+    word(i) { if (this.st) $$('.kr-syl', this.st.svg).forEach((t, j) => t.classList.toggle('now', i === j)); },
+    // a sung line: [[syllable, step, beats]]
+    line(ln) { const T = ln.reduce((a, x) => a + x[2], 0), lo = Math.min(...ln.map(x => x[1])), hi = Math.max(4, ...ln.map(x => x[1])) - lo; let at = 0;
+      this.notes = ln.map(x => { const n = {a: at / T, b: (at + x[2]) / T}; at += x[2]; return n; }); this.syl = ln.map(x => x[0]); this.shape = (W, Y) => kvRidge(ln.map(x => x[1]), ln.map(x => x[2]), 0, W, s => Y((s - lo) / hi), .34).d; },
+    // held syllables: each one a swell as high as its note
+    held(syl, deg) { const n = syl.length, top = Math.max(1, ...deg); this.notes = syl.map((_, i) => ({a: i / n, b: (i + 1) / n})); this.syl = syl;
+      const lv = [0], du = []; syl.forEach((_, i) => { const y = .55 + .45 * (deg[i] || 0) / top; lv.push(y, y, i === n - 1 ? 0 : .12); du.push(1, 1.2, 1); }); this.shape = (W, Y) => kvSwell(lv, du, 0, W, Y); },
+    flat() { this.notes = []; this.syl = []; this.shape = (W, Y) => kvSwell([.1, .34, .16, .28, .1], [1, 1.3, 1, 1.2], 0, W, Y); }};
+  return L;
+}
+PAGES.push({id: 'chant', name: 'Chant', acc: 'var(--voice)', draw(v) {
+  const ui = state('breathe', {mode: 'kirtan', kir: 'shiva', chant: 'om', br: 'calm', sit: 'sit', mins: 10}), save = () => keep('breathe', ui);
+  const set = o => { kvBreatheStop(); Object.assign(ui, o); save(); redraw(); };
+  const tabs = kvTabs('Chant', [['kirtan', 'Kirtan'], ['mantra', 'Mantra'], ['breath', 'Breath'], ['sit', 'Sit']], ui.mode, x => set({mode: x}));
+  const mins = kvQuiet(`${ui.mins} minutes`, () => kvChoose('How long', [['', [3, 5, 10, 15, 20].map(m => [m, `${m} minutes`])]], ui.mins, m => set({mins: +m})), {class: 'kr-q kr-min'}), clock = h('span', {class: 'kr-clock'});
+  const act = kvAct('Begin', () => { if (KVB) { kvBreatheStop(); redraw(); return; } begin(); act.textContent = 'Stop'; act.classList.add('on'); });
+  const over = (id, secs) => { kvBreatheStop(); kvChime(); kvLog({done: id, secs}); redraw(); };
+  const drone = kvQuiet(ui.drone ? 'Drone on' : 'Drone off', () => { ui.drone = !ui.drone; save(); drone.textContent = ui.drone ? 'Drone on' : 'Drone off'; drone.setAttribute('aria-pressed', ui.drone ? 'true' : 'false'); if (KVB) ui.drone ? kvDrone(kvRange()[0] + 3) : kvDroneStop(); }, {'aria-pressed': ui.drone ? 'true' : 'false'});
+  const root = kvRange()[0] + 3, total = ui.mins * 60, daysOf = id => { const n = Object.values(kvDays()).filter(d => d.done.includes(id)).length; return n ? `${n} day${n > 1 ? 's' : ''}` : ''; };
+  let begin, title, body, say = null, right = mins, how = null;
   if (ui.mode === 'kirtan') {
-    const K = KV_KIRTAN.find(k => k.id === ui.kir) || KV_KIRTAN[0], root = kvRange()[0] + 3;
-    const who = h('div', {class: 'kv-mid', style: 'font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px'}, 'Ready');
-    const words = h('div', {class: 'kv-big', style: 'font-size:38px'}, K.lines[0].map(x => x[0]).join(' '));
-    const clock = h('div', {class: 'kv-clock', style: 'text-align:center'}, kvClock(ui.mins * 60)), tempo = h('div', {class: 'kv-mid'}, '');
-    const ring = h('div', {html: `<svg class="kv-ring" viewBox="0 0 200 200" aria-hidden="true" style="width:min(240px,60vw)"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".5"/><circle cx="82" cy="100" r="42" fill="var(--gold)" opacity=".8"/><circle cx="118" cy="100" r="42" fill="var(--teal)" opacity=".7"/></svg>`});
-    main.append(h('h1', {class: 'kv-title'}, K.name), ring, who, words, tempo, clock);
-    const go = h('button', {class: 'kv-btn go big', type: 'button', on: {click: () => { if (KVB) { kvBreatheStop(); redraw(); return; }
-      kvDrone(root); const total = ui.mins * 60, t0 = Date.now(); let alive = true, round = 0;
-      const lineLen = L => L.reduce((a, x) => a + x[2], 0);
-      const runRound = () => { if (!alive) return; const el = (Date.now() - t0) / 1000, left = total - el;
-        if (left <= 0) { kvBreatheStop(); kvChime(); kvLog({done: 'kirtan:' + K.id, secs: total}); go.textContent = 'Begin'; who.textContent = 'Rest in the quiet'; words.textContent = ''; return; }
-        const last = left < 75, bpm = last ? 66 : Math.min(132, 66 + round * 8), b = 60 / bpm; tempo.textContent = `♩ ${bpm}${last ? ' · the last time, slow' : round ? ' · quickening' : ''}`;
-        const ctx = audio(); let t = ctx.currentTime + .15, ms = 0; const ui2 = [];
-        K.lines.forEach(L => { const len = lineLen(L) * b;
-          ui2.push([ms, 'Call', L]); kvChord([root - 12, root - 5, root + 4], t, .18);
-          let tt = t; L.forEach(([syl, st, bt]) => { singTone(root + KV_MAJ[((st % 7) + 7) % 7] + 12 * Math.floor(st / 7), tt, bt * b * .95, {gain: .24}); tt += bt * b; });
-          t += len; ms += len * 1000; ui2.push([ms, 'You answer', L]); kvChord([root - 12, root - 5, root + 4], t, .14); t += len + b; ms += (len + b) * 1000; });
-        ui2.forEach(([at, w, L]) => timers.push(setTimeout(() => { if (!alive) return; who.textContent = w; who.style.color = w === 'Call' ? 'var(--gold)' : 'var(--teal)'; words.textContent = L.map(x => x[0]).join(' '); }, at)));
-        timers.push(setTimeout(() => { round++; runRound(); }, ms));
-      };
-      const timers = [], tick = setInterval(() => { clock.textContent = kvClock(Math.max(0, Math.ceil(total - (Date.now() - t0) / 1000))); }, 250);
-      runRound(); KVB = {stop() { alive = false; timers.forEach(clearTimeout); clearInterval(tick); }}; go.textContent = '■ Stop'; }}}, going ? '■ Stop' : 'Begin');
-    main.append(h('div', {class: 'kv-row', style: 'justify-content:center'}, go));
-    rail.append(h('div', {class: 'kv-card'}, h('h3', {}, 'Kirtan'), h('div', {class: 'kv-list'}, KV_KIRTAN.map(k => h('button', {type: 'button', class: k.id === K.id ? 'on' : '', on: {click: () => { kvBreatheStop(); ui.kir = k.id; save(); redraw(); }}},
-      h('b', {}, k.name), h('small', {}, `${k.lines.length} line${k.lines.length > 1 ? 's' : ''}${daysOf('kirtan:' + k.id) ? ` · ${daysOf('kirtan:' + k.id)} day${daysOf('kirtan:' + k.id) > 1 ? 's' : ''}` : ''}`))))),
-      h('div', {class: 'kv-card kv-how'}, h('h3', {}, 'How'), h('p', {}, 'Kirtan is call and response. The book leads a line over the drone; you sing it back in the space after, the same words, the same tune. Let the answers get fuller as the rounds quicken.'),
-        h('p', {}, 'Don’t chase the words: let the sound carry you. When it slows for the last time, let it settle, and sit in the quiet after.'),
-        h('p', {class: 'muted'}, 'Sing it with others and everyone answers together.')));
+    const K = KV_KIRTAN.find(k => k.id === ui.kir) || KV_KIRTAN[0]; body = kvWater(); body.line(K.lines[0]);
+    title = kvTitle(K.name, () => kvChoose('Kirtan', [['', KV_KIRTAN.map(k => [k.id, k.name, daysOf('kirtan:' + k.id)])]], K.id, id => set({kir: id})));
+    say = h('div', {class: 'kr-sub'}, 'Call and answer');
+    begin = () => { kvDrone(root); const t0 = Date.now(); let round = 0, alive = true, raf = 0, cur = null;
+      const lenOf = L => L.reduce((a, x) => a + x[2], 0), clear = () => { body.at(0, null); body.at(1, null); body.word(-1); };
+      const frame = () => { if (!alive) return; if (cur) { const f = (audio().currentTime - cur.t) / cur.len; if (f >= 0) { body.at(cur.k, Math.min(1, f)); body.word(f > 1 ? -1 : body.notes.findIndex(n => f >= n.a && f < n.b)); } } raf = requestAnimationFrame(frame); };
+      const run = () => { if (!alive) return; const left = total - (Date.now() - t0) / 1000; if (left <= 0) { over('kirtan:' + K.id, total); return; }
+        // round by round it quickens, then settles for the last time through
+        const last = left < 75, bpm = last ? 66 : Math.min(132, 66 + round * 8), b = 60 / bpm, ev = []; let t = 0;
+        for (const L of K.lines) { const len = lenOf(L) * b;
+          for (const k of [0, 1]) { const at = t, ch = [root - 12, root - 5, root + 4];
+            ev.push({at, fn: tt => { kvChord(ch, tt, k ? .14 : .18); }, ui: () => { clear(); body.line(L); st.paint(); cur = {k, t: audio().currentTime, len}; say.textContent = k ? 'You answer' : 'Call'; }});
+            if (!k) { let u = at; L.forEach(([, s, bt]) => { ev.push({at: u, fn: tt => singTone(root + KV_MAJ[((s % 7) + 7) % 7] + 12 * Math.floor(s / 7), tt, bt * b * .95, {gain: .24})}); u += bt * b; }); }
+            t += len; }
+          t += b; }
+        ev.push({at: t, ui: () => { round++; Seq.onstop = null; run(); }}); ev.sort((x, y) => x.at - y.at); Seq.run(ev, 0, null); };
+      const tick = setInterval(() => { clock.textContent = kvClock(Math.max(0, Math.ceil(total - (Date.now() - t0) / 1000))); }, 250);
+      KVB = {stop() { alive = false; cancelAnimationFrame(raf); clearInterval(tick); Seq.stop(); }}; run(); frame(); };
   } else if (ui.mode === 'mantra') {
-    const ch = DV.chants.find(c => c.id === ui.chant) || DV.chants[0], root = kvRange()[0] + 3;
-    const word = h('div', {class: 'kv-big'}, ch.syl[0]), sub = h('div', {class: 'kv-mid'}, `on ${kvName(root)}, over the drone`), clock = h('div', {class: 'kv-clock', style: 'text-align:center'}, kvClock(ui.mins * 60));
-    const ring = h('div', {html: `<svg class="kv-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".5"/><circle cx="85" cy="100" r="42" fill="var(--gold)" opacity=".8"/><circle cx="115" cy="100" r="42" fill="var(--teal)" opacity=".7"/></svg>`});
-    main.append(h('h1', {class: 'kv-title'}, ch.name), ring, word, sub, clock);
-    const go = h('button', {class: 'kv-btn go big', type: 'button', on: {click: () => { if (KVB) { kvBreatheStop(); redraw(); return; }
-      kvDrone(root); const t0 = Date.now(); let k = -1;
-      const step = () => { const el = (Date.now() - t0) / 1000, left = ui.mins * 60 - el; clock.textContent = kvClock(Math.ceil(left));
-        const j = Math.floor(el / 12) % ch.syl.length; if (j !== k) { k = j; word.textContent = ch.syl[j]; const m = root + (ch.degrees[j] || 0); sub.textContent = `${kvName(m)} · ${kvSol(ch.degrees[j] || 0)}`; singTone(m, audio().currentTime + .05, 2.2, {gain: .12}); }
-        if (left <= 0) { kvBreatheStop(); kvChime(); kvLog({done: 'chant:' + ch.id, secs: ui.mins * 60}); go.textContent = 'Begin'; toast('Done. Sit a moment before you get up.'); } };
-      const tm = setInterval(step, 250); step(); KVB = {stop() { clearInterval(tm); }}; go.textContent = '■ Stop'; }}}, going ? '■ Stop' : 'Begin');
-    main.append(h('div', {class: 'kv-row', style: 'justify-content:center'}, go));
-    rail.append(h('div', {class: 'kv-card'}, h('h3', {}, 'The path'), h('div', {class: 'kv-list'}, DV.chants.map((c, i) => h('button', {type: 'button', class: c.id === ch.id ? 'on' : '', on: {click: () => { kvBreatheStop(); ui.chant = c.id; save(); redraw(); }}},
-      h('b', {}, `${i + 1}. ${c.name}`), h('small', {}, `${c.syl.join(' · ')}${daysOf('chant:' + c.id) ? ` · ${daysOf('chant:' + c.id)} day${daysOf('chant:' + c.id) > 1 ? 's' : ''}` : ''}`))))),
-      h('div', {class: 'kv-card kv-how'}, h('h3', {}, 'How'), h('p', {}, 'Sit tall and let the drone settle first. Breathe low, then sing each syllable on the note the guide gives, long and easy, and let it fade into the drone. Each one lasts about twelve seconds: two or three breaths.'),
-        h('p', {class: 'muted'}, 'Stay with one stage for a few mornings before the next. Headphones keep it quiet for the house.')));
+    const ch = DV.chants.find(c => c.id === ui.chant) || DV.chants[0], n = ch.syl.length, note = j => { const m = root + (ch.degrees[j] || 0); return `${kvName(m)}, ${kvSol(ch.degrees[j] || 0)}`; }; body = kvWater(); body.held(ch.syl, ch.degrees);
+    title = kvTitle(ch.name, () => kvChoose('Mantra', [['', DV.chants.map(c => [c.id, c.name, [c.syl.join(' '), daysOf('chant:' + c.id)].filter(Boolean).join(', ')])]], ch.id, id => set({chant: id}))); say = h('div', {class: 'kr-sub'}, note(0));
+    // each syllable lasts twelve seconds; it is sounded once, and the hill's reflection is yours
+    begin = () => { kvDrone(root); const t0 = Date.now(); let k = -1, raf = 0;
+      const step = () => { const el = (Date.now() - t0) / 1000, i = Math.floor(el / 12), j = i % n, f = (el - i * 12) / 12; if (el >= total) { over('chant:' + ch.id, total); return; }
+        clock.textContent = kvClock(Math.ceil(total - el)); if (i !== k) { k = i; say.textContent = note(j); body.word(j); singTone(root + (ch.degrees[j] || 0), audio().currentTime + .05, 2.2, {gain: .12}); if (!j) body.at(0, 0); }
+        body.at(1, (j + f) / n); body.at(0, (j + Math.min(1, f * 12 / 2.2)) / n); raf = requestAnimationFrame(step); };
+      KVB = {stop() { cancelAnimationFrame(raf); }}; step(); };
   } else if (ui.mode === 'breath') {
-    const list = DV.breath, br = list.find(b => b.id === ui.br) || list[0];
-    main.append(h('h1', {class: 'kv-title'}, br.name), h('div', {class: 'kv-theory'}, br.phases.map(([p, s]) => `${p} ${s}s`).join(' · ') + ` · ${br.rounds || 3} rounds`));
-    const ringEl = breathRing(br, {onDone: () => { KVB = null; kvLog({done: 'breath:' + br.id, secs: br.phases.reduce((a, p) => a + p[1], 0) * (br.rounds || 3)}); go.textContent = 'Begin'; }}); main.append(ringEl);
-    const go = h('button', {class: 'kv-btn go big', type: 'button', on: {click: () => { if (KVB) { kvBreatheStop(); redraw(); return; } ringEl.start(); KVB = {stop: () => ringEl.stop()}; go.textContent = '■ Stop'; }}}, 'Begin');
-    main.append(h('div', {class: 'kv-row', style: 'justify-content:center'}, go));
-    const calm = list.filter(b => ['calm', 'box', 'sigh'].includes(b.id)), support = list.filter(b => !calm.includes(b));
-    rail.append(h('div', {class: 'kv-card'}, h('h3', {}, 'To calm'), h('div', {class: 'kv-list'}, calm.map(b => h('button', {type: 'button', class: b.id === br.id ? 'on' : '', on: {click: () => { kvBreatheStop(); ui.br = b.id; save(); redraw(); }}}, h('b', {}, b.name), h('small', {}, b.phases.map(p => p[1]).join('–')))))),
-      h('div', {class: 'kv-card'}, h('h3', {}, 'For singing'), h('div', {class: 'kv-list'}, support.map(b => h('button', {type: 'button', class: b.id === br.id ? 'on' : '', on: {click: () => { kvBreatheStop(); ui.br = b.id; save(); redraw(); }}}, h('b', {}, b.name), h('small', {}, b.phases.map(p => p[1]).join('–')))))),
-      howCard(br.id, br));
+    const br = DV.breath.find(b => b.id === ui.br) || DV.breath[0], row = b => [b.id, b.name, b.phases.map(p => p[1]).join(' ')], calm = DV.breath.filter(b => b.calm);
+    body = kvBreath(br, {onDone: () => { KVB = null; kvLog({done: 'breath:' + br.id, secs: br.phases.reduce((a, p) => a + p[1], 0) * (br.rounds || 3)}); redraw(); }}); say = body.say; right = null; how = kvQuiet('How', () => kvHow(br.id, br));
+    title = kvTitle(br.name, () => kvChoose('Breath', [['To calm', calm.map(row)], ['For singing', DV.breath.filter(b => !b.calm).map(row)]], br.id, id => set({br: id})));
+    begin = () => { body.start(); KVB = {stop: () => body.stop()}; };
   } else {
-    const sits = DV.drills.filter(d => ['sit', 'scan', 'still'].includes(d.id)), d = sits.find(x => x.id === ui.sit) || sits[0], c = DV.coach[d.id] || {}, lines = c.steps || [d.how || ''];
-    const word = h('div', {class: 'kv-mid', style: 'font-size:22px;min-height:3em;max-width:34ch;margin:0 auto;line-height:1.35'}, c.intro || d.why || ''), clock = h('div', {class: 'kv-clock', style: 'text-align:center'}, kvClock(ui.mins * 60));
-    const ring = h('div', {html: `<svg class="kv-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70" fill="var(--teal)" opacity=".15"/><circle cx="100" cy="100" r="70" fill="none" stroke="var(--teal)" stroke-width="2"/></svg>`});
-    const droneBtn = h('button', {class: 'kv-btn' + (ui.drone ? ' on' : ''), type: 'button', on: {click: () => { ui.drone = !ui.drone; save(); redraw(); }}}, ui.drone ? 'Drone on' : 'Drone off');
-    main.append(h('h1', {class: 'kv-title'}, d.name), ring, word, clock);
-    const go = h('button', {class: 'kv-btn go big', type: 'button', on: {click: () => { if (KVB) { kvBreatheStop(); redraw(); return; }
-      if (ui.drone) kvDrone(kvRange()[0] + 3); const t0 = Date.now(), per = ui.mins * 60 / Math.max(1, lines.length); let k = -1;
-      const step = () => { const el = (Date.now() - t0) / 1000, left = ui.mins * 60 - el; clock.textContent = kvClock(Math.ceil(left)); const j = Math.min(lines.length - 1, Math.floor(el / per)); if (j !== k) { k = j; word.textContent = lines[j]; }
-        if (left <= 0) { kvBreatheStop(); kvChime(); kvLog({done: 'sit:' + d.id, secs: ui.mins * 60}); go.textContent = 'Begin'; word.textContent = 'Done.'; } };
-      const tm = setInterval(step, 250); step(); KVB = {stop() { clearInterval(tm); }}; go.textContent = '■ Stop'; }}}, going ? '■ Stop' : 'Begin');
-    main.append(h('div', {class: 'kv-row', style: 'justify-content:center'}, go, droneBtn));
-    rail.append(h('div', {class: 'kv-card'}, h('h3', {}, 'Sit'), h('div', {class: 'kv-list'}, sits.map(x => h('button', {type: 'button', class: x.id === d.id ? 'on' : '', on: {click: () => { kvBreatheStop(); ui.sit = x.id; save(); redraw(); }}}, h('b', {}, x.name), h('small', {}, (DV.coach[x.id] || {}).cue || ''))))), howCard(d.id, d));
+    const sits = DV.drills.filter(d => ['sit', 'scan', 'still'].includes(d.id)), d = sits.find(x => x.id === ui.sit) || sits[0], dr = kvDrill(d.id); body = kvWater(); body.flat(); say = dr.say; how = drone;
+    title = kvTitle(d.name, () => kvChoose('Sit', [['', sits.map(x => [x.id, x.name, daysOf('sit:' + x.id)])]], d.id, id => set({sit: id})));
+    begin = () => { if (ui.drone) kvDrone(root); const t0 = Date.now(), tm = setInterval(() => { const el = (Date.now() - t0) / 1000; if (el >= total) { over('sit:' + d.id, total); return; } clock.textContent = kvClock(Math.ceil(total - el)); dr.at(el / total); body.at(1, el / total); }, 250); dr.at(0); KVB = {stop() { clearInterval(tm); }}; };
   }
-  rail.append(weekCard());
-  v.append(h('div', {class: 'kv'}, main, rail));
+  const head = h('div', {class: 'kr-headb'}, tabs, title, say), foot = h('div', {class: 'kr-foot'}, h('div', {class: 'kr-line'}, act, h('span', {class: 'kr-gap'}), clock, how, right));
+  const st = kvStage({cls: 'kr-chant kr-m-' + ui.mode, head, foot, paint: s => body.paint(s)}); v.append(st.el); st.paint();
 }});
 
-/* ================================================================ TOGETHER: a song for two voices
+/* ================================================================ HARMONY: a song for two voices
    A piece is the first Kindred's: notes as scale steps from the tonic ([step, beats, syllable]; null is a rest), chords as
    [numeral, beats, semitones], phrases (where each starts), verses (syllables for the sung notes). The book picks the key
    that fits both ranges, and works the harmony out from the key and the chords: a third above or below (the scale says
@@ -497,69 +560,58 @@ function kvFit(P, rA, rB, prefer) {
   return best;
 }
 let KVT = null;
-PAGES.push({id: 'harmony', name: 'Harmony', acc: 'var(--rust)', draw(v) {
-  const ui = state('together', {piece: 'song-amazing-grace', harm: 'above', step: 'tune', phrase: 0, verse: 0, swap: false, key: null});
-  const save = () => keep('together', ui), p = KV_PIECES.find(x => x.id === ui.piece) || KV_PIECES[0], P = kvParts(p, ui.harm);
+PAGES.push({id: 'harmony', name: 'Harmony', acc: 'var(--voice)', draw(v) {
+  const ui = state('together', {piece: 'song-amazing-grace', harm: 'above', step: 'tune', phrase: 0, verse: 0, swap: false, key: null}); if (ui.harm === 'chord') ui.harm = 'tenor';
+  const p = KV_PIECES.find(x => x.id === ui.piece) || KV_PIECES[0], P = kvParts(p, ui.harm), set = o => { kvTogStop(); Object.assign(ui, o); keep('together', ui); redraw(); };
   const S = kvSingers(), [A1, B1] = ui.swap ? [S[1], S[0]] : [S[0], S[1]], rA = A1.range || KV_DEFAULT, rB = B1.range || (A1.range ? [A1.range[0] + 5, A1.range[1] + 5] : [55, 74]);
-  const homePc = pcof(p.key), fit = kvFit(P, rA, rB, homePc), key = ui.key != null ? ui.key : fit.k;
-  const fitK = ui.key != null ? kvFit(P, rA, rB, key) : fit, dK = key - fitK.k;
-  const tuneT = (ui.key != null ? (kvFitKey(P, rA, rB, key).tuneT) : fit.tuneT), harmT = (ui.key != null ? kvFitKey(P, rA, rB, key).harmT : fit.harmT);
-  const keyName = SH[key] + (p.mode === 'minor' ? ' minor' : ' major');
-  const phrases = p.phrases && p.phrases.length ? p.phrases : [0], ph = ui.phrase;
-  const range = ph < 0 ? [0, P.notes.length] : [phrases[ph], phrases[ph + 1] ?? P.notes.length];
-  const verse = ui.verse && p.verses && p.verses[ui.verse - 1] ? p.verses[ui.verse - 1] : null;
-  let vi = 0; const sylOf = P.notes.map(n => n.tune == null ? '' : verse ? (verse[vi++] || '') : n.syl);
-  const seen = P.notes.slice(range[0], range[1]);
+  const homePc = pcof(p.key), fit = kvFit(P, rA, rB, homePc), key = ui.key != null ? ui.key : fit.k, {tuneT, harmT} = ui.key != null ? kvFitKey(P, rA, rB, key) : fit;
+  const mode = p.mode === 'minor' ? ' minor' : ' major', phrases = p.phrases && p.phrases.length ? p.phrases : [0], ph = Math.min(ui.phrase, phrases.length - 1);
+  const range = ph < 0 ? [0, P.notes.length] : [phrases[ph], phrases[ph + 1] ?? P.notes.length], seen = P.notes.slice(range[0], range[1]);
+  const verse = ui.verse && p.verses && p.verses[ui.verse - 1] ? p.verses[ui.verse - 1] : null; let vi = 0;
+  const syl = P.notes.map(n => n.tune == null ? '' : verse ? (verse[vi++] || '') : n.syl).slice(range[0], range[1]).map(s => s === '_' ? '' : s);
 
-  // the head
-  const shelf = dropdown(p.title, close => ddGroups([['Lines to learn on', KV_PIECES.filter(x => x.kind === 'line').map(x => [x.id, x.title])], ['Songs', KV_PIECES.filter(x => x.kind !== 'line').map(x => [x.id, x.title])]], p.id,
-    id => { close(); kvTogStop(); Object.assign(ui, {piece: id, phrase: 0, verse: 0, key: null}); save(); redraw(); }), {cls: 'kv-plan'});
-  if (ui.harm === 'chord') ui.harm = 'tenor';
-  const harmDD = dropdown(kvHarm(ui.harm)[1], close => ddGroups(KV_HARM_GROUPS.map(([g, ids]) => [g, ids.map(id => [id, kvHarm(id)[1], kvHarm(id)[2]])]), ui.harm, x => { close(); kvTogStop(); ui.harm = x; save(); redraw(); }));
-  const keyDD = dropdown(`Key ${keyName}`, close => ddList(SH.map((n, i) => [i, n + (p.mode === 'minor' ? ' minor' : ' major'), i === fit.k ? 'fits you both' : i === homePc ? 'as written' : '']), key,
-    x => { close(); kvTogStop(); ui.key = +x === fit.k ? null : +x; save(); redraw(); }));
-  const stepSeg = modeSeg('Step', [['tune', 'Tune'], ['harm', 'Harmony'], ['hold', 'Hold'], ['alone', 'Alone']], ui.step, x => { kvTogStop(); ui.step = x; save(); redraw(); });
-  const singersBtn = h('button', {class: 'kv-btn', type: 'button', on: {click: kvSingersSheet}}, `${A1.name} & ${B1.name}`);
-  const swapBtn = h('button', {class: 'kv-btn', type: 'button', on: {click: () => { kvTogStop(); ui.swap = !ui.swap; save(); redraw(); }}}, '⇅ Swap');
-  const main = h('div', {class: 'kv-main'}, h('div', {class: 'kv-head tools ddrow'}, shelf, harmDD, keyDD), h('div', {class: 'kv-head'}, stepSeg, singersBtn, swapBtn));
-  const STEP_SAY = {tune: `The book sings the tune; ${B1.name} listens to it.`, harm: `The book sings the harmony alone, for ${B1.name} to learn.`, hold: 'Both parts, softly: each of you holds your own.', alone: 'Chords only: the two of you sing.'};
-  main.append(h('h1', {class: 'kv-title'}, p.title), h('div', {class: 'kv-theory', html: `<b>${keyName}</b> · tune: ${A1.name} · harmony (${kvHarm(ui.harm)[1].toLowerCase()}): ${B1.name} · ${STEP_SAY[ui.step]}`}));
+  /* the two ridges: the tune and the harmony as land, the words on the tune, the chords in the sky. A long phrase is wider
+     than a phone and moves along as it is sung. */
+  const id = 'kvh' + (++kvUid), wide = document.createElementNS(NS, 'svg'), scroll = h('div', {class: 'kr-scroll', tabindex: '0', role: 'img', 'aria-label': `${p.title}: tune and harmony`}); scroll.append(wide); wide.setAttribute('class', 'kr-wide');
+  let WW = 0, X = null, a0 = seen[0].at, T = seen.reduce((t, n) => t + n.beats, 0);
+  const flats = [1, 3, 5, 8, 10].includes((key + (p.mode === 'minor' ? 3 : 0)) % 12), spell = n => flats ? ({'C♯': 'D♭', 'F♯': 'G♭'})[n] || n : n;   // a flat key spells its chords flat
+  const chordName = c => { const r0 = (key + c.semis[0]) % 12, th = ((c.semis[1] - c.semis[0]) % 12 + 12) % 12, sv = c.semis[3] != null ? ((c.semis[3] - c.semis[0]) % 12 + 12) % 12 : 0, dim = c.semis[2] != null && ((c.semis[2] - c.semis[0]) % 12 + 12) % 12 === 6;
+    return spell(SH[r0]) + (th === 3 ? (dim ? '°' : 'm') : '') + (sv === 10 ? '7' : sv === 11 ? 'maj7' : ''); };
+  const paint = s => { const {W, H, top, ground} = s, size = W > 600 ? 27 : 20;
+    // a word may run on over the notes it is held through
+    let k = W / T; syl.forEach((w, i) => { if (!w) return; let b = seen[i].beats; for (let j = i + 1; j < seen.length && !syl[j]; j++) b += seen[j].beats; k = Math.max(k, (kvTextW(w, size) + 9) / b); });
+    WW = Math.max(W, k * T); X = t => (t - a0) / T * WW; wide.setAttribute('viewBox', `0 0 ${WW} ${H}`); wide.setAttribute('width', WW); wide.setAttribute('height', H);
+    const tm = seen.map(n => n.tune == null ? null : tuneT + n.tune), hm = seen.map(n => n.harm == null ? null : harmT + n.harm), all = [...tm, ...hm].filter(x => x != null), lo = Math.min(...all), hi = Math.max(...all);
+    const y0 = ground - Math.max(62, (ground - top) * .12), sky = top + 34, px = Math.min(W > 600 ? 36 : 27, (y0 - sky - 14) / Math.max(4, hi - lo)), Y = m => y0 - (m == null ? -1.2 : m - lo) * px, b = seen.map(n => n.beats);
+    const tr = kvRidge(tm, b, 0, WW, Y), hr = kvRidge(hm, b, 0, WW, Y), mean = a => { const x = a.filter(q => q != null); return x.reduce((t, q) => t + q, 0) / x.length; }, tuneBack = mean(tm) > mean(hm);
+    const quiet = {tune: ui.step === 'harm', harm: ui.step === 'tune'}, land = (w, r, col) => `<path d="${kvFill(r.d, H)}" fill="${col}"/><clipPath id="${id}${w}"><path d="${kvFill(r.d, H)}"/></clipPath>`;
+    const crest = (w, r, on) => `<path d="${r.d}" fill="none" stroke="${kvCss('--' + w + '-crest')}" stroke-width="2.5" ${on ? '' : 'stroke-dasharray="1 7" stroke-linecap="round"'}/>${on ? `<g clip-path="url(#${id}p)"><path d="${r.d}" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>` : ''}`;
+    const parts = [['tune', tr], ['harm', hr]]; if (!tuneBack) parts.reverse(); const front = parts[1][0], ink = kvOn(kvCss('--' + front)); let lastC = '', o = [];
+    // the words stand on whichever ridge is nearer, under both lines
+    const words = seen.map((n, i) => syl[i] ? (() => { let e = i; while (e + 1 < seen.length && !syl[e + 1] && seen[e + 1].tune != null) e++; const hw = kvTextW(syl[i], size) / 2 + 5, x = Math.max(hw, Math.min(WW - hw, (tr.N[i].a + tr.N[e].b) / 2)), y = Math.max(...[tr, hr].flatMap(r => r.N.slice(i, e + 1).map(q => q.y))) + size + 9;
+      return `<text class="kr-syl" data-i="${i}" x="${kvN(x)}" y="${kvN(y)}" font-size="${size}" text-anchor="middle" fill="${ink}">${syl[i]}</text>`; })() : '').join('');
+    P.chords.forEach(c => { if (c.at + c.len <= a0 + 1e-6 || c.at >= a0 + T - 1e-6) return; const nm = chordName(c); if (nm === lastC) return; lastC = nm; o.push(`<text x="${kvN(X(Math.max(a0, c.at)) + (c.at <= a0 ? 24 : 6))}" y="${kvN(top + 22)}" font-size="${size}" font-weight="700" fill="${kvCss('--ink')}">${nm}</text>`); });
+    wide.innerHTML = `<clipPath id="${id}p"><rect class="kr-head" width="0" height="${H}"/></clipPath>${parts.map(([w, r]) => land(w, r, kvCss(`--${w}`))).join('')}${parts.map(([w, r]) => crest(w, r, !quiet[w])).join('')}${words}${o.join('')}`;
+    s.svg.innerHTML = kvGround(s); };
+  const light = f => { const r = $('.kr-head', wide); if (r) r.setAttribute('width', kvN(Math.max(0, f) * WW)); if (WW > scroll.clientWidth) scroll.scrollLeft = f * WW - scroll.clientWidth * .4; };
+  const lit = j => { let i = j - range[0]; if (j >= 0) while (i > 0 && !syl[i]) i--; $$('.kr-syl', wide).forEach(t => t.classList.toggle('now', j >= 0 && +t.dataset.i === i)); };
 
-  // the picture: both parts on a pitch grid, the words under, the chords over
-  const pic = h('div', {class: 'kv-card', style: 'overflow-x:auto;padding:8px'});
-  const drawPic = lit => {
-    const tm = seen.map(n => n.tune == null ? null : tuneT + n.tune), hm = seen.map(n => n.harm == null ? null : harmT + n.harm), all = [...tm, ...hm].filter(x => x != null);
-    const lo = Math.min(...all) - 1, hi = Math.max(...all) + 1, dx = 46, W = 30 + seen.length * dx, H = 40 + (hi - lo) * 9 + 40, y = m => 30 + (hi - m) * 9;
-    const o = [`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="${NS}" role="img" aria-label="the two parts">`];
-    for (let m = lo; m <= hi; m++) if (((m - key) % 12 + 12) % 12 === 0) o.push(`<line x1="20" x2="${W}" y1="${y(m)}" y2="${y(m)}" stroke="var(--rule)" stroke-width="1.4"/><text x="16" y="${y(m) + 4}" font-size="10" text-anchor="end" fill="var(--mute)">${kvName(m)}</text>`);
-    let lastCh = null; seen.forEach((n, j) => { const x = 30 + j * dx + dx / 2, c = P.chords.filter(c => c.at <= n.at + 1e-6).at(-1);
-      if (j + range[0] === lit) o.push(`<rect x="${x - dx / 2}" y="2" width="${dx}" height="${H - 4}" rx="6" fill="var(--gold)" fill-opacity=".25"/>`);
-      if (c && c !== lastCh && !(lastCh && lastCh.name === c.name && String(lastCh.semis) === String(c.semis))) { lastCh = c; const r0 = (key + c.semis[0]) % 12, third = ((c.semis[1] - c.semis[0]) % 12 + 12) % 12, sev = c.semis[3] != null ? (((c.semis[3] - c.semis[0]) % 12 + 12) % 12 === 10 ? '7' : 'maj7') : '';
-        const nm = SH[r0] + (third === 3 ? (c.semis[2] != null && ((c.semis[2] - c.semis[0]) % 12 + 12) % 12 === 6 ? '°' : 'm') : '') + (sev === '7' && third === 3 ? '7' : sev);
-        o.push(`<text x="${x - dx / 2 + 2}" y="14" font-size="13" font-weight="800" fill="var(--teal)">${nm}<tspan font-size="10" font-weight="600" fill="var(--mute)"> ${c.name}</tspan></text>`); }
-      const dot = (m, col, faint) => m == null ? '' : `<circle cx="${x}" cy="${y(m)}" r="7" fill="${col}" opacity="${faint ? .3 : .9}"/>`;
-      const showT = ui.step !== 'harm', showH = true;
-      o.push(dot(hm[j], 'var(--rust)', ui.step === 'tune'), showT ? dot(tm[j], 'var(--teal)', ui.step === 'harm') : '');
-      o.push(`<text x="${x}" y="${H - 10}" font-size="12" text-anchor="middle" fill="var(--ink)">${sylOf[j + range[0]] === '_' ? '' : sylOf[j + range[0]]}</text>`); });
-    o.push('</svg>'); pic.innerHTML = o.join('') + `<div class="kv-row" style="gap:14px;font-size:13px;font-weight:700;padding:4px 6px"><span style="color:var(--teal)">● tune · ${A1.name}</span><span style="color:var(--rust)">● harmony · ${B1.name}</span></div>`; };
-  drawPic(-1); main.append(pic);
-  // the phrase and the verse
-  const phDD = dropdown(ph < 0 ? 'Whole song' : `Phrase ${ph + 1} of ${phrases.length}`, close => ddList([[-1, 'Whole song'], ...phrases.map((_, i) => [i, `Phrase ${i + 1}`])], ph, x => { close(); kvTogStop(); ui.phrase = +x; save(); redraw(); }));
-  const vDD = p.verses && p.verses.length ? dropdown(`Verse ${ui.verse + 1}`, close => ddList([0, ...p.verses.map((_, i) => i + 1)].map(i => [i, `Verse ${i + 1}`]), ui.verse, x => { close(); ui.verse = +x; save(); redraw(); })) : null;
-  const play = (bpm, onStop = () => {}) => kvTogPlay(p, P, range, {tuneT, harmT, key, step: ui.step, bpm: bpm || p.bpm, onNote: drawPic, onStop});
-  const go = h('button', {class: 'kv-btn go big', type: 'button', on: {click: () => { if (KVT) { kvTogStop(); go.textContent = '▶ Play'; return; } go.textContent = '■ Stop'; play(M.bpm, () => { go.textContent = '▶ Play'; }); }}}, '▶ Play');
-  main.append(h('div', {class: 'kv-row ddrow'}, go, phDD, vDD, h('span', {class: 'kv-sing'}, fitK.spill > 2 ? 'A stretch for one of you in this key: try another, or Swap.' : '')));
-  setFocus({label: 'Sing: ' + p.title, play: (bpm, onStop) => play(bpm, onStop)});
-
-  // the rail: how harmony works here
-  const ivWord = (() => { const ds = P.notes.filter(n => n.tune != null && n.harm != null).map(n => n.harm - n.tune); const c = {}; ds.forEach(d => c[d] = (c[d] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([d]) => KV_IV[Math.abs(+d) % 20] + (+d < 0 ? ' below' : ' above')).join(', '); })();
-  const rail = h('div', {class: 'kv-rail'},
-    h('div', {class: 'kv-card kv-how'}, h('h3', {}, kvHarm(ui.harm)[1]), h('p', {}, kvHarm(ui.harm)[2][0].toUpperCase() + kvHarm(ui.harm)[2].slice(1) + '.'), h('p', {}, `Each note is ${kvHarm(ui.harm)[3]}. Here that makes mostly a ${ivWord}.`),
-      h('p', {}, 'Learn it in order: Tune, then Harmony alone, then Hold (both, softly), then Alone with only the chords. Loop one phrase until it sits.')),
-    h('div', {class: 'kv-card'}, h('h3', {}, 'Ranges'), h('p', {style: 'margin:0;line-height:1.5'}, `${A1.name}: ${A1.range ? kvName(A1.range[0]) + '–' + kvName(A1.range[1]) : 'not found yet'}`, h('br'), `${B1.name}: ${B1.range ? kvName(B1.range[0]) + '–' + kvName(B1.range[1]) : 'not found yet'}`),
-      h('button', {class: 'kv-btn', type: 'button', style: 'margin-top:8px', on: {click: kvSingersSheet}}, 'Singers & ranges')),
-    p.source ? h('div', {class: 'kv-card'}, h('h3', {}, 'Source'), h('p', {class: 'muted', style: 'margin:0;font-size:13px;overflow-wrap:anywhere'}, p.source)) : null);
-  v.append(h('div', {class: 'kv'}, main, rail));
+  const row = (w, col, name, what) => h('span', {}, h('i', {style: `background:var(--${col})`}), h('b', {}, name), ' ' + what);
+  const parts = h('button', {class: 'kr-parts', type: 'button', 'aria-label': 'Parts, key and singers', on: {click: () => sheet()}}, row(0, 'tune', A1.name, 'tune'), row(1, 'harm', B1.name, kvHarm(ui.harm)[1].toLowerCase()));
+  const song = () => kvChoose('Songs', [['Lines to learn on', KV_PIECES.filter(x => x.kind === 'line').map(x => [x.id, x.title])], ['Songs', KV_PIECES.filter(x => x.kind !== 'line').map(x => [x.id, x.title])]], p.id, x => set({piece: x, phrase: 0, verse: 0, key: null}));
+  // everything about the parts in one place: the harmony's style, the key, who sings which
+  const sheet = () => { let close; const line = (l, val, go) => h('button', {type: 'button', on: {click: () => { close(); go(); }}}, h('b', {}, l), h('span', {}, val));
+    close = kvSheet('Parts', h('div', {class: 'ks-list'}, line('Harmony', kvHarm(ui.harm)[1], () => kvChoose('Harmony', KV_HARM_GROUPS.map(([g, ids]) => [g, ids.map(i => [i, kvHarm(i)[1], kvHarm(i)[2]])]), ui.harm, x => set({harm: x}))),
+      line('Key', spell(SH[key]) + mode + (key === fit.k ? ', fits you both' : ''), () => kvChoose('Key', [['', SH.map((n, i) => [i, n + mode, i === fit.k ? 'fits you both' : i === homePc ? 'as written' : ''])]], key, x => set({key: +x === fit.k ? null : +x}))),
+      line('Swap parts', `${B1.name} takes the tune`, () => set({swap: !ui.swap})), line('Singers', S.map(s => `${s.name} ${s.range ? kvName(s.range[0]) + ' to ' + kvName(s.range[1]) : ''}`.trim()).join(', '), kvSingersSheet)), p.source ? h('p', {class: 'ks-src'}, p.source) : null); };
+  const act = kvAct('Play', () => { if (KVT) { kvTogStop(); return; } play(); }), done = () => { act.textContent = 'Play'; act.classList.remove('on'); light(0); lit(-1); };
+  const play = () => { act.textContent = 'Stop'; act.classList.add('on'); kvTogPlay(p, P, range, {tuneT, harmT, key, step: ui.step, bpm: M.bpm, onNote: lit, onStop: done});
+    const b = 60 / M.bpm * (p.meter && p.meter[1] === 8 ? .5 : 1), run = KVT, len = T * b + b, t0 = audio().currentTime + .08, anim = () => { if (KVT !== run) return; if (!scroll.isConnected) { kvTogStop(); return; } const el = Math.max(0, audio().currentTime - t0) % len; light(Math.min(1, el / (T * b))); requestAnimationFrame(anim); }; anim(); };
+  const n = phrases.length, turn = d => set({phrase: (ph + 1 + d + n + 1) % (n + 1) - 1}), phr = h('div', {class: 'kr-phr'}, n > 1 ? [h('button', {type: 'button', 'aria-label': 'phrase before', on: {click: () => turn(-1)}}, '‹'), h('span', {}, ph < 0 ? 'Whole song' : `Phrase ${ph + 1} of ${n}`), h('button', {type: 'button', 'aria-label': 'next phrase', on: {click: () => turn(1)}}, '›')] : null);
+  const verses = p.verses && p.verses.length ? kvQuiet(`Verse ${ui.verse + 1}`, () => set({verse: (ui.verse + 1) % (p.verses.length + 1)})) : null;
+  const head = h('div', {class: 'kr-headb'}, kvTabs('Step', [['tune', 'Tune'], ['harm', 'Harmony'], ['hold', 'Hold'], ['alone', 'Alone']], ui.step, x => set({step: x})), kvTitle(p.title, song), parts);
+  const foot = h('div', {class: 'kr-foot'}, h('div', {class: 'kr-line'}, act, h('span', {class: 'kr-gap'}), phr), h('div', {class: 'kr-line kr-tools'}, kvTempo(() => { if (KVT) { kvTogStop(); play(); } }), verses, kvQuiet(spell(SH[key]) + mode, sheet)));
+  const st = kvStage({cls: 'kr-harm', head, foot, paint}); st.el.prepend(scroll); v.append(st.el); st.paint();
 }});
 function kvFitKey(P, rA, rB, k) {   // the octaves for a key you chose
   const span = arr => { const v = arr.filter(x => x != null); return [Math.min(...v), Math.max(...v)]; }, [tl, th] = span(P.notes.map(n => n.tune)), [hl, hh] = span(P.notes.map(n => n.harm));
@@ -617,5 +669,6 @@ tunerView = function (who = 0) {
 openTuner = (function (orig) { return function (who) { orig(); if (typeof who === 'number' && who) { const sh = $('#sheet'); if (sh) { const card = sh.querySelector('.sheet-card'); card.replaceChildren(card.firstChild, tunerView(who)); } } }; })(openTuner);
 // the top bar's button shows a voice, not a tuning fork
 setTimeout(() => { const btn = $('#tunerbtn'); if (btn) { btn.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 10a5.5 5.5 0 0 0 11 0M10 15.5V18"/></svg>'; btn.setAttribute('aria-label', 'Your voice: pitch and range'); } }, 0);
-// leaving a page stops what it started
-page = (orig => function (...a) { kvSessStop(); kvStopRun(); kvBreatheStop(); kvTogStop(); return orig.apply(this, a); })(page);
+// leaving a page stops what it started; each page has its own sky (html[data-pg]), and Practice opens on its hills
+page = (orig => function (i, ...a) { kvSessStop(); kvStopRun(); kvBreatheStop(); kvTogStop(); const ui = store.get('pg.voice', null); if (ui && ui.view !== 'home') keep('voice', {...ui, view: 'home'});
+  document.documentElement.dataset.pg = PAGES[(i + PAGES.length) % PAGES.length].id; const r = orig.call(this, i, ...a); applyTheme(); return r; })(page);

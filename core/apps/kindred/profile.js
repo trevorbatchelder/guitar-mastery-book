@@ -2,7 +2,7 @@
    game) are built but left off the tab bar; the tuning below only keeps them whole. Kindred's own pages (Practice, Chant,
    Harmony) are in pages.js. It plays Fretloom's nylon recordings for chords and its own sung tone for the guide. */
 const APP = {
-  name: 'Kindred', id: 'kindred', instrument: 'voice', book: 'vocal-mastery', store: 'kd3.', theme: '#f6ecdc',
+  name: 'Kindred', id: 'kindred', instrument: 'voice', book: 'vocal-mastery', store: 'kd3.', theme: '#dce9ec',
   tuning: [40, 45, 50, 55, 59, 64], names: ['E', 'A', 'D', 'G', 'B', 'e'], said: ['low E', 'A', 'D', 'G', 'B', 'high e'],
   inlays: [3, 5, 7, 9, 12, 15], frets: 15, capos: [0],
   samples: {dir: '../guitar-mastery-book/samples', sets: ['nylon'], borrow: false, electric: false, what: 'nylon strings'},
