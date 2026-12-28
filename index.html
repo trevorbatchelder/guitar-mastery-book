@@ -2445,6 +2445,7 @@ button.brand:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .h2-cod{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;align-items:center}
 .h2-cod .h2-k{grid-column:1/-1}
 .h2-pic{width:92px;border:0;background:#fff8ea;border-radius:10px;padding:4px;cursor:pointer;line-height:0;box-shadow:inset 0 0 0 1.5px var(--rule)}.h2-pic svg{width:100%;height:auto}
+:root[data-theme="moon"] .h2-pic{background:var(--panel2)}
 .h2-pic.ring{animation:codring .5s ease-out}
 .h2-ct b{display:block;font-size:30px;font-weight:900;line-height:1.05}
 .h2-link{border:0;background:none;padding:2px 0;font:inherit;font-weight:800;font-size:13.5px;color:var(--rust);cursor:pointer;text-align:left}
@@ -5881,7 +5882,10 @@ function backupPanel() {
     h('div', {style: 'border-top:1px solid var(--rule);margin:12px 0 10px'}),
     h('div', {style: 'display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px'}, h('button', {class: 'btn', on: {click: () => file.click()}}, '⬆ Restore from a file'),
       h('button', {class: 'btn', on: {click: () => { try { ask(fromCode(area.value)); } catch (e) { msg.textContent = 'That code did not read — check it was pasted whole.'; } }}}, 'Restore from the code')),
-    area, file, confirmRow, msg);
+    area, file, confirmRow, msg,
+    h('div', {style: 'border-top:1px solid var(--rule);margin:12px 0 10px'}),
+    h('div', {style: 'display:flex;gap:12px;align-items:center;justify-content:space-between'}, h('span', {class: 'muted'}, 'Developer mode: every world open, your progress left as it is.'),
+      h('button', {class: 'btn dev-sw' + (DEV ? ' acc' : ''), type: 'button', 'aria-pressed': String(DEV), on: {click: () => { DEV = !DEV; store.set('dev', DEV); close(); redraw(); }}}, DEV ? 'On' : 'Off')));
   const wrap = h('div', {id: 'cpop', on: {click: close}}, card);
   document.body.append(wrap);
 }
@@ -6529,7 +6533,7 @@ const STORY = {
 let STORY_ON = null;   // a promise while a stone's opening scene plays
 const STORY_ORDER = ['intro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'final', 'form', 'end'];
 const storySeen = id => !!store.get('story.seen', {})[id];
-const storyMark = id => { const S = store.get('story.seen', {}); S[id] = 1; store.set('story.seen', S); };
+const storyMark = id => { if (DEV) return; const S = store.get('story.seen', {}); S[id] = 1; store.set('story.seen', S); };
 // the scene a stone opens with, the first time: the intro at the first stone, a world's tale at its first stone (or its Test out), Fretloom at the Final Challenge
 function storyFor(ch, idx) {
   if (ch.exam) return 'final';
@@ -6578,7 +6582,7 @@ function playStory(ids, onDone = () => {}) {
 }
 // watch again: every scene seen so far, in order, from the Quest's Story button
 function openStoryList() {
-  const seen = STORY_ORDER.filter(storySeen);
+  const seen = STORY_ORDER.filter(id => DEV || storySeen(id));
   const close = () => ov.remove();
   const ov = h('div', {class: 'story-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The story so far'},
     h('div', {class: 'story-box story-list'}, h('div', {class: 'story-title'}, 'The story so far'),
@@ -6596,7 +6600,8 @@ function openStoryList() {
    28 Dec 2026). He meets this world's foes and picks up picks, slowly by himself and three times as fast while you play,
    because this is a book about where your attention goes: the tile never calls for it. Tap it for the shop: hearts,
    strings (the weapon), armour and boots, all of which count in the Quest's battles. */
-const IDLE_ON = APP.id === 'fretloom', IDLE_BASE = 12, IDLE_PLAY = 3, IDLE_AWAY = {hours: 8, speed: .25};
+const IDLE_SHOWN = false;      // put away on 28 Dec 2026: the tile drew the eye. true brings back the tile, the shop and what was bought
+const IDLE_ON = IDLE_SHOWN && APP.id === 'fretloom', IDLE_BASE = 12, IDLE_PLAY = 3, IDLE_AWAY = {hours: 8, speed: .25};
 const SHOP = {
   heart: {name: ['Two hearts', 'Three hearts', 'Four hearts', 'Five hearts'], cost: [400, 2500, 12000], does: () => 'One more hit before a battle is lost.'},
   weapon: {name: ['Worn strings', 'Bronze strings', 'Silver strings', 'Golden strings', 'Storm strings', 'Strings of light'], cost: [250, 900, 3000, 9000, 24000], does: n => `Every ${['', '6th', '5th', '4th', '3rd', '2nd'][n]} right answer in a battle strikes twice.`},
@@ -7073,21 +7078,24 @@ function roadView(v) {
      no taller than half the page, showing one world at a time. The whole map opens full screen from its World map button. */
   v.append(homeHead(), questPanel());
 }
+/* developer mode (the switch is in the Backup panel): every world and stone is open to visit. Nothing is written to make it so:
+   what is cleared stays as it was, and a story scene watched meanwhile is not marked as seen */
+let DEV = !!store.get('dev', false);
 let HOME_W = null, HOME_AT = -1;   // the world the Home quest window shows, chosen while you were in world HOME_AT
 function questWhere() { const got = courseGot(), fo = LESSONS.findIndex(l => !got[chapKey(l)]), allDone = fo < 0, curMod = allDone ? MODULES.length - 1 : LESSONS[fo].mod;
-  return {got, allDone, curMod, maxSeen: allDone ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1), fogMod: allDone || curMod + 1 >= MODULES.length ? -1 : curMod + 1}; }
+  return {got, allDone, curMod, maxSeen: allDone || DEV ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1), fogMod: allDone || DEV || curMod + 1 >= MODULES.length ? -1 : curMod + 1}; }
 function questPanel() {
   const Wh = questWhere(), {got, curMod, maxSeen, fogMod} = Wh;
-  if (HOME_W == null || HOME_W > maxSeen || walkAnim || HOME_AT !== curMod) { HOME_W = curMod; HOME_AT = curMod; }
+  if (HOME_W == null || HOME_W > maxSeen || (walkAnim && !DEV) || HOME_AT !== curMod) { HOME_W = curMod; HOME_AT = curMod; }
   const mi = HOME_W, A = ARENAS[Math.min(ARENAS.length - 1, mi)];
   const go = k => { HOME_W = Math.max(0, Math.min(maxSeen, k)); const np = questPanel(); frame.replaceWith(np); Music.sync(); };
   const tiles = h('div', {class: 'wh-worlds', role: 'group', 'aria-label': 'Worlds'}, MODULES.map((m, k) => { const n = m.lessons.filter(l => got[chapKey(l)]).length, all = m.lessons.length;
-    const stt = n === all ? 'done' : k === curMod ? 'here' : k === fogMod ? 'fog' : k > curMod ? 'dark' : 'part', seen = k <= maxSeen;
+    const stt = n === all ? 'done' : k === curMod ? 'here' : k === fogMod ? 'fog' : k > curMod && !DEV ? 'dark' : 'part', seen = k <= maxSeen;
     return h(seen ? 'button' : 'i', {class: 'wh-w ' + stt + (k === mi ? ' sel' : ''), type: seen ? 'button' : null, 'aria-pressed': seen ? String(k === mi) : null,
       title: stt === 'dark' || stt === 'fog' ? `World ${k + 1} · ???` : `World ${k + 1} · ${m.name} · ${n}/${all}`, style: stt === 'here' ? `--p:${Math.round(n / all * 100)}%` : '',
       on: seen ? {click: () => go(k)} : {}}, String(k + 1)); }));
   const head = h('div', {class: 'w-head'},
-    h('div', {class: 'wh-t'}, h('b', {}, 'The Quest'), h('span', {}, mi === fogMod ? `World ${mi + 1} · beyond the clouds` : `World ${mi + 1} · ${A.name}`)),
+    h('div', {class: 'wh-t'}, h('b', {}, 'The Quest'), h('span', {}, mi === fogMod ? `World ${mi + 1} · beyond the clouds` : `World ${mi + 1} · ${A.name}${DEV ? ' · developer mode' : ''}`)),
     tiles,
     h('button', {class: 'wh-map wh-story', type: 'button', on: {click: openStoryList}}, '📜 Story'),
     h('button', {class: 'wh-map', type: 'button', on: {click: () => openWorldMap()}}, h('span', {'aria-hidden': 'true', html: MAP_ICON}), 'World map'));
@@ -7124,8 +7132,8 @@ function mapScene(o) {
   /* KOA-SESSION PORT: the map shows what you have reached. Worlds cleared and the one you are in are drawn; the next
      lies under cloud with its name hidden; the rest are not drawn at all. On the iPad the lands run left to right as one
      trail at a height that fits the screen, scrolled to where you are; on a phone they stack. */
-  const curMod = LESSONS[firstOpen].mod, allDone = foIdx < 0, lastShown = allDone ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1);
-  const fogMod = allDone || curMod + 1 >= MODULES.length ? -1 : curMod + 1, hidden = MODULES.length - 1 - lastShown;
+  const curMod = LESSONS[firstOpen].mod, allDone = foIdx < 0, lastShown = allDone || DEV ? MODULES.length - 1 : Math.min(MODULES.length - 1, curMod + 1);
+  const fogMod = allDone || DEV || curMod + 1 >= MODULES.length ? -1 : curMod + 1, hidden = MODULES.length - 1 - lastShown;
   const scene = h('div', {class: 'scene world' + (solo != null ? ' solo' : stack ? ' boxed' : ' trail')});
   const inner = h('div', {class: 'w-inner'});
   const cv = h('canvas', {style: 'position:absolute;left:0;top:0;z-index:0;image-rendering:pixelated;pointer-events:none'});
@@ -7174,7 +7182,7 @@ function mapScene(o) {
     // each world's stones lie along a way of its own (WAYS), each beside the place its battle is fought
     const way = wayOf(A.scene, m.lessons.length, phone), CW = 116, field = h('div', {class: 'isle-way', style: `width:${Math.max(...way.map(p => p[0])) + CW}px;height:${Math.max(...way.map(p => p[1])) + (phone ? 100 : 116)}px`});
     m.lessons.forEach((l, li) => {
-      const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock', place = placeOf(mi, li);
+      const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen || DEV ? 'open' : 'lock'), unlocked = st !== 'lock', place = placeOf(mi, li);
       const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
         on: unlocked ? {click: () => stonePreview(idx, st)} : {}},
         st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');

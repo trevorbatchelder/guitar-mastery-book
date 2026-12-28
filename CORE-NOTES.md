@@ -87,7 +87,8 @@ each app at its own URL.
 - The last battle has two halves: at half its strength the Scroll leaves Fretloom and is a phone (`STORY.form`; an app without that scene has one half).
 - Foes grow with the worlds (`foePixels`, power 0 to 10: shading, horns, red eyes, spikes, fire). A wrong answer becomes the PARRY button in place.
 - `@core:places`: `PLACES`, a landmark for every stone in lesson order, on the map and behind its battle; `WAYS`/`wayLine`/`paintWay`, a path per world.
-- `@core:idle`: the tile on every page and its shop (`IDLE_ON`, Fretloom only). Picks come three times as fast while notes are being played
+- Developer mode (`DEV`, stored as `gm.dev`, switch in the Backup panel): every world and stone open; progress is not written to open them.
+- `@core:idle`: PUT AWAY since 28 Dec 2026 (`IDLE_SHOWN = false`); set it to true to bring it all back. The tile on every page and its shop (`IDLE_ON`, Fretloom only). Picks come three times as fast while notes are being played
   (`audio()` stamps `idlePlayed`; the 8-bit music does not count). Hearts, strings, armour and boots count in battles; stars still need an unhit win.
 - A battle no longer ends for want of questions when hits are parried or turned aside: more are asked.
 - Koa shares all of this at its next rebuild, except the road; its story and boss are its own. Its worlds go round `PLACES` again if they have more stones.
