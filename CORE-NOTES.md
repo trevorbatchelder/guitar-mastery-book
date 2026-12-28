@@ -78,3 +78,10 @@ each app at its own URL.
 - `table.ref.grid{display:table}` (reference tables were scrambled by `.grid`).
 - Service workers clear only their own caches.
 - Learn subjects need at least one tool (an empty `tools` crashes `lnColNode`).
+
+## The hero, the story and the parry (28 Dec 2026)
+- `@core:hero` holds the hero: an elf drawn in layers (`heroPixels(look, pose)`), ten looks, one per world won (`heroLook()`), the last the wizard.
+  A story line marked 'grow' is where he changes; a world just won waits for its scene. The stock 16 x 16 mage is gone.
+- `@core:story`: Trevor's idea. The Endless Scroll took everyone's attention; anybody can buy a guitar, a wizard has won their attention back.
+- A wrong answer turns into the PARRY button where it stands (over the fret on a neck question); the right answer shows once the strike is over.
+- Koa shares the battle, so its next rebuild brings the hero and the parry too (it keeps its own story).
