@@ -79,9 +79,15 @@ each app at its own URL.
 - Service workers clear only their own caches.
 - Learn subjects need at least one tool (an empty `tools` crashes `lnColNode`).
 
-## The hero, the story and the parry (28 Dec 2026)
-- `@core:hero` holds the hero: an elf drawn in layers (`heroPixels(look, pose)`), ten looks, one per world won (`heroLook()`), the last the wizard.
-  A story line marked 'grow' is where he changes; a world just won waits for its scene. The stock 16 x 16 mage is gone.
-- `@core:story`: Trevor's idea. The Endless Scroll took everyone's attention; anybody can buy a guitar, a wizard has won their attention back.
-- A wrong answer turns into the PARRY button where it stands (over the fret on a neck question); the right answer shows once the strike is over.
-- Koa shares the battle, so its next rebuild brings the hero and the parry too (it keeps its own story).
+## The hero, the story, the places, the road (28 Dec 2026)
+- `@core:hero`: an elf drawn in layers, ten looks (`HERO_LOOKS`, `HERO_HAS`): 5 the wizard, 7 and 8 gold (8 much the stronger), 9 long black hair and a
+  rose light, reached in the 'form' scene. `auraOf` makes the fire round any sprite. The stock 16 x 16 mage is gone.
+- `@core:story`: the Endless Scroll took everyone's attention. `VOW` is Trevor's own line and the game's last words: never reword it, never put anything
+  after it. He finds it a piece at a time in worlds 1, 3, 5, 7 and 8. Line marks: 'grow', 'reveal', 'vow'.
+- The last battle has two halves: at half its strength the Scroll leaves Fretloom and is a phone (`STORY.form`; an app without that scene has one half).
+- Foes grow with the worlds (`foePixels`, power 0 to 10: shading, horns, red eyes, spikes, fire). A wrong answer becomes the PARRY button in place.
+- `@core:places`: `PLACES`, a landmark for every stone in lesson order, on the map and behind its battle; `WAYS`/`wayLine`/`paintWay`, a path per world.
+- `@core:idle`: the tile on every page and its shop (`IDLE_ON`, Fretloom only). Picks come three times as fast while notes are being played
+  (`audio()` stamps `idlePlayed`; the 8-bit music does not count). Hearts, strings, armour and boots count in battles; stars still need an unhit win.
+- A battle no longer ends for want of questions when hits are parried or turned aside: more are asked.
+- Koa shares all of this at its next rebuild, except the road; its story and boss are its own. Its worlds go round `PLACES` again if they have more stones.

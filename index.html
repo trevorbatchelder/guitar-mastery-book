@@ -409,7 +409,7 @@ table.t td.l{font-weight:800}
 .toolbar .music-chip{margin-top:0;align-self:center}
 .arena{container-type:inline-size;position:relative;width:100%;max-width:720px;margin:0 auto;border-radius:14px;overflow:hidden;overflow:clip;box-shadow:0 3px 0 rgba(0,0,0,.18);flex:none}
 .arena-bg{display:block;width:100%;height:auto;image-rendering:pixelated}
-.arena-name{position:absolute;left:10px;top:8px;font-weight:900;font-size:11px;letter-spacing:.14em;background:var(--panel);color:var(--ink);padding:3px 9px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.arena-name{position:absolute;left:8px;bottom:5px;z-index:4;font-weight:900;font-size:11px;letter-spacing:.14em;background:var(--panel);color:var(--ink);padding:3px 9px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .arena-sage,.arena-foe{position:absolute;bottom:calc(9 / 42 * 100% - 3px);transform:translateX(-50%);line-height:0}
 .arena-sage{left:26%} .arena-foe{left:72%}
 .arena.short .arena-sage,.arena.short .arena-foe{bottom:calc(9 / 30 * 100% - 3px)}
@@ -434,7 +434,8 @@ table.t td.l{font-weight:800}
 .spell{position:absolute;bottom:calc(9 / 42 * 100% + 22px);z-index:3;image-rendering:pixelated;filter:drop-shadow(0 0 4px currentColor)}
 .spell.zap{color:#ffd040} .spell.curse{color:#b060ff}
 .arena-sage canvas{display:block}
-.arena .arena-sage .hero{width:clamp(56px,13.4cqw,96px)!important;height:auto!important;aspect-ratio:1}
+.hero{--k:calc(var(--hw) * var(--grow) / 28);image-rendering:pixelated;display:inline-block;width:calc(var(--k) * 60)!important;height:calc(var(--k) * 54)!important;margin:calc(var(--k) * -26) calc(var(--k) * -16) 0}
+.arena .arena-sage .hero{--hw:clamp(50px,13.4cqw,92px)!important}
 .arena-sage.grow .hero{animation:herogrow 1.2s steps(12)}
 @keyframes herogrow{0%{filter:brightness(1)}35%{filter:brightness(6) saturate(0);transform:translateY(-6px) scale(1.12)}70%{filter:brightness(3) drop-shadow(0 0 10px #ffe08a)}100%{filter:none;transform:none}}
 .arena-sage.cast{animation:cast .35s steps(4)}
@@ -477,6 +478,20 @@ table.t td.l{font-weight:800}
 .wnode.done{background:var(--sage)} .wnode.lock{background:var(--rule);color:var(--mute);opacity:.6;cursor:default}
 .wlabel{font-size:11px;font-weight:800;line-height:1.15;text-align:center;background:var(--panel);color:var(--ink);padding:2px 6px;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.15);max-width:118px}
 .wlabel.lock{color:var(--mute)}
+.isle-way{position:relative;margin:2px auto 0}
+.isle:has(.isle-way){padding-bottom:44px}
+.wmap.row.solo .isle:has(.isle-way){padding:6px 16px 12px}
+.isle:has(.isle-way) .wchest{right:4px;bottom:4px}
+.wmap .isle[data-scene=sky]:has(.isle-way){padding-bottom:38px!important}
+.isle-way .wcell{position:absolute;max-width:none;padding-top:0;gap:2px;flex:none}
+.wspot{display:flex;align-items:flex-end;justify-content:center;gap:0;height:64px}
+.wstand{position:relative;z-index:2;margin-right:-5px}
+.wplace{width:58px;height:64px;image-rendering:pixelated;cursor:pointer}
+.at-lock .wplace{filter:brightness(.5) saturate(.25);cursor:default}
+.at-open .wplace{filter:drop-shadow(0 0 5px rgba(255,240,170,.9))}
+.isle-way .wlabel{max-width:112px;position:relative;z-index:2}
+.wprev-at{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px;font-weight:800} .wprev-at canvas{width:72px;height:80px;cursor:default}
+@media (max-width:759px){ .isle:has(.isle-way){padding-bottom:34px} .isle:has(.isle-way) .wchest{right:auto;left:8px} #idle{width:62px;height:62px} #idle canvas:not(.pick){width:56px;height:56px} .isle-way .wspot{height:54px} .isle-way .wplace{width:49px;height:54px} }
 .wwiz{position:absolute;top:-32px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;line-height:0}
 /* the game bar: the Learn page's footer in Learn mode */
 .pbar.gamebar{gap:10px}
@@ -658,7 +673,7 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .tr-old{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
 .cr-tab{margin:4px 0 10px}
 /* bosses: a name banner and a bigger HP bar */
-.arena-bossname{position:absolute;left:10px;top:34px;font-weight:900;font-size:11px;letter-spacing:.14em;background:#7a1e12;color:#fff3d8;padding:3px 9px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.arena-bossname{position:absolute;right:8px;bottom:5px;z-index:4;font-weight:900;font-size:11px;letter-spacing:.14em;background:#7a1e12;color:#fff3d8;padding:3px 9px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .arena.final .arena-bossname{background:#14101c;color:#f0c040;box-shadow:0 0 0 2px #f0c040}
 .arena.boss .arena-hp{width:150%;margin-left:-25%;height:9px}
 .arena.final .foe{filter:drop-shadow(0 0 6px rgba(240,192,64,.55))}
@@ -679,6 +694,10 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .atk.fire{width:20px;height:14px;border-radius:50% 10% 10% 50%;background:radial-gradient(circle at 30% 50%,#fff3b0 0 25%,#f0a030 30%,#d8402a 70%)}
 .atk.note{width:16px;height:22px;font:900 22px/22px system-ui;color:var(--c);text-shadow:0 0 0 #14101c,1px 1px 0 #14101c,-1px -1px 0 #14101c,1px -1px 0 #14101c,-1px 1px 0 #14101c}
 .atk.note::before{content:'♪'}
+.atk.ping{width:20px;height:20px;border-radius:7px;background:#ff2338;box-shadow:0 0 0 2px #fff,0 0 0 4px #14101c;font:900 13px/20px system-ui;color:#fff;text-align:center}
+.atk.ping::before{content:'99+';font-size:9px}
+.arena.phone .arena-bossname{background:#ff2338;color:#fff;box-shadow:0 0 0 2px #fff}
+.arena.phone .foe{filter:none!important}
 .atk.laser{height:6px;background:linear-gradient(#fff,var(--c),#fff);box-shadow:0 0 8px var(--c),0 0 0 2px var(--l);transform:translateY(50%)}
 .atk.arc{animation:atkhop .35s steps(4) infinite alternate}
 .atk.back{filter:brightness(1.6)}
@@ -718,11 +737,33 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .qz .qz-opts>.btn.parry-ans::before,.qz .qz-opts>.btn.parry-ans::after{display:none!important}
 .qz .qz-opts>.btn.parry-ans.hit{transform:translateY(3px)}
 .qz .qz-opts>.btn.parry-ans.ready{background:#9fe8ff!important;animation:pready .32s steps(2) infinite}
+.qz .qz-opts>.btn.parry-ans.tight{padding:0!important;font-size:14px!important;letter-spacing:.03em}
 @keyframes toshield{0%{transform:scaleX(1)}50%{transform:scaleX(.08);filter:brightness(2)}100%{transform:scaleX(1)}}
 .qz .qz-opts:has(.on-neck){position:relative}
 .qz .qz-opts>.btn.parry-ans.on-neck{position:absolute;z-index:6;width:124px!important;min-height:56px!important;margin:-28px 0 0 -62px;padding:0!important;font-size:18px!important}
-@media (max-width:600px){ .parry-btn{font-size:10px;padding:4px 8px;left:50%;bottom:4px;box-shadow:0 2px 0 #14101c} .arena-bossname{font-size:8.5px;padding:2px 6px;top:6px;left:8px} .arena-name{top:auto;bottom:2px;left:6px;font-size:8.5px;padding:2px 6px} .story-chaps{grid-template-columns:1fr 1fr} .story-chaps button{padding:7px 8px;font-size:13px;gap:7px} .story-chaps i{width:22px;height:22px} }
+@media (max-width:600px){ .parry-btn{font-size:10px;padding:4px 8px;left:50%;bottom:4px;box-shadow:0 2px 0 #14101c} .arena-bossname{font-size:8.5px;padding:2px 6px;bottom:2px;right:auto;left:6px} .arena-name{bottom:2px;left:6px;font-size:8.5px;padding:2px 6px} .arena.boss .arena-name:has(+.arena-bossname){display:none} .story-arena.boss .arena-name:has(+.arena-bossname){display:block} .arena-hearts{gap:2px;padding:3px 4px;right:5px;top:5px} .arena-hearts canvas{width:auto!important;height:14px!important} .story-chaps{grid-template-columns:1fr 1fr} .story-chaps button{padding:7px 8px;font-size:13px;gap:7px} .story-chaps i{width:22px;height:22px} }
 .story-list{max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box}
+/* the road: the small square on every page, and its shop */
+#idle{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--pbh,0px) + 10px);width:78px;height:78px;padding:0;border:3px solid #14101c;border-radius:14px;overflow:hidden;background:#14101c;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:manipulation;line-height:0}
+#idle[data-side=left]{right:auto;left:max(12px,env(safe-area-inset-left,0px))}
+#idle canvas:not(.pick){display:block;width:72px;height:72px;image-rendering:pixelated}
+#idle>span{position:absolute;left:0;right:0;bottom:0;height:17px;display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(20,16,28,.82);color:#ffe0a0;font:800 12px/1 system-ui;font-variant-numeric:tabular-nums}
+#idle.fast>span{background:#ffcf4a;color:#14101c}
+.pick,.shield{display:inline-block;image-rendering:pixelated}
+@media (max-width:980px){.has-idle #page.scrollable .pg{padding-bottom:96px!important}}
+.shop{max-width:640px;color:#fff;display:flex;flex-direction:column;gap:14px}
+.shop-hd{display:flex;gap:26px;align-items:flex-end;justify-content:center}
+.shop-hd .story-title{text-align:left}
+.shop-hero{padding:26px 22px 0 14px;line-height:0} .shop-hero.got{animation:herogrow .7s steps(8)}
+.shop-purse{display:flex;align-items:center;gap:10px;font:900 34px/1.1 system-ui;font-variant-numeric:tabular-nums;margin:6px 0 2px;color:#ffe0a0}
+.shop-rate,.shop-away{margin:0;font:700 14px/1.35 system-ui;color:#dfe4ff} .shop-away{color:#ffe0a0}
+.shop-items{display:grid;gap:8px}
+.shop-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(8,10,40,.4);border-radius:10px;padding:10px 12px}
+.shop-what{display:grid;gap:3px} .shop-what b{font:800 17px/1.2 system-ui} .shop-what span{font:600 14px/1.35 system-ui;color:#dfe4ff}
+.shop-lv{display:flex;gap:4px;margin-top:3px} .shop-lv u{width:16px;height:5px;border-radius:2px;background:rgba(255,255,255,.25)} .shop-lv u.on{background:#ffcf4a}
+.shop-buy{min-width:104px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;border:2px solid #14101c;border-radius:10px;background:#ffcf4a;color:#14101c;font:900 17px/1 system-ui;cursor:pointer;box-shadow:0 3px 0 #14101c} .shop-buy:disabled{background:#8a90b8;box-shadow:none;cursor:default;opacity:.75}
+.shop .story-foot{flex-wrap:wrap}
+@media (max-width:600px){.shop-hd{gap:12px;justify-content:flex-start}.shop-purse{font-size:28px}.shop-buy{min-width:84px;font-size:15px}.story-foot .story-skip{min-height:40px}}
 /* the story */
 .story-ov{position:fixed;inset:0;z-index:300;background:rgba(10,8,24,.86);display:flex;align-items:center;justify-content:center;padding:16px;animation:storyin .35s steps(5)}
 @keyframes storyin{from{opacity:0}}
@@ -742,11 +783,16 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 @keyframes storynudge{50%{transform:translateX(3px)}}
 .story-foot{display:flex;justify-content:center;gap:10px}
 .story-skip{border:2px solid #eef0ff;background:transparent;color:#eef0ff;font:800 13px/1 system-ui;letter-spacing:.08em;padding:8px 16px;border-radius:999px;cursor:pointer}
+.story-box.vow .story-talk{background:linear-gradient(#3a1436,#140a1c);border-color:#ff9ad8;box-shadow:0 0 0 2px #140a1c,0 0 38px #ff6cc6;animation:vow 1.4s cubic-bezier(.2,1.3,.4,1)}
+.story-box.vow .story-say{font-size:clamp(22px,3.4vw,30px);line-height:1.3;color:#fff;text-shadow:0 0 14px #ff6cc6;text-align:center;font-weight:900}
+.story-box.vow .story-who{background:#ff7ccf;color:#140a1c}
+@keyframes vow{0%{transform:scale(.94);filter:brightness(2.2)}100%{transform:none;filter:none}}
 .story-list{cursor:default;background:linear-gradient(#3a4ab8,#1e2878);border:3px solid #eef0ff;border-radius:14px;padding:18px}
 .story-chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .story-chaps button{display:flex;align-items:center;gap:10px;border:2px solid #eef0ff;background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:10px 12px;font:800 15px/1.2 system-ui;cursor:pointer;text-align:left}
 .story-chaps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#f0c040;color:#14101c;display:grid;place-items:center;font-weight:900;flex:none}
 .story-looks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;line-height:0}
+.story-looks .hero{margin-top:calc(var(--k) * -14)!important}
 .story-looks .yet{filter:brightness(0);opacity:.35}
 .story-looks .now{filter:drop-shadow(0 0 5px #ffe08a)}
 @media (max-width:600px){ .story-say{font-size:16px} .story-talk{padding:14px 50px 16px 14px} }
@@ -2660,6 +2706,7 @@ const sec = (title, small, color, ...kids) => h('section', {class: 'sec', style:
 const GUITAR_VOICE = 2;   // 2 = the steel-string model (pluck2, the body, the room); 1 = the first plain pluck. Put 1 back to revert the sound
 const A = { ctx: null, out: null, bus: null, cache: new Map(), voices: Array(NC).fill(null), timers: [] };
 function audio() {
+  idlePlayed = performance.now();      // the hero on the road hears you play
   if (!A.ctx) {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // play with the iPad's silent switch on
     const C = window.AudioContext || window.webkitAudioContext; A.ctx = new C();
@@ -3357,7 +3404,8 @@ function counted(ev, say, step, {div = 1, per = 1} = {}) {
 const M = Object.assign({bpm: 80, beats: 4, on: false}, store.get('metro', {}));
 let sessionStart = null, sessionAcc = store.get('session:' + today(), 0), clockTimer = null, timer60 = null;
 function setBpm(v) { M.bpm = Math.max(30, Math.min(240, v)); store.set('metro', {bpm: M.bpm, beats: M.beats}); Seq.stop(); drawBar(); }
-function drawBar() {   // KOA-SESSION PORT: the 1.0 transport bar (pwa/src/bar.js; styles: the "TRANSPORT" block)
+function drawBar() { drawBar1(); idleTile(); }
+function drawBar1() {   // KOA-SESSION PORT: the 1.0 transport bar (pwa/src/bar.js; styles: the "TRANSPORT" block)
   const bar = $('#pbar'); ddClose(); bar.innerHTML = ''; bar.classList.toggle('gamebar', (PAGES[at] || {}).id === 'game'); bar.classList.remove('xport', 'is-playing');
   if (bar.classList.contains('gamebar')) return drawGameBar(bar);   // the game's footer is its HUD
   const fband = $('#footband'); if (fband) fband.innerHTML = '';   // the footer band is retired everywhere
@@ -5597,36 +5645,120 @@ function paintZones(ctx, W, H, bands, night) {   // bands: [{scene, y0, y1}] in 
   }
 }
 
-// KOA-SESSION PORT: each land's landmark (about 26 x 30 art pixels, standing on (x, y))
-const LANDMARK = {
-  meadow(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a windmill
-    R(9, -18, 8, 18, '#e8dcc0'); R(9, -18, 2, 18, '#fff6e0'); R(15, -18, 2, 18, '#b8a888'); R(7, -22, 12, 4, '#b8402a'); R(9, -24, 8, 2, '#d85a3a'); R(11, -7, 4, 7, '#5a3a22');
-    for (let k = 0; k < 9; k++) { R(13 + k, -16 - k, 2, 2, '#8a6440'); R(13 - k, -16 + k, 2, 2, '#8a6440'); R(13 + k, -16 + k, 2, 2, '#a87e52'); R(13 - k, -16 - k, 2, 2, '#a87e52'); } },
-  dunes(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a step pyramid with a door
-    for (let s = 0; s < 11; s++) { R(s, -s * 2 - 2, 26 - s * 2, 2, s % 2 ? '#d89848' : '#e8b060'); R(13, -s * 2 - 2, 13 - s, 2, '#b87a34'); } R(11, -5, 4, 5, '#4a2a10'); },
-  giant(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a beanstalk into the clouds
-    for (let k = 0; k < 30; k++) { const o = Math.round(3 * Math.sin(k / 3)); R(11 + o, -k, 4, 1, '#3f9a3a'); R(11 + o, -k, 1, 1, '#73c257'); if (k % 6 === 3) { R(15 + o, -k, 4, 2, '#4fb84a'); R(7 + o, -k - 3, 4, 2, '#4fb84a'); } }
-    DISC(g, x + 13, y - 31, 4, d('#ffffff')); DISC(g, x + 8, y - 30, 3, d('#ffffff')); DISC(g, x + 18, y - 30, 3, d('#eef4ff')); },
-  shoals(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a lighthouse on a rock
-    DISC(g, x + 13, y - 2, 7, d('#6a5a4a')); for (let k = 0; k < 22; k++) { const w = 6 - Math.floor(k / 8); R(13 - w, -6 - k, w * 2, 1, Math.floor(k / 4) % 2 ? '#c83a2a' : '#ffffff'); }
-    R(9, -32, 8, 4, '#3a3a4a'); R(10, -31, 6, 2, '#ffe066'); R(8, -34, 10, 2, '#c83a2a'); g.fillStyle = 'rgba(255,230,100,.35)'; g.fillRect(x + 17, y - 31, 9, 1); g.fillRect(x, y - 31, 9, 1); },
-  sky(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a little castle in the air
-    R(5, -14, 16, 12, '#f4f8ff'); R(3, -20, 5, 18, '#e4ecfa'); R(18, -20, 5, 18, '#e4ecfa'); R(3, -22, 5, 2, '#8a9ac8'); R(18, -22, 5, 2, '#8a9ac8'); R(11, -26, 4, 12, '#e4ecfa'); R(10, -28, 6, 2, '#8a9ac8');
-    R(12, -7, 3, 5, '#8a9ac8'); R(5, -11, 2, 2, '#8a9ac8'); R(19, -11, 2, 2, '#8a9ac8'); R(12, -34, 1, 6, '#6a6a7a'); R(13, -34, 4, 2, '#ff8ac0'); },
-  frost(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // ice spires
-    [[6, 18, 3], [13, 30, 4], [20, 22, 3]].forEach(([cx, hh, w]) => { for (let k = 0; k < hh; k++) { const ww = Math.max(0, Math.round(w * (1 - k / hh))); R(cx - ww, -k, ww * 2 + 1, 1, '#9fe0f0'); R(cx - ww, -k, 1, 1, '#ffffff'); R(cx + ww, -k, 1, 1, '#4fa8c8'); } }); },
-  pipes(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // a works with a smokestack and a cog
-    R(2, -12, 18, 12, '#4a4652'); R(2, -12, 18, 2, '#6a6672'); for (let k = 0; k < 3; k++) R(4 + k * 6, -9, 3, 3, '#ffd040'); R(16, -30, 5, 18, '#5a3a2a'); R(15, -31, 7, 2, '#3a2418');
-    [[18, -35, 3], [21, -39, 4], [17, -43, 3]].forEach(([a, b, r]) => DISC(g, x + a, y + b, r, d('#c8c0b8')));
-    DISC(g, x + 4, y - 16, 5, d('#b8704a')); DISC(g, x + 4, y - 16, 2, d('#5a3a2a')); for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4; R(4 + Math.round(6 * Math.cos(t)), -16 + Math.round(6 * Math.sin(t)), 1, 1, '#b8704a'); } },
-  grove(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = d(c); g.fillRect(x + a, y + b, w, hh); };   // the old hollow tree, a lamp in its door
-    R(9, -16, 9, 16, '#4a3020'); R(9, -16, 2, 16, '#6a4830'); R(12, -7, 4, 7, '#1a1008'); R(13, -5, 2, 2, '#ffd040');
-    DISC(g, x + 13, y - 22, 10, d('#1e3a24')); DISC(g, x + 7, y - 19, 6, d('#264a2a')); DISC(g, x + 19, y - 19, 6, d('#264a2a')); DISC(g, x + 12, y - 25, 6, d('#3f6a44'));
-    [[4, -26], [22, -14], [6, -10]].forEach(([a, b]) => { g.fillStyle = '#e8ff8a'; g.fillRect(x + a, y + b, 1, 1); }); },
-  keep(g, x, y, d) { const R = (a, b, w, hh, c) => { g.fillStyle = c; g.fillRect(x + a, y + b, w, hh); };   // the dark tower
-    R(8, -30, 10, 30, '#24141c'); R(8, -30, 2, 30, '#3a2430'); R(6, -33, 14, 3, '#1a0c14'); for (let k = 0; k < 4; k++) R(6 + k * 4, -35, 2, 2, '#1a0c14');
-    R(12, -24, 2, 3, '#ff6a20'); R(12, -14, 2, 3, '#ff6a20'); R(11, -6, 4, 6, '#ff3a10'); R(12, -5, 2, 5, '#ffb040'); },
+/*@core:places*/
+/* ================================================================ THE PLACES: every battle is fought somewhere (Trevor, 28 Dec 2026). A landmark for
+   each stone, 16 x 18 art pixels standing on its bottom row: beside the stone on the map, and twice the size behind the
+   fight. Each world has them in the order of its lessons, and the last is its boss's. [name, draw(R, O)] where R is a
+   rectangle and O a disc. */
+const PLACES = {
+  meadow: [
+    ['The Luthier’s Cottage', (R, O) => { R(2, 9, 12, 9, '#e8dcc0'); R(2, 9, 2, 9, '#fff6e0'); for (let k = 0; k < 6; k++) R(1 + k, 8 - k, 14 - k * 2, 1, k % 2 ? '#a8502a' : '#c86a3a'); R(11, 1, 2, 4, '#8a5a3a'); R(6, 12, 4, 6, '#5a3a22'); R(9, 15, 1, 1, '#f0c040'); R(11, 11, 2, 2, '#8ad0f8'); }],
+    ['The Six-Post Bridge', (R) => { for (let k = 0; k < 6; k++) { R(k * 3, 7, 1, 11, '#6a4424'); R(k * 3, 6, 1, 1, '#a87444'); } R(0, 9, 16, 1, '#a87444'); R(0, 12, 16, 3, '#8a5a30'); R(0, 12, 16, 1, '#c08a50'); R(0, 16, 16, 2, '#4a9ee0'); R(2, 17, 4, 1, '#cfe8f8'); R(10, 16, 3, 1, '#cfe8f8'); }],
+    ['The Milestone', (R, O) => { O(8, 8, 5, '#6a7078'); R(3, 8, 11, 10, '#6a7078'); O(7, 8, 4, '#a0a8b0'); R(3, 8, 9, 10, '#a0a8b0'); R(4, 8, 1, 9, '#c8d0d8'); O(7, 9, 1, '#3a3e44'); O(5, 13, 1, '#3a3e44'); O(10, 13, 1, '#3a3e44'); R(1, 17, 3, 1, '#5fbf4a'); R(12, 17, 4, 1, '#5fbf4a'); }],
+    ['The Notice Board', (R, O) => { R(2, 4, 1, 14, '#5a3a22'); R(13, 4, 1, 14, '#5a3a22'); R(1, 3, 14, 10, '#8a5a30'); R(2, 4, 12, 8, '#f4ead2'); for (let k = 0; k < 4; k++) { R(4 + k * 2, 5, 1, 6, '#8a7a5a'); R(4, 5 + k * 2, 7, 1, '#8a7a5a'); } O(5, 8, 1, '#c8302a'); R(8, 6, 2, 2, '#c8302a'); R(0, 2, 16, 1, '#c86a3a'); }],
+    ['The Scarecrow', (R, O) => { R(7, 5, 2, 13, '#6a4424'); R(1, 8, 14, 2, '#c84a3a'); R(5, 8, 6, 6, '#c84a3a'); R(6, 10, 1, 1, '#f0c040'); R(9, 12, 1, 1, '#f0c040'); R(0, 8, 1, 3, '#f0d060'); R(15, 8, 1, 3, '#f0d060'); O(8, 4, 2, '#f0dca0'); R(7, 4, 1, 1, '#3a2a1a'); R(9, 4, 1, 1, '#3a2a1a'); R(4, 2, 9, 1, '#a87444'); R(6, 0, 5, 2, '#a87444'); R(5, 14, 1, 2, '#f0d060'); R(10, 14, 1, 2, '#f0d060'); }],
+    ['The Old Windmill', (R) => { for (let k = 0; k < 11; k++) R(5 - Math.floor(k / 5), 7 + k, 6 + 2 * Math.floor(k / 5), 1, '#e8dcc0'); R(5, 7, 1, 11, '#fff6e0'); R(4, 5, 8, 2, '#b8402a'); R(6, 4, 4, 1, '#d85a3a'); R(7, 14, 2, 4, '#5a3a22'); for (let k = 0; k < 7; k++) { R(8 + k, 6 - k, 2, 1, '#8a6440'); R(7 - k, 7 + k, 2, 1, '#8a6440'); R(8 + k, 7 + k, 2, 1, '#a87e52'); R(7 - k, 6 - k, 2, 1, '#a87e52'); } }]],
+  dunes: [
+    ['The Buried Steps', (R) => { for (let k = 0; k < 6; k++) { R(k * 2, 16 - k * 2, 16 - k * 2, 2, k % 2 ? '#d89848' : '#e8b060'); R(k * 2, 16 - k * 2, 16 - k * 2, 1, '#ffd890'); } R(13, 1, 2, 5, '#b87a34'); R(12, 0, 4, 1, '#e8b060'); R(0, 17, 5, 1, '#f0b860'); }],
+    ['The Oasis', (R, O) => { O(8, 16, 7, '#5fb84a'); R(1, 16, 14, 2, '#3a9ad0'); R(3, 16, 5, 1, '#8ad0f8'); R(4, 5, 1, 11, '#8a5a2a'); R(11, 8, 1, 8, '#8a5a2a'); [[-3, 1], [-2, 0], [1, 0], [2, 1]].forEach(([a, b]) => { R(3 + a, 4 + b, 3, 1, '#2f8a3a'); R(10 + a, 7 + b, 3, 1, '#3fa84a'); }); O(4, 6, 0, '#c86a20'); }],
+    ['The Great Sundial', (R, O) => { for (let y = 0; y < 5; y++) R(1 + Math.abs(2 - y), 13 + y, 14 - 2 * Math.abs(2 - y), 1, y < 2 ? '#e8d8b0' : '#b89a68'); for (let k = 0; k < 11; k++) R(7, 4 + k, Math.ceil(k * .55) + 1, 1, '#c87a34'); R(7, 4, 1, 11, '#ffd890'); for (let k = 0; k < 4; k++) R(2 + k * 4, 15, 1, 1, '#6a3a12'); }],
+    ['The Twin Obelisks', (R) => { [[2, 2], [10, 0]].forEach(([x, y]) => { R(x, y + 2, 4, 16 - y, '#d89848'); R(x, y + 2, 1, 16 - y, '#ffd890'); R(x + 3, y + 2, 1, 16 - y, '#a86a2a'); R(x + 1, y, 2, 2, '#ffe066'); for (let k = 0; k < 4; k++) R(x + 1, y + 5 + k * 3, 2, 1, '#7a4a1a'); }); R(0, 17, 16, 1, '#e8a850'); }],
+    ['The Wyrm’s Pyramid', (R) => { for (let k = 0; k < 16; k++) { const w = Math.min(16, 2 + k); R(8 - Math.ceil(w / 2), 2 + k, w, 1, k % 3 ? '#e8b060' : '#c88a3a'); R(8, 2 + k, Math.floor(w / 2), 1, k % 3 ? '#b87a34' : '#96602a'); } R(7, 2, 2, 2, '#ffe066'); R(6, 13, 4, 5, '#2a1408'); R(7, 14, 1, 1, '#ff4a2a'); R(9, 14, 1, 1, '#ff4a2a'); }]],
+  giant: [
+    ['The Drumming Mushrooms', (R, O) => { R(3, 11, 3, 7, '#f4e8d0'); O(4, 10, 4, '#c8302a'); R(0, 11, 10, 3, '#f4e8d0'); R(3, 14, 3, 4, '#e4d4b8'); O(3, 8, 1, '#ffffff'); O(6, 9, 0, '#ffffff'); R(11, 6, 2, 12, '#f4e8d0'); O(12, 5, 3, '#3a86c0'); R(9, 6, 7, 2, '#f4e8d0'); R(11, 8, 2, 10, '#e4d4b8'); O(11, 3, 0, '#ffffff'); O(13, 4, 0, '#ffffff'); }],
+    ['The Giant’s Boot', (R) => { R(3, 1, 7, 12, '#8a4f26'); R(3, 1, 2, 12, '#b8743c'); R(3, 11, 13, 5, '#8a4f26'); R(3, 11, 11, 1, '#b8743c'); R(2, 16, 14, 2, '#4a2a14'); R(2, 0, 9, 2, '#d8a060'); for (let k = 0; k < 4; k++) R(8, 4 + k * 2, 3, 1, '#ffe0a0'); R(5, 13, 3, 3, '#ffd040'); R(6, 14, 1, 2, '#5a3a22'); }],
+    ['The Web Harp', (R) => { R(1, 1, 2, 17, '#3f7a34'); R(13, 4, 2, 14, '#3f7a34'); for (let k = 0; k < 13; k++) R(2 + k, 1 + Math.round(2 * Math.sin(k / 4) + k * .15), 1, 2, '#5fbf4a'); for (let k = 0; k < 5; k++) R(4 + k * 2, 4, 1, 13, k % 2 ? '#ffffff' : '#e0f0ff'); R(3, 9, 10, 1, '#c8dcf0'); R(3, 13, 10, 1, '#c8dcf0'); R(8, 11, 2, 2, '#ff6aa0'); }],
+    ['The Clover Arch', (R, O) => { for (let a = 0; a <= 16; a++) { const t = Math.PI * a / 16; R(Math.round(7.5 - Math.cos(t) * 6), Math.round(10 - Math.sin(t) * 7), 2, 2, '#3f9a3a'); } R(1, 10, 2, 8, '#3f9a3a'); R(13, 10, 2, 8, '#3f9a3a'); [[3, 5], [8, 3], [13, 5], [1, 10], [15, 10]].forEach(([x, y]) => { O(x - 1, y, 1, '#73c257'); O(x + 1, y, 1, '#73c257'); O(x, y - 1, 1, '#a8e07a'); }); }],
+    ['The Snapper’s Beanstalk', (R, O) => { for (let k = 0; k < 18; k++) { const o = Math.round(2 * Math.sin(k / 2)); R(7 + o, k, 3, 1, '#2f8a3a'); R(7 + o, k, 1, 1, '#73c257'); } [[12, 5], [2, 9], [12, 13]].forEach(([x, y]) => { R(x, y, 4, 2, '#4fb84a'); R(x + 1, y - 1, 2, 1, '#a8e07a'); }); O(8, 1, 3, '#d84a7a'); R(5, 1, 7, 1, '#ffffff'); }]],
+  shoals: [
+    ['The Three Rocks', (R, O) => { [[3, 13, 3, '#6a5a4a'], [8, 9, 4, '#7a6a5a'], [13, 14, 2, '#5a4a3a']].forEach(([x, y, r, c]) => { O(x, y, r, c); R(x - r, y, r * 2 + 1, 18 - y, c); R(x - 1, y - r, 2, 1, '#c8b8a0'); }); R(0, 16, 16, 2, '#4a9ee0'); R(1, 16, 5, 1, '#ffffff'); R(9, 17, 4, 1, '#ffffff'); }],
+    ['The Coral Garden', (R) => { [[2, '#ff6a8a', 9], [6, '#ffb04a', 12], [10, '#c86ae8', 10], [13, '#ff7a5a', 7]].forEach(([x, c, hh]) => { R(x, 18 - hh, 2, hh, c); R(x - 2, 18 - hh + 3, 1, 3, c); R(x - 2, 18 - hh + 5, 3, 1, c); R(x + 3, 18 - hh + 1, 1, 4, c); R(x + 1, 18 - hh + 4, 3, 1, c); }); R(0, 17, 16, 1, '#e8c878'); }],
+    ['The Wreck', (R) => { for (let k = 0; k < 6; k++) R(k, 11 + k, 15 - k, 1, k % 2 ? '#6a4424' : '#8a5a30'); R(6, 1, 1, 10, '#5a3a22'); R(2, 3, 9, 1, '#5a3a22'); R(3, 4, 3, 5, '#f4ead2'); R(8, 4, 2, 3, '#e0d4b4'); R(10, 13, 2, 2, '#1a1008'); R(0, 16, 16, 2, '#4a9ee0'); R(3, 16, 4, 1, '#ffffff'); }],
+    ['The Tilted Jetty', (R) => { for (let k = 0; k < 16; k++) R(k, 7 + Math.floor(k / 3), 1, 2, k % 3 ? '#a87444' : '#8a5a30'); [1, 6, 11, 15].forEach(x => R(x, 7 + Math.floor(x / 3), 1, 11 - Math.floor(x / 3), '#5a3a22')); R(1, 2, 1, 5, '#5a3a22'); R(0, 1, 3, 2, '#ffe066'); R(0, 16, 16, 2, '#4a9ee0'); R(7, 17, 5, 1, '#ffffff'); }],
+    ['The Seven Buoys', (R, O) => { for (let k = 0; k < 7; k++) { const x = 1 + k * 2 + (k > 3 ? 1 : 0), y = 13 - Math.round(3 * Math.sin(k)); O(x, y, 1, ['#e0403a', '#f4a020', '#f4d03f', '#5fbf4a', '#3a86c0', '#8a5ad0', '#ff8ac0'][k]); R(x, y - 3, 1, 2, '#3a3a4a'); } R(0, 16, 16, 2, '#4a9ee0'); R(2, 16, 3, 1, '#ffffff'); }],
+    ['The Tide Columns', (R) => { [[1, 6], [6, 2], [11, 8]].forEach(([x, y]) => { R(x, y, 4, 18 - y, '#e8e0d0'); R(x, y, 1, 18 - y, '#ffffff'); R(x + 2, y, 1, 18 - y, '#b8ae9a'); R(x - 1, y, 6, 1, '#d8ceb8'); }); R(0, 16, 16, 2, '#4a9ee0'); R(8, 16, 4, 1, '#ffffff'); }],
+    ['The Shell Gate', (R, O) => { O(8, 8, 7, '#ff9a8a'); O(8, 9, 6, '#ffd0c0'); for (let k = -2; k < 3; k++) R(8 + k * 2, 3 + Math.abs(k), 1, 8, '#ff9a8a'); R(4, 9, 9, 9, '#ff9a8a'); R(6, 11, 5, 7, '#2a4a6a'); R(8, 13, 1, 1, '#ffffff'); R(0, 17, 16, 1, '#e8c878'); }],
+    ['The Lighthouse', (R, O) => { O(8, 16, 5, '#6a5a4a'); for (let k = 0; k < 11; k++) { const w = 3 - Math.floor(k / 6); R(8 - w, 15 - k, w * 2, 1, Math.floor(k / 3) % 2 ? '#c83a2a' : '#ffffff'); } R(5, 2, 6, 3, '#3a3a4a'); R(6, 2, 4, 2, '#ffe066'); R(5, 0, 6, 1, '#c83a2a'); R(6, 1, 4, 1, '#c83a2a'); R(0, 3, 5, 1, '#fff0a0'); R(11, 3, 5, 1, '#fff0a0'); }]],
+  sky: [
+    ['The Cloud Stair', (R, O) => { [[2, 15], [7, 11], [12, 7]].forEach(([x, y]) => { O(x, y, 2, '#d4e4f6'); O(x, y - 1, 2, '#ffffff'); O(x + 2, y, 1, '#ffffff'); }); R(11, 1, 1, 4, '#8a9ac8'); R(12, 1, 3, 2, '#ff8ac0'); }],
+    ['The Bell Tower', (R, O) => { R(4, 4, 8, 14, '#e4ecfa'); R(4, 4, 1, 14, '#ffffff'); R(11, 4, 1, 14, '#a8b8d8'); for (let k = 0; k < 4; k++) R(4 + k, 3 - k, 8 - k * 2, 1, '#5a70a8'); R(6, 6, 4, 5, '#3a4a78'); O(8, 8, 1, '#f0c040'); R(7, 9, 3, 1, '#f0c040'); R(7, 14, 2, 4, '#5a70a8'); }],
+    ['The Mirror Gate', (R, O) => { R(2, 3, 2, 15, '#c8a040'); R(12, 3, 2, 15, '#c8a040'); for (let a = 0; a <= 12; a++) { const t = Math.PI * a / 12; R(Math.round(7.5 - Math.cos(t) * 5), Math.round(5 - Math.sin(t) * 4), 1, 2, '#f0c040'); } R(4, 5, 8, 13, '#a8d8ff'); R(5, 6, 2, 8, '#ffffff'); R(9, 10, 2, 6, '#e0f4ff'); }],
+    ['The Great Wheel', (R, O) => { for (let k = 0; k < 24; k++) { const t = Math.PI * k / 12; R(Math.round(7.5 + 6.5 * Math.cos(t)), Math.round(7.5 + 6.5 * Math.sin(t)), 1, 1, '#f0c040'); } for (let k = 0; k < 12; k++) { const t = Math.PI * k / 6; R(Math.round(7.5 + 6.5 * Math.cos(t)), Math.round(7.5 + 6.5 * Math.sin(t)), 2, 2, k % 3 ? '#ff8ac0' : '#ffffff'); } for (let k = -4; k < 5; k++) { R(8 + k, 8, 1, 1, '#c8a040'); R(8, 8 + k, 1, 1, '#c8a040'); } R(5, 15, 1, 3, '#5a70a8'); R(10, 15, 1, 3, '#5a70a8'); R(4, 17, 8, 1, '#5a70a8'); }],
+    ['The Kite Mast', (R) => { R(3, 0, 1, 18, '#8a6440'); for (let k = 0; k < 5; k++) { R(10 - k, 1 + k, k * 2 + 1, 1, '#ff6a6a'); R(10 - (4 - k), 6 + k, (4 - k) * 2 + 1, 1, '#ffd040'); } for (let k = 0; k < 6; k++) R(4 + k, 15 - k, 1, 1, '#ffffff'); R(11, 11, 1, 2, '#5fbf4a'); R(12, 13, 1, 2, '#3a86c0'); R(11, 15, 1, 2, '#ff8ac0'); }],
+    ['The Storm Castle', (R) => { R(3, 7, 10, 11, '#8a94b8'); R(1, 4, 4, 14, '#a8b2d4'); R(11, 4, 4, 14, '#6a7498'); for (const x of [1, 3, 11, 13]) R(x, 3, 1, 1, '#c8d0ec'); R(6, 12, 4, 6, '#1a1e38'); R(7, 9, 2, 2, '#ffe066'); R(8, 0, 2, 2, '#ffe066'); R(7, 2, 2, 2, '#ffe066'); R(8, 4, 2, 2, '#ffe066'); R(7, 6, 1, 1, '#ffffff'); }]],
+  frost: [
+    ['The Ice Ladder', (R) => { R(3, 0, 2, 18, '#7fd0e8'); R(11, 0, 2, 18, '#7fd0e8'); R(3, 0, 1, 18, '#ffffff'); [2, 5, 8, 10, 13, 16].forEach(y => { R(5, y, 6, 1, '#e0faff'); R(5, y + 1, 6, 1, '#4fa8c8'); }); }],
+    ['The Two Faces', (R, O) => { O(8, 8, 7, '#9fc8e0'); R(1, 8, 7, 10, '#e0faff'); R(8, 8, 7, 10, '#5a7aa8'); for (let y = 1; y < 8; y++) { const w = Math.round(Math.sqrt(49 - (8 - y) ** 2)); R(8 - w, y, w, 1, '#e0faff'); R(8, y, w, 1, '#5a7aa8'); } R(4, 8, 2, 2, '#2a3a5a'); R(10, 8, 2, 2, '#e0faff'); R(3, 13, 1, 1, '#2a3a5a'); R(4, 14, 3, 1, '#2a3a5a'); R(9, 14, 3, 1, '#e0faff'); R(12, 15, 1, 1, '#e0faff'); }],
+    ['The Three Spires', (R) => { [[3, 11], [8, 17], [13, 13]].forEach(([x, hh]) => { for (let k = 0; k < hh; k++) { const w = Math.round(2.4 * (1 - k / hh)); R(x - w, 17 - k, w * 2 + 1, 1, '#9fe0f0'); R(x - w, 17 - k, 1, 1, '#ffffff'); R(x + w, 17 - k, 1, 1, '#3a8ab0'); } }); }],
+    ['The Blue Hollow', (R, O) => { O(8, 11, 7, '#c8daf0'); R(1, 11, 15, 7, '#c8daf0'); O(8, 9, 6, '#ffffff'); O(8, 12, 4, '#1e4a8a'); R(4, 12, 9, 6, '#1e4a8a'); O(8, 13, 2, '#4a9ee0'); R(7, 14, 3, 4, '#4a9ee0'); R(5, 8, 1, 3, '#e0faff'); R(10, 8, 1, 2, '#e0faff'); }],
+    ['The Seven Cairns', (R, O) => { for (let k = 0; k < 7; k++) { const w = 7 - k; R(8 - w, 17 - k * 2 - 1, w * 2, 2, k % 2 ? '#8a9ab8' : '#6a7a98'); R(8 - w, 17 - k * 2 - 1, w * 2, 1, '#e8f0fa'); } R(7, 1, 2, 2, '#ffd040'); }],
+    ['The Yeti’s Cave', (R, O) => { for (let k = 0; k < 17; k++) { const w = Math.min(8, 2 + Math.round(k * .5)); R(8 - w, 1 + k, w * 2, 1, k < 5 ? '#ffffff' : '#6a82aa'); R(8, 1 + k, w, 1, k < 5 ? '#dce8f6' : '#4f658c'); } O(8, 14, 3, '#0e1626'); R(5, 14, 7, 4, '#0e1626'); R(6, 14, 1, 1, '#8ff0ff'); R(9, 14, 1, 1, '#8ff0ff'); [5, 8, 11].forEach(x => R(x, 11, 1, 2, '#e0faff')); }]],
+  pipes: [
+    ['The Boiler', (R, O) => { O(8, 8, 6, '#a85a2a'); R(2, 8, 13, 8, '#a85a2a'); O(7, 7, 4, '#d8843a'); R(3, 8, 3, 7, '#d8843a'); R(2, 11, 13, 1, '#6a3a1a'); O(8, 9, 2, '#f4ead2'); R(8, 8, 1, 2, '#c8302a'); R(3, 16, 2, 2, '#3a2418'); R(12, 16, 2, 2, '#3a2418'); R(12, 0, 2, 4, '#6a7078'); R(11, 0, 4, 1, '#a0a8b0'); }],
+    ['The Great Press', (R) => { R(1, 0, 14, 3, '#5a6068'); R(1, 0, 14, 1, '#a0a8b0'); R(1, 3, 2, 13, '#6a7078'); R(13, 3, 2, 13, '#6a7078'); R(6, 3, 4, 5, '#c8742a'); R(3, 8, 10, 3, '#d8843a'); R(3, 8, 10, 1, '#ffc080'); R(3, 14, 10, 2, '#3a3e44'); R(4, 13, 8, 1, '#ffb040'); R(0, 16, 16, 2, '#4a4e54'); }],
+    ['The Five Gauges', (R, O) => { R(0, 1, 16, 17, '#4a4652'); R(0, 1, 16, 1, '#7a7686'); [[4, 5], [12, 5], [8, 9], [4, 14], [12, 14]].forEach(([x, y], k) => { O(x, y, 2, '#c8742a'); O(x, y, 1, '#f4ead2'); R(x, y - (k % 2), 1, 1, '#c8302a'); }); }],
+    ['The Clock', (R, O) => { R(3, 6, 10, 12, '#8a4a1a'); R(3, 6, 1, 12, '#d8843a'); O(8, 6, 6, '#c8742a'); O(8, 6, 5, '#f4ead2'); R(8, 2, 1, 5, '#1a1008'); R(8, 6, 4, 1, '#1a1008'); O(8, 6, 0, '#c8302a'); [[8, 1], [8, 11], [3, 6], [13, 6]].forEach(([x, y]) => R(x, y, 1, 1, '#6a3a1a')); R(6, 13, 4, 5, '#2a1408'); R(8, 13, 1, 3, '#f0c040'); O(8, 16, 1, '#f0c040'); }]],
+  grove: [
+    ['The Lantern Tree', (R, O) => { R(7, 7, 3, 11, '#3a2418'); R(3, 7, 10, 1, '#3a2418'); O(8, 4, 4, '#1e4a34'); O(4, 5, 3, '#264a2a'); O(12, 5, 3, '#264a2a'); O(7, 2, 2, '#3f6a44'); [[3, 9, '#ffd040'], [8, 9, '#ff9a4a'], [13, 9, '#ffe89a']].forEach(([x, y, c]) => { R(x, y - 1, 1, 1, '#8a6440'); R(x - 1, y, 3, 3, c); R(x, y + 1, 1, 1, '#ffffff'); }); }],
+    ['The Standing Stones', (R) => { [[0, 6, 4], [6, 3, 4], [12, 7, 4]].forEach(([x, y, w]) => { R(x, y, w, 18 - y, '#5a6a6a'); R(x, y, 1, 18 - y, '#8aa09a'); R(x, y, w, 1, '#8aa09a'); R(x + 1, y + 4, 2, 1, '#8affc0'); R(x + 1, y + 6, 1, 2, '#8affc0'); }); R(4, 2, 8, 2, '#5a6a6a'); R(4, 2, 8, 1, '#8aa09a'); R(0, 17, 16, 1, '#3f7a44'); }],
+    ['The Old Hollow Oak', (R, O) => { R(4, 8, 9, 10, '#4a3020'); R(4, 8, 2, 10, '#6a4830'); R(2, 16, 13, 2, '#4a3020'); R(7, 11, 4, 7, '#140a04'); R(8, 13, 2, 3, '#ffd040'); O(8, 4, 5, '#1e3a24'); O(4, 6, 3, '#264a2a'); O(12, 6, 3, '#264a2a'); O(7, 3, 3, '#3f6a44'); R(6, 9, 1, 1, '#ffd040'); R(11, 9, 1, 1, '#ffd040'); }]],
+  keep: [
+    ['The Broken Gate', (R) => { R(0, 3, 4, 15, '#3a2430'); R(12, 1, 4, 17, '#3a2430'); R(0, 3, 1, 15, '#5a3a4a'); R(12, 1, 1, 17, '#5a3a4a'); R(0, 2, 2, 1, '#3a2430'); R(13, 0, 2, 1, '#3a2430'); for (let k = 0; k < 4; k++) R(4 + k * 2, 5 + (k % 2) * 3, 1, 13 - (k % 2) * 3, '#8a7a8a'); R(4, 8, 5, 1, '#8a7a8a'); R(5, 17, 6, 1, '#ff6a20'); }],
+    ['The Well of Ash', (R, O) => { R(2, 10, 12, 8, '#4a3a42'); for (let k = 0; k < 4; k++) { R(2 + k * 3, 11, 2, 2, '#6a5a62'); R(3 + k * 3, 14, 2, 2, '#6a5a62'); } R(3, 9, 10, 2, '#ff6a20'); R(5, 9, 5, 1, '#ffc040'); R(2, 3, 1, 7, '#2a1a22'); R(13, 3, 1, 7, '#2a1a22'); R(1, 1, 14, 2, '#5a1a1a'); R(8, 3, 1, 4, '#8a7a8a'); }],
+    ['The Bone Organ', (R) => { [6, 3, 1, 0, 1, 3, 6].forEach((y, k) => { R(1 + k * 2, y + 2, 1, 11 - y, '#e8dcc8'); R(1 + k * 2, y + 1, 1, 1, '#ffffff'); R(1 + k * 2, y + 8, 1, 1, '#1a0c14'); }); R(0, 13, 16, 3, '#3a2430'); for (let k = 0; k < 7; k++) R(1 + k * 2, 14, 1, 1, '#ffffff'); R(1, 16, 14, 2, '#24141c'); }],
+    ['The Iron Dancers', (R, O) => { [[4, 0], [12, 1]].forEach(([x, f]) => { O(x, 4, 1, '#8a7a8a'); R(x - 1, 6, 3, 5, f ? '#5a3a6a' : '#8a7a8a'); for (let k = 0; k < 4; k++) R(x - 1 - (f ? k : 0), 11 + k, 3 + k, 1, f ? '#8a5aa0' : '#6a5a6a'); R(x, 15, 1, 2, '#8a7a8a'); }); R(5, 7, 6, 1, '#c8b8c8'); R(1, 17, 14, 1, '#ff6a20'); }],
+    ['The Counting House', (R) => { R(1, 6, 14, 12, '#3a2430'); R(1, 6, 1, 12, '#5a3a4a'); for (let k = 0; k < 5; k++) R(1 + k, 5 - k, 14 - k * 2, 1, '#1a0c14'); for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) R(3 + x * 3, 8 + y * 4, 2, 2, (x + y) % 3 ? '#ff8a30' : '#1a0c14'); R(7, 15, 3, 3, '#0a0408'); }],
+    ['The Three Locks', (R, O) => { [[3, '#c8a040'], [8, '#a0a8b0'], [13, '#c8742a']].forEach(([x, c], k) => { const y = 7 + (k % 2) * 2; for (let a = 0; a <= 8; a++) { const t = Math.PI * a / 8; R(Math.round(x - Math.cos(t) * 1.6), Math.round(y - 1 - Math.sin(t) * 3), 1, 1, '#e8dcc8'); } R(x - 2, y, 5, 6, c); R(x, y + 2, 1, 2, '#0a0408'); }); R(0, 16, 16, 2, '#2a1a22'); R(4, 16, 3, 1, '#ff6a20'); }],
+    ['The Silent Stage', (R) => { R(0, 1, 16, 2, '#8a1a2a'); R(0, 3, 3, 11, '#a8243a'); R(13, 3, 3, 11, '#a8243a'); R(1, 3, 1, 11, '#5a0e1a'); R(14, 3, 1, 11, '#5a0e1a'); R(3, 3, 10, 11, '#140810'); R(7, 7, 1, 7, '#c8b8c8'); R(5, 13, 5, 1, '#c8b8c8'); R(6, 6, 3, 1, '#c8b8c8'); R(0, 14, 16, 4, '#4a2a1a'); R(0, 14, 16, 1, '#8a5a3a'); }],
+    ['Fretloom’s Hall', (R) => { R(5, 3, 6, 15, '#24141c'); R(5, 3, 1, 15, '#4a2a3a'); R(1, 7, 4, 11, '#1a0c14'); R(11, 7, 4, 11, '#1a0c14'); for (const x of [1, 3, 5, 7, 9, 11, 13]) R(x, x > 4 && x < 11 ? 2 : 6, 1, 1, '#3a2430'); R(7, 5, 2, 3, '#f0c040'); R(6, 11, 4, 7, '#ff3a10'); R(7, 12, 2, 6, '#ffc040'); R(3, 10, 1, 2, '#ff6a20'); R(12, 10, 1, 2, '#ff6a20'); R(8, 0, 1, 2, '#8a7a8a'); }]],
 };
+// the place of a stone: its world's, in order; an app whose world has more lessons goes round again. The last stone keeps the boss's
+const placeOf = (mi, li) => { const P = PLACES[ARENAS[Math.min(ARENAS.length - 1, mi)].scene], n = MODULES[mi].lessons.length; return li >= n - 1 || li < 0 ? P[P.length - 1] : P[li % Math.max(1, P.length - 1)]; };
+const placeOfStone = idx => { const l = LESSONS[idx]; return placeOf(l.mod, idx - LESSONS.findIndex(x => x.mod === l.mod)); };
+function drawPlace(g, [, draw], x0, y0, k = 1, tint = c => c) {
+  const R = (x, y, w, hh, c) => { g.fillStyle = tint(c); g.fillRect(x0 + x * k, y0 + y * k, w * k, hh * k); }, O = (cx, cy, r, c) => { for (let dy = -r; dy <= r; dy++) { const w = Math.floor(Math.sqrt(Math.max(0, r * r - dy * dy))); R(cx - w, cy + dy, 2 * w + 1, 1, c); } }; draw(R, O); }
+function placeTile(place, night) { const cv = h('canvas', {width: 18, height: 20, class: 'wplace', 'aria-hidden': 'true'}), g = cv.getContext('2d'); g.fillStyle = 'rgba(16,10,30,.28)'; g.fillRect(2, 18, 15, 1); g.fillRect(4, 19, 11, 1); drawPlace(g, place, 1, 1, 1, c => night ? nightOf(c, .35) : c); return cv; }
+
+/* ---- the ways. Where a world's stones lie (px, in a field 128 high), and how its path is drawn between them. No two alike:
+   a lane, a stair, a beanstalk, a figure of eight, cloud hops, ice slides, pipes, a spiral, a causeway */
+const WAY_S = 116, WAY_H = 128;
+const WAYS = {
+  meadow: n => Array.from({length: n}, (_, i) => [i * WAY_S, WAY_H * (.5 + .5 * Math.sin(i * 1.05 + .5))]),
+  dunes: n => Array.from({length: n}, (_, i) => [i * WAY_S, WAY_H * Math.abs(i - (n - 1) / 2) / Math.max(.5, (n - 1) / 2)]),
+  giant: n => Array.from({length: n}, (_, i) => [i * WAY_S, WAY_H * (1 - i / Math.max(1, n - 1))]),
+  shoals: n => { const loop = [[0, 1], [0, 0], [1, 0], [2, 1], [3, 1], [3, 0], [2, 0], [1, 1]]; return Array.from({length: n}, (_, i) => { const [x, y] = loop[i % 8]; return [(x + 4 * Math.floor(i / 8)) * WAY_S * 1.25, y * WAY_H]; }); },
+  sky: n => { const a = Math.ceil(n / 2); return Array.from({length: n}, (_, i) => i < a ? [i * WAY_S * 1.3, WAY_H] : [(2 * a - 1 - i) * WAY_S * 1.3 - (n % 2 ? 0 : 0), 0]); },
+  frost: n => { const a = Math.ceil(n / 2); return Array.from({length: n}, (_, i) => i < a ? [i * WAY_S * 1.35, 0] : [(i - a + (n % 2 ? .5 : 0)) * WAY_S * 1.35 + 40, WAY_H]); },
+  pipes: n => Array.from({length: n}, (_, i) => [Math.floor(i / 2) * WAY_S * 1.5, [1, 0, 0, 1][i % 4] * WAY_H]),
+  grove: n => { const K = 2 + Math.max(0, n - 5) * .5, out = [[0, WAY_H], [0, 0], ...Array.from({length: Math.max(0, n - 5)}, (_, i) => [(i + 1) * K / (n - 4), 0]), [K, 0], [K, WAY_H], [K / 2, WAY_H * .92]]; return (n >= 5 ? out : n === 4 ? [out[0], out[1], [2, 0], [1.4, WAY_H]] : n === 3 ? [[0, WAY_H * .8], [1.1, 0], [2, WAY_H]] : out.slice(0, n)).map(([x, y]) => [x * WAY_S * 1.15, y]); },
+  keep: n => Array.from({length: n}, (_, i) => [i * WAY_S, WAY_H * .5]),
+};
+// on a phone the same way stands on its end: down the land, or up it
+function wayOf(scene, n, upright) { let P = WAYS[scene](n); if (upright) { const X = Math.max(...P.map(p => p[0])), flip = scene === 'giant' || scene === 'sky'; P = P.map(([x, y]) => [scene === 'keep' ? 60 : y / WAY_H * 124, (flip ? X - x : x) * (scene === 'giant' ? 1 : scene === 'keep' || scene === 'meadow' || scene === 'dunes' ? .88 : .84)]); } const x0 = Math.min(...P.map(p => p[0])), y0 = Math.min(...P.map(p => p[1])); return P.map(([x, y]) => [Math.round(x - x0), Math.round(y - y0)]); }
+// the line from one stone to the next, in art pixels
+function wayLine(scene, pts, k) {
+  const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], out = [], seg = (a, b, c, e) => { const n = Math.max(1, Math.ceil(Math.hypot(c - a, e - b))); for (let t = 0; t <= n; t++) out.push([a + (c - a) * t / n, b + (e - b) * t / n]); }, N = Math.max(8, Math.ceil(Math.hypot(x2 - x1, y2 - y1)) * 2);
+  if (scene === 'pipes') { const mx = (x1 + x2) / 2; if (Math.abs(x2 - x1) < 6 || Math.abs(y2 - y1) < 6) seg(x1, y1, x2, y2); else { seg(x1, y1, mx, y1); seg(mx, y1, mx, y2); seg(mx, y2, x2, y2); } }
+  else if (scene === 'dunes') { const s = 4; for (let i = 0; i < s; i++) { const a = x1 + (x2 - x1) * i / s, b = y1 + (y2 - y1) * i / s, c = x1 + (x2 - x1) * (i + 1) / s, e = y1 + (y2 - y1) * (i + 1) / s; seg(a, b, c, b); seg(c, b, c, e); } }
+  else if (scene === 'frost' || scene === 'keep') seg(x1, y1, x2, y2);
+  else if (scene === 'giant') for (let i = 0; i <= N; i++) { const t = i / N, a = t * Math.PI * 4, r = 5.5 * Math.sin(Math.PI * t); out.push([x1 + (x2 - x1) * t - Math.sin(a) * r, y1 + (y2 - y1) * t + (Math.cos(a) - 1) * r]); }
+  else if (scene === 'sky') for (let i = 0; i <= N; i++) { const t = i / N; out.push([x1 + (x2 - x1) * t + (Math.abs(x2 - x1) < 8 ? 12 * Math.sin(Math.PI * t) : 0), y1 + (y2 - y1) * t - (Math.abs(x2 - x1) < 8 ? 0 : 9 * Math.sin(Math.PI * t))]); }
+  else { const p0 = pts[k - 1] || [x1 * 2 - x2, y1 * 2 - y2], p3 = pts[k + 2] || [x2 * 2 - x1, y2 * 2 - y1], c = (a, b, d, e, t) => .5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t ** 3); for (let i = 0; i <= N; i++) { const t = i / N; out.push([c(p0[0], x1, x2, p3[0], t), c(p0[1], y1, y2, p3[1], t)]); } }
+  return out; }
+function paintWay(ctx, scene, lines, night) {
+  const d = c => night ? nightOf(c, .4) : c, at = (p, r, c) => DISC(ctx, Math.round(p[0]), Math.round(p[1]), r, d(c)), R = (x, y, w, hh, c) => { ctx.fillStyle = d(c); ctx.fillRect(Math.round(x), Math.round(y), w, hh); }, all = f => lines.forEach(L => { let gone = 0; L.forEach((p, i) => { if (i) gone += Math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]); f(p, gone, L, i); }); }), every = (n, off, f) => lines.forEach(L => { let next = off, gone = 0; for (let i = 1; i < L.length; i++) { gone += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); if (gone >= next) { f(L[i], Math.round((next - off) / n), Math.abs(L[i][0] - L[i - 1][0]) >= Math.abs(L[i][1] - L[i - 1][1])); next += n; } } });
+  ctx.save(); ctx.translate(1, 2); all(p => DISC(ctx, Math.round(p[0]), Math.round(p[1]), 3, 'rgba(16,10,30,.05)')); ctx.restore();
+  if (scene === 'meadow') { all(p => at(p, 4, '#8a5a30')); all(p => at(p, 3, '#d8b070')); all(p => at(p, 1, '#e8c890')); every(9, 4, (p, k) => { R(p[0] + (k % 2 ? 4 : -5), p[1] - 1, 1, 2, '#73c257'); if (k % 3 === 0) R(p[0] + (k % 2 ? 5 : -6), p[1] - 2, 1, 1, '#ffffff'); }); }
+  else if (scene === 'dunes') { all(p => at(p, 4, '#8a5420')); all(p => at(p, 3, '#e8c078')); every(4, 2, p => { R(p[0] - 1, p[1] - 3, 1, 7, '#b8843c'); R(p[0], p[1] - 3, 1, 7, '#ffe0a0'); }); }
+  else if (scene === 'giant') { all(p => at(p, 3, '#1c5a22')); all(p => at(p, 2, '#56c43e')); all(p => R(p[0] - 1, p[1] - 1, 1, 1, '#c8f08a')); every(11, 6, (p, k) => { const s = k % 2 ? 1 : -1; R(p[0] + s * 3 - 1, p[1] - 3, 3, 2, '#73c257'); R(p[0] + s * 4 - 1, p[1] - 4, 2, 1, '#a8e07a'); }); }
+  else if (scene === 'shoals') { all(p => at(p, 3, '#8ad8f0')); every(6, 3, (p, k) => { at([p[0], p[1] + 1], 2, '#5a4a3a'); at(p, 2, k % 3 ? '#c8b898' : '#e0d4b8'); R(p[0] - 1, p[1] - 1, 1, 1, '#ffffff'); }); }
+  else if (scene === 'sky') { ['#e0403a', '#f4a020', '#f4d03f', '#5fbf4a', '#3a86c0'].forEach((c, i) => all(p => R(p[0], p[1] - 2 + i, 1, 1, c))); lines.forEach(L => [L[0], L[L.length - 1]].forEach(p => { at([p[0] - 4, p[1] + 4], 3, '#d4e4f6'); at([p[0] + 4, p[1] + 4], 3, '#d4e4f6'); at([p[0], p[1] + 3], 4, '#ffffff'); })); }
+  else if (scene === 'frost') { all(p => at(p, 4, '#5a9ac0')); all(p => at(p, 3, '#bfeaf6')); all(p => R(p[0] - 1, p[1] - 1, 2, 1, '#ffffff')); every(13, 7, (p, k, flat) => R(p[0] - (flat ? 2 : 0), p[1] + 1, flat ? 4 : 1, flat ? 1 : 4, '#7fc0e0')); }
+  else if (scene === 'pipes') { all(p => at(p, 3, '#5a2e10')); all(p => at(p, 2, '#c8742a')); all((p, g, L, i) => { const q = L[i + 1] || L[i - 1], flat = Math.abs(q[0] - p[0]) >= Math.abs(q[1] - p[1]); R(p[0] - (flat ? 0 : 1), p[1] - (flat ? 1 : 0), 1, 1, '#ffc080'); }); every(14, 7, (p, k, flat) => { flat ? R(p[0] - 1, p[1] - 4, 3, 8, '#8a4a1a') : R(p[0] - 4, p[1] - 1, 8, 3, '#8a4a1a'); flat ? R(p[0], p[1] - 4, 1, 8, '#f0a860') : R(p[0] - 4, p[1], 8, 1, '#f0a860'); }); }
+  else if (scene === 'grove') { all(p => at(p, 3, '#1a120c')); all(p => at(p, 2, '#5a4430')); all((p, g) => WHASH(Math.round(p[0]), Math.round(p[1])) % 5 === 0 && R(p[0], p[1], 1, 1, '#7a6448')); every(15, 8, (p, k) => { const s = k % 2 ? 5 : -5; ctx.fillStyle = 'rgba(255,220,110,.22)'; ctx.fillRect(Math.round(p[0] + s) - 3, Math.round(p[1]) - 6, 7, 7); R(p[0] + s, p[1] - 2, 1, 4, '#3a2418'); ctx.fillStyle = '#ffe07a'; ctx.fillRect(Math.round(p[0] + s) - 1, Math.round(p[1]) - 4, 3, 2); }); }
+  else { const lava = (p, r, c) => DISC(ctx, Math.round(p[0]), Math.round(p[1]), r, c); all(p => lava(p, 6, '#7a1a0a')); all(p => lava(p, 5, '#ff5a1a')); all((p, g) => WHASH(Math.round(p[0]), 3) % 3 === 0 && (ctx.fillStyle = '#ffc040', ctx.fillRect(Math.round(p[0]), Math.round(p[1]) + (WHASH(Math.round(p[0]), 5) % 2 ? 4 : -5), 2, 1))); all(p => at(p, 3, '#1a0c10')); every(3, 1, (p, k, flat) => flat ? R(p[0] - 1, p[1] - 3, 2, 6, k % 2 ? '#5a4038' : '#6e5046') : R(p[0] - 3, p[1] - 1, 6, 2, k % 2 ? '#5a4038' : '#6e5046')); every(9, 4, (p, k, flat) => flat ? (R(p[0], p[1] - 5, 1, 3, '#a89aa0'), R(p[0], p[1] + 3, 1, 3, '#a89aa0')) : (R(p[0] - 5, p[1], 3, 1, '#a89aa0'), R(p[0] + 3, p[1], 3, 1, '#a89aa0'))); }
+}
+/*@end:places*/
 // props for each world, drawn in art pixels standing on (x, y)
 const PROPS = {
   meadow: (g, x, y, k, d) => k % 2 ? drawBush(g, x, y) : (DISC(g, x + 4, y + 6, 1, d('#ff6a6a')), DISC(g, x + 9, y + 4, 1, d('#f4d03f')), DISC(g, x + 13, y + 7, 1, d('#ffffff'))),
@@ -5960,7 +6092,8 @@ const STRIKE = {
   snapper: {shot: 'leaf', wind: 500, fly: 850, win: 290, n: 3, gap: 420}, octo: {shot: 'ball', wind: 600, fly: 1000, win: 300, n: 3, gap: 380},
   thunder: {shot: 'bolt', wind: 600, fly: 550, win: 270, n: 2, gap: 700}, yeti: {shot: 'ice', wind: 900, fly: 1300, win: 320, feint: 650},
   metro: {shot: 'note', wind: 600, fly: 900, win: 290, n: 4, gap: 500},   // a strict beat: four notes, one every half second
-  oak: {shot: 'leaf', wind: 700, fly: 1100, win: 300, n: 3, gap: 520}, gargoyle: {shot: 'laser', wind: 900, fly: 140, win: 260, n: 2, gap: 800},
+  oak: {shot: 'leaf', wind: 700, fly: 1100, win: 300, n: 3, gap: 520}, phone: {shot: 'ping', wind: 600, fly: 900, win: 280, n: 3, gaps: [420, 700]},   // three notices, and never quite when you expect them
+  gargoyle: {shot: 'laser', wind: 900, fly: 140, win: 260, n: 2, gap: 800},
   fretloom: {shot: 'note', wind: 700, fly: 950, win: 270, n: 4, gaps: [500, 250, 750]},   // a rhythm, not a beat: long, short, long
 };
 const strikeOf = kind => STRIKE[kind] || STRIKE.blob;
@@ -5987,14 +6120,48 @@ function parryShow(el, a, foe, sage, to, from) {
         Music.fx('attack'); }, () => a.remove());
   }, 110);
 }
-// a small sprite from a character bitmap, outlined automatically like the title card
-function foeSprite(kind, [line, body, lit], px) {
-  const rows = FOES[kind], w = rows[0].length + 2, hh = rows.length + 2, cv = h('canvas', {width: w, height: hh, class: 'foe', style: `width:${w * px}px;height:${hh * px}px`});
-  const g = cv.getContext('2d'), at = (x, y) => rows[y] && rows[y][x] && rows[y][x] !== '.';
-  for (let y = -1; y <= rows.length; y++) for (let x = -1; x <= rows[0].length; x++) {
-    if (at(x, y)) { const c = rows[y][x]; g.fillStyle = {h: lit, w: '#ffffff', k: '#14101c', a: '#f0c040', r: '#d8402a', c: '#f3e4c4', d: line}[c] || body; g.fillRect(x + 1, y + 1, 1, 1); }
-    else if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => at(x + a, y + b))) { g.fillStyle = line; g.fillRect(x + 1, y + 1, 1, 1); }
-  }
+/* how strong a foe looks, 0 to 10: its world, one more for a boss, 10 for the last. From 2 it is shaded and larger, from 3 it
+   has horns, from 4 its eyes burn, from 5 spikes stand along its back and its own light comes off it, and that grows. */
+const POWER_FIRE = p => p < 5 ? 0 : [2, 2.6, 3.2, 3.8, 4.4, 5.5][p - 5];
+const WORLD_FIRE = [null, null, null, null, ['#ffffff', '#b8d0ff', '#5a70d8'], ['#ffffff', '#a8f0ff', '#3a9ad8'], ['#fff3c0', '#ff9a3a', '#c8401a'], ['#e8ffd0', '#5ae08a', '#1a7a4a'], ['#ffd0f0', '#d040c0', '#5a1a8a']];
+const shadeOf = (c, k) => { const n = parseInt(c.slice(1), 16), m = k < 0 ? 0 : 255, a = Math.abs(k); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * (1 - a) + m * a).toString(16).padStart(2, '0')).join(''); };
+// a sprite from a character bitmap, outlined automatically like the title card; p is its power, wi its world
+function foePixels(kind, [line, body, lit], p) {
+  const rows = FOES[kind], W = rows[0].length, H = rows.length, put = new Map(), at = (x, y) => rows[y] && rows[y][x] && rows[y][x] !== '.', set = (x, y, c) => put.set(x + ',' + y, c), scroll = kind === 'fretloom' && STORY.form;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = rows[y][x]; if (!at(x, y)) continue;
+    const eye = c === 'k' && ['w', 'c'].some(q => [rows[y][x - 1], rows[y][x + 1], (rows[y - 1] || '')[x], (rows[y + 1] || '')[x]].includes(q));
+    let col = {h: lit, w: '#ffffff', k: '#14101c', a: '#f0c040', r: '#d8402a', c: '#f3e4c4', d: line}[c] || body;
+    if (p >= 2 && (c === 'o' || c === 'h')) { if (y > H * .72 || !at(x + 1, y)) col = shadeOf(col, -.22); else if (!at(x, y - 1) || !at(x - 1, y)) col = shadeOf(col, .16); }
+    if (p >= 4 && eye) col = '#ff2a1a'; if (p >= 7 && c === 'w') col = '#ffe066';
+    if (scroll && !'crk'.includes(c) && (x + y * 2) % 11 < 4) col = (x + y * 2) % 11 === 0 ? '#a8905c' : y % 2 ? '#efe2bd' : '#d8c594';      // bound in the Scroll
+    set(x, y, col); }
+  if (p >= 3 && !scroll) { const top = [...Array(W).keys()].map(x => { for (let y = 0; y < H; y++) if (at(x, y)) return y; return 99; }), solid = top.map((y, x) => [x, y]).filter(q => q[1] < H * .6), horn = shadeOf(line, .1), tip = p >= 7 ? '#ffe9b0' : '#f4ead2';
+    const n = Math.floor(p / 2), a = solid[Math.floor(solid.length * .22)], b = solid[Math.ceil(solid.length * .78) - 1];
+    if (a && b && b[0] - a[0] > 2) for (const [q, s] of [[a, -1], [b, 1]]) for (let k = 0; k <= n + 1; k++) { const x = q[0] + s * Math.round((n + 1) * .7 * Math.sin(k / (n + 1) * 1.5)), y = q[1] - k, w = k > n ? 1 : k > n / 2 ? 2 : 3; for (let i = 0; i < w; i++) set(x - (s > 0 ? i : 0) + (s < 0 ? i : 0), y, k > n * .55 ? tip : horn); }
+    if (p >= 6) for (let i = 2; i < solid.length - 1; i += 3) { const [x, y] = solid[i]; if (Math.abs(x - a[0]) < 3 || Math.abs(x - b[0]) < 3) continue; for (let k = 1; k <= (p > 7 ? 2 : 1); k++) set(x, y - k, k > 1 ? tip : horn); }
+    if (p >= 8) for (let y = Math.floor(H * .45); y < H * .8; y += 4) { let l = 0, r = W - 1; while (l < W && !at(l, y)) l++; while (r > 0 && !at(r, y)) r--; if (l < r) for (let k = 1; k <= 2; k++) { set(l - k, y - k + 1, tip); set(r + k, y - k + 1, tip); } } }
+  const out = new Map(put); for (const k of put.keys()) { const [x, y] = k.split(',').map(Number); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (x + i) + ',' + (y + j); if (!put.has(q)) out.set(q, line); } }
+  return [out, W, H];
+}
+/* what the Scroll always was. A black slab lit from inside: the feed runs up its glass for ever behind two eyes, the
+   notices pile up at its corner, and its charging cables reach for you. */
+function phonePaint(g, t, ox, oy) {
+  const R = (x, y, w, hh, c) => { g.fillStyle = c; g.fillRect(ox + x, oy + y, w, hh); };
+  for (const s of [-1, 1]) for (let k = 0; k < 15; k++) { const x = (s < 0 ? 0 : 17) + s * Math.round(1 + k * .42), y = 15 + Math.round(k * .5 + Math.sin(k * .7 + t * .45 + s) * 2.2); R(x - 1, y - 1, 3, 3, '#0a0a12'); R(x, y, 1, 1, '#e8ecf8'); if (k === 14) { R(x - 1, y - 1, 3, 3, '#c8ccd8'); R(x + (s < 0 ? -2 : 2), y - 1, 1, 1, '#ffd040'); R(x + (s < 0 ? -2 : 2), y + 1, 1, 1, '#ffd040'); } }
+  R(0, 1, 18, 30, '#0a0a12'); R(1, 0, 16, 32, '#0a0a12'); R(1, 1, 16, 30, '#3a3d4e'); R(1, 1, 1, 30, '#8a90a8'); R(2, 2, 14, 28, '#05060c'); R(18, 8, 1, 4, '#5a5f74');
+  const cards = ['#ff3d6e', '#ffb02e', '#3dd6ff', '#8a5bff', '#38e08a', '#ff6a3d'];
+  for (let y = 0; y < 26; y++) { const v = y + t, card = Math.floor(v / 7), in7 = v % 7; if (in7 === 6) continue; const c = cards[card % 6]; if (in7 < 4) R(3, 3 + y, 12, 1, shadeOf(c, -.35 + in7 * .1)); else R(3, 3 + y, in7 === 4 ? 9 : 6, 1, '#5a6078'); }
+  const blink = t % 23 === 0; for (const x of [4, 10]) { R(x - 1, 9, 6, 5, '#05060c'); if (blink) R(x, 11, 4, 1, '#ffffff'); else { R(x, 9, 4, 4, '#ffffff'); R(x + (x < 9 ? 2 : 0), 10, 2, 3, '#ff1a2a'); R(x + (x < 9 ? 0 : 2), 9, 2, 1, '#05060c'); } }
+  R(3, 18, 12, 6, '#05060c'); for (let x = 0; x < 11; x++) R(3 + x, 19 + (x % 2 ? 1 : 0), 1, 3 - (x % 2) + ((t >> 2) % 2), '#ffffff'); R(6, 2, 6, 1, '#14161f'); R(6, 29, 6, 1, '#c8ccd8');
+  const n = 3 + ((t >> 3) % 7); R(13, -3, 8, 7, '#0a0a12'); R(14, -4, 6, 9, '#0a0a12'); R(14, -3, 6, 7, '#ff2338'); g.fillStyle = '#ffffff'; DIG[String(n)].forEach((row, r) => [...row].forEach((b, c) => { if (b === '1') g.fillRect(ox + 15 + c + (n === 1 ? 0 : 0), oy - 2 + r, 1, 1); })); }
+/* a foe on a canvas of its own. It fills its holder, and its horns and its light spill out round it without moving it */
+function foeSprite(kind, col, p = 0, wi = 0) {
+  const phone = kind === 'phone', fire = POWER_FIRE(p), pad = Math.ceil(fire) + (p >= 3 || phone ? 7 : 1), [put, W, H] = phone ? [null, 18, 32] : foePixels(kind, col, p), cw = W + 2 * pad, ch = H + 1 + pad;
+  const cv = h('canvas', {width: cw, height: ch, class: 'foe', 'data-power': p, style: `width:${cw / W * 100}%;height:auto;margin:${-(pad - 1) / W * 100}% 0 0 ${-pad / W * 100}%`}), g = cv.getContext('2d'), own = new Map();
+  if (phone) for (let y = 0; y < 32; y++) for (let x = 0; x < 18; x++) own.set((x + pad) + ',' + (y + pad), 1); else for (const [k, c] of put) { const [x, y] = k.split(',').map(Number); own.set((x + pad) + ',' + (y + pad), c); }
+  const burn = fire && auraOf(own, cw, ch, fire), tones = phone ? ['#ffffff', '#7ab8ff', '#5a3dff'] : p >= 10 ? ['#ffe9a0', '#a03ac0', '#2a0a3a'] : WORLD_FIRE[wi] || WORLD_FIRE[8];
+  const paint = t => { g.clearRect(0, 0, cw, ch); if (burn) burn(g, t, tones); if (phone) return phonePaint(g, t, pad, pad); for (const [k, c] of own) { const [x, y] = k.split(',').map(Number); g.fillStyle = c; g.fillRect(x, y, 1, 1); } };
+  if (burn || phone) flicker(cv, paint); else paint(0);
   return cv;
 }
 // night: pull every colour toward a deep indigo (lights and stars are drawn separately, undimmed)
@@ -6079,19 +6246,27 @@ function paintArena(cv, scene, night) {
   }
 }
 // the arena element: the painted world, its name, the wizard (the quiz's existing sage holder) and the critter
-function arena(mod, sage, {short = false, foe: F = null} = {}) {
+function arena(mod, sage, {short = false, foe: F = null, at = null} = {}) {
   const wi = Math.max(0, Math.min(ARENAS.length - 1, mod)), A = ARENAS[wi], night = isMoon();
   F = F || {kind: A.foe, col: A.foeCol, name: '', boss: null};
   const cv = h('canvas', {width: 180, height: short ? 30 : 42, class: 'arena-bg', 'aria-hidden': 'true'});
   paintArena(cv, A.scene, night);
-  // a boss is sized to the arena (its width a share of the arena's), so it stands as tall on a phone as on the iPad
-  const foe = foeSprite(F.kind, night && F.boss !== 'final' ? F.col.map(c => nightOf(c, .25)) : F.col, short ? 3 : 4);
-  if (F.boss) { foe.style.width = '100%'; foe.style.height = 'auto'; }
-  const el = h('div', {class: 'arena' + (short ? ' short' : '') + (F.boss ? ' boss ' + F.boss : ''), role: 'img', 'aria-label': `World ${wi + 1}: ${A.name}` + (F.name ? ` · ${F.boss ? 'boss: ' : ''}${F.name}` : '')}, cv,
-    h('div', {class: 'arena-name'}, `WORLD ${wi + 1} · ${A.name.toUpperCase()}`),
+  if (at) { const g = cv.getContext('2d'), k = short ? 1 : 2, w = 16 * k, y = cv.height - 9 + 1 - 18 * k; g.fillStyle = 'rgba(16,10,30,.3)'; g.fillRect(90 - w / 2 - 2, cv.height - 8, w + 4, 2); drawPlace(g, at, 90 - w / 2, y, k, c => night ? nightOf(c, .4) : c); }
+  /* a foe's strength is its world's (foeSprite), and so is its size: a share of the arena, so it stands as tall on a phone as
+     on the iPad. Whoever only talks (the Luthier) has none. */
+  const power = F.boss === 'final' ? 10 : F.kind === 'luthier' ? 0 : wi + (F.boss ? 1 : 0), dim = f => night && f.boss !== 'final' ? f.col.map(c => nightOf(c, .25)) : f.col;
+  const foe = foeSprite(F.kind, dim(F), power, wi), sizeOf = f => `width:${f.kind === 'phone' ? 10.5 : f.boss === 'final' ? 8.5 : f.boss ? 11 + wi * .35 : f.kind === 'luthier' ? 8 : Math.min(11.5, 8 + wi * .4)}%${f.boss ? '' : ';min-width:44px'}`;
+  const el = h('div', {class: 'arena' + (short ? ' short' : '') + (F.boss ? ' boss ' + F.boss : ''), role: 'img', 'aria-label': `World ${wi + 1}: ${A.name}` + (at ? `, ${at[0]}` : '') + (F.name ? ` · ${F.boss ? 'boss: ' : ''}${F.name}` : '')}, cv,
+    h('div', {class: 'arena-name'}, `WORLD ${wi + 1} · ${(at ? at[0] : A.name).toUpperCase()}`),
     F.boss ? h('div', {class: 'arena-bossname'}, F.boss === 'final' ? 'FINAL BOSS · ' + APP.name.toUpperCase() : `BOSS · ${F.name.toUpperCase()}`) : '',
-    h('div', {class: 'arena-foe', style: F.boss === 'final' ? 'width:6.5%' : F.boss ? 'width:11%' : ''}, foe));
+    h('div', {class: 'arena-foe', style: sizeOf(F)}, foe));
   el.foe = F;
+  // the foe turns into another where it stands: a white-out, a shake, and there it is
+  el.become = (G, after = () => {}) => { const holder = el.querySelector('.arena-foe'), old = holder.querySelector('.foe'), swap = () => { const nu = foeSprite(G.kind, dim(G), 10, wi); old.replaceWith(nu); holder.style.cssText = sizeOf(G); el.foe = G; el.classList.add('phone');
+      const b = el.querySelector('.arena-bossname'); if (b) b.textContent = 'FINAL FORM · ' + G.name.toUpperCase(); };
+    if (REDUCED.matches) { swap(); after(); return; }
+    Music.fx('foe'); old.animate([{filter: 'none', transform: 'none'}, {filter: 'brightness(4) saturate(0)', transform: 'scale(1.25,.8)'}, {filter: 'brightness(8) saturate(0)', transform: 'scale(.2,1.9)'}], {duration: 620, easing: 'steps(9)', fill: 'forwards'});
+    setTimeout(() => { swap(); el.classList.remove('shake', 'parryflash'); void el.offsetWidth; el.classList.add('shake', 'parryflash'); setTimeout(after, 500); }, 620); };
   if (sage) { sage.classList.add('arena-sage'); el.append(sage); }
   // the battle HUD: your hearts top right, the critter's HP bar over its head
   const hearts = h('div', {class: 'arena-hearts', 'aria-label': 'hearts'}), hp = h('div', {class: 'arena-hp', 'aria-hidden': 'true'}, h('i'));
@@ -6100,7 +6275,8 @@ function arena(mod, sage, {short = false, foe: F = null} = {}) {
     el.classList.add('battle');
     const was = hearts.querySelectorAll('.heart.full').length;
     hearts.replaceChildren(...Array.from({length: max}, (_, k) => heartSprite(k < left, k === left && was > left)));
-    hearts.setAttribute('aria-label', `${left} of ${max} hearts`);
+    if (el.guard) hearts.prepend(...Array.from({length: el.guard}, shieldSprite));      // armour still to be spent
+    hearts.setAttribute('aria-label', `${left} of ${max} hearts` + (el.guard ? `, armour for ${el.guard}` : ''));
     hp.firstChild.style.width = Math.max(0, foeLeft / foeMax * 100) + '%'; hp.classList.toggle('low', foeLeft / foeMax <= .34);
   };
   const flyer = (kind, from, to, done, size = '') => {   // a spell crossing the arena; reduced motion skips the flight, not the result
@@ -6249,9 +6425,13 @@ FOES.luthier = ['....oooo....', '...oooooo...', '.oooooooooo.', '...hhhhhh...', 
 const LUTHIER = {kind: 'luthier', col: ['#2a1a10', '#6a4a2a', '#f0c8a0'], name: 'The Luthier', boss: null};
 const bossOf = k => ({kind: BOSSES[k].key, col: BOSSES[k].col, name: BOSSES[k].name, boss: 'world'});
 const FRET_ACTOR = {kind: 'fretloom', col: FRETLOOM_BOSS.col, name: 'Fretloom', boss: 'final'};
-// The idea (Trevor, 27 Dec 2026): anybody can buy a guitar; a wizard is someone who has won back their attention.
-// who: '' the telling · 'you' the hero · 'luthier' · 'foe' whoever stands on the right. 'grow' marks the line on which
-// the hero changes into his next look.
+const PHONE_ACTOR = {kind: 'phone', col: ['#0a0a12', '#5a3dff', '#7ab8ff'], name: 'The Endless Scroll', boss: 'final'};      // what it always was: the last boss's true form
+/* The idea (Trevor, 27 and 28 Dec 2026): anybody can buy a guitar; a wizard is someone who has won back their attention.
+   It all leads to the last words of the game, VOW, his own and never to be reworded. The hero finds them a piece at a
+   time: I choose (world 1), cultivate (3), the magic within me (5), sovereign (7), free (8).
+   who: '' the telling · 'you' the hero · 'luthier' · 'foe' whoever stands on the right. A third word on a line: 'grow', the
+   hero changes into his next look; 'reveal', the foe shows its true form; 'vow', the line is proclaimed. */
+const VOW = 'I am sovereign, I am free. I choose to cultivate the magic within me.';
 const STORY = {
   intro: {title: 'The Endless Scroll', world: 0, actor: LUTHIER, lines: [
     ['', 'Long ago the land was strung like a guitar: six great strings from the Meadow to the Frost, and at the heart of it Fretloom, the loom where every song is woven.'],
@@ -6261,26 +6441,29 @@ const STORY = {
     ['luthier', 'You there, with the guitar on your back. How long have you been looking at that thing?'],
     ['you', 'The Scroll? A minute or so.'],
     ['luthier', 'It’s spring. You sat down in the autumn.'],
-    ['luthier', 'Anybody can buy a guitar. What makes a wizard can’t be bought. It’s locked away inside you, and only your whole attention will open it.'],
+    ['luthier', 'Anybody can buy a guitar. What makes a wizard can’t be bought. It’s a magic you already have, locked away inside you, and only your whole attention will open it.'],
     ['you', 'I only know three chords.'],
     ['luthier', 'Then give me ten minutes of those. Start with the parts of the guitar. And mind the blobs: they go for anyone who’s half listening.']]},
   w1: {title: 'The Low E', world: 1, actor: LUTHIER, lines: [
     ['', 'The Clover Toad coughs up something long and silver: the low E string, thickest of the six.'],
-    ['', 'You reach for the Scroll, out of habit. Then you notice you haven’t thought of it all morning.'],
+    ['', 'You reach for the Scroll, out of habit. Your hand stops halfway.'],
+    ['you', 'I could look. I’d rather play.'],
+    ['luthier', 'Say that the short way.'],
+    ['you', 'I choose.'],
     ['', 'The colour comes back into things. Into you, too.', 'grow'],
-    ['luthier', 'That’s how it starts. Ten minutes that were all yours.'],
-    ['luthier', 'Next, the Sunbaked Dunes. The Sand Wyrm has the A string, and it knows every note on the neck. You’ll need to know them too.']]},
+    ['luthier', 'Two words. Hang on to them. Next, the Sunbaked Dunes. The Sand Wyrm has the A string, and it knows every note on the neck. You’ll need to know them too.']]},
   w2: {title: 'The A String', world: 2, actor: LUTHIER, lines: [
     ['', 'The Sand Wyrm sinks beneath the dunes and leaves the A string behind, humming.'],
     ['luthier', 'The whole neck! How did you do it?'],
     ['you', 'One string at a time. Honestly, some of it was boring.'],
     ['luthier', 'And you stayed. That’s devotion. It looks very plain from close up.'],
-    ['', 'Something has found its way round your waist: a sash the colour of the sun.', 'grow'],
+    ['', 'Your hair has grown out gold. You’ve been at this longer than you thought, and never once checked how long.', 'grow'],
     ['luthier', 'The Giant’s Garden is next, where everything grows to a beat. Keep your strumming hand moving, or the vines will keep it for you.']]},
   w3: {title: 'The D String', world: 3, actor: LUTHIER, lines: [
     ['', 'The Great Snapper’s vines unwind. Tangled in them: the D string.'],
-    ['', 'Your hair has grown. You’ve been at this longer than you thought, and never once checked how long.', 'grow'],
-    ['luthier', 'Nothing in this garden grew in a day. The rain kept coming back, that’s all. So did you.'],
+    ['luthier', 'You can’t make a garden grow. You turn up, you water it, you pull the weeds, and tomorrow you do it again. There’s a word for that: cultivate.'],
+    ['you', 'So that’s what practising is.'],
+    ['', 'A thin silver circlet settles on your brow, as if it had been waiting for you to keep still.', 'grow'],
     ['luthier', 'Halfway there. Down in the Shoals, an octopus plays chords with all eight arms.'],
     ['you', 'I have four fingers.'],
     ['luthier', 'Then make them count.']]},
@@ -6288,55 +6471,62 @@ const STORY = {
     ['', 'The Eightfold Octopus lets go of the G string: reluctantly, one arm at a time.'],
     ['you', 'My fingertips are sore.'],
     ['luthier', 'They’re turning into a guitarist’s. When did the Scroll ever leave you anything to keep?'],
-    ['', 'The sea has dyed your cloak. People on the shore have stopped to listen, and you haven’t noticed them.', 'grow'],
+    ['', 'The sea has dyed your cloak, and left gold along its hem. People on the shore have stopped to listen, and you haven’t noticed them.', 'grow'],
     ['luthier', 'Up into the Cloudtops now, where intervals and keys rule the sky.'],
     ['luthier', 'The Thunderhead holds the B string. The odd one out: tuned a third above the G, not a fourth.']]},
   w5: {title: 'The B String', world: 5, actor: LUTHIER, lines: [
-    ['', 'The lightning fizzles out. The B string drifts down like a kite string.'],
-    ['', 'It’s very quiet up here. Quiet used to send you straight to the Scroll. Now you listen to it.'],
-    ['', 'A thin silver circlet settles on your brow, as if it had been waiting for you to sit still.', 'grow'],
-    ['you', 'I can hear where a chord wants to go.'],
-    ['luthier', 'Nobody gave you that. You unlocked it.'],
+    ['', 'The Thunderhead breaks apart. The B string drifts down like a kite string, with the last of the lightning running along it.'],
+    ['', 'The lightning looks for a way to the ground, and finds you.', 'grow'],
+    ['you', 'Where did all this come from?'],
+    ['luthier', 'From in there. It always was. I only told you where to listen.'],
+    ['you', 'The magic within me.'],
+    ['luthier', 'Careful how you say that. Things will start to happen.'],
     ['luthier', 'One string left. The high e is frozen deep in Frostfall. Walk every scale and mode, and the Frost Yeti will melt.']]},
   w6: {title: 'The High E', world: 6, actor: LUTHIER, lines: [
     ['', 'The Frost Yeti thaws into a puddle of very embarrassed snow. The high e glitters in the ice.'],
     ['', 'A child from the valley has been watching you play. “How do you do that?” she whispers. “Is it magic?”'],
     ['you', 'It’s… mostly scales.'],
     ['luthier', 'From where she’s standing, it’s magic.'],
-    ['', 'She gives you a mantle of white fur, so your hands stay warm enough to play.', 'grow'],
+    ['', 'She holds up a mantle of white fur to keep you warm. As you take it, the air around you begins to shine.', 'grow'],
     ['luthier', 'All six strings! But strings on a bare plank won’t sing. In the Copperworks, the Metronome Engine forged Fretloom’s frets, and keeps them. Go up the neck and earn them back.']]},
   w7: {title: 'The Golden Frets', world: 7, actor: LUTHIER, lines: [
     ['', 'The Metronome Engine ticks once more, and stops. Its gears spill out twelve golden frets.'],
-    ['luthier', 'You played it slowly, over and over, until it was easy. Do you know how rare that’s become?'],
-    ['you', 'I lost count of the times.'],
-    ['', 'Gold runs up the neck of your guitar, and along the hem of your cloak.', 'grow'],
-    ['luthier', 'Strings and frets. Now Fretloom needs a body: heartwood.'],
-    ['luthier', 'The Old Hollow Oak in Twilight Grove knows how every song is built: verse, chorus, bridge. Ask it nicely. Then less nicely.']]},
+    ['luthier', 'Everyone in this place jumps when it ticks. You played slowly until you were ready. Who decides where your attention goes?'],
+    ['you', 'I do.'],
+    ['luthier', 'There’s an old word for that. Sovereign.'],
+    ['', 'Gold runs up the neck of your guitar, and doesn’t stop there. It runs on into your hair.', 'grow'],
+    ['luthier', 'Now Fretloom needs a body: heartwood. The Old Hollow Oak in Twilight Grove knows how every song is built: verse, chorus, bridge. Ask it nicely. Then less nicely.']]},
   w8: {title: 'The Heartwood', world: 8, actor: LUTHIER, lines: [
     ['', 'The Old Hollow Oak bows, and offers a block of heartwood that hums when you hold it.'],
-    ['', 'Your own old guitar hums back, and begins to glow.', 'grow'],
-    ['you', 'I wasn’t practising last night. I just wanted to play.'],
-    ['luthier', 'That’s passion. It’s the last lock, and it opens from the inside.'],
+    ['you', 'I wasn’t practising last night. Nobody told me to play. I just wanted to.'],
+    ['luthier', 'That’s passion. It’s also what being free feels like.'],
+    ['', 'Your own old guitar hums back to the heartwood, and the light gets out.', 'grow'],
     ['luthier', 'Fretloom waits in the Shadow Keep, bound from end to end in the Scroll. To get in, you’ll have to read its music.'],
     ['you', 'Read music? Like… the dots?'],
     ['luthier', 'Like the dots.']]},
   final: {title: 'Fretloom', world: 8, actor: FRET_ACTOR, lines: [
     ['', 'Deep in the Keep, Fretloom hangs in the dark, wound round and round in the Scroll.'],
     ['', 'You string it: low E, A, D, G, B, high e. Twelve golden frets. A body of heartwood.'],
-    ['', 'Its soundhole opens like an eye. The Scroll is inside it, and it remembers you.'],
+    ['', 'Its soundhole opens like an eye. The Scroll is looking out of it, and it remembers you.'],
     ['foe', 'JUST… ONE… MORE.'],
     ['you', 'No, thank you. I’m playing.']]},
+  form: {title: 'What It Always Was', world: 8, actor: FRET_ACTOR, lines: [
+    ['', 'The Scroll tears loose from Fretloom, turn after turn after turn, and gathers itself up in front of you.'],
+    ['', 'It was never parchment.', 'reveal'],
+    ['foe', 'YOU HAVE 4,016 NEW REASONS TO LOOK DOWN.'],
+    ['you', 'That’s it? That’s where the whole winter went?'],
+    ['foe', 'DON’T YOU WANT TO KNOW WHAT YOU’RE MISSING?'],
+    ['you', 'I know what I was missing. I’m holding it.'],
+    ['', 'And the thing you carried all this way, locked up inside you, opens. The gold goes quiet. What comes after it is deeper.', 'grow']]},
   end: {title: 'The Wizard', world: 8, actor: LUTHIER, lines: [
-    ['', 'Fretloom rings out: one clean chord, from the Meadow to the Frost. The Scroll runs down to its last line, and there is nothing on it.'],
-    ['', 'All over the land, people look up.'],
-    ['', 'And the thing you carried all this way, locked up inside you, opens.', 'grow'],
-    ['you', 'That sounded like magic. And I know how I did it.'],
-    ['luthier', 'Both are true. That’s what a wizard is.'],
-    ['', 'And the wizard played on all evening, and lost whole hours to it, and never missed them. Every page of this book is still yours to explore.']]},
+    ['', 'The light behind the glass flickers, and goes out. For once, there is nothing more to see.'],
+    ['', 'Fretloom rings, free at last: one clean chord, from the Meadow to the Frost. All over the land, people look up.'],
+    ['luthier', 'You’ve been saying it a word at a time since the Meadow. Go on. Say all of it.'],
+    ['you', VOW, 'vow']]},
 };
 /*@end:story*/
 let STORY_ON = null;   // a promise while a stone's opening scene plays
-const STORY_ORDER = ['intro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'final', 'end'];
+const STORY_ORDER = ['intro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'final', 'form', 'end'];
 const storySeen = id => !!store.get('story.seen', {})[id];
 const storyMark = id => { const S = store.get('story.seen', {}); S[id] = 1; store.set('story.seen', S); };
 // the scene a stone opens with, the first time: the intro at the first stone, a world's tale at its first stone (or its Test out), Fretloom at the Final Challenge
@@ -6351,7 +6541,7 @@ function playStory(ids, onDone = () => {}) {
   document.querySelectorAll('.story-ov').forEach(x => x.remove());
   let si = 0, li = 0, typing = null, full = '';
   // the look a scene begins with, and the one it ends with
-  const lookIn = (id, after) => !STORY[id].lines.some(l => l[2] === 'grow') ? (id === 'intro' ? 0 : id === 'final' ? HERO_LOOKS.length - 2 : heroLook()) : (id === 'end' ? HERO_LOOKS.length - 1 : +id.slice(1)) - (after ? 0 : 1);
+  const lookIn = (id, after) => !STORY[id].lines.some(l => l[2] === 'grow') ? (id === 'intro' ? 0 : id === 'final' ? HERO_LOOKS.length - 2 : id === 'end' && STORY.form ? HERO_LOOKS.length - 1 : heroLook()) : (id === 'form' ? HERO_LOOKS.length - 1 : +id.slice(1)) - (after ? 0 : 1);
   const stageBox = h('div', {class: 'story-stage'}), who = h('div', {class: 'story-who'}), say = h('p', {class: 'story-say', 'aria-live': 'polite'});
   const nextBtn = h('button', {class: 'story-next', type: 'button', 'aria-label': 'Next'}, '▸'), skipBtn = h('button', {class: 'story-skip', type: 'button'}, 'Skip');
   const title = h('div', {class: 'story-title'});
@@ -6361,14 +6551,16 @@ function playStory(ids, onDone = () => {}) {
   const scene = () => { const S = STORY[ids[si]];
     title.textContent = S.title;
     const sage = h('div', {}, heroTile('idle', 96, lookIn(ids[si], false)));
-    const ar = arena(S.world, sage, {foe: S.actor}); ar.classList.add('story-arena'); stageBox.replaceChildren(ar); };
-  const line = () => { const S = STORY[ids[si]], [w, text, grow] = S.lines[li];
-    const speaker = w === 'you' ? 'You' : w === 'luthier' ? 'The Luthier' : w === 'foe' ? S.actor.name : '';
+    const ar = arena(S.world, sage, {foe: S.actor, at: ['final', 'form', 'end'].includes(ids[si]) ? placeOf(S.world, -1) : null}); ar.classList.add('story-arena'); stageBox.replaceChildren(ar); };
+  const line = () => { const S = STORY[ids[si]], [w, text, mark] = S.lines[li], grow = mark === 'grow'; box.classList.toggle('vow', mark === 'vow');
+    if (mark === 'reveal') stageBox.querySelector('.arena').become(PHONE_ACTOR);
+    const speaker = w === 'you' ? 'You' : w === 'luthier' ? 'The Luthier' : w === 'foe' ? stageBox.querySelector('.arena').foe.name : '';
     who.textContent = speaker; who.hidden = !speaker; box.dataset.who = w || 'tell';
     const foeEl = stageBox.querySelector('.foe'), sageEl = stageBox.querySelector('.arena-sage');
     if (foeEl) { foeEl.classList.toggle('talk', w === 'foe' || w === 'luthier'); }
     if (sageEl) sageEl.classList.toggle('talk', w === 'you');
     if (sageEl && grow) { const to = heroTile('cast', 96, lookIn(ids[si], true)); if (REDUCED.matches) sageEl.replaceChildren(to); else { sageEl.classList.add('grow'); setTimeout(() => sageEl.replaceChildren(to), 420); setTimeout(() => sageEl.classList.remove('grow'), 1200); } Music.fx('win'); }
+    if (mark === 'vow') { Music.fx('win'); if (sageEl) { sageEl.classList.remove('talk'); sageEl.replaceChildren(heroTile('cast', 96, lookIn(ids[si], true))); } }
     full = text; say.textContent = ''; clearInterval(typing);
     if (REDUCED.matches) { say.textContent = full; typing = null; return; }
     let k = 0; typing = setInterval(() => { k += 2; say.textContent = full.slice(0, k); if (k >= full.length) { clearInterval(typing); typing = null; } }, 22); };
@@ -6376,7 +6568,7 @@ function playStory(ids, onDone = () => {}) {
     if (typing) { clearInterval(typing); typing = null; say.textContent = full; return; }   // the first tap finishes the line
     const S = STORY[ids[si]];
     if (++li >= S.lines.length) { storyMark(ids[si]); li = 0; if (++si >= ids.length) { close(); return; } scene(); }
-    if (S.lines[li] && S.lines[li][2] !== 'grow') Music.fx('coin'); line(); };
+    if (S.lines[li] && !S.lines[li][2]) Music.fx('coin'); line(); };
   const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); advance(); } };
   box.addEventListener('click', e => { if (e.target.closest('.story-skip')) return; advance(); });
   skipBtn.addEventListener('click', e => { e.stopPropagation(); close(); });
@@ -6398,6 +6590,70 @@ function openStoryList() {
   document.body.append(ov);
 }
 
+/*@core:idle*/
+/* ================================================================ THE ROAD: the hero goes on walking in a small square on every page (Trevor,
+   28 Dec 2026). He meets this world's foes and picks up picks, slowly by himself and three times as fast while you play,
+   because this is a book about where your attention goes: the tile never calls for it. Tap it for the shop: hearts,
+   strings (the weapon), armour and boots, all of which count in the Quest's battles. */
+const IDLE_ON = APP.id === 'fretloom', IDLE_BASE = 12, IDLE_PLAY = 3, IDLE_AWAY = {hours: 8, speed: .25};
+const SHOP = {
+  heart: {name: ['Two hearts', 'Three hearts', 'Four hearts', 'Five hearts'], cost: [400, 2500, 12000], does: () => 'One more hit before a battle is lost.'},
+  weapon: {name: ['Worn strings', 'Bronze strings', 'Silver strings', 'Golden strings', 'Storm strings', 'Strings of light'], cost: [250, 900, 3000, 9000, 24000], does: n => `Every ${['', '6th', '5th', '4th', '3rd', '2nd'][n]} right answer in a battle strikes twice.`},
+  armor: {name: ['No armour', 'Leather', 'Chain mail', 'Dragon scale'], cost: [700, 4000, 16000], does: n => `Turns aside the first ${n === 1 ? 'hit' : n + ' hits'} of every battle.`},
+  boots: {name: ['Bare feet', 'Walking boots', 'Good boots', 'Trail boots', 'Swift boots', 'Winged boots', 'Boots of the road'], cost: [150, 450, 1300, 3800, 11000, 30000], does: n => `Finds ${idleRate(n)} picks a minute instead of ${idleRate(n - 1)}.`},
+};
+const Idle = Object.assign({n: 0, t: 0, up: {}, side: 'right'}, store.get('idle', {})); Idle.found = 0;
+const gear = k => IDLE_ON ? Math.min(SHOP[k].cost.length, (Idle.up && Idle.up[k]) || 0) : 0;
+const idleWorld = () => { const c = courseGot(), i = LESSONS.findIndex(l => !c[chapKey(l)]); return i < 0 ? ARENAS.length - 1 : Math.min(ARENAS.length - 1, LESSONS[i].mod); };
+function idleRate(boots = gear('boots')) { return Math.round(IDLE_BASE * (1 + idleWorld() * .25) * 1.35 ** boots); }      // picks a minute
+let idlePlayed = -1e9;      // when a note was last asked for (audio() stamps it)
+const idlePlaying = () => performance.now() - idlePlayed < 20000 || !!M.on;
+const idleSave = () => { const {n, up, side} = Idle; Idle.t = Date.now(); store.set('idle', {n: Math.floor(n * 100) / 100, t: Idle.t, up, side}); };
+const PICK = ['.ppppp.', 'phhpppp', 'phppppp', '.ppppd.', '..ppd..', '...d...'], pickSprite = (px = 3) => bitSprite(PICK, {p: '#ff9a3a', h: '#ffe0a0', d: '#c05a18'}, px, 'pick');
+const nice = n => { n = Math.floor(n); return n < 10000 ? n.toLocaleString('en-US') : n < 1e6 ? (n / 1000).toFixed(n < 1e5 ? 1 : 0) + 'k' : (n / 1e6).toFixed(1) + 'M'; };
+
+/* the little square: 72 x 72 art pixels. He walks, a foe comes, he casts, it bursts, a pick jumps out */
+const ROAD = [['#8fd4fa', '#4fa848', '#73c257', '#8a5428'], ['#ffd88a', '#e0a050', '#f0b860', '#c88a3a'], ['#9adcfa', '#e0689a', '#73c257', '#a86a2a'], ['#88caf6', '#3a8ed6', '#ecd08a', '#c8a860'], ['#6aaaf0', '#c8dcf4', '#ffffff', '#b8cce8'],
+  ['#c0dcf6', '#8aa6cc', '#f4f8ff', '#c8daf0'], ['#d8c8b4', '#a8603c', '#8a9098', '#5a6068'], ['#7a4a8a', '#1e4a34', '#3f7a44', '#1e3a24'], ['#2e0f2a', '#160812', '#4a2430', '#2a1a22']];
+const idleArt = {};
+function idleStamp(key, make) { if (idleArt[key]) return idleArt[key]; const cv = document.createElement('canvas'), [map, w, hh, ox, oy] = make(); cv.width = w; cv.height = hh; const g = cv.getContext('2d'); for (const [k, c] of map) { const [x, y] = k.split(',').map(Number); g.fillStyle = c; g.fillRect(x + ox, y + oy, 1, 1); } return idleArt[key] = cv; }
+const LOOP = 30;
+function idlePaint(g, t, look, wi) {
+  const S = 72, GY = 56, [sky, hill, top, soil] = ROAD[wi], loop = Math.floor(t / LOOP), k = t % LOOP, foeKind = ROSTER[wi][loop % 3], walk = k < 15 || k > 24, sx = loop * 21 + Math.min(k, 15) + Math.max(0, k - 24);
+  g.fillStyle = sky; g.fillRect(0, 0, S, S); g.fillStyle = hill; for (let x = 0; x < S; x++) { const y = 40 + Math.round(5 * Math.sin((x + sx * .5) / 11) + 3 * Math.sin((x + sx * .5) / 5)); g.fillRect(x, y, 1, GY - y); }
+  g.fillStyle = soil; g.fillRect(0, GY, S, S - GY); g.fillStyle = top; g.fillRect(0, GY, S, 3); for (let x = -(sx * 2 % 12); x < S; x += 12) g.fillRect(x, GY + 6, 4, 1);
+  const pose = k >= 15 && k < 19 ? 'cast' : walk ? (t % 4 < 2 ? 'step' : 'step2') : 'idle', hero = idleStamp('h' + look + pose, () => [heroPixels(look, pose), HERO_W, HERO_H, 0, 0]), f = HERO_HAS[look], hx = -6, hy = GY + 2 - HERO_H;
+  if (f.aura) { const key = look + pose, fire = HERO_FIRE[key] || (HERO_FIRE[key] = auraOf(heroPixels(look, pose), HERO_W, HERO_H, f.aura[0])); g.save(); g.translate(hx, hy); fire(g, t, f.aura[1]); g.restore(); }
+  g.drawImage(hero, hx, hy);
+  if (k < 20) { const col = FOE_COL[foeKind] || ARENAS[wi].foeCol, foe = idleStamp('f' + foeKind + wi, () => { const [m] = foePixels(foeKind, col, Math.min(wi, 6)); return [m, 26, 24, 7, 11]; }), x = 74 - Math.min(k, 15) * 2; if (k < 18 || k % 2) g.drawImage(foe, x - 6, GY + 2 - 24 - (k % 4 < 2 ? 1 : 0)); }
+  if (k >= 16 && k < 19) { g.fillStyle = f.flow ? '#ff7ccf' : '#ffd040'; const x = 30 + (k - 15) * 6; g.fillRect(x, 40, 6, 3); g.fillStyle = '#ffffff'; g.fillRect(x + 1, 41, 3, 1); }
+  if (k >= 20 && k < 29) { const pk = idleStamp('pick', () => { const m = new Map(); PICK.forEach((r, y) => [...r].forEach((c, x) => c !== '.' && m.set(x + ',' + y, {p: '#ff9a3a', h: '#ffe0a0', d: '#c05a18'}[c]))); return [m, 7, 6, 0, 0]; }), u = (k - 20) / 8; g.drawImage(pk, Math.round(48 - u * 14), Math.round(46 - Math.sin(u * Math.PI) * 18)); }
+}
+let idleEl = null, idleTm = 0;
+function idleTile() {      // on every page; put away while a battle or a reading chapter is on
+  if (!IDLE_ON) return; const inBattle = (PAGES[at] || {}).id === 'game' && !!GAME && document.querySelector('.qz'), gone = Idle.side === 'off' || inBattle;
+  if (!idleEl) { const cv = h('canvas', {width: 72, height: 72, 'aria-hidden': 'true'}), n = h('b', {}, nice(Idle.n)); idleEl = h('button', {id: 'idle', type: 'button', on: {click: openShop}}, cv, h('span', {}, pickSprite(1.5), n)); idleEl.n = n; idleEl.g = cv.getContext('2d'); document.body.append(idleEl);
+    const away = Idle.t ? Math.min(IDLE_AWAY.hours * 3600, Math.max(0, (Date.now() - Idle.t) / 1000)) : 0; if (away > 60) { Idle.found = Math.floor(idleRate() / 60 * away * IDLE_AWAY.speed); Idle.n += Idle.found; } idleSave();
+    let t = 0, last = performance.now(), saved = last; const step = () => { const now = performance.now(), dt = Math.min(5, (now - last) / 1000); last = now; if (document.hidden) return; const fast = idlePlaying(); Idle.n += idleRate() / 60 * dt * (fast ? IDLE_PLAY : 1); if (now - saved > 8000) { saved = now; idleSave(); }
+      if (!idleEl.hidden) { idleEl.n.textContent = nice(Idle.n); idleEl.classList.toggle('fast', fast); if (!REDUCED.matches || t === 0) { idlePaint(idleEl.g, t, heroLook(), idleWorld()); t += fast ? 2 : 1; } } const w = document.querySelector('.shop-n'); if (w) { w.textContent = nice(Idle.n); w.closest('.shop').tellPrices(); } };
+    step(); idleTm = setInterval(step, 130); addEventListener('pagehide', idleSave); document.addEventListener('visibilitychange', () => { idleSave(); last = performance.now(); }); }
+  idleEl.hidden = !!gone; idleEl.dataset.side = Idle.side; idleEl.setAttribute('aria-label', `The shop. ${nice(Idle.n)} picks`); const bar = $('#pbar'); document.documentElement.style.setProperty('--pbh', (bar ? bar.offsetHeight : 0) + 'px'); document.body.classList.toggle('has-idle', !gone); }
+
+function openShop() {
+  document.querySelectorAll('.shop-ov').forEach(x => x.remove()); const close = () => { ov.remove(); removeEventListener('keydown', onKey, true); idleTile(); }, onKey = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } };
+  const rows = {}, list = h('div', {class: 'shop-items'}), n = h('b', {class: 'shop-n'}, nice(Idle.n)), rate = h('p', {class: 'shop-rate'}), look = h('div', {class: 'shop-hero'}, heroTile('idle', 72));
+  const draw = () => { rate.textContent = `${idleRate()} a minute · ${idleRate() * IDLE_PLAY} while you play`;
+    list.replaceChildren(...Object.entries(SHOP).map(([k, it]) => { const lv = gear(k), max = lv >= it.cost.length, c = it.cost[lv];
+      const buy = h('button', {class: 'shop-buy', type: 'button', disabled: max || Idle.n < c || null, 'aria-label': max ? `${it.name[lv]}, the best there is` : `Buy ${it.name[lv + 1]} for ${c} picks`, on: {click: () => { if (Idle.n < c) return; Idle.n -= c; Idle.up = {...Idle.up, [k]: lv + 1}; idleSave(); Music.fx('win'); draw(); look.classList.add('got'); setTimeout(() => look.classList.remove('got'), 700); }}}, max ? 'Best' : [pickSprite(2), nice(c)]); rows[k] = [buy, c, max];
+      return h('div', {class: 'shop-item', 'data-k': k}, h('div', {class: 'shop-what'}, h('b', {}, max ? it.name[lv] : it.name[lv + 1]), h('span', {}, it.does(max ? lv : lv + 1)), h('i', {class: 'shop-lv', role: 'img', 'aria-label': `${lv} of ${it.cost.length}`}, it.cost.map((_, q) => h('u', {class: q < lv ? 'on' : ''})))), buy); })); };
+  const place = (side, label) => h('button', {class: 'story-skip', type: 'button', on: {click: () => { Idle.side = side; idleSave(); close(); }}}, label);
+  const box = h('div', {class: 'story-box story-list shop'}, h('div', {class: 'shop-hd'}, look, h('div', {}, h('div', {class: 'story-title'}, 'The shop'), h('div', {class: 'shop-purse'}, pickSprite(4), n), rate, Idle.found ? h('p', {class: 'shop-away'}, `+${nice(Idle.found)} found while you were away`) : '')), list,
+    h('div', {class: 'story-foot'}, Idle.side === 'off' ? place('right', 'Show the tile') : [place(Idle.side === 'left' ? 'right' : 'left', `Move the tile ${Idle.side === 'left' ? 'right' : 'left'}`), place('off', 'Hide the tile')], h('button', {class: 'story-skip', type: 'button', on: {click: close}}, 'Close')));
+  box.tellPrices = () => { for (const k in rows) { const [b, c, max] = rows[k], no = max || Idle.n < c; if (b.disabled !== no) b.disabled = no; } };
+  const ov = h('div', {class: 'story-ov shop-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The shop'}, box); ov.addEventListener('click', e => { if (e.target === ov) close(); }); addEventListener('keydown', onKey, true); draw(); Idle.found = 0; document.body.append(ov); }
+const SHIELD = ['aaaaaaa', 'abbhbba', 'abbhbba', 'abhhhba', '.abhba.', '..aba..', '...a...'], shieldSprite = () => bitSprite(SHIELD, {a: '#dfe9f5', b: '#4a7ab8', h: '#a8d0f8'}, 3, 'shield');
+/*@end:idle*/
+
 function quizView(v, ch, idx) {
   pageScroll = true;
   const id = ch.challenge ? 'challenge:' + ch.mod : chapKey(ch);
@@ -6408,14 +6664,14 @@ function quizView(v, ch, idx) {
   const review = (!ch.exam && !ch.challenge && idx > 0 && LESSONS[idx - 1].topic) ? [LESSONS[idx - 1].topic] : [];
   const back = () => { LIVE = null; const s = state('course', {}); s.open = -1; s.challenge = -1; keep('course', s); redraw(); };
   const again = () => { LIVE = null; const s = state('course', {}); if (ch.challenge) s.challenge = ch.mod; else s.open = idx; keep('course', s); redraw(); };
-  if (ch.reading) { GAME = {kind: 'reading', name: ch.name, back}; const rw = h('div', {class: 'qz rd'}); v.append(rw); const bar = h('div', {class: 'toolbar'}); rw.append(arena(ch.mod, h('div', {}, heroTile('idle', 96))), bar); readingView(rw, bar, ch); return; }   // KOA-SESSION PORT: .qz.rd, the reading chapters in the battle's style
+  if (ch.reading) { GAME = {kind: 'reading', name: ch.name, back}; const rw = h('div', {class: 'qz rd'}); v.append(rw); const bar = h('div', {class: 'toolbar'}); rw.append(arena(ch.mod, h('div', {}, heroTile('idle', 96)), {at: placeOfStone(idx)}), bar); readingView(rw, bar, ch); return; }   // KOA-SESSION PORT: .qz.rd, the reading chapters in the battle's style
 
   // ---- the battle: you have HEARTS hearts; the critter has one HP per right answer you need. A right answer is your
   // spell landing (−1 HP); a wrong one is the critter's attack landing on you (−1 heart). Clear its HP to win; run out
   // of hearts and the battle is lost. Points from right answers (and streaks) buy hints.
   const wrap = h('div', {class: 'qz', style: 'max-width:720px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px'});   // KOA-SESSION PORT: .qz is the iPad's battle layout
   v.append(wrap);
-  const look = heroLook(), sage = h('div', {style: 'text-align:center'}, heroTile('idle', 96, look)), stand = pose => sage.replaceChildren(heroTile(pose, 96, look));
+  let look = ch.exam && STORY.form ? HERO_LOOKS.length - 2 : heroLook(); const sage = h('div', {style: 'text-align:center'}, heroTile('idle', 96, look)), stand = pose => sage.replaceChildren(heroTile(pose, 96, look));
   const counter = h('div', {class: 'muted qz-count', style: 'text-align:center;font-weight:800;min-height:1.3em'});
   const qh = h('div', {class: 'qz-q', style: 'font-size:21px;font-weight:800;min-height:1.4em;text-align:center'});
   const vis = h('div', {class: 'qz-vis'});
@@ -6423,7 +6679,7 @@ function quizView(v, ch, idx) {
   const hintRow = h('div', {style: 'text-align:center;min-height:1.6em'});
   const bookBtn = h('button', {class: 'btn small qz-book', style: 'align-self:center', on: {click: () => showBook(current())}}, '📖 Open the book');
   const fb = h('div', {class: 'qz-fb', 'aria-live': 'polite', style: 'min-height:40px;text-align:center'});
-  const ar = arena(ch.mod, sage, {foe: foeFor(ch, idx)});
+  const ar = arena(ch.mod, sage, {foe: foeFor(ch, idx), at: ch.challenge ? placeOf(ch.mod, -1) : placeOfStone(idx)});
   const showPts = (gain = 0) => { GAME_GAIN = gain; drawBar(); };
   hintRow.classList.add('qz-hint');
   /* KOA-SESSION PORT: the quick-cast gauge (after the ATB bars of the SNES role-playing games). It drains while you
@@ -6457,13 +6713,18 @@ function quizView(v, ch, idx) {
     const early = LESSONS.filter(l => l.topic && l.mod < ch.mod && QBANK[l.topic]);
     if (early.length) { const src = early[rnd(early.length)], facs = QBANK[src.topic];
       for (let g = 0; g < 25 && !bonusQ; g++) { const Q = facs[rnd(facs.length)](); if (Q && !qs.some(x => x.q === Q.q)) bonusQ = Object.assign(Q, {bonus: true, from: src.modName, topic: src.topic}); } } }
-  const foeMax = qs.length - (HEARTS - 1);   // enough right answers to win even after taking every hit but the last
+  const foeMax = qs.length - (HEARTS - 1);
+  // what the shop has sold him: hearts, strings and armour, as they were when the battle began
+  const LIVES = HEARTS + gear('heart'), strings = gear('weapon'), steel = gear('armor'); let dealt = 0, guard = steel, blocked = 0; ar.guard = guard;
   let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false, quicks = 0, bestCombo = 0, parries = 0;   // KOA-SESSION PORT: quicks and bestCombo for stars and the victory window
-  ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax);
+  ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax);
   const current = () => inBonus ? bonusQ : qs[i];
+  // halfway through the last battle the Scroll lets go of Fretloom and shows what it always was. The first time, that is a scene
+  let formed = false; const turning = () => ch.exam && !!STORY.form && !formed && dealt * 2 >= foeMax;
+  const turn = then => { formed = true; const go = () => { look = HERO_LOOKS.length - 1; stand('cast'); sage.classList.add('grow'); setTimeout(() => sage.classList.remove('grow'), 1200); ar.become(PHONE_ACTOR, then); }; if (storySeen('form')) go(); else playStory('form', go); };
   let hintShown = false, finished = false;
-  const hud = () => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax);
-  GAME = {kind: 'battle', name: ch.name, back, hearts: () => HEARTS - hits, max: HEARTS, items: () => {
+  const hud = () => ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax);
+  GAME = {kind: 'battle', name: ch.name, back, hearts: () => LIVES - hits, max: LIVES, items: () => {
     const Q = current();
     return [
       {icon: '📖', label: 'Open book', cost: 0, ok: !finished && !answered && !!Q, title: 'Look the answer up in the book — free, it’s an open-book exam', use: () => showBook(Q)},
@@ -6474,7 +6735,7 @@ function quizView(v, ch, idx) {
   function render() {
     answered = false; const Q = current(); stand('idle');
     counter.textContent = Q.bonus ? `★ Bonus · a memory from ${Q.from} · worth a turquoise ✦`
-      : `Question ${i + 1} · ${foeMax - right} hit${foeMax - right === 1 ? '' : 's'} to win` + (streak > 1 ? ` · ${streak} in a row` : '') + (Q.review ? ' · review' : '');
+      : `Question ${i + 1} · ${foeMax - dealt} hit${foeMax - dealt === 1 ? '' : 's'} to win` + (streak > 1 ? ` · ${streak} in a row` : '') + (Q.review ? ' · review' : '');
     qh.textContent = Q.q;
     vis.replaceChildren(); wrap.classList.toggle('has-vis', !!(Q.pic || Q.listen || Q.tap)); wrap.classList.toggle('is-tap', !!Q.tap);
     if (Q.pic) vis.append(Q.pic());
@@ -6498,46 +6759,46 @@ function quizView(v, ch, idx) {
     let gain = 0; const quick = !Q.bonus && ok && performance.now() - atbT0 < atbDur;
     atb.classList.add('used'); atb.querySelector('i').getAnimations().forEach(a => a.pause());
     if (Q.bonus) { if (ok) { store.set('course.gems', gems() + 1); addPoints(PTS_BONUS); gain = PTS_BONUS; } Music.fx(ok ? 'coin' : 'bump'); }
-    else if (ok) { right++; streak++; bestCombo = Math.max(bestCombo, streak); if (quick) quicks++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); addPoints(gain); showPts(gain);
-      stand('cast'); ar.attack(() => ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax), {crit: quick, combo: streak}); }
+    else if (ok) { right++; dealt++; const twice = strings && right % (7 - strings) === 0 && dealt < foeMax; if (twice) { dealt++; setTimeout(() => { Music.fx('attack'); pop(ar, 'TWICE!', 60, 'combo'); }, 420); } streak++; bestCombo = Math.max(bestCombo, streak); if (quick) quicks++; gain = PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); addPoints(gain); showPts(gain);
+      stand('cast'); ar.attack(() => ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax), {crit: quick, combo: streak}); }
     else { streak = 0; stand('idle');
       // the answer you pressed turns into the parry button, under your finger; on the neck it stands over the fret you tapped
       let shield = mine, undo;
-      if (mine) { const text = mine.textContent, k = mine.dataset.key; mine.style.minWidth = mine.offsetWidth + 'px'; mine.style.minHeight = mine.offsetHeight + 'px'; mine.classList.add('parry-ans'); mine.textContent = 'PARRY'; delete mine.dataset.key;
-        undo = () => { mine.classList.remove('parry-ans'); mine.textContent = text; if (k) mine.dataset.key = k; mine.style.minWidth = ''; mine.style.minHeight = '52px'; }; }
+      if (mine) { const text = mine.textContent, k = mine.dataset.key; mine.style.minWidth = mine.offsetWidth + 'px'; mine.style.minHeight = mine.offsetHeight + 'px'; mine.style.width = mine.offsetWidth + 'px'; mine.classList.add('parry-ans'); if (mine.offsetWidth < 130) mine.classList.add('tight'); mine.textContent = 'PARRY'; delete mine.dataset.key;
+        undo = () => { mine.classList.remove('parry-ans', 'tight'); mine.style.width = ''; mine.textContent = text; if (k) mine.dataset.key = k; mine.style.minWidth = ''; mine.style.minHeight = '52px'; }; }
       else { const cell = opts.querySelector(`td[data-s="${o.s}"][data-f="${o.f}"]`), c = cell.getBoundingClientRect(), b = opts.getBoundingClientRect(), z = opts.offsetWidth ? b.width / opts.offsetWidth : 1, W = opts.offsetWidth, half = 62;
         shield = h('button', {class: 'btn parry-ans on-neck', type: 'button', style: `left:${Math.max(half, Math.min(W - half, (c.left + c.width / 2 - b.left) / z))}px;top:${(c.top + c.height / 2 - b.top) / z}px`}, 'PARRY'); opts.append(shield); undo = () => shield.remove(); }
       fb.classList.remove('gm-right', 'gm-wrong'); fb.replaceChildren(h('div', {class: 'qz-parry-say'}, h('b', {}, `✗ The ${ar.foe.boss ? 'boss' : 'foe'} strikes back!`), h('span', {}, 'Your answer is your shield: press it when it glows.')));
-      ar.strike(strikeOf(ar.foe.kind), parried => { undo(); reveal(); stand(parried ? 'idle' : 'hurt'); if (parried) parries++; else hits++; ar.hud(HEARTS - hits, HEARTS, foeMax - right, foeMax); tell(ok, gain, quick, parried); }, shield);
+      ar.strike(strikeOf(ar.foe.kind), parried => { undo(); reveal(); stand(parried ? 'idle' : 'hurt'); const held = !parried && guard > 0; if (parried) parries++; else if (held) { guard--; blocked++; ar.guard = guard; } else hits++; ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax); tell(ok, gain, quick, held ? 'held' : parried); }, shield);
       return; }
     tell(ok, gain, quick, false); }
   function tell(ok, gain, quick, parried) { const Q = current();
-    const over = !Q.bonus && (right >= foeMax || hits >= HEARTS);
+    const over = !Q.bonus && (dealt >= foeMax || hits >= LIVES);
     fb.classList.remove('gm-right', 'gm-wrong'); void fb.offsetWidth; fb.classList.add(ok ? 'gm-right' : 'gm-wrong');
     fb.replaceChildren(
       h('div', {style: `font-weight:800;font-size:16px;color:var(--${ok ? 'sage' : 'rust'})`, html: Q.bonus ? (ok ? '✓ Remembered! <b>+1 turquoise ✦</b>' : `✗ No turquoise this time — it was <b>${Q.a}</b>.`)
         : ok ? `✓ ${quick ? 'Critical hit! Quick cast' : 'Right! Your spell hits'}${streak > 2 ? ` · ${streak}-hit combo` : ''}${gain ? ` · <b>+${gain} ◆</b>` : ''}`
-        : parried ? `🛡 Parried! No heart lost — the answer is <b>${Q.a}</b>.` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < HEARTS ? ` ${HEARTS - hits} heart${HEARTS - hits === 1 ? '' : 's'} left.` : ''}`}),
+        : parried === 'held' ? `🛡 Your armour turned it aside — the answer is <b>${Q.a}</b>.` : parried ? `🛡 Parried! No heart lost — the answer is <b>${Q.a}</b>.` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < LIVES ? ` ${LIVES - hits} heart${LIVES - hits === 1 ? '' : 's'} left.` : ''}`}),
       Q.why ? h('div', {class: 'lede', style: 'font-size:14px;margin:6px auto 0;max-width:54ch'}, Q.why) : '',
       h('button', {class: 'btn acc', style: 'margin-top:12px', on: {click: () => next(Q, over)}}, Q.bonus || over ? 'See result' : 'Next')); if (!gain) drawBar();
     requestAnimationFrame(() => fb.scrollIntoView({block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'})); }
   function next(Q, over) {
     $('#page') && ($('#page').scrollTop = 0);
     if (Q.bonus) return finish(true);
-    if (over) { if (right >= foeMax && bonusQ) { inBonus = true; return render(); } return finish(right >= foeMax); }
-    i++; if (i >= qs.length) return finish(right >= foeMax); render(); }
+    if (over) { if (dealt >= foeMax && bonusQ) { inBonus = true; return render(); } return finish(dealt >= foeMax); }
+    i++; if (i >= qs.length) qs.push(...buildQuiz(primary, review, 6)); if (i >= qs.length) return finish(dealt >= foeMax); if (turning()) { opts.replaceChildren(); vis.replaceChildren(); fb.replaceChildren(); qh.textContent = '…'; return turn(render); } render(); }
   function finish(won) {
     const best = store.get('course.best', {}); best[id] = Math.max(best[id] || 0, right); store.set('course.best', best);
     // KOA-SESSION PORT: stars — 1 for a win, 2 for a flawless win, 3 for flawless with at least half the spells quick-cast
-    const stars = !won ? 0 : hits ? 1 : quicks * 2 >= right ? 3 : 2;
+    const stars = !won ? 0 : hits || blocked ? 1 : quicks * 2 >= right ? 3 : 2;
     if (won) { const S = store.get('course.stars', {}); if (stars > (S[id] || 0)) { S[id] = stars; store.set('course.stars', S); } }
     let bonus = 0;
-    if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
+    if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits || blocked ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
     const day = won ? questWin() : null;   // KOA-SESSION PORT: Quest streaks
     Music.fx(won ? 'win' : 'lose'); finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
     if (won && ch.exam && !storySeen('end')) setTimeout(() => playStory('end'), 2200);
     stand(won ? 'cast' : 'hurt'); ar.beaten(won); counter.textContent = ''; hintRow.replaceChildren();
-    qh.textContent = won ? (hits ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
+    qh.textContent = won ? (hits || blocked ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
     wrap.classList.add('over', won ? 'won' : 'lost');
     const starRow = won ? h('div', {class: 'qv-stars', 'aria-label': `${stars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= stars ? 'on' : '', style: `animation-delay:${k * .18}s`}, '★'))) : '';
     const stat = (n, l) => h('div', {class: 'qv-stat'}, h('b', {}, String(n)), h('span', {}, l));
@@ -6560,69 +6821,103 @@ function quizView(v, ch, idx) {
 
 /*@core:hero*/
 /* ================================================================ THE HERO: an elf with a battered guitar, drawn here a layer at a time.
-   He begins in grey road clothes, half asleep. Each world won gives him one thing more (HERO_LOOKS), so what he wears is how
-   far he has come. 28 x 28 art pixels, facing the foe. Poses: idle, step, step2, cast, hurt. */
+   He begins in grey road clothes, half asleep. Each world won changes him (HERO_LOOKS), so how he looks is how far he has
+   come: a traveller, by world 5 a wizard, then the power itself begins to show, until his hair stands up gold; and past the
+   gold, when the last foe shows what it is, so does he: long black hair down his back, and a rose light (Trevor, 28 Dec 2026).
+   The figure is 28 x 28 art pixels inside a wider canvas that leaves room for hair and fire. Poses: idle, step, step2, cast, hurt. */
 const HERO_LOOKS = [
-  'Road clothes, and an old guitar', 'A green cloak', 'A sash the colour of the sun', 'Hair grown long, and a leaf at the shoulder', 'A cloak dyed by the sea', 'A silver circlet',
-  'A mantle of white fur, over winter blue', 'Golden frets, and gold at the hem', 'A guitar of glowing heartwood', 'The wizard'];
-const HERO_W = 28, HERO_H = 28;
+  'Road clothes, and an old guitar', 'A green cloak, and a sash like the sun', 'Hair grown long and golden', 'A silver circlet', 'A cloak dyed by the sea, gold at the hem',
+  'The robe of stars', 'White fur, and the air begins to shine', 'Golden frets, and gold in his hair', 'All gold: the light gets out', 'Past the gold: long black hair, and a rose light'];
+// what each look has. hair: how high it stands · aura: how far the light reaches (art pixels) and its colours, from the middle out
+const HERO_HAS = [
+  {}, {cloak: 'green', sash: 1}, {cloak: 'green', sash: 1, long: 5, leaf: 1}, {cloak: 'green', sash: 1, long: 6, leaf: 1, sleeves: 1, circlet: 1}, {cloak: 'sea', sash: 1, long: 7, sleeves: 1, circlet: 1, hem: 1},
+  {wiz: 1, lit: 1}, {wiz: 1, lit: 1, fur: 1, stand: 1, aura: [3, ['#e8fbff', '#8fdcff', '#4aa0f0']]}, {wiz: 2, lit: 1, neck: 1, plate: 1, stand: 2, aura: [2.6, ['#fffbe0', '#ffe68a', '#ffc64a']]},
+  {wiz: 3, lit: 1, neck: 1, plate: 1, stand: 4, arcs: 3, float: 1, aura: [7, ['#ffffff', '#ffe95a', '#ff9d14']]}, {wiz: 4, lit: 1, neck: 1, plate: 1, stand: 5, flow: 1, arcs: 4, float: 3, aura: [6.5, ['#ffd0ee', '#ff6cc6', '#c81e86']]}];
+const HERO_W = 60, HERO_H = 54, HERO_X = 16, HERO_Y = 26;      // the canvas, and where the 28 x 28 figure stands in it
 function heroPixels(look, pose = 'idle') {
-  const at = new Map(), R = (x, y, w, hh, c) => { for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) at.set((x + i) + ',' + (y + j), c); }, P = (c, ...ps) => ps.forEach(([x, y]) => at.set(x + ',' + y, c)), has = n => look >= n;
-  const wiz = has(9), cast = pose === 'cast', dy = pose === 'step' || pose === 'step2' ? -1 : 0, lean = pose === 'hurt' ? -1 : 0;
-  const skin = '#f6d3b0', skinD = '#d9a37c', hair = wiz ? '#f4f0ff' : has(3) ? '#f0d890' : '#b89a68', hairD = wiz ? '#bdb4ea' : has(3) ? '#c49a48' : '#8a6f46', hairL = wiz ? '#ffffff' : has(3) ? '#fff2c0' : '#cdb283';
-  const [cloak, cloakD, cloakL] = wiz ? ['#33307e', '#211e5a', '#5a54c4'] : has(8) ? ['#6f3f9e', '#48266c', '#a06ad0'] : has(6) ? ['#3a5fb4', '#26407e', '#6f92e0'] : has(4) ? ['#1f8f9c', '#12606c', '#54c8d0'] : has(1) ? ['#2f8f52', '#1d6339', '#56bd74'] : [null];
-  const tunic = wiz ? '#4a46a8' : has(1) ? '#e9dcb8' : '#8d8f98', tunicD = wiz ? '#33307e' : has(1) ? '#c2ae80' : '#6b6d77', sleeve = wiz ? '#4a46a8' : has(4) ? cloakL : tunic, sleeveD = wiz ? '#33307e' : has(4) ? cloak : tunicD;
-  const leg = wiz ? '#33307e' : has(1) ? '#6a5138' : '#5b5d68', boot = has(2) ? '#8a4f26' : '#4a4038', bootL = has(2) ? '#b8743c' : '#645749', gold = '#ffcf4a', goldD = '#c98f1e';
-  const y = 1 + dy, X = lean;
-  // the cloak falls behind him, and lifts as he casts
-  if (cloak) { const sway = pose === 'step' ? 1 : 0, long = wiz ? 1 : 0;
-    for (let k = 0; k < 11 + long; k++) { const w = 3 + Math.floor(k * .55) + (cast ? 1 : 0) + (k > 6 ? sway : 0); R(X + 9 - w, y + 11 + k, w, 1, cloak); P(cloakD, [X + 9 - w, y + 11 + k]); }
-    P(cloakL, [X + 6, y + 14], [X + 5, y + 16], [X + 5, y + 18]);
-    if (has(6) && !wiz) { const k = 10, w = 3 + Math.floor(k * .55) + (cast ? 1 : 0) + sway; R(X + 9 - w, y + 11 + k, w, 1, has(7) ? gold : '#eef4ff'); if (has(7)) P(goldD, [X + 9 - w, y + 21], [X + 11 - w, y + 21]); } if (wiz) P(gold, [X + 3, y + 21], [X + 5, y + 20], [X + 6, y + 17], [X + 4, y + 18]); }
-  // hair down the back
-  if (has(3)) { const len = wiz ? 9 : has(6) ? 7 : 5; R(X + 6, y + 6, 3, len, hair); R(X + 6, y + 6, 1, len, hairD); P(hairD, [X + 7, y + 6 + len]); P(hairL, [X + 7, y + 9]); }
-  // legs
+  const at = new Map(), R = (x, y, w, hh, c) => { for (let j = 0; j < hh; j++) for (let i = 0; i < w; i++) at.set((x + i) + ',' + (y + j), c); }, P = (c, ...ps) => ps.forEach(([x, y]) => at.set(x + ',' + y, c));
+  const f = HERO_HAS[look], wiz = f.wiz || 0, up = f.stand || 0, cast = pose === 'cast', dy = pose === 'step' || pose === 'step2' ? -1 : 0, lean = pose === 'hurt' ? -1 : 0;
+  const skin = '#f6d3b0', skinD = '#d9a37c', gold = '#ffcf4a', goldD = '#c98f1e', goldL = '#fff3b0';
+  const [hair, hairD, hairL] = f.flow ? ['#221730', '#0d0814', '#6a3a78'] : up >= 4 ? ['#ffe03a', '#f0a010', '#fffbd0'] : up === 3 ? ['#ffd63a', '#dd9418', '#fff6b8'] : up === 2 ? ['#ffdc62', '#d99a2a', '#fff8cc'] : wiz ? ['#f4f0ff', '#bdb4ea', '#ffffff'] : f.long ? ['#f0d890', '#c49a48', '#fff2c0'] : ['#b89a68', '#8a6f46', '#cdb283'];
+  const [cloak, cloakD, cloakL] = wiz === 4 ? ['#5a1a4c', '#34102e', '#ff7ccf'] : wiz === 3 ? ['#fff2c4', '#d9a53a', '#ffffff'] : wiz === 2 ? ['#4a3cb0', '#2c2374', '#8a7cf0'] : wiz ? ['#33307e', '#211e5a', '#5a54c4'] : f.cloak === 'sea' ? ['#1f8f9c', '#12606c', '#54c8d0'] : f.cloak ? ['#2f8f52', '#1d6339', '#56bd74'] : [null];
+  const [robe, robeD] = wiz === 4 ? ['#3a2450', '#20132e'] : wiz === 3 ? ['#ffffff', '#f0cf7a'] : wiz === 2 ? ['#6a5ad8', '#4a3cb0'] : ['#4a46a8', '#33307e'];
+  const tunic = wiz ? robe : cloak ? '#e9dcb8' : '#8d8f98', tunicD = wiz ? robeD : cloak ? '#c2ae80' : '#6b6d77', sleeve = wiz ? robe : f.sleeves ? cloakL : tunic, sleeveD = wiz ? robeD : f.sleeves ? cloak : tunicD;
+  const leg = cloak ? '#6a5138' : '#5b5d68', boot = f.sash || wiz ? '#8a4f26' : '#4a4038', bootL = f.sash ? '#b8743c' : '#645749', y = 1 + dy, X = lean;
+  // the cloak falls behind him, lifts as he casts, and streams once the air is moving
+  if (cloak) { const sway = pose === 'step' ? 1 : 0, wind = Math.max(0, up - 1), n = 11 + (wiz ? 1 : 0), wide = k => 3 + Math.floor(k * (.55 + wind * .1)) + (cast ? 1 : 0) + (k > 6 ? sway : 0);
+    for (let k = 0; k < n; k++) { const w = wide(k), lift = k > 7 && wind ? Math.round((k - 7) * wind * .35) : 0; R(X + 9 - w, y + 11 + k - lift, w, 1 + (lift ? 1 : 0), cloak); P(cloakD, [X + 9 - w, y + 11 + k - lift]); }
+    P(cloakL, [X + 6, y + 14], [X + 5, y + 16], [X + 5, y + 18]); if (wiz && wiz !== 3) P(wiz === 4 ? '#ff9ad8' : gold, [X + 3, y + 21], [X + 5, y + 20], [X + 6, y + 17], [X + 4, y + 18]);
+    if (f.hem) { const w = wide(10); R(X + 9 - w, y + 21, w, 1, gold); P(goldD, [X + 9 - w, y + 21], [X + 11 - w, y + 21]); } }
+  // hair down the back, until it no longer hangs
+  if (f.long || (wiz && up < 2)) { const len = wiz ? 9 : f.long; R(X + 6, y + 6, 3, len, hair); R(X + 6, y + 6, 1, len, hairD); P(hairD, [X + 7, y + 6 + len]); P(hairL, [X + 7, y + 9]); }
+  // the last look: a mane to his heels, streaming in locks, lit along its edges
+  if (f.flow) { const lock = (x0, y0, w, n, dx, bend) => { for (let k = 0; k < n; k++) { const u = k / n, ww = Math.max(1, Math.round(w * (1 - u ** 2.6))), x = Math.round(x0 - dx * u + Math.sin(u * 5 + bend) * 1.4); R(x, y0 + k, ww, 1, hair); P(hairD, [x + ww - 1, y0 + k]); if (u > .12 && u < .8 && ww > 2) P(u > .55 ? '#e04aa4' : u > .3 ? '#9a3a80' : hairL, [x + 1, y0 + k]); if (u >= .8) P('#ff7ccf', [x, y0 + k]); } };
+    lock(X + 1, y + 2, 7, 14, 11, 1); lock(X + 1, y + 4, 7, 21, 10, .4); lock(X + 4, y + 5, 7, 22, 5, .2); }
   const s1 = pose === 'step' ? -1 : pose === 'step2' ? 1 : 0;
-  if (wiz) { R(X + 8, 18, 8, 5, tunicD); R(X + 7, 21, 10, 2, tunicD); R(X + 9, 18, 4, 5, tunic); R(X + 7, 23, 10, 1, gold); P(goldD, [X + 9, 23], [X + 12, 23], [X + 15, 23]); P(boot, [X + 9 + s1, 24], [X + 10 + s1, 24], [X + 14 - s1, 24], [X + 15 - s1, 24]); }
-  else { R(X + 9 + s1, 18, 2, 4, leg); R(X + 13 - s1, 18, 2, 4, leg); const th = has(6) ? 4 : 3; R(X + 9 + s1, 25 - th, 3, th, boot); R(X + 13 - s1, 25 - th, 3, th, boot); P(bootL, [X + 9 + s1, 25 - th], [X + 13 - s1, 25 - th], [X + 10 + s1, 25 - th], [X + 14 - s1, 25 - th]); if (th === 4) P('#f4f8ff', [X + 11 + s1, 21], [X + 15 - s1, 21]); }
-  // body
-  R(X + 9, y + 11, 6, 7, tunic); R(X + 9, y + 11, 1, 7, tunicD); R(X + 9, y + 17, 6, 1, tunicD);
-  if (!wiz) { R(X + 8, y + 18 - dy, 8, 1, tunicD); }
-  R(X + 9, y + 16, 6, 1, has(2) ? gold : '#4a4038'); if (has(2)) P(goldD, [X + 9, y + 16], [X + 12, y + 16]); if (has(2) && !wiz) { P(gold, [X + 9, y + 17], [X + 9, y + 18]); }
+  if (wiz) { R(X + 8, 18, 8, 5, tunicD); R(X + 7, 21, 10, 2, tunicD); R(X + 9, 18, 4, 5, tunic); R(X + 7, 23, 10, 1, gold); P(goldD, [X + 9, 23], [X + 12, 23], [X + 15, 23]); P(boot, [X + 9 + s1, 24], [X + 10 + s1, 24], [X + 14 - s1, 24], [X + 15 - s1, 24]); if (wiz > 1) { R(X + 11, 18, 1, 5, gold); P(goldL, [X + 11, 19], [X + 11, 21]); } }
+  else { R(X + 9 + s1, 18, 2, 4, leg); R(X + 13 - s1, 18, 2, 4, leg); R(X + 9 + s1, 22, 3, 3, boot); R(X + 13 - s1, 22, 3, 3, boot); P(bootL, [X + 9 + s1, 22], [X + 13 - s1, 22], [X + 10 + s1, 22], [X + 14 - s1, 22]); }
+  R(X + 9, y + 11, 6, 7, tunic); R(X + 9, y + 11, 1, 7, tunicD); R(X + 9, y + 17, 6, 1, tunicD); if (!wiz) R(X + 8, y + 18 - dy, 8, 1, tunicD);
+  R(X + 9, y + 16, 6, 1, f.sash || wiz ? gold : '#4a4038'); if (f.sash || wiz) P(goldD, [X + 9, y + 16], [X + 12, y + 16]); if (f.sash) P(gold, [X + 9, y + 17], [X + 9, y + 18]);
   if (cloak) { R(X + 8, y + 10, 7, 2, cloak); P(cloakL, [X + 9, y + 10], [X + 10, y + 10]); P(gold, [X + 13, y + 11]); }
-  if (has(6)) { R(X + 6, y + 10, 9, 2, '#eef4ff'); P('#eef4ff', [X + 7, y + 12], [X + 5, y + 11]); P('#c3d3ea', [X + 7, y + 11], [X + 9, y + 11], [X + 11, y + 11], [X + 13, y + 11]); if (cloak) P(gold, [X + 14, y + 11]); }
-  if (has(3) && !wiz) { P('#7ddf6a', [X + 8, y + 10], [X + 7, y + 11], [X + 8, y + 11]); P('#3f9a3a', [X + 9, y + 11]); }
-  // head: a narrow face, a long ear swept back
+  if (f.fur || wiz === 1) { R(X + 7, y + 10, 8, 2, '#eef4ff'); P('#c3d3ea', [X + 7, y + 11], [X + 9, y + 11], [X + 11, y + 11], [X + 13, y + 11]); P(gold, [X + 14, y + 11]); if (f.fur) { R(X + 5, y + 10, 3, 3, '#eef4ff'); P('#c3d3ea', [X + 5, y + 12], [X + 7, y + 12]); } }
+  if (f.plate) { const w = wiz === 3 ? 5 : 4; R(X + 9 - w, y + 10, w, 2, gold); P(gold, [X + 8 - w, y + 9], [X + 9 - w, y + 9]); P(goldL, [X + 9 - w, y + 10], [X + 10 - w, y + 10]); R(X + 9 - w, y + 12, w - 1, 1, goldD); R(X + 9, y + 10, 6, 1, gold); P(goldL, [X + 11, y + 10], [X + 12, y + 10]); P(gold, [X + 15, y + 11], [X + 16, y + 10], [X + 15, y + 10]); if (wiz === 3) P(gold, [X + 3, y + 8], [X + 17, y + 9]); }
+  if (f.leaf) { P('#7ddf6a', [X + 8, y + 10], [X + 7, y + 11], [X + 8, y + 11]); P('#3f9a3a', [X + 9, y + 11]); }
+  // head: a narrow face
   R(X + 8, y + 3, 7, 7, skin); R(X + 9, y + 10, 4, 1, skinD); P(skinD, [X + 8, y + 9], [X + 14, y + 9], [X + 13, y + 9]);
   if (pose === 'hurt') P('#3a2230', [X + 9, y + 6], [X + 10, y + 7], [X + 11, y + 6], [X + 13, y + 7], [X + 14, y + 6]);
-  else { const eye = wiz ? '#3fd8ff' : has(5) ? '#2f9fd0' : '#3a3a58'; P(eye, [X + 10, y + 7], [X + 13, y + 7]); if (has(1) || cast) P(wiz ? '#e0fbff' : eye, [X + 10, y + 6], [X + 13, y + 6]); else P(skinD, [X + 10, y + 6], [X + 13, y + 6]); }      // before the first world his eyes are half shut
-  // hair: swept back in points, a lock over the brow
+  else { const eye = f.flow ? '#ff4fb8' : up >= 3 ? '#10c8c0' : wiz ? '#3fd8ff' : f.circlet ? '#2f9fd0' : '#3a3a58'; P(eye, [X + 10, y + 7], [X + 13, y + 7]); P(look || cast ? (f.flow ? '#ffd0ee' : up >= 3 ? '#0a8a90' : wiz ? '#e0fbff' : eye) : skinD, [X + 10, y + 6], [X + 13, y + 6]); if (up >= 3) P(hairD, [X + 9, y + 5], [X + 10, y + 5], [X + 13, y + 5], [X + 14, y + 5]); }      // before the first world his eyes are half shut; at the end his brow is set
+  // hair: swept back in points, a lock over the brow; then it rises
+  const point = (bx, by, w, n, dx, dark = false) => { for (let k = 0; k < n; k++) { const u = k / n, ww = Math.max(1, Math.round(w * (1 - u ** 1.7))), x = Math.round(bx + dx * u ** 1.4 + (w - ww) / 2); R(x, by - k, ww, 1, dark ? hairD : hair); if (!dark) { if (ww > 3) P(hairD, [x, by - k]); if (ww > 2) R(x + ww - (ww > 5 ? 3 : 2), by - k, ww > 5 ? 2 : 1, 1, hairL); } } };
+  if (up >= 2) { const g = up - 1; // each step up: taller, wider, straighter
+    if (f.flow) { point(X + 1, y + 6, 6, 8, -7, true); point(X + 4, y + 4, 6, 9, -6); point(X + 7, y + 3, 5, 9, -3); point(X + 10, y + 3, 5, 8, 0); point(X + 12, y + 4, 4, 6, 3); point(X + 2, y + 8, 5, 6, -7); }
+    else { // a dark row behind, a bright row before it, and small ones at the brow and the nape
+      point(X, y + 11, 6, 4 + g * 1.5, -5 - g * 1.1, true); point(X, y + 7, 7, 6 + g * 1.7, -6 - g * 1.2, true); point(X + 3, y + 4, 6, 7 + g * 2.7, -5 - g * .6, true); point(X + 8, y + 3, 5, 8 + g * 3.3, 2, true); point(X + 11, y + 4, 5, 6 + g * 2.4, 6 + g * .5, true);
+      point(X + 2, y + 9, 5, 4 + g * 1.4, -5 - g); point(X + 2, y + 6, 6, 5 + g * 2, -4 - g * .9); point(X + 5, y + 4, 5, 7 + g * 2.6, -3 - g * .3); point(X + 7, y + 4, 6, 8 + g * 3.5, 0); point(X + 10, y + 4, 5, 6 + g * 2.6, 2.5 + g * .4); point(X + 13, y + 5, 4, 4 + g * 1.5, 4 + g * .6); } }
   R(X + 7, y + 1, 7, 2, hair); R(X + 9, y, 4, 1, hair); R(X + 7, y + 3, 2, 2, hair); R(X + 9, y + 3, 6, 1, hair); P(hair, [X + 14, y + 2], [X + 15, y + 3], [X + 12, y + 4], [X + 13, y + 4], [X + 14, y + 4], [X + 14, y + 5], [X + 6, y + 1], [X + 5, y], [X + 6, y + 2], [X + 8, y], [X + 7, y - 1], [X + 11, y - 1]);
+  if (up === 1) { point(X + 5, y + 2, 4, 5, -3); point(X + 8, y + 1, 4, 5, -1); point(X + 11, y + 1, 3, 4, 1); }
   P(hairL, [X + 9, y], [X + 10, y], [X + 11, y], [X + 9, y + 1], [X + 12, y + 1], [X + 13, y + 2]); P(hairD, [X + 7, y + 3], [X + 7, y + 4], [X + 6, y + 2], [X + 9, y + 3], [X + 11, y + 3], [X + 8, y + 2]);
-  if (!has(3)) P(hair, [X + 8, y + 5], [X + 5, y + 2]);
+  if (up >= 3) { P(hair, [X + 9, y + 5], [X + 9, y + 6], [X + 12, y + 5], [X + 15, y + 5], [X + 15, y + 6]); P(hairD, [X + 9, y + 7], [X + 12, y + 6]); }
+  if (!f.long && !wiz) P(hair, [X + 8, y + 5], [X + 5, y + 2]);
   // a long ear, over the hair
   P(skin, [X + 3, y + 3], [X + 4, y + 4], [X + 5, y + 4], [X + 5, y + 5], [X + 6, y + 5], [X + 7, y + 5], [X + 7, y + 6], [X + 8, y + 6]); P(skinD, [X + 6, y + 6], [X + 7, y + 7], [X + 8, y + 7]);
-  if (has(5)) { const m = wiz ? gold : '#dfe9f5'; R(X + 8, y + 4, 4, 1, m); P(m, [X + 13, y + 3], [X + 14, y + 3]); P(wiz ? '#fff' : '#3fd8ff', [X + 11, y + 4]); if (wiz) P(gold, [X + 11, y + 2], [X + 11, y + 3], [X + 8, y + 3], [X + 14, y + 2]); }
+  if (f.circlet || (wiz && up < 2)) { const m = wiz ? gold : '#dfe9f5'; R(X + 8, y + 4, 4, 1, m); P(m, [X + 13, y + 3], [X + 14, y + 3]); P(wiz ? '#fff' : '#3fd8ff', [X + 11, y + 4]); if (wiz) P(gold, [X + 11, y + 2], [X + 11, y + 3], [X + 8, y + 3], [X + 14, y + 2]); }
   // the guitar across him: the body at his hip, the neck rising toward the foe
-  const lit = has(8), wood = lit ? '#e8823a' : '#8a5a30', woodD = lit ? '#b0521c' : '#5f3a1c', woodL = lit ? '#ffc07a' : '#a87444', neck = has(7) ? gold : '#5a4028', up = cast ? -2 : 0, gx = X + 9, gy = y + 14 + (cast ? -1 : 0);
-  R(gx, gy, 5, 4, wood); R(gx - 1, gy + 1, 1, 3, wood); R(gx, gy + 4, 4, 1, woodD); P(woodD, [gx - 1, gy + 3], [gx + 4, gy + 3]); P(woodL, [gx, gy], [gx + 1, gy], [gx - 1, gy + 1]); P(lit ? '#fff3c0' : '#2a1a10', [gx + 2, gy + 2]); if (lit) P('#ffe08a', [gx + 1, gy + 2], [gx + 3, gy + 2], [gx + 2, gy + 1]);
-  const line = cast ? [[5, -1], [6, -2], [7, -3], [8, -4], [9, -5], [10, -6]] : [[5, 0], [6, 0], [7, -1], [8, -1], [9, -2], [10, -2]]; line.forEach(([a, b], k) => { P(neck, [gx + a, gy + b]); if (has(7) && k % 2) P('#fff3b0', [gx + a, gy + b]); }); const [ha, hb] = line[5]; P(woodD, [gx + ha + 1, gy + hb - (cast ? 1 : 0)], [gx + ha + 1, gy + hb - 1 - (cast ? 1 : 0)], [gx + ha + 2, gy + hb - 1 - (cast ? 1 : 0)]);
-  // arms: one on the neck, one at the strings (or thrown up as he casts)
+  const rose = f.flow, hot = up >= 3, wood = rose ? '#ff8ad4' : hot ? '#ffb43a' : f.lit ? '#e8823a' : '#8a5a30', woodD = rose ? '#b8287e' : hot ? '#e0701a' : f.lit ? '#b0521c' : '#5f3a1c', woodL = rose ? '#ffe6f6' : hot ? '#fff0a8' : f.lit ? '#ffc07a' : '#a87444', neck = f.neck ? gold : '#5a4028', gx = X + 9, gy = y + 14 + (cast ? -1 : 0);
+  R(gx, gy, 5, 4, wood); R(gx - 1, gy + 1, 1, 3, wood); R(gx, gy + 4, 4, 1, woodD); P(woodD, [gx - 1, gy + 3], [gx + 4, gy + 3]); P(woodL, [gx, gy], [gx + 1, gy], [gx - 1, gy + 1]); P(f.lit ? '#fff3c0' : '#2a1a10', [gx + 2, gy + 2]); if (f.lit) P(hot ? '#ffffff' : '#ffe08a', [gx + 1, gy + 2], [gx + 3, gy + 2], [gx + 2, gy + 1]);
+  const line = cast ? [[5, -1], [6, -2], [7, -3], [8, -4], [9, -5], [10, -6]] : [[5, 0], [6, 0], [7, -1], [8, -1], [9, -2], [10, -2]]; line.forEach(([a, b], k) => { P(neck, [gx + a, gy + b]); if (f.neck && k % 2) P(goldL, [gx + a, gy + b]); }); const [ha, hb] = line[5], e = cast ? 1 : 0; P(woodD, [gx + ha + 1, gy + hb - e], [gx + ha + 1, gy + hb - 1 - e], [gx + ha + 2, gy + hb - 1 - e]);
   const [na, nb] = line[2]; P(sleeve, [X + 14, y + 12], [X + 15, y + 13]); P(sleeveD, [X + 14, y + 13]); P(skin, [gx + na, gy + nb], [gx + na, gy + nb + 1]);
   if (cast) { R(X + 7, y + 11, 2, 2, sleeve); P(sleeve, [X + 6, y + 10], [X + 5, y + 9]); P(sleeveD, [X + 7, y + 12]); P(skin, [X + 5, y + 8], [X + 4, y + 7]); }
-  else { R(X + 8, y + 12, 2, 2, sleeve); P(sleeveD, [X + 8, y + 13], [X + 8, y + 14]); P(sleeve, [X + 9, y + 14]); P(skin, [X + 10, y + 15], [X + 11, y + 15]); if (has(4) && !wiz) P('#a8ecff', [X + 9, y + 14]); }
-  // an outline, then light that needs none
-  const line0 = '#1a1426', out = new Map(at); for (const k of at.keys()) { const [a, b] = k.split(',').map(Number); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (a + i) + ',' + (b + j); if (!at.has(q)) out.set(q, line0); } }
+  else { R(X + 8, y + 12, 2, 2, sleeve); P(sleeveD, [X + 8, y + 13], [X + 8, y + 14]); P(sleeve, [X + 9, y + 14]); P(skin, [X + 10, y + 15], [X + 11, y + 15]); }
+  // an outline (warmer once he burns), then light that needs none; and the whole figure set in its canvas
+  const rim = f.flow ? '#e83aa2' : up >= 2 ? '#a85a08' : '#1a1426', out = new Map(at); for (const k of at.keys()) { const [a, b] = k.split(',').map(Number); for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (a + i) + ',' + (b + j); if (!at.has(q)) out.set(q, b < 10 ? rim : '#1a1426'); } }
   const spark = (c, ...ps) => ps.forEach(([a, b]) => { const q = a + ',' + b; if (!at.has(q)) out.set(q, c); });
-  if (cast) { const c = has(8) ? '#ffe08a' : '#ffd040'; spark(c, [X + 3, y + 5], [X + 2, y + 6], [X + 3, y + 6], [X + 4, y + 5], [X + 3, y + 4]); spark('#ffffff', [X + 3, y + 5]); }
-  if (wiz) spark('#9fe8ff', [1, 10], [21, 6], [2, 17], [19, 20]), spark('#ffe08a', [20, 3], [1, 4], [22, 17]);
-  return new Map([...out].map(([k, c]) => { const [a, b] = k.split(',').map(Number); return [(a + 3) + ',' + (b + 2), c]; }).filter(([k]) => !k.includes('-')));
-}
-/* one hero on a canvas of his own, px wide; how far he has come is worked out unless a look is given */
+  if (cast) { spark(f.lit ? '#ffe08a' : '#ffd040', [X + 3, y + 5], [X + 2, y + 6], [X + 3, y + 6], [X + 4, y + 5], [X + 3, y + 4]); spark('#ffffff', [X + 3, y + 5]); }
+  if (wiz === 1) { spark('#9fe8ff', [1, 10], [21, 6], [2, 17], [19, 20]); spark('#ffe08a', [20, 3], [1, 4], [22, 17]); }
+  return new Map([...out].map(([k, c]) => { const [a, b] = k.split(',').map(Number); return [(a + 3 + HERO_X) + ',' + (b + 2 + HERO_Y - (f.float || 0)), c]; })); }
+/* fire round any sprite: how far each empty pixel is from the figure (fire climbs, so above counts as nearer), then, a
+   frame at a time, which of them are alight. put: the sprite's own pixels, 'x,y' to a colour. */
+function auraOf(put, W, H, reach) {
+  const solid = new Uint8Array(W * H); for (const k of put.keys()) { const [x, y] = k.split(',').map(Number); if (x >= 0 && y >= 0 && x < W && y < H) solid[y * W + x] = 1; }
+  const near = [], R = Math.ceil(reach), U = Math.ceil(reach / .55);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (solid[y * W + x]) continue; let d = 99;
+    for (let j = -R; j <= U; j++) for (let i = -R; i <= R; i++) { const a = x + i, b = y + j; if (a < 0 || b < 0 || a >= W || b >= H || !solid[b * W + a]) continue; const v = Math.hypot(i * 1.15, j > 0 ? j * .55 : j * 1.7); if (v < d) d = v; }
+    if (d <= reach) near.push([x, y, d / reach]); }
+  const hash = (a, b, c) => { let n = (a * 73856093) ^ (b * 19349663) ^ (c * 83492791); n = (n ^ (n >>> 13)) >>> 0; return (n % 997) / 997; };
+  return (g, t, [c0, c1, c2]) => near.forEach(([x, y, d]) => { const lick = .55 + .45 * hash(x >> 1, (y + t * 2) >> 2, t % 7); if (d > lick) return; g.fillStyle = d < .2 ? c0 : d < .58 ? c1 : c2; g.fillRect(x, y, 1, 1); }); }
+/* keep a canvas moving for as long as it is on the page */
+function flicker(cv, paint) { paint(0); if (REDUCED.matches) return; let t = 0, away = 0; const tm = setInterval(() => { if (cv.isConnected) { away = 0; paint(++t); } else if (++away > 30) clearInterval(tm); }, 130); }
+/* one hero on a canvas of his own; px is the width of the figure, which grows a little with each look, and the light spills out round it */
+const HERO_FIRE = {};
 function heroTile(pose, px, look = heroLook()) {
-  const cv = h('canvas', {width: HERO_W, height: HERO_H, class: 'hero', 'data-look': look, style: `image-rendering:pixelated;width:${px}px;height:${Math.round(px * HERO_H / HERO_W)}px;display:inline-block`}), g = cv.getContext('2d');
-  for (const [k, c] of heroPixels(look, pose)) { const [x, y] = k.split(',').map(Number); g.fillStyle = c; g.fillRect(x, y, 1, 1); }
+  const cv = h('canvas', {width: HERO_W, height: HERO_H, class: 'hero', 'data-look': look, style: `--hw:${px}px;--grow:${f1hero(1 + look * .02)}`}), g = cv.getContext('2d'), put = heroPixels(look, pose), f = HERO_HAS[look], key = look + pose;
+  const fire = f.aura && (HERO_FIRE[key] || (HERO_FIRE[key] = auraOf(put, HERO_W, HERO_H, f.aura[0])));
+  const paint = t => { g.clearRect(0, 0, HERO_W, HERO_H); if (fire) fire(g, t, f.aura[1]);
+    for (const [k, c] of put) { const [x, y] = k.split(',').map(Number); g.fillStyle = c; g.fillRect(x, y, 1, 1); }
+    for (let n = 0; n < (f.arcs || 0); n++) { if ((t + n) % 3 === 0) continue; let x = [15, 44, 11, 48][n], y = 28 + ((t * 7 + n * 9) % 14); for (let k = 0; k < 5; k++) { g.fillStyle = k % 2 ? '#ffffff' : f.flow ? '#ff9ae0' : '#9ff0ff'; g.fillRect(x, y, 1, 2); y += 2; x += (t + k + n) % 2 ? 1 : -1; } }      // lightning
+    if (f.float) for (let n = 0; n < 6; n++) { const x = 18 + n * 4 + (n % 2), y = 52 - ((t + n * 5) % 16); g.fillStyle = '#5a4030'; g.fillRect(x, y, n % 2 ? 2 : 1, 1); g.fillStyle = f.flow ? '#ff7ccf' : '#ffcf4a'; g.fillRect(x, y - 1, 1, 1); } };      // the ground comes up in crumbs
+  if (fire) flicker(cv, paint); else paint(0);
   return cv; }
+function f1hero(n) { return n.toFixed(2); }
 /*@end:hero*/
 /* how far he has come: the worlds won, one look for each, and the wizard once Fretloom is. A world just won waits for its
    scene, which opens the next world's first stone, so he is seen to change there */
@@ -6756,6 +7051,7 @@ function stonePreview(idx, st) {
   const card = h('div', {class: 'wprev', role: 'dialog', 'aria-modal': 'true', 'aria-label': l.name},
     h('div', {class: 'wprev-k'}, `World ${l.mod + 1} · ${l.modName}`),
     h('h2', {}, l.name),
+    h('div', {class: 'wprev-at'}, placeTile(placeOfStone(idx), resolveTheme() === 'moon'), h('span', {}, placeOfStone(idx)[0])),
     h('div', {class: 'wprev-what'}, kind ? h('i', {class: 'wkind k-' + kind, html: KIND_ICON[kind][1]}) : '', h('span', {}, what)),
     st === 'done' && !l.reading ? h('div', {class: 'wprev-best'}, h('span', {class: 'wstars big'}, [1, 2, 3].map(k => h('i', {class: k <= stars ? 'on' : ''}, '★'))),
       h('span', {}, best != null ? `Best: ${best} spells landed` : 'Cleared'), stars < 3 ? h('small', {}, stars === 1 ? 'Win without a hit for 2 stars' : 'Flawless and quick for 3 stars') : h('small', {}, 'All three stars')) : '',
@@ -6797,7 +7093,7 @@ function questPanel() {
   const frame = h('section', {class: 'w-frame qp', 'aria-label': 'Your quest'}, head);
   const scene = mapScene({solo: mi, frame, relayout: () => go(mi)});
   const pg = $('#page'), room = pg ? pg.clientHeight : innerHeight * .8, ph = innerWidth < 760;
-  scene.style.height = Math.round(ph ? Math.max(300, Math.min(420, room * .55)) : Math.max(300, room * .5 - 62)) + 'px';
+  scene.style.height = Math.round(ph ? Math.max(380, Math.min(620, room * .86)) : Math.max(300, room * .5 - 62)) + 'px';
   if (mi > 0) frame.append(h('button', {class: 'w-arrow l', type: 'button', 'aria-label': 'Previous world', on: {click: () => go(mi - 1)}}, '◀'));
   if (mi < maxSeen) frame.append(h('button', {class: 'w-arrow r', type: 'button', 'aria-label': 'Next world', on: {click: () => go(mi + 1)}}, '▶'));
   return frame;
@@ -6866,7 +7162,7 @@ function mapScene(o) {
       isles.push(fog); colR.append(fog); gi += m.lessons.length; return; }
     const isle = h('div', {class: 'isle' + (mi === curMod && !allDone ? ' here' : ''), 'data-scene': A.scene, 'data-seed': mi});
     // KOA-SESSION PORT: no two lands the same size or at the same height: room round the lessons and the trail's rise and fall vary
-    if (!phone && solo == null) { const P = [[0, 30, 70], [56, 14, 40], [12, 40, 96], [76, 22, 54], [26, 34, 84], [64, 18, 36], [6, 44, 90], [48, 26, 60], [20, 36, 76]][mi % 9];
+    if (!phone && solo == null) { const P = [[0, 30, 60], [56, 24, 44], [12, 30, 70], [66, 22, 54], [26, 34, 64], [54, 24, 44], [6, 34, 66], [48, 30, 54], [20, 26, 60]][mi % 9];
       if (tall) isle.style.cssText = `margin-left:${[0, 9, 3, 12, 6, 10, 1, 8, 4][mi % 9]}%;padding-left:${P[1]}px;padding-right:${P[1] + 6}px;padding-bottom:${P[2]}px!important`;
       else isle.style.cssText = `margin-top:${P[0]}px;padding-left:${P[1]}px;padding-right:${P[1]}px;margin-right:${40 + P[1] * 2}px`; }
     isle.append(h('div', {class: 'isle-hd', style: `--acc:${m.acc}`},
@@ -6874,26 +7170,23 @@ function mapScene(o) {
       h('div', {class: 'isle-r'}, mDone < m.lessons.filter(l => !l.exam).length ? h('button', {class: 'btn small testout', title: 'Already know this? Win one battle to clear the whole module',
           on: {click: e => { e.stopPropagation(); const s = state('course', {}); s.challenge = mi; s.open = -1; keep('course', s); redraw(); }}}, '⚔ Test out') : '',
         h('span', {}, `${mDone}/${m.lessons.length}`))));
-    // lessons snake across the land three to a row
-    const per = phone ? (solo != null ? 4 : 3) : 99, rows = Math.ceil(m.lessons.length / per), lastRev = false;   // the trail runs left to right: every land's last row heads right
-    for (let r = 0; r * per < m.lessons.length; r++) {
-      const row = h('div', {class: 'isle-row' + (phone ? ((solo != null ? r % 2 === 1 : ((rows - 1 - r) % 2 === 0) === lastRev) ? ' rev' : '') : ' wave')});   // one world: it starts top left   // iPad: one winding row
-      m.lessons.slice(r * per, r * per + per).forEach(l => {
-        const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock';
-        const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
-          on: unlocked ? {click: () => stonePreview(idx, st)} : {}},
-          st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');
-        const kind = lessonKind(l);
-        if (kind && !(kind === 'exam' && st === 'open')) { node.append(h('i', {class: 'wkind k-' + kind, 'aria-hidden': 'true', html: KIND_ICON[kind][1]})); node.title = `${l.name} · ${KIND_ICON[kind][0]}`; node.setAttribute('aria-label', `${l.name}, ${KIND_ICON[kind][0]}`); }
-        nodeEls.push(node); nodeSts.push(st); nodeBy[idx] = node;
-        const nStars = st === 'done' && !l.reading ? (store.get('course.stars', {})[chapKey(l)] || 1) : 0;
-        const cell = h('div', {class: 'wcell'}, node, nStars ? h('div', {class: 'wstars', 'aria-label': `${nStars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= nStars ? 'on' : ''}, '★'))) : '',
-          h('div', {class: 'wlabel' + (unlocked ? '' : ' lock')}, l.name));
-        if (idx === firstOpen) { wizHolder = h('div', {class: 'wwiz'}, heroTile('idle', 42)); cell.append(wizHolder); }
-        row.append(cell);
-      });
-      isle.append(row);
-    }
+    // each world's stones lie along a way of its own (WAYS), each beside the place its battle is fought
+    const way = wayOf(A.scene, m.lessons.length, phone), CW = 116, field = h('div', {class: 'isle-way', style: `width:${Math.max(...way.map(p => p[0])) + CW}px;height:${Math.max(...way.map(p => p[1])) + (phone ? 100 : 116)}px`});
+    m.lessons.forEach((l, li) => {
+      const idx = gi++, st = cleared[chapKey(l)] ? 'done' : (idx <= firstOpen ? 'open' : 'lock'), unlocked = st !== 'lock', place = placeOf(mi, li);
+      const node = h('button', {class: 'wnode ' + st, disabled: !unlocked, 'aria-label': l.name, style: st === 'open' ? `background:${m.acc}` : '',
+        on: unlocked ? {click: () => stonePreview(idx, st)} : {}},
+        st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');
+      const kind = lessonKind(l);
+      if (kind && !(kind === 'exam' && st === 'open')) { node.append(h('i', {class: 'wkind k-' + kind, 'aria-hidden': 'true', html: KIND_ICON[kind][1]})); node.title = `${l.name} · ${KIND_ICON[kind][0]}`; node.setAttribute('aria-label', `${l.name}, ${KIND_ICON[kind][0]}`); }
+      nodeEls.push(node); nodeSts.push(st); nodeBy[idx] = node; node.land = mi;
+      const nStars = st === 'done' && !l.reading ? (store.get('course.stars', {})[chapKey(l)] || 1) : 0, stand = h('div', {class: 'wstand'}, node), tile = placeTile(place, night);
+      tile.title = place[0]; if (unlocked) tile.addEventListener('click', () => stonePreview(idx, st));
+      const cell = h('div', {class: 'wcell at-' + st, style: `left:${way[li][0]}px;top:${way[li][1]}px;width:${CW}px`}, h('div', {class: 'wspot'}, stand, tile), nStars ? h('div', {class: 'wstars', 'aria-label': `${nStars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= nStars ? 'on' : ''}, '★'))) : '',
+        h('div', {class: 'wlabel' + (unlocked ? '' : ' lock')}, l.name));
+      if (idx === firstOpen) { wizHolder = h('div', {class: 'wwiz'}, heroTile('idle', 42)); stand.append(wizHolder); }
+      field.append(cell); });
+    isle.append(field);
     if (mDone === m.lessons.length) isle.append(chestButton(mi));
     isles.push(isle);
     colR.append(isle);
@@ -6928,32 +7221,27 @@ function mapScene(o) {
     const lands = isles.map(el => Object.assign(box(el), {scene: el.dataset.scene, fog: !!el.dataset.fog, seed: +el.dataset.seed * 11 + 3, ampK: phone ? .3 : 1}));
     lands.forEach(L => { L.nb = lands.filter(M => M !== L); });   // each coast knows its neighbours
     paintWorld(ctx, W, H, lands, night);
-    const pts = nodeEls.map(el => { const b = box(el); return [b.x + b.w / 2, b.y + b.h / 2]; });
+    const pts = nodeEls.map(el => { const b = box(el), p = [b.x + b.w / 2, b.y + b.h / 2]; p.land = el.land; return p; });
     const fogL = lands.find(L => L.fog); if (fogL) pts.push([fogL.x + 26, fogL.y + fogL.h * .55]);   // the road runs on into the cloud
-    // the road: a dark edge, a light fill, gold guide dots — over land and across the water between lands
-    const walk = (rad, col) => { for (let k = 0; k + 1 < pts.length; k++) { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2));
-        for (let t = 0; t <= n; t++) DISC(ctx, Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), rad, col); } };
-    ctx.save(); ctx.translate(1, 2); walk(3, 'rgba(16,10,30,.25)'); ctx.restore(); walk(3, MP.pathEdge); walk(2, MP.path);
-    ctx.fillStyle = MP.dot;
-    for (let k = 0; k + 1 < pts.length; k++) { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 6));
-      for (let t = 1; t < n; t++) ctx.fillRect(Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), 1, 1); }
+    // between the lands the road is a road: a dark edge, a light fill, gold guide dots across the water
+    const cross = []; for (let k = 0; k + 1 < pts.length; k++) if (pts[k].land !== pts[k + 1].land) cross.push([pts[k], pts[k + 1]]);
+    const walk = (rad, col) => cross.forEach(([[x1, y1], [x2, y2]]) => { const n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2)); for (let t = 0; t <= n; t++) DISC(ctx, Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), rad, col); });
+    ctx.save(); ctx.translate(1, 2); walk(3, 'rgba(16,10,30,.25)'); ctx.restore(); walk(3, MP.pathEdge); walk(2, MP.path); ctx.fillStyle = MP.dot;
+    cross.forEach(([[x1, y1], [x2, y2]]) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 6)); for (let t = 1; t < n; t++) ctx.fillRect(Math.round(x1 + (x2 - x1) * t / n), Math.round(y1 + (y2 - y1) * t / n), 1, 1); });
+    // and on a land it is that land's way
+    const trod = []; [...new Set(nodeEls.map(el => el.land))].forEach(mi => { const mine = pts.filter(p => p.land === mi), scene = ARENAS[Math.min(ARENAS.length - 1, mi)].scene, lines = mine.slice(0, -1).map((_, k) => wayLine(scene, mine, k)); paintWay(ctx, scene, lines, night); lines.forEach(L => L.forEach((p, i) => i % 6 === 0 && trod.push({x: p[0] - 5, y: p[1] - 5, w: 10, h: 10}))); });
     // props on each land, kept off the nodes, labels and the land's banner
-    const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle, .wchest')].map(el => { const b = box(el); return {x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4}; });
+    const busy = [...nodeEls, ...scene.querySelectorAll('.wlabel, .isle-hd, .pixtitle, .wchest, .wplace')].map(el => { const b = box(el); return {x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4}; }).concat(trod);
     const free = (x, y) => !busy.some(b => x + 16 > b.x && x < b.x + b.w && y + 14 > b.y && y < b.y + b.h);
     const d = c => night ? nightOf(c, .45) : c;
     const shade = (x, y) => { ctx.fillStyle = 'rgba(16,10,30,.22)'; ctx.fillRect(x + 3, y + 13, 12, 1); ctx.fillRect(x + 5, y + 14, 8, 1); };   // KOA-SESSION PORT: each prop stands on its shadow
     lands.forEach((L, li) => { let k = li; if (L.fog) return;
-      // KOA-SESSION PORT: the land's landmark, in the first clear 26x34 spot from the right
-      if (LANDMARK[L.scene]) { const fits = (x, y) => !busy.some(b => x + 24 > b.x && x + 2 < b.x + b.w && y > b.y && y - 30 < b.y + b.h);
-        search: for (let y = Math.floor(L.y + L.h - 2); y > L.y + 30; y -= 2) for (let x = Math.floor(L.x + L.w - 28); x > L.x + 2; x -= 2) if (fits(x, y)) {
-          ctx.fillStyle = 'rgba(16,10,30,.22)'; ctx.fillRect(x + 2, y, 24, 2); LANDMARK[L.scene](ctx, x, y, d); busy.push({x, y: y - 36, w: 26, h: 38}); break search; } }
       // a row of props along the land's bottom edge (its own strip), then a few more wherever the ground is clear
       for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 19) { const y = Math.floor(L.y + L.h - 14); if (WHASH(x, li) % 3 === 0) continue;   // KOA-SESSION PORT: gaps, not a fence
         if (free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } }
       for (let y = Math.round(L.y + 4); y < L.y + L.h - 30; y += 7) for (let x = Math.round(L.x + 2); x < L.x + L.w - 16; x += 9) {
         const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
         if (n % 5 === 0 && free(x, y)) { shade(x, y); PROPS[L.scene](ctx, x, y, k++, d); busy.push({x, y, w: 16, h: 14}); } } });
-    if (lastShown === MODULES.length - 1 && !fogL && (solo == null || solo === MODULES.length - 1)) { const last = pts[pts.length - 1]; if (last) drawCastle(ctx, Math.round(last[0]) - 18, Math.round(last[1]) + 4, nodeSts[nodeSts.length - 1]); }
     lands.filter(L => L.fog).forEach(L => paintFog(ctx, L, night));   // the cloud goes over the land and the end of the road
   };
   setTimeout(fitS, 0); setTimeout(paint, 40);
@@ -7501,6 +7789,7 @@ function drawGameBar(bar) {
   if (G.kind === 'road') {
     const pct = Math.round(done / LESSONS.length * 100);
     mid.push(h('div', {class: 'gb-prog'}, h('div', {class: 'gb-prog-t'}, h('b', {}, `${done} / ${LESSONS.length}`), h('small', {}, `lessons · ${pct}%`)), h('div', {class: 'gb-meter'}, h('i', {style: `width:${pct}%`}))));
+    if (IDLE_ON) right.push(h('button', {class: 'gb-btn gb-shop', title: 'Hearts, strings, armour and boots', on: {click: openShop}}, '🛒', h('small', {}, 'Shop')));
     right.push(h('button', {class: 'gb-btn', title: 'Back up or restore your progress', on: {click: backupPanel}}, '💾', h('small', {}, 'Backup')));
   } else {
     left.push(h('button', {class: 'gb-btn gb-back', on: {click: G.back}}, '← Map'));
