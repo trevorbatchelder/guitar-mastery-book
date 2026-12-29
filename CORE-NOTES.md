@@ -82,7 +82,10 @@ each app at its own URL.
 ## The hero, the story, the places, the road (28 Dec 2026)
 - `@core:hero`: an elf drawn in layers, ten looks (`HERO_LOOKS`, `HERO_HAS`): 5 the wizard, 7 and 8 gold (8 much the stronger), 9 long black hair and a
   rose light, reached in the 'form' scene. `auraOf` makes the fire round any sprite. The stock 16 x 16 mage is gone.
-- `@core:story`: the Endless Scroll took everyone's attention. `VOW` is Trevor's own line and the game's last words: never reword it, never put anything
+- `@core:stage`: plays a story line's cues (its third part, e.g. `'grow cam:hero'`; the list heads the region). A cue whose outcome matters must use `later(fn, ms, true)`, so tapping ahead still lands it. A story with no cues plays plainly.
+- The story's voices are `Music.say` (made live, no recordings): `VOICE` is who sounds like what; `gm.story.voice` is the Voices button.
+- `@core:story`: an Obelisk took everyone's attention; Fretloom is the blade that breaks it (gathered in pieces, whole in w8). `CAN`: what each world lets you do, one per module, only what it teaches. `VOW` is Trevor's own line and the game's last words: never reword it, never put anything
+- `opening` is one scene with the unwinnable fight inside it: `playStory(ids, done, {fight: true})` stops at the `fight` line, runs `OMEN`, and `RESUME` goes on. `BLIGHT(world)` paints the sickness over unwon lands (arena, stage, map). `foeSprite(..., free)`: every creature has a splinter in its brow unless free; `el.beaten` sets it free. `dawn` then `end` close the game.
   after it. He finds it a piece at a time in worlds 1, 3, 5, 7 and 8. Line marks: 'grow', 'reveal', 'vow'.
 - The last battle has two halves: at half its strength the Scroll leaves Fretloom and is a phone (`STORY.form`; an app without that scene has one half).
 - Foes grow with the worlds (`foePixels`, power 0 to 10: shading, horns, red eyes, spikes, fire). A wrong answer becomes the PARRY button in place.
