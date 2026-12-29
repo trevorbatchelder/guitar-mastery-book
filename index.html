@@ -2543,6 +2543,8 @@ button.wh-w{cursor:pointer}button.wh-w:hover{filter:brightness(1.15)}
 .qz .qz-opts>.btn.acc:disabled{filter:none;box-shadow:0 0 0 2px #0a0e30,0 0 0 5px rgba(120,230,150,.45),0 4px 0 rgba(0,0,0,.25)}
 .qz .qz-count{font-variant-numeric:tabular-nums}
 @media (max-width:759px){ .qz .qz-q{padding:10px 14px} }
+/* on a phone the fight stays in sight: the arena is held at the top while the question, the answers and what came of them pass under it */
+@media (max-width:759px){ .qz:not(.over):not(.rd) .arena.battle{position:sticky;top:5px;z-index:20;box-shadow:0 0 0 2px #10143a,0 0 0 9px var(--bg)} .qz:not(.over) .qz-fb>.btn{scroll-margin:130px 0 14px} }
 /* ================================================================ KOA-SESSION PORT: Quest (pwa/src/quest.css)
    the streak card, the new kinds of question, and the battle laid out for the iPad */
 .qc{display:grid;grid-template-columns:auto 1fr auto;gap:10px 18px;align-items:center;background:var(--panel);border:1.5px solid var(--line,rgba(0,0,0,.12));border-radius:16px;padding:12px 16px;box-sizing:border-box}
@@ -6787,7 +6789,7 @@ function quizView(v, ch, idx) {
         : parried === 'held' ? `🛡 Your armour turned it aside — the answer is <b>${Q.a}</b>.` : parried ? `🛡 Parried! No heart lost — the answer is <b>${Q.a}</b>.` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < LIVES ? ` ${LIVES - hits} heart${LIVES - hits === 1 ? '' : 's'} left.` : ''}`}),
       Q.why ? h('div', {class: 'lede', style: 'font-size:14px;margin:6px auto 0;max-width:54ch'}, Q.why) : '',
       h('button', {class: 'btn acc', style: 'margin-top:12px', on: {click: () => next(Q, over)}}, Q.bonus || over ? 'See result' : 'Next')); if (!gain) drawBar();
-    requestAnimationFrame(() => fb.scrollIntoView({block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'})); }
+    requestAnimationFrame(() => (innerWidth < 760 ? fb.lastElementChild : fb).scrollIntoView({block: 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'})); }      // on a phone, to its Next button
   function next(Q, over) {
     $('#page') && ($('#page').scrollTop = 0);
     if (Q.bonus) return finish(true);
