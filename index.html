@@ -2398,8 +2398,8 @@ button.brand:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .can-try{margin-top:12px;border:0;border-radius:999px;background:#18226e;color:#fff;font:inherit;font-weight:900;font-size:14.5px;padding:9px 16px;min-height:40px;cursor:pointer} .can-sheet{position:relative;max-width:460px} .can-sheet .can{animation:none;box-shadow:none;padding:4px 2px 2px;background:transparent;color:var(--ink)} .can-sheet .can-k{color:var(--gold)} .can-sheet .can-try{background:var(--ink);color:var(--bg)} .can-sheet .cpop-x{z-index:1}
 @media (prefers-reduced-motion:reduce){.can{animation:none}}
 .qv-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2px}
-.qv-btns .btn,.wprev-btns .btn{text-shadow:none;background:linear-gradient(180deg,#ffffff,#d8def8);color:#18226e;border:2px solid #fff;box-shadow:0 0 0 2px #0a0e30,0 3px 0 rgba(0,0,0,.3);font-weight:800}
-.qv-btns .btn.acc,.wprev-btns .btn.acc{background:linear-gradient(180deg,#fffbd8,#f6c836 55%,#d89a20);color:#3a2400}
+.qv-btns .btn,.wprev-btns .btn,.vs-foot .btn{text-shadow:none;background:linear-gradient(180deg,#ffffff,#d8def8);color:#18226e;border:2px solid #fff;box-shadow:0 0 0 2px #0a0e30,0 3px 0 rgba(0,0,0,.3);font-weight:800}
+.qv-btns .btn.acc,.wprev-btns .btn.acc,.vs-foot .btn.acc{background:linear-gradient(180deg,#fffbd8,#f6c836 55%,#d89a20);color:#3a2400}
 .qz.over .qz-vis,.qz.over .qz-opts,.qz.over .qz-hint,.qz.over .qz-count{display:none}
 .qz.over .qz-day{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.qv-stars i.on{animation:none}}
@@ -2765,6 +2765,24 @@ body:has(.studio) #pbar{display:none}
 @media (min-width:760px) and (orientation:portrait){ .cr.pad:has(.st-stage){grid-template-rows:minmax(0,2.1fr) minmax(0,1fr)!important} }
 @media (min-width:760px) and (max-height:800px){ .st-stage>.studio{gap:8px} .st-grid{min-height:0} .st-heads,.st-lanes{grid-template-rows:34px repeat(3,minmax(44px,1fr)) minmax(40px,.8fr)} .st-box{min-height:92px;padding:8px 12px;gap:6px} .st-play{width:46px;height:46px} .st-rec{min-height:46px} .st-name .cx-songname{font-size:23px;min-height:30px} }
 /*@core:skin*/
+.ref-staffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 22px;margin-bottom:6px} .ref-staffs svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.ref-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px} .ref-shapes button{border:0;background:none;padding:4px 0;font:inherit;color:inherit;text-align:center;cursor:pointer} .ref-shapes b{display:block;font-size:15px} .ref-shapes svg{display:block;width:100%;max-width:92px;height:auto;margin:0 auto}
+.rd-ref{margin:14px 0 0;background:var(--panel);border-radius:12px;padding:0 14px} .rd-ref summary{cursor:pointer;padding:12px 0;font-weight:800} .rd-ref[open]{padding-bottom:14px}
+.sheet-card:has(.tsw){max-width:900px} .tsw h3{margin:0;padding-right:40px;font-family:var(--display);font-weight:400;font-size:26px} .tsw h4{margin:16px 0 8px;font-size:15px} .tsw-sub{margin:4px 0 12px;color:var(--ink2)} .tsw-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap} .tsw-tune{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--mute);min-width:0} .tsw-tune select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;max-width:230px}
+.tsw-lay{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px} .tsw-big{background:var(--panel);border-radius:12px;padding:8px 10px;overflow-x:auto} .tsw-big svg{display:block;margin:0 auto} .tsw-caps{display:grid;gap:5px;margin-top:10px} .tsw-caps p{margin:0;font-size:14.5px;line-height:1.4} .tsw-caps b{color:var(--teal)} .tsw-one{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+@media (max-width:759px){ .tsw-big svg{max-width:none!important;min-width:100%} }
+.ln-ts-side{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ln.pad .pad-rail:has(.ln-tool[data-tool=tabstaff]) .ln-sec-terms{display:none}      /* the terms step aside: with them there, everything under the drawing was cut off */
+@media (min-width:760px) and (orientation:landscape){ .ln.pad .ln-ts-big svg{max-height:190px} .ln.pad .ln-ts-caps{display:none} }
+.vs-ov{position:fixed;inset:0;z-index:170;display:grid;place-items:center;overflow:hidden;padding:14px;cursor:pointer;background:radial-gradient(circle at 50% 42%,#3a56c8 0,#1a2470 46%,#0a0c2a 100%);color:#fff;text-shadow:2px 2px 0 #0a0c2a;font-family:'Outfit',Arial,sans-serif;animation:vsin .26s steps(4)} .vs-ov.whole{background:radial-gradient(circle at 50% 42%,#e8a830 0,#8a3a8c 48%,#1a0c3a 100%)} .vs-ov.out{opacity:0;pointer-events:none;transition:opacity .24s steps(4)} @keyframes vsin{from{opacity:0}}
+.vs-rays{position:absolute;left:50%;top:42%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(rgba(255,255,255,.085) 0 9deg,transparent 9deg 18deg);animation:vsrays 26s steps(208) infinite} @keyframes vsrays{to{transform:rotate(360deg)}}
+.vs-box{position:relative;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,16px)} .vs-title{font-weight:900;font-size:clamp(34px,8.4vw,68px);line-height:1;white-space:nowrap;color:#ffe27a;text-shadow:0 3px 0 #b0561a,0 6px 0 #0a0c2a} .vs-title i{display:inline-block;font-style:normal;animation:vsdrop .42s steps(7) backwards} @keyframes vsdrop{0%{opacity:0;transform:translateY(-90px) scale(1.5)}60%{opacity:1;transform:translateY(8px) scale(1.04,.9)}}
+.vs-stage{width:100%} .vs-stage .arena{margin:0!important;max-width:none!important} .vs-stage .arena-name,.vs-stage .arena-hp,.vs-stage .arena-hearts,.vs-stage .arena-bossname{display:none!important} .vs-stage .arena-sage{animation:vshop .62s steps(6) infinite} @keyframes vshop{40%{translate:0 -10%}70%{translate:0 0}}
+.vs-stars{display:flex;gap:12px} .vs-stars i{font-style:normal;font-size:clamp(38px,8vw,56px);line-height:1;color:#2a3478} .vs-stars i.on{color:#ffd84a;text-shadow:0 3px 0 #a8621a,0 5px 0 #0a0c2a;animation:vsstar .4s steps(6) backwards} @keyframes vsstar{0%{opacity:0;transform:scale(2.6) rotate(-40deg)}70%{opacity:1;transform:scale(.86)}}
+.vs-xp{display:flex;align-items:baseline;gap:8px} .vs-xp b{font-size:clamp(34px,7vw,52px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums} .vs-xp b.pop{animation:vspop .3s steps(5)} @keyframes vspop{45%{transform:scale(1.28);color:#ffe27a}} .vs-xp em{font-style:normal;font-weight:900;font-size:20px;color:#ffe27a} .vs-xp span{margin-left:10px;font-weight:800;font-size:17px;color:#c8d6ff;font-variant-numeric:tabular-nums}
+.vs-bar{width:min(100%,440px);text-align:center;font-weight:800;font-size:15px} .vs-track{height:20px;border-radius:6px;background:#0a0c2a;box-shadow:0 0 0 3px #eef0ff,0 0 0 5px #0a0c2a;overflow:hidden;margin:5px 5px 12px} .vs-track i{display:block;height:100%;background:linear-gradient(180deg,#fff6b8 0 30%,#ffc83a 30% 70%,#d88a1a 70%);transition:width 1.2s steps(22)} .vs-foot{display:flex;gap:10px;min-height:20px;font-weight:700;font-size:14px;color:#c8d6ff} .vs-foot .btn{text-shadow:none}
+.vs-flash{position:fixed;inset:0;z-index:180;background:#fff;pointer-events:none;animation:vsflash .56s steps(8) forwards} @keyframes vsflash{0%{opacity:0}30%,45%{opacity:1}100%{opacity:0}} .vs-veil{position:fixed;inset:0;z-index:175;cursor:pointer}
+@media (orientation:landscape) and (max-height:520px){ .vs-stage{max-width:320px} .vs-title{font-size:34px} }
 /*@end:skin*/
 </style>
 </head><body><div class="book">
@@ -4438,8 +4456,8 @@ const DOTTED = d => d.endsWith('.');
 function tabStaffSVG(L, {lay, lit = -1} = {}) {
   const SLG = 12, dyT = 18, dx = 58, GAP = 14, clefX = 20, sTop = 34, rPad = 18;
   const ksig = (lay.staff && lay.key) ? (L.keysig || []) : [];                  // sharps/flats drawn at the front of the staff
-  const timeX = clefX + 34 + ksig.length * 11;                                  // the time signature sits after the key signature
-  const Lx = Math.max(88, timeX + 18);                                          // first note clears the clef, key and time
+  const timeX = clefX + 54 + ksig.length * 11;                                  // the time signature sits after the key signature
+  const Lx = Math.max(88, timeX + (lay.bars && lay.staff ? 22 : 6));                                          // first note clears the clef, key and time
   const N = L.notes, nb = L.nbars, W = Lx + N.length * dx + (nb - 1) * GAP + rPad;
   const tabTop = 150, tabBot = tabTop + GAPS * dyT;
   // each layer under the tab claims its own band only when it is on, so nothing collides and the default stays compact
@@ -4461,7 +4479,7 @@ function tabStaffSVG(L, {lay, lit = -1} = {}) {
     for (let i = 0; i < 5; i++) o.push(`<line x1="${x0}" x2="${x1}" y1="${sTop + i * SLG}" y2="${sTop + i * SLG}" stroke="var(--wire)" stroke-width="1.3"/>`);
     o.push(`<text x="${clefX}" y="${sTop + 4.2 * SLG}" font-size="${SLG * 5.2}" fill="var(--ink)" font-family="${CLEF_FONT}" aria-hidden="true">𝄞</text>`);
     o.push(`<text x="${clefX + 10}" y="${sTop + 5.8 * SLG}" font-size="13" font-weight="800" text-anchor="middle" fill="var(--mute)">8</text>`);
-    ksig.forEach((g, i) => o.push(`<text x="${clefX + 36 + i * 11}" y="${noteY(g.step) + 6}" font-size="20" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="${CLEF_FONT}">${g.acc}</text>`));
+    ksig.forEach((g, i) => o.push(`<text x="${clefX + 46 + i * 11}" y="${noteY(g.step) + 6}" font-size="20" font-weight="800" text-anchor="middle" fill="var(--ink)" font-family="${CLEF_FONT}">${g.acc}</text>`));
     if (lay.bars) { o.push(`<text x="${timeX}" y="${sTop + 2 * SLG + 1}" font-size="${SLG * 2.1}" font-weight="900" text-anchor="middle" fill="var(--ink)">${L.ts[0]}</text>`);
       o.push(`<text x="${timeX}" y="${sTop + 4 * SLG + 1}" font-size="${SLG * 2.1}" font-weight="900" text-anchor="middle" fill="var(--ink)">${L.ts[1]}</text>`); }
     // beam groups: consecutive eighths/sixteenths in the same bar share a beam; everything else gets a plain stem
@@ -4576,7 +4594,7 @@ function readingView(v, bar, ch) {
   const sv = () => keep('staff:' + KEY, st);
   const modePick = seg('Mode', STAFF_MODES, st.mode, m => { st.mode = m; sv(); redraw(); });
   if (bar) bar.append(modePick); else v.append(h('div', {class: 'toolbar'}, modePick));
-  if (st.mode === 'learn') drawLearn(); else drawGames(st.mode);
+  if (st.mode === 'learn') drawLearn(); else { drawGames(st.mode); if (NC === 6) { const [t, sub, ...kids] = REFS.staff(); v.append(h('details', {class: 'rd-ref'}, h('summary', {}, 'Reference · ' + t), h('p', {class: 'qz-ref-sub'}, sub), ...kids)); } }
 
   function drawLearn() {
     const L = LS[st.lesson] || LS[0];
@@ -4616,7 +4634,7 @@ function readingView(v, bar, ch) {
     // the course rule, same as every other chapter: 8 right out of a rolling 10 clears this chapter on the road
     let rRight = 0, rTotal = 0;
     const roundTick = ok => { if (clearedCh()) return; rRight += ok ? 1 : 0; rTotal++;
-      if (rTotal >= QN) { if (rRight >= PASS) { if (!courseGot()[KEY]) addPoints(PTS_READING); courseClear(KEY); sfx(true); drawBar(); } rRight = 0; rTotal = 0; } };
+      if (rTotal >= QN) { if (rRight >= PASS) { addPoints(PTS_READING); courseClear(KEY); drawBar(); const at0 = LESSONS.findIndex(l => chapKey(l) === KEY); if (REDUCED.matches) sfx(true); else victoryScene({mod: ch.mod, foe: null, at: placeOfStone(at0), xp: PTS_READING, title: 'Lesson cleared!', next: questNextAt() >= 0 ? () => walkToNext(at0) : null}); } rRight = 0; rTotal = 0; } };
     const score = h('div', {class: 'muted', 'aria-live': 'polite', style: 'font-weight:800;margin:2px 0 10px'});
     const upd = () => score.textContent = `Streak ${streak} · learned ${mastered()} of ${PITCHES.length} notes`
       + (clearedCh() ? ' · chapter cleared ✓' : rTotal ? ` · this round ${rRight} of ${rTotal}` : ''); upd();
@@ -5756,7 +5774,7 @@ const QZ_FOR = {neck: ['tapNote', 'tapNote', 'tapAny'], notes: ['tapNote', 'tapA
   interval: ['hearInterval', 'hearInterval'], intervalname: ['hearInterval'], intervals: ['hearInterval'], intervalquality: ['hearInterval'], notation: ['staffName', 'staffTap'], tabread: ['staffName'],
   diagrams: ['nameShape', 'nameShape'], barre: ['nameShape'], chordsinkey: ['nameShape'], basics: ['tapNote']};
 /*@end:qz*/
-Object.entries(QZ_FOR).forEach(([tp, ks]) => { if (QBANK[tp]) ks.forEach(k => QBANK[tp].push(QZ_EXTRA[k])); });
+Object.entries(QZ_FOR).forEach(([tp, ks]) => { if (QBANK[tp]) ks.forEach(k => QBANK[tp].push(() => { const Q = QZ_EXTRA[k](); if (Q) Q.kind = k; return Q; })); });
 
 /* ---------------- the overworld's regions: each module's stretch of road takes on its world's ground and props,
    so the map shows the journey the battles take — meadow, dunes, giant garden, shoals, clouds, snow, copperworks,
@@ -6044,11 +6062,13 @@ const REF_T = (head, rows, cls = '') => h('table', {class: 'ref ' + cls}, h('tr'
 const REFS = {
   scales: () => ['Scale formulas', 'each scale’s degrees, counted from its home note (♭ = a half step lower than in the major scale)',
     REF_T(['Scale', 'Degrees'], D.scales.map(s => [s.name, s.degrees.join(' · ')])),
-    h('p', {class: 'ref-note', html: 'Major scale steps: <b>W W H W W W H</b> (W = 2 frets, H = 1). Modes = the major scale started on another degree: Dorian 2nd, Phrygian 3rd, Lydian 4th, Mixolydian 5th, Aeolian (natural minor) 6th.'})],
+    h('p', {class: 'ref-note', html: 'Major scale steps: <b>W W H W W W H</b> (W = 2 frets, H = 1). Modes = the major scale started on another degree: Dorian 2nd, Phrygian 3rd, Lydian 4th, Mixolydian 5th, Aeolian (natural minor) 6th.'}),
+    h('p', {class: 'ref-note', html: '<b>Pentatonics</b> leave out the notes that clash: major drops its 4th and 7th, natural minor drops its 2nd and ♭6. <b>Harmonic minor</b> raises the 7th so the V chord turns major and pulls home. <b>Classical melodic minor</b> raises the 6th and 7th going up, and puts them back coming down.'})],
   keys: () => ['Keys & signatures', 'the circle of fifths in order · sharps add F C G D A E B, flats add B E A D G C F',
     REF_T(['Major key', 'Signature', 'Which notes', 'Relative minor'], D.cof.map(([k, sig, rel]) => { const m = /^(\d)([♯♭])$/.exec(sig); const which = m ? (m[2] === '♯' ? _SHARP_ORDER : _FLAT_ORDER).slice(0, +m[1]).join(' ') : 'none'; return [k, sig, which, rel]; }))],
   intervals: () => ['Intervals', 'half steps = frets along one string · inversions add up to 9 (3rd ↔ 6th) and swap major ↔ minor',
-    REF_T(['Half steps', 'Interval', 'Sound'], [[0, 'unison', 'the same note'], ...D.intervals.map(x => [x[0], x[1], x[2] || '']), ...(D.intervals.some(x => x[0] === 12) ? [] : [[12, 'octave', 'the same note higher']])])],
+    REF_T(['Half steps', 'Interval', 'Sound'], [[0, 'unison', 'the same note'], ...D.intervals.map(x => [x[0], x[1], x[2] || '']), ...(D.intervals.some(x => x[0] === 12) ? [] : [[12, 'octave', 'the same note higher']])]),
+    h('p', {class: 'ref-note', html: '<b>The number:</b> count the letter names, both ends included: C D E is a third. <b>The quality:</b> unisons, 4ths, 5ths and octaves are perfect; the rest are major or minor. A half step smaller turns major to minor, and minor or perfect to diminished. A half step bigger than major or perfect is augmented.'})],
   neck: () => { const strings = [...Array(NC).keys()].reverse(), names = strings.map(s => APP.said[s]);
     return ['The fretboard', 'every note, frets 0–12 · the 12th fret repeats the open string an octave up',
       REF_T(['String', ...Array.from({length: 13}, (_, f) => f || 'open')], strings.map((s, i) => [names[i], ...Array.from({length: 13}, (_, f) => SH[(OPEN_PC[s] + f) % 12])]), 'grid')]; },
@@ -6065,29 +6085,109 @@ const REFS = {
     REF_T(['Marking', 'Means'], [['4/4 · 3/4', '4 or 3 quarter-note beats a bar'], ['6/8', 'two beats of three eighths'], ['p · mp · mf · f', 'soft → loud'], ['BPM', 'beats per minute'], ['staccato dot', 'short, detached']])],
   capo: () => ['The capo', 'a capo raises every shape one half step per fret',
     REF_T(['Shape', ...Array.from({length: Math.max(...Object.values(D.capo).map(r => r.length))}, (_, f) => f ? 'capo ' + f : 'open')], Object.entries(D.capo).map(([s, row]) => [s + ' shape', ...row]), 'grid')],
-  tunings: () => { const std = APP.names.map(n => n.toUpperCase()); return ['Tunings', 'string by string, as they sit on the neck', REF_T(['Tuning', 'Notes', 'Changed from ' + std.join(' ')], [['Standard', std.join(' '), '—'], ...D.tunings.map(t => [t.name, t.notes.join(' '), t.notes.map((n, i) => t.changed[i] ? `${std[i]}→${n}` : null).filter(Boolean).join(', ')])])]; },
+  tunings: () => { const std = APP.names.map(n => n.toUpperCase()); return ['Tunings', 'string by string, as they sit on the neck', REF_T(['Tuning', 'Notes', 'Changed from ' + std.join(' ')], [['Standard', std.join(' '), '—'], ...D.tunings.map(t => [t.name, t.notes.join(' '), t.notes.map((n, i) => t.changed[i] ? `${std[i]}→${n}` : null).filter(Boolean).join(', ')])]),
+    h('p', {class: 'ref-note', html: 'An <b>open tuning</b> plays a whole chord with no fingers down, so one finger straight across a fret moves that chord up. <b>DADGAD</b> is neither major nor minor. Standard chord shapes sound different in any of them.'})]; },
   rhythm: () => ['Counting & strum symbols', 'the hand never stops: down on the numbers, up on the &s',
     REF_T(['Count', '1', '&', '2', '&', '3', '&', '4', '&'], [['Hand', '↓', '↑', '↓', '↑', '↓', '↑', '↓', '↑']], 'grid'),
     REF_T(['Symbol', 'Means'], [['D ↓', 'downstroke'], ['U ↑', 'upstroke'], ['· or –', 'a gap — swing past the strings'], ['X (red)', 'accented stroke'], ['✕ / x', 'chuck: strings muted by the fretting hand'], ['M', 'palm mute'], ['B', 'bass note'], ['push', 'chord change one & early'], ['shuffle', 'long-short pairs from a triplet']])],
   legend: () => ['Diagram & tab legend', 'what the symbols in this book mean',
     REF_T(['Symbol', 'Means'], [['chord box', 'strings run up and down, frets across'], ['X above a string', 'don’t play it'], ['O above a string', 'play it open'], ['1 2 3 4 in a dot', 'index · middle · ring · pinky'], ['thick bar', 'a barre — one finger flat across'], ['gold ring (scales)', 'the home note'], ['tab lines', 'the six strings, high e on top'], ['tab number', 'the fret to press · 0 = open'], ['stacked numbers', 'played together'], ['x in tab', 'a muted hit'], ['h · p', 'hammer-on · pull-off'], ['/ · \\', 'slide up · slide down'], ['b · ½ · full', 'bend a half step / a whole step'], ['~', 'vibrato'], ['PM', 'palm mute'], ['p i m a', 'thumb · index · middle · ring']])],
   anatomy: () => ['Parts of the guitar', '', REF_T(['Part', 'What it does'], ['headstock', 'nut', 'fretboard', 'position-markers', 'guitar-body', 'guitar-bridge', 'soundhole', 'pickup', 'string-numbers'].map(id => CMAP[id]).filter(Boolean).map(c => [c.term, c.short]))],
+  /* reading the staff from the tab: the two written ways of the same notes, one above the other */
+  staff: () => ['Tab & sheet music', 'the same notes written both ways: the staff above, the tab straight below it, the name in between',
+    h('div', {class: 'ref-staffs'}, refStaffRows().map(row => h('div', {html: refStaffSVG(row)}))),
+    REF_T(['On the staff', 'Bottom to top', 'To remember'], [['lines', 'E · G · B · D · F', 'Every Good Boy Does Fine'], ['spaces', 'F · A · C · E', 'they spell FACE'], ['below the staff', 'going down: D · C · B · A · G · F · E', 'keep counting down on short extra lines']]),
+    h('p', {class: 'ref-note', html: 'A step up the staff, line to space, is the next letter. The staff shows <b>which note and how long</b>; the tab shows <b>which string and fret</b>.'}),
+    h('button', {class: 'btn small', type: 'button', on: {click: () => tabStaffWindow()}}, 'Open the full breakdown')],
+  shapes: () => ['Chord shapes', 'the lowest string you play usually names the chord · tap one to hear it',
+    h('div', {class: 'ref-shapes'}, [[0, ''], [2, ''], [4, ''], [5, ''], [7, ''], [9, ''], [2, 'm'], [4, 'm'], [9, 'm'], [2, '7'], [4, '7'], [7, '7'], [11, '7']].map(([pc, q]) => [shapeOf(pc, q), SH[pc] + q]).filter(x => x[0]).map(([sh, n]) =>
+      h('button', {type: 'button', 'aria-label': 'Hear ' + n, on: {click: () => playChord(sh.frets)}}, h('b', {}, n), h('span', {html: chordSVG(sh, {color: 'var(--navy)'})}))))],
+  ear: () => ['What to listen for', 'the same root each time, so only the colour changes',
+    h('table', {class: 'ref'}, h('tr', {}, ['Chord', 'Sounds', ''].map(x => h('th', {}, x))), [['', 'Major', 'bright, settled'], ['m', 'Minor', 'darker: the 3rd is a half step lower'], ['7', 'Dominant 7', 'bluesy, leans forward and wants to move'], ['maj7', 'Major 7', 'dreamy, floating'], ['m7', 'Minor 7', 'soft, mellow']].map(([q, n, say]) => { const sh = shapeOf(9, q);
+      return h('tr', {}, h('th', {}, n), h('td', {}, say), h('td', {}, sh ? h('button', {class: 'btn small', type: 'button', 'aria-label': 'Hear ' + n, on: {click: () => playChord(sh.frets)}}, 'Hear') : '')); }))],
+  signs: () => ['Half steps, sharps & flats', 'one fret is a half step; two frets are a whole step',
+    REF_T(['Sign', 'Means'], [['♯ sharp', 'one fret higher'], ['♭ flat', 'one fret lower'], ['natural', 'the plain letter, no sharp or flat'], ['two names', 'C♯ = D♭ · D♯ = E♭ · F♯ = G♭ · G♯ = A♭ · A♯ = B♭'], ['no note between', 'B–C and E–F: only one fret apart']]),
+    h('p', {class: 'ref-note', html: 'All twelve, one fret at a time: <b>A · A♯ · B · C · C♯ · D · D♯ · E · F · F♯ · G · G♯</b>, and then A again, an octave higher.'})],
+  strings: () => ['The strings', 'numbered from the thinnest to the thickest',
+    REF_T(['String', 'Open note', ''], APP.names.map((n, i) => [NC - i, n.toUpperCase(), i === 0 ? 'thickest, lowest' : i === NC - 1 ? 'thinnest, highest' : ''])),
+    h('p', {class: 'ref-note', html: 'Thickest to thinnest: <b>E A D G B E</b>, “Eddie Ate Dynamite, Good Bye Eddie”. An open string is played with no fret pressed; each fret up is a half step higher. The dots sit at frets 3, 5, 7, 9 and 12, and fret 12 is the open note an octave higher. Fret 5 of a string matches the next open string; on the G string it is fret 4.'})],
+  octaves: () => ['Octave shapes', 'the same note, twelve half steps higher',
+    REF_T(['From', 'Go to', 'Example'], [['low E or A string', 'two strings over, two frets up', 'low E fret 3 → D string fret 5 (G)'], ['D or G string', 'two strings over, three frets up', 'D string fret 2 → B string fret 5 (E)'], ['any string', 'twelve frets up the same string', 'open A → A string fret 12']]),
+    h('p', {class: 'ref-note', html: 'The extra fret is the <b>B string</b>: it is tuned a third above G, where every other pair is a fourth apart. The two outside E strings are two octaves apart.'})],
+  slash: () => ['Slash chords & inversions', 'chord / bass note: G/B is a G chord with B at the bottom',
+    REF_T(['In the bass', 'Called', 'With C', 'With G'], [['the root', 'root position', 'C', 'G'], ['the 3rd', 'first inversion', 'C/E', 'G/B'], ['the 5th', 'second inversion', 'C/G', 'G/D'], ['the ♭7', 'third inversion', 'C/B♭', 'G/F']]),
+    h('p', {class: 'ref-note', html: 'They are often there to let the bass walk: <b>G → G/B → C</b> climbs G, B, C. The bass can also be a note from outside the chord: Am/G puts G, the ♭7 of A, underneath.'})],
+  strumfeel: () => ['Feel & accents', 'what turns a pattern into a style',
+    REF_T(['Word', 'Means'], [['backbeat', 'the accent on 2 and 4'], ['syncopation', 'accents on the offbeats, or where a beat is expected and missing'], ['push', 'the chord changes an eighth early, on the & before the beat'], ['shuffle, swing', 'long-short pairs, out of a triplet'], ['skank (reggae)', 'the chord on the offbeats, the &s'], ['palm mute (M)', 'the edge of the picking hand rests on the strings by the bridge'], ['chuck (✕)', 'a strum with the strings muted by the fretting hand'], ['boom-chick', 'a bass note on the beat, then a strum']])],
+  picking: () => ['Fingerpicking', 'hold the whole chord; the picking hand plays its notes',
+    REF_T(['Letter', 'Finger', 'Usually plays'], [['p', 'thumb', 'the bass strings, 6 5 4'], ['i', 'index', 'the G string'], ['m', 'middle', 'the B string'], ['a', 'ring', 'the high E string']]),
+    REF_T(['Word', 'Means'], [['arpeggio', 'a chord one note at a time'], ['roll', 'the fingers in order, over and over'], ['pinch', 'thumb and a finger together'], ['alternating bass', 'the thumb rocks on every beat between the root and another chord note, often the 5th'], ['Travis picking', 'that steady thumb, with the fingers in between on the &s: get the thumb going by itself first']])],
+  lead: () => ['Lead techniques', 'how each one is written in tab',
+    REF_T(['In tab', 'Name', 'How'], [['5h7', 'hammer-on', 'pick 5, then bring a finger down on 7 without picking'], ['7p5', 'pull-off', 'flick the finger off 7 so 5 rings'], ['5/7 · 7\\5', 'slide', 'keep the pressure on and move'], ['b full', 'bend a whole step', 'should match the note two frets up'], ['b ½', 'bend a half step', 'should match the note one fret up'], ['~', 'vibrato', 'a gentle, even wobble on a held note'], ['↓ ↑', 'alternate picking', 'strict down, up, down, up'], ['·', 'legato', 'hammers, pulls and slides in place of picking each note']])],
+  barre: () => ['Barre chords', 'one shape, moved: find the root, and it names the chord',
+    REF_T(['Fret', ...Array.from({length: 12}, (_, i) => i + 1)], [['E shape', 0], ['A shape', 1], ['D shape', 2]].map(([n, st]) => [n, ...Array.from({length: 12}, (_, i) => SH[(OPEN_PC[st] + i + 1) % 12])]), 'grid'),
+    h('p', {class: 'ref-note', html: '<b>E shape:</b> root on the low E string. <b>A shape:</b> root on the A string. <b>D shape:</b> root on the D string. Two frets up is a whole step up: F becomes G. If it buzzes, press just behind the fret with the bony edge of the finger.'})],
+  caged: () => ['CAGED', 'one chord in five places, each shaped like an open chord',
+    REF_T(['Up the neck', '1', '2', '3', '4', '5', 'then'], [['shape', 'C', 'A', 'G', 'E', 'D', 'C again']], 'grid'),
+    h('p', {class: 'ref-note', html: 'Start on any of them and keep the order: after G comes E, after D comes C. The <b>E and A shapes</b> are the two everyday barre chords. Every shape has a scale position around it, so you can play a whole key without leaving one part of the neck.'})],
+  moves: () => ['Common progressions', 'the numbers stay the same in every key',
+    REF_T(['Progression', 'Where you know it from', 'In C'], [['I – IV – V', 'the most common: folk, rock, blues', 'C F G'], ['I – V – vi – IV', 'the four-chord pop song', 'C G Am F'], ['I – vi – IV – V', 'fifties doo-wop', 'C Am F G'], ['ii – V – I', 'jazz', 'Dm G C'], ['12-bar blues', 'I I I I · IV IV I I · V IV I V', 'C F G']]),
+    h('p', {class: 'ref-note', html: 'A <b>turnaround</b> is a last bar, often on V, that leads back to I at the top.'})],
   form: () => ['Song form', 'sections, letters and the 12-bar blues',
     REF_T(['Section', 'Job'], [['verse', 'tells the story · new words, same music'], ['pre-chorus', 'builds into the chorus'], ['chorus', 'the hook · same words each time'], ['bridge', 'contrast, usually once, before the last chorus'], ['intro · outro', 'opens · closes'], ['solo', 'an instrument leads']]),
     REF_T(['Form', 'Shape'], D.gallery.map(g => [g.name, g.secs.map(x => x[0]).join(' → ')])),
-    h('p', {class: 'ref-note', html: '12-bar blues: <b>I I I I · IV IV I I · V IV I V</b> — the last bar turns around to the top.'})],
+    h('p', {class: 'ref-note', html: '12-bar blues: <b>I I I I · IV IV I I · V IV I V</b> — the last bar turns around to the top.'}),
+    h('p', {class: 'ref-note', html: '<b>Letters</b> stand for sections; the same letter is the same music. <b>AABA</b> is the 32-bar standard, and its B is the bridge or middle eight. <b>Strophic:</b> the same music for every verse. <b>Rondo (ABACA):</b> the main tune keeps coming back.'})],
 };
-const REF_FOR = {anatomy: ['anatomy'], strings: ['neck', 'legend'], frets: ['neck'], diagrams: ['legend'], tabread: ['legend'], capo: ['capo'],
-  halfsteps: ['neck', 'intervals'], accidentals: ['neck'], neck: ['neck'], landmarks: ['neck'], octaves: ['neck', 'intervals'],
-  strumcount: ['rhythm'], strumfeel: ['rhythm'], fingerstyle: ['legend'], travis: ['legend', 'neck'], lead: ['legend'],
-  triads: ['formulas', 'intervals'], colours: ['formulas', 'intervals'], sevenths: ['formulas', 'inkey'], slash: ['formulas', 'intervals'], chordsinkey: ['inkey'], qualities: ['inkey'], progressions: ['inkey'], cadences: ['cadences', 'inkey'],
+const REF_FOR = {anatomy: ['anatomy'], strings: ['strings', 'neck'], frets: ['strings', 'neck'], diagrams: ['legend'], tabread: ['legend', 'staff'], capo: ['capo'],
+  halfsteps: ['signs', 'neck'], accidentals: ['signs', 'neck'], neck: ['neck', 'signs'], landmarks: ['neck', 'octaves', 'barre'], octaves: ['octaves', 'neck'],
+  strumcount: ['rhythm', 'strumfeel'], strumfeel: ['strumfeel', 'rhythm'], fingerstyle: ['picking'], travis: ['picking'], lead: ['lead', 'legend'],
+  triads: ['formulas', 'intervals'], colours: ['formulas', 'intervals'], sevenths: ['formulas', 'inkey'], slash: ['slash', 'formulas'], chordsinkey: ['inkey'], qualities: ['inkey'], progressions: ['moves', 'inkey'], cadences: ['cadences', 'inkey'],
   interval: ['intervals'], intervalname: ['intervals'], intervalquality: ['intervals'], cof: ['keys'], keysigs: ['keys'], keys: ['keys'],
-  scalewhat: ['scales'], majmin: ['scales', 'intervals'], minorscales: ['scales'], pentatonic: ['scales'], scaledegrees: ['degrees', 'scales'], modes: ['scales'],
-  powerchords: ['formulas', 'neck', 'tunings'], barre: ['neck'], caged: ['neck', 'legend'], tunings: ['tunings'],
-  songform: ['form'], forms: ['form'], twelvebar: ['form', 'inkey'], notation: ['notation']};
+  scalewhat: ['scales'], majmin: ['intervals', 'scales'], minorscales: ['scales'], pentatonic: ['scales'], scaledegrees: ['degrees', 'scales'], modes: ['scales'],
+  powerchords: ['formulas', 'neck'], barre: ['barre', 'neck'], caged: ['caged', 'barre'], tunings: ['tunings'],
+  songform: ['form'], forms: ['form'], twelvebar: ['form', 'moves'], notation: ['notation'],
+  basics: ['strings', 'neck'], fretboard: ['neck', 'signs'], notes: ['signs', 'neck'], intervals: ['intervals'], key: ['inkey'], scales: ['scales']};
+/* The question decides, then its topic (Trevor, 29 Dec 2026: they were picked by the topic alone, so "Name this note" on a staff opened a
+   table of note lengths). A picture, a sound or a tap has the chart for what it asks (REF_KIND, by its name in QZ_EXTRA); a written
+   question that its topic's first chart does not answer names its own here. */
+const REF_KIND = {staffName: ['staff'], staffTap: ['staff', 'neck'], nameShape: ['shapes'], hearQuality: ['ear'], hearSeventh: ['ear'], hearInterval: ['intervals'], tapNote: ['neck'], tapAny: ['neck'], tapOctave: ['octaves', 'neck']};
+const REF_ASK = [[/shape barre chord at fret|as an? .-shape barre|root on the low E string at fret/, 'barre'], [/^From the .* the octave|shapes shift by one fret|are apart by/, 'octaves'], [/^What note (is|does)|^Which fret repeats/, 'neck'], [/Tuning by ear/, 'strings'],
+  [/V7 chord is|authentic cadence is|dominant degree is numbered|A 12-bar blues in|^In .* major, the .*(is|are):$/, 'inkey'], [/Drop D/, 'tunings'], [/dominant \(5th degree\) of|relative minor|shares all of its notes/, 'keys'], [/how many strokes|pattern known as/i, 'rhythm'],
+  [/scale most often soloed/, 'scales'], [/blues is usually played/, 'strumfeel'], [/plain tab does NOT/, 'staff'], [/natural (pairs|notes) /, 'signs'], [/Moving up one fret|how many half steps are in an octave/i, 'signs'], [/have a major or minor 3rd|natural 7 or/, 'scales']];
+const REF_SIX = ['staff', 'strings', 'octaves', 'barre', 'caged', 'picking'];      // written for six strings in standard tuning
+function refFor(Q) { if (!Q) return []; const kind = REF_KIND[Q.kind], ask = kind ? [] : REF_ASK.filter(([re]) => re.test(Q.q)).map(x => x[1]);
+  return [...new Set([...(kind || ask), ...(kind ? [] : REF_FOR[Q.topic] || [])])].filter(k => REFS[k] && (NC === 6 || !REF_SIX.includes(k))).slice(0, 3); }
+// every natural note of the first position, low to high, in two rows that fit a phone
+function refStaffRows() { const by = {}; for (let s = 0; s < NC; s++) for (let f = 0; f < 4; f++) { const m = OPEN_MIDI[s] + f, n = SH[m % 12]; if (n.length === 1 && (!by[m] || by[m].f > f)) by[m] = {s, f, m, n, step: (Math.floor((m + 12) / 12) - 1) * 7 + 'CDEFGAB'.indexOf(n) - 30}; }
+  const all = Object.values(by).sort((a, b) => a.m - b.m), k = Math.ceil(all.length / 2); return [all.slice(0, k), all.slice(k)]; }
+function refStaffSVG(row) { const dx = 32, x0 = 62, W = x0 + row.length * dx + 4, top = 26, L = 10, y = st => top + (8 - st) * L / 2, names = top + 4 * L + 60, tab = names + 18, T = 13, H = tab + (NC - 1) * T + 10, o = [`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="${row.map(n => n.n).join(' ')} on the staff and in tab">`];
+  const wire = (x1, x2, yy) => `<line x1="${x1}" x2="${x2}" y1="${yy}" y2="${yy}" stroke="var(--wire)" stroke-width="1.2"/>`;
+  for (let i = 0; i < 5; i++) o.push(wire(4, W - 4, top + i * L));
+  for (let i = 0; i < NC; i++) o.push(wire(24, W - 4, tab + i * T), `<text x="13" y="${tab + i * T + 4}" font-size="11" font-weight="800" text-anchor="middle" fill="var(--mute)">${APP.names[NC - 1 - i]}</text>`);
+  o.push(`<text x="8" y="${top + 4.2 * L}" font-size="${L * 5.2}" fill="var(--ink)" font-family="${CLEF_FONT}" aria-hidden="true">𝄞</text>`);
+  row.forEach((n, i) => { const x = x0 + i * dx + 8, up = n.step < 4, ty = tab + (NC - 1 - n.s) * T, sx = x + (up ? 5 : -5); for (let q = -2; q >= n.step; q -= 2) o.push(wire(x - 9, x + 9, y(q))); for (let q = 10; q <= n.step; q += 2) o.push(wire(x - 9, x + 9, y(q)));
+    o.push(`<line x1="${x}" x2="${x}" y1="${names + 4}" y2="${ty - 7}" stroke="var(--rule)" stroke-dasharray="2 3"/><ellipse cx="${x}" cy="${y(n.step)}" rx="5.4" ry="4" transform="rotate(-20 ${x} ${y(n.step)})" fill="var(--ink)"/><line x1="${sx}" x2="${sx}" y1="${y(n.step)}" y2="${y(n.step) + (up ? -26 : 26)}" stroke="var(--ink)" stroke-width="1.4"/>`,
+      `<text x="${x}" y="${names}" font-size="15" font-weight="800" text-anchor="middle" fill="var(--teal)">${n.n}</text><rect x="${x - 7}" y="${ty - 7}" width="14" height="14" fill="var(--panel)"/><text x="${x}" y="${ty + 5}" font-size="13.5" font-weight="800" text-anchor="middle" fill="var(--ink)">${n.f}</text>`); });
+  return o.join('') + '</svg>'; }
+/* From tab to sheet music, with a window to itself: a tune you already read as tab, and a layer at a time laid over it, each one
+   explained; then any fret, and the note it is on the staff. Opened from Learn and from the reference in a battle. */
+function tabStaffWindow(from = 0) { const ST = D.staff || []; if (!ST.length) return; let li = Math.min(from, ST.length - 1), spot = [1, 3], playing = false; const lay = {tab: 1, rhythm: 0, names: 1, staff: 1, bars: 0, key: 0}, box = h('div', {class: 'tsw'});
+  const stop = () => { if (playing) Seq.stop(); playing = false; };
+  const draw = () => { const L = ST[li], big = h('div', {class: 'tsw-big'}), show = lit => { big.innerHTML = tabStaffSVG(L, {lay, lit}); }; show(-1);
+    const [s, f] = spot, w = midiAt(s, f) + 12, nm = SH[w % 12], step = (Math.floor(w / 12) - 1) * 7 + 'CDEFGAB'.indexOf(nm[0]) - 30;
+    const go = h('button', {class: 'btn acc', type: 'button', on: {click: () => { if (playing) { stop(); draw(); return; } playing = true; go.textContent = '■ Stop'; audio(); const q = 60 / 72, ev = []; let acc = 0;
+      L.notes.forEach((n, k) => { ev.push({at: acc * q, fn: n.rest ? undefined : (t => playMidi(midiAt(n.s, n.f), t, {kind: 'note', gain: .4, dur: n.beats * q * .92})), ui: () => show(k)}); acc += n.beats; });
+      Seq.run(ev, acc * q, () => { playing = false; show(-1); go.textContent = '► Read along'; }); }}}, '► Read along');
+    box.replaceChildren(h('h3', {}, 'From tab to sheet music'), h('p', {class: 'tsw-sub'}, 'Start from the tab you know. Turn on one layer at a time and see what it adds.'),
+      h('div', {class: 'tsw-row'}, h('label', {class: 'tsw-tune'}, h('span', {}, 'Tune'), h('select', {on: {change: e => { stop(); li = +e.target.value; draw(); }}}, ST.map((x, i) => h('option', i === li ? {value: i, selected: 'selected'} : {value: i}, x.title)))), go),
+      h('div', {class: 'tsw-lay', role: 'group', 'aria-label': 'Layers'}, STAFF_LAYERS.filter(([k]) => k !== 'tab').map(([k, lab]) => h('button', {class: 'chip', type: 'button', 'aria-pressed': lay[k] ? 'true' : 'false', on: {click: () => { stop(); lay[k] = lay[k] ? 0 : 1; draw(); }}}, lab))),
+      big, h('div', {class: 'tsw-caps'}, STAFF_LAYERS.filter(([k]) => lay[k] && L.captions[k]).map(([k, lab]) => h('p', {}, h('b', {}, lab), ' ', L.captions[k]))),
+      h('h4', {}, 'One note: tap a fret, see it on the staff'), h('div', {class: 'tsw-one'}, h('div', {class: 'ln-ts-neck'}, gNeck((a, b) => { stop(); spot = [a, b]; audio(); playMidi(midiAt(a, b), A.ctx.currentTime + .02, {kind: 'note', gain: .4}); draw(); }, {litKey: s + ':' + f})), h('div', {class: 'ln-ts-card'}, h('div', {html: gStaffCard(step, nm[1] || '')}), h('b', {}, nm), h('span', {}, `${APP.said[s]} string · ${f ? 'fret ' + f : 'open'}`)))); };
+  draw(); const shut = modal(h('button', {class: 'cpop-x', type: 'button', 'aria-label': 'Close', on: {click: () => { stop(); shut(); }}}, '×'), box); }
 /*@end:refs*/
 function showReference(Q) {
-  const ids = REF_FOR[Q && Q.topic] || ['scales', 'keys', 'intervals'];
+  const ids = refFor(Q).length ? refFor(Q) : ['scales', 'keys', 'intervals'];
   const all = Object.keys(REFS);
   let cur = ids[0];
   const body = h('div', {class: 'ref-body'});
@@ -7142,9 +7242,9 @@ function quizView(v, ch, idx) {
   const refKey = h('button', {class: 'qz-ref-k', type: 'button'}, 'Reference');
   const refBox = h('section', {class: 'qz-ref', 'aria-label': 'Reference'}, h('div', {class: 'qz-ref-hd', on: {click: e => { if (e.target.closest('.qz-ref-tab')) return; const open = refBox.classList.contains('shut'); store.set('quest.ref', open); refFold(open); if (open) { const low = innerWidth < 760; if (low) refBox.style.scrollMarginTop = ar.offsetHeight + nextBtn.offsetHeight + 34 + 'px'; refBox.scrollIntoView({block: low ? 'start' : 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'}); } }}}, refKey, refTabs), refBody);
   const refFold = open => { refBox.classList.toggle('shut', !open); refKey.setAttribute('aria-expanded', String(open)); }; refFold(!!store.get('quest.ref', false));
-  let refTopic = null, refCur = null;
-  const refShow = Q => { const ids = REF_FOR[Q && Q.topic] || []; refBox.hidden = !ids.length; if (!ids.length) return;
-    if (Q.topic !== refTopic || !ids.includes(refCur)) { refTopic = Q.topic; refCur = ids[0]; }
+  let refQ = null, refCur = null;
+  const refShow = Q => { const ids = refFor(Q); refBox.hidden = !ids.length; if (!ids.length) return;
+    if (Q !== refQ) { refQ = Q; refCur = ids[0]; }      // a new question opens on its own chart
     const [t, sub, ...kids] = REFS[refCur]();
     refTabs.replaceChildren(...ids.map(k => h('button', {type: 'button', class: 'qz-ref-tab', 'aria-pressed': String(k === refCur), on: {click: () => { refCur = k; refShow(Q); }}}, REFS[k]()[0])));
     refBody.replaceChildren(sub ? h('p', {class: 'qz-ref-sub'}, sub) : '', ...kids); };
@@ -7167,7 +7267,7 @@ function quizView(v, ch, idx) {
   const foeMax = ch.omen ? 99 : qs.length - (HEARTS - 1);
   // what the shop has sold him: hearts, strings and armour, as they were when the battle began
   const LIVES = HEARTS + gear('heart'), strings = gear('weapon'), steel = gear('armor'); let dealt = 0, guard = steel, blocked = 0; ar.guard = guard;
-  let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false, quicks = 0, bestCombo = 0, parries = 0;   // KOA-SESSION PORT: quicks and bestCombo for stars and the victory window
+  let i = 0, right = 0, hits = 0, streak = 0, answered = false, inBonus = false, quicks = 0, bestCombo = 0, parries = 0, xp = 0;   // KOA-SESSION PORT: quicks and bestCombo for stars and the victory window
   ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax);
   const current = () => inBonus ? bonusQ : qs[i];
   // halfway through the last battle the Obelisk cracks and shows what it always was. The first time, that is a scene
@@ -7224,7 +7324,7 @@ function quizView(v, ch, idx) {
       ar.strike(strikeOf(ar.foe.kind), parried => { undo(); reveal(); stand(parried ? 'idle' : 'hurt'); const held = !parried && guard > 0; if (parried) parries++; else if (held) { guard--; blocked++; ar.guard = guard; } else hits++; ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax); tell(ok, gain, quick, held ? 'held' : parried); }, shield);
       return; }
     tell(ok, gain, quick, false); }
-  function tell(ok, gain, quick, parried) { const Q = current();
+  function tell(ok, gain, quick, parried) { const Q = current(); xp += gain || 0;
     const over = !Q.bonus && (dealt >= foeMax || hits >= LIVES || (ch.omen && i >= 3));
     fb.classList.remove('gm-right', 'gm-wrong'); void fb.offsetWidth; fb.classList.add(ok ? 'gm-right' : 'gm-wrong');
     fb.replaceChildren(
@@ -7249,8 +7349,9 @@ function quizView(v, ch, idx) {
     let bonus = 0;
     if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits || blocked ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
     const day = won ? questWin() : null;   // KOA-SESSION PORT: Quest streaks
-    Music.fx(won ? 'win' : 'lose'); finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
-    if (won && ch.exam && !storySeen('end')) setTimeout(() => playStory(['dawn', 'end']), 2200);
+    const ending = won && ch.exam && !storySeen('end') ? () => playStory(['dawn', 'end']) : () => {};
+    if (!won) Music.fx('lose'); else if (REDUCED.matches) { Music.fx('win'); setTimeout(ending, 2200); } else { Music.fx('coin'); setTimeout(() => { if (document.body.contains(wrap)) victoryScene({mod: ch.mod, foe: ar.foe, at: ch.challenge ? placeOf(ch.mod, -1) : placeOfStone(idx), xp: xp + bonus, stars, title: hits || blocked ? 'Victory!' : 'Flawless victory!'}, ending); }, 1150); }
+    finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
     stand(won ? 'cast' : 'hurt'); ar.beaten(won); counter.textContent = ''; hintRow.replaceChildren();
     qh.textContent = won ? (hits || blocked ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
     wrap.classList.add('over', won ? 'won' : 'lost');
@@ -7267,7 +7368,7 @@ function quizView(v, ch, idx) {
       h('div', {class: 'qv-btns'},
         h('button', {class: 'btn', on: {click: again}}, 'Try again'),
         h('button', {class: 'btn' + (won && questNextAt() >= 0 ? '' : ' acc'), on: {click: back}}, 'Back to the map'),
-        won && questNextAt() >= 0 ? h('button', {class: 'btn acc', on: {click: () => { LIVE = null; questGo(questNextAt()); }}}, `Next battle · ${LESSONS[questNextAt()].name} →`) : ''))); }
+        won && questNextAt() >= 0 ? h('button', {class: 'btn acc', on: {click: () => walkToNext(ch.challenge ? questNextAt() - 1 : idx)}}, `Next battle · ${LESSONS[questNextAt()].name} →`) : ''))); }
   render();
   // a scene playing over the first question: its quick-cast window starts when the scene ends
   if (STORY_ON) STORY_ON.then(() => { if (!answered && document.body.contains(wrap)) render(); });
@@ -7403,6 +7504,40 @@ function drawTerrain(ctx, W, H, pathY) {
       ctx.fillStyle = dy <= -5 ? '#d7b074' : dy >= 5 ? '#8f6a3b' : (dy === -4 || dy === 4) ? '#b78d51' : '#c69c64'; ctx.fillRect(x, y, 1, 1); }
     if ((x * 7) % 17 === 0) { ctx.fillStyle = '#ad8149'; ctx.fillRect(x, py + ((x * 3) % 5 - 2), 1, 1); } } }
 
+/* A battle won (Trevor, 29 Dec 2026): a short scene with its own fanfare. The hero, the creature set free, the stars, and the points
+   counting up while the world's bar fills. A tap ends it, and it ends by itself; then the victory window has the numbers and the
+   way on. next: ends on its own two buttons instead (the reading lessons have no victory window). */
+function victoryScene({mod, foe = null, at = null, xp = 0, stars = 0, title = 'Victory!', next = null}, done = () => {}) {
+  if (REDUCED.matches) { done(); return; }
+  const M = MODULES[mod], got = courseGot(), all = M.lessons.length, n = M.lessons.filter(l => got[chapKey(l)]).length, whole = n === all, from = Math.max(0, n - 1), to = points();
+  const st = arena(mod, h('div', {}, heroTile('cast', 96)), {tall: true, foe: foe || LUTHIER, at, blight: 0}); if (foe && foe.boss !== 'final' && foe.kind !== 'luthier') { st.put(foe, true); st.querySelector('.foe').classList.add('freed'); } else st.querySelector('.arena-foe').style.display = 'none';
+  const num = h('b', {}, '+0'), sum = h('span', {}, `◆ ${to - xp}`), fill = h('i', {style: `width:${from / all * 100}%`}), foot = h('div', {class: 'vs-foot'}, next ? '' : 'Tap to go on'), timers = [], later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const box = h('div', {class: 'vs-box'}, h('div', {class: 'vs-title', 'aria-label': title}, [...title].map((c, i) => h('i', {'aria-hidden': 'true', style: `animation-delay:${i * 55}ms`}, c === ' ' ? '\u00a0' : c))),
+    h('div', {class: 'vs-stage'}, st), stars ? h('div', {class: 'vs-stars', 'aria-label': `${stars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= stars ? 'on' : '', style: `animation-delay:${500 + k * 230}ms`}, '★'))) : '',
+    h('div', {class: 'vs-xp'}, num, h('em', {}, 'XP'), sum), h('div', {class: 'vs-bar'}, h('div', {class: 'vs-track', role: 'img', 'aria-label': `${n} of ${all} battles won in this world`}, fill), h('span', {}, whole ? `World ${mod + 1} cleared!` : `World ${mod + 1} · ${n} of ${all}`)), foot);
+  const ov = h('div', {class: 'vs-ov' + (whole ? ' whole' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title}, h('div', {class: 'vs-rays', 'aria-hidden': 'true'}), box);
+  let raf = 0, ended = false; const settle = () => { cancelAnimationFrame(raf); num.textContent = '+' + xp; sum.textContent = `◆ ${to}`; fill.style.width = n / all * 100 + '%'; };
+  const close = after => { if (ended) return; ended = true; timers.forEach(clearTimeout); cancelAnimationFrame(raf); removeEventListener('keydown', key, true); ov.classList.add('out'); setTimeout(() => ov.remove(), 260); after(); };
+  const key = e => { if (!ov.isConnected) { removeEventListener('keydown', key, true); return; } if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); if (!next) close(done); else if (e.key === 'Escape') close(done); else close(next); } };
+  if (next) foot.append(h('button', {class: 'btn', type: 'button', on: {click: () => close(done)}}, 'Stay here'), h('button', {class: 'btn acc', type: 'button', on: {click: () => close(next)}}, 'Next battle →')); else ov.addEventListener('click', () => close(done));
+  addEventListener('keydown', key, true); document.body.append(ov); Music.stinger(whole);
+  later(() => { const t0 = performance.now(), D = whole ? 1900 : 1300; let last = 0; fill.style.width = n / all * 100 + '%'; const go = now => { const u = Math.min(1, (now - t0) / D), e = 1 - (1 - u) ** 2; num.textContent = '+' + Math.round(xp * e); sum.textContent = `◆ ${to - xp + Math.round(xp * e)}`; if (now - last > 70 && u < 1) { last = now; Music.fx('tick'); } if (u < 1) raf = requestAnimationFrame(go); else { settle(); num.classList.add('pop'); } }; raf = requestAnimationFrame(go); }, 1250);
+  if (!next) later(() => close(done), whole ? 5600 : 4600); }
+/* On to the next battle by way of the map: a flash, the world map, and he walks from the stone just won to the one it opened.
+   A tap goes straight there. */
+function walkToNext(from) { const to = questNextAt(); if (to < 0) return; const go = () => { walkAnim = null; LIVE = null; document.querySelectorAll('.wmap-ov').forEach(x => x.remove()); questGo(to); }; if (REDUCED.matches || from == null || from !== to - 1) { go(); return; }
+  const flash = h('div', {class: 'vs-flash'}), veil = h('div', {class: 'vs-veil', role: 'button', 'aria-label': 'Go to the next battle'}); let over = false, timer = 0, steps = 0;
+  const end = () => { if (over) return; over = true; clearTimeout(timer); clearInterval(steps); removeEventListener('keydown', key, true); const f = h('div', {class: 'vs-flash'}); document.body.append(f); setTimeout(() => { veil.remove(); go(); }, 170); setTimeout(() => f.remove(), 560); };
+  const key = e => { if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); end(); } };
+  document.body.append(flash); Music.fx('whoosh'); setTimeout(() => flash.remove(), 560); veil.addEventListener('click', end); addEventListener('keydown', key, true);
+  setTimeout(() => { if (over) return; openWorldMap(); document.body.append(veil);
+    const ov = $('.wmap-ov'), scene = ov && ov.querySelector('.scene'), a = ov && ov.querySelector(`.wnode[data-i="${from}"]`), b = ov && ov.querySelector(`.wnode[data-i="${to}"]`), wiz = ov && ov.querySelector('.wwiz'); if (!a || !b || !wiz) { end(); return; } wiz.style.visibility = 'hidden';
+    timer = setTimeout(() => { const mid = el => { const x = el.getBoundingClientRect(); return [x.left + x.width / 2, x.top + x.height / 2]; }, see = scene.getBoundingClientRect(), centre = (x, y) => [scene.scrollLeft + x - see.left - see.width / 2, scene.scrollTop + y - see.top - see.height / 2];
+      const A = mid(a), B = mid(b), S0 = centre(...A), S1 = centre(...B), z = wiz.getBoundingClientRect().width / (wiz.offsetWidth || 1) || 1, dx = (A[0] - B[0]) / z, dy = (A[1] - B[1]) / z, D = Math.max(1100, Math.min(2300, 700 + Math.hypot(dx, dy) * 2.4));
+      const look = u => { scene.scrollLeft = S0[0] + (S1[0] - S0[0]) * u; scene.scrollTop = S0[1] + (S1[1] - S0[1]) * u; }; look(0); wiz.style.visibility = '';
+      wiz.animate([{transform: `translate(calc(-50% + ${dx}px), ${dy}px)`}, {transform: `translate(calc(-50% + ${dx}px), ${dy}px)`, offset: .18}, {transform: 'translate(-50%, 0)'}], {duration: D, easing: `steps(${Math.round(D / 55)})`, fill: 'backwards'});
+      const t0 = performance.now(); steps = setInterval(() => { if ((performance.now() - t0) / D > .18) Music.fx('step'); }, 230);
+      const roll = now => { if (over) return; const u = Math.max(0, Math.min(1, ((now - t0) / D - .18) / .82)); look(u); if (u < 1) { requestAnimationFrame(roll); return; } clearInterval(steps); Music.fx('coin'); b.classList.add('arrive'); timer = setTimeout(end, 750); }; requestAnimationFrame(roll); }, 420); }, 170); }
 let walkAnim = null;   // {from,to} set when a chapter is cleared, so the wizard strolls to the next node
 const isMoon = () => document.documentElement.getAttribute('data-theme') === 'moon';
 // the map re-skins for night: a nocturnal palette instead of the daytime Super-Mario-World tan
@@ -7638,7 +7773,7 @@ function mapScene(o) {
         st === 'done' ? '✓' : st === 'open' ? (l.exam ? '★' : '▶') : '');
       const kind = lessonKind(l);
       if (kind && !(kind === 'exam' && st === 'open')) { node.append(h('i', {class: 'wkind k-' + kind, 'aria-hidden': 'true', html: KIND_ICON[kind][1]})); node.title = `${l.name} · ${KIND_ICON[kind][0]}`; node.setAttribute('aria-label', `${l.name}, ${KIND_ICON[kind][0]}`); }
-      nodeEls.push(node); nodeSts.push(st); nodeBy[idx] = node; node.land = mi;
+      node.dataset.i = idx; nodeEls.push(node); nodeSts.push(st); nodeBy[idx] = node; node.land = mi;
       const nStars = st === 'done' && !l.reading ? (store.get('course.stars', {})[chapKey(l)] || 1) : 0, stand = h('div', {class: 'wstand'}, node), tile = placeTile(place, night);
       tile.title = place[0]; if (unlocked) tile.addEventListener('click', () => stonePreview(idx, st));
       const cell = h('div', {class: 'wcell at-' + st, style: `left:${way[li][0]}px;top:${way[li][1]}px;width:${CW}px`}, h('div', {class: 'wspot'}, stand, tile), nStars ? h('div', {class: 'wstars', 'aria-label': `${nStars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= nStars ? 'on' : ''}, '★'))) : '',
@@ -8144,11 +8279,21 @@ const Music = (() => {
     whiff: t => { sweep(t, .12, 700, 300, {type: 'triangle', gain: .08}); },
     win: t => { [72, 76, 79, 84].forEach((m, k) => sweep(t + k * .09, .1, note(m), note(m), {duty: .25, gain: .1}));
       sweep(t + .36, .55, note(88), note(88), {duty: .25, gain: .11}); sweep(t + .36, .55, note(48), note(48), {type: 'triangle', gain: .25}); },
+    tick: t => { sweep(t, .03, note(96), note(96), {duty: .125, gain: .03}); },
+    step: t => { sweep(t, .05, note(60), note(55), {type: 'triangle', gain: .12}); },
+    whoosh: t => { burst(t, .34, 900, .2, 'bandpass'); sweep(t, .3, 220, 1300, {type: 'triangle', gain: .08}); },
+    // a battle won: a run up, three proud chords, and a last one that rings (a world won climbs a step further first)
+    fanfare: (t, big) => { const b = .15, chord = (at, len, ms, bass) => { ms.forEach((m, k) => sweep(t + at, len, note(m), note(m), {duty: k ? .5 : .25, gain: k ? .045 : .1})); sweep(t + at, len, note(bass), note(bass), {type: 'triangle', gain: .24}); burst(t + at, .07, 3200, .12); };
+      [67, 72, 76].forEach((m, k) => { sweep(t + k * b, b * .8, note(m), note(m), {duty: .25, gain: .1}); sweep(t + k * b, b * .8, note(m - 12), note(m - 12), {duty: .5, gain: .04}); });
+      const bars = big ? [[3, 3, [79, 76, 72], 48], [6, 1.5, [77, 72, 69], 53], [7.5, 1.5, [79, 74, 71], 55], [9, 3, [80, 75, 72], 56], [12, 3, [82, 77, 74], 58], [15, 9, [84, 79, 76], 48]] : [[3, 3, [79, 76, 72], 48], [6, 1.5, [77, 72, 69], 53], [7.5, 1.5, [79, 74, 71], 55], [9, 8, [84, 79, 76], 48]];
+      bars.forEach(([at, len, ms, bass]) => chord(at * b, len * b * .92, ms, bass)); const end = bars[bars.length - 1][0] * b; burst(t + end, .9, 5200, .1); [84, 88, 91, 96, 100].forEach((m, k) => sweep(t + end + .12 + k * .07, .12, note(m), note(m), {duty: .125, gain: .045})); },
     lose: t => { [67, 66, 65, 64].forEach((m, k) => sweep(t + k * .16, .15, note(m), note(m), {duty: .5, gain: .09}));
       sweep(t + .64, .7, note(55), note(43), {duty: .5, gain: .09}); },
   };
   function fx(kind) { try { fxInit(); const t = ctx.currentTime + .02; FX[kind](t);
     if (playing && master) { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(VOL * .08, t, .02); master.gain.setTargetAtTime(VOL * .22, t + .7, .2); } } catch (e) {} }
+  // the fanfare has the room to itself: the song steps out, and comes back when it has rung
+  function stinger(big = false) { try { fxInit(); const t = ctx.currentTime + .03, len = big ? 4.2 : 3.2; FX.fanfare(t, big); if (playing && master) { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, .03); master.gain.setTargetAtTime(VOL * .22, t + len, .5); } } catch (e) {} }
   /* ---- the story's voices: nonsense, one sound to a syllable as the words are written out. A buzz through two resonances is a
      mouth, and the vowel on the page says where they lie, so each line keeps its own rhythm and tune. The telling has no
      mouth: it is a soft plucked note. */
@@ -8195,7 +8340,7 @@ const Music = (() => {
     let t = .05, i = 0; while (t < secs - .6) { t += play(S, i, t); i++; }
     const out = ctx.startRendering(); ({ctx, master, echo, noise, pulse} = live); return out;
   }
-  return {sync, duck, fx, say, render, get on() { return on; }, get playing() { return playing; }, toggle() { on = !on; store.set('course.music2', on); sync(); return on; }};   // course.music2: sound now defaults on (the old key defaulted off)
+  return {sync, duck, fx, say, stinger, render, get on() { return on; }, get playing() { return playing; }, toggle() { on = !on; store.set('course.music2', on); sync(); return on; }};   // course.music2: sound now defaults on (the old key defaulted off)
 })();
 // progress lives in this device's localStorage (gm.* keys); ask the browser to keep it rather than treat it as clearable cache
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
@@ -10383,7 +10528,7 @@ function stylesView(v, tools) {
 const LN = D.learn;
 const LN_SUB = Object.fromEntries(LN.subjects.map(s => [s.id, s]));
 // KOA-SESSION PORT: From Tab to Staff is a diagram in Notes & intervals now, not a course (pwa/src/learn.js)
-if (APP.writes === 'tab' && LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.notes.tools.push({id: 'tabstaff', name: 'Tab to staff', line: 'the same music written two ways'});
+if (APP.writes === 'tab' && LN_SUB.notes && !LN_SUB.notes.tools.some(t => t.id === 'tabstaff')) LN_SUB.notes.tools.push({id: 'tabstaff', name: 'Tab to sheet music', line: 'the same music written two ways'});
 // KOA-SESSION PORT: trimmed repeats. Rhythm said "keep the strumming hand moving" twice, How chords move said V goes to I
 // twice, the capo said "each fret is a semitone" twice; the two reading ideas move beside the Tab to staff diagram.
 (() => { const drop = (sub, t) => { const S = LN_SUB[sub]; if (S) S.ideas = S.ideas.filter(d => d.t !== t); };
@@ -10543,7 +10688,7 @@ const LN_TOOLS = {
       card.replaceChildren(h('div', {html: gStaffCard(step, nm[1] || '')}), h('b', {}, nm), h('span', {}, `${APP.said[s].replace('high e', 'high E')} string · ${f ? 'fret ' + f : 'open'}`));
       neck.replaceWith(neck = gNeck(tap, {litKey: s + ':' + f})); };
     const tap = (s, f) => { T.tsn = s + ':' + f; lnSave(); audio(); playMidi(midiAt(s, f), A.ctx.currentTime + .02, {kind: 'note', gain: .4}); showNote(s, f); };
-    let neck = gNeck(tap); one.append(h('div', {class: 'ln-ts-neck'}, neck), card);
+    let neck = gNeck(tap); one.append(h('div', {class: 'ln-ts-neck'}, neck), h('div', {class: 'ln-ts-side'}, card, h('button', {class: 'btn small ln-ts-open', type: 'button', on: {click: () => tabStaffWindow(li)}}, 'Full breakdown')));
     const [s0, f0] = String(T.tsn || '2:2').split(':').map(Number); showNote(s0, f0);
     return {grow: 'x1.8', ctl: [lnPick('Tune', ST.map((x, i) => [i, x.title]), li, x => lnSet('t', 'tsl', +x), {cls: 'ln-name'}), layers],
       line: `${L.title} · ${L.blurb} · tap any layer to add it`,
