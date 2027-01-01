@@ -4,6 +4,8 @@ A running list, kept while Fretloom keeps changing, of what the shared core must
 conversation of 2026-12-26: a core plus a profile and a content pack per instrument, built into one `index.html` per app,
 each app at its own URL.
 
+**To bring an app up to Fretloom 1.0, follow `core/UPGRADE-TO-1.0.md`:** what 1.0 means, where each app stands, the steps.
+
 ## The order (decided by Trevor, 2026-12-26)
 1. Finish Fretloom's current feedback first: the Create tab, enemy variety and bosses, the parry, then the story (an
    intro cutscene, and between each world the tale of the hero becoming the wizard of guitar).
