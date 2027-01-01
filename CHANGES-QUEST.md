@@ -182,3 +182,28 @@ All edits in index.html are marked `KOA-SESSION PORT`.
   out; `SONGS.final` ("The Last String") for the Final Challenge alone. `foeFor(ch, idx).boss` decides. Its first eight bars are
   the Meadow's tune in the minor (asserted). Reading lessons are no battle and keep their world's theme.
 - World 9 has no boss of its own in the road: it ends in the Final Challenge.
+
+## 1.0: XP and levels, free hints, missed questions come back, daily practice, the guitar as an answer (1 Jan 2027)
+- ◆ points are XP now (`course.points`, never spent; `addPoints` ignores negatives). `levelOf(x)`: level n needs
+  `LEVEL_STEP` (300) × n(n−1)/2. Shown in the battle bar (Lv · XP), on Home's Your journey card, and counted up in the victory
+  scene; a level gained is named in the victory window. `PTS_START` is 0.
+- Hints are free; a question missed twice (`course.due[id].n >= 2`) shows its hint at once. One free heal a battle.
+- Missed questions come back: `dueMark(Q, ok)` and `dueNow(topics, n)`. A miss is asked again four questions on (once, as a
+  copy marked `again`), then in 18 hours, then in 6 days; right when due moves it on, wrong starts it again. A battle takes up to
+  two that are due, in place of new ones; the daily practice up to six. Ids are topic + (key or text); a factory that will not
+  give the same question again lends another on that topic (`dueId` keeps the entry).
+- Daily practice (`course.daily`, `dailyOf()`, `goDaily()`): 8 questions from every topic won plus what is due. Counts for
+  the streak, pays `PTS_DAILY` (+ flawless), stores no stars and opens nothing. On the map's head (☀ Daily, once a battle is
+  won) and as Home's first card once every world is cleared.
+- After a lesson's win, `playDoor(topic)`: "🎸 Go play it" to the first of `BOOK_FOR[topic]` that is a playing page
+  (Chords, Scales, CAGED, Right Hand). Theory lessons have none.
+- The Quick gauge stops while the reference is read (`atbHold`/`atbGo`): opening it or turning to another chart holds it
+  until it is closed or the question is answered; the held time does not count against a quick cast.
+- The guitar (`GUITAR`, `quest.guitar`, the 🎸 item in the battle bar; off unless turned on): `playAs(Q)` is 'note' when every
+  answer is a note name, 'chord' when every one is a chord name, and the roots are all different; tap-the-neck questions are
+  'note' (`tapAt`). Notes: the tuner's `autoCorrelate` over a `ScriptProcessor` ring, the same pitch class for 6 blocks of 2048.
+  Chords: `MemoRead.read` over 1.4 s from just before a strum, vocabulary = the answers' qualities, matched by root (it heard
+  D7 as D on the recorded steel set, so shared-root questions are not played). Anything heard that is not an answer is only
+  shown ("🎸 G"). With the guitar on, `buildQuiz` looks a little harder (half the time, four draws) for playable questions.
+  Tested on the recorded samples through a stand-in microphone: A, F♯, G, Am, C, Em heard right; D7 as D. Not yet on a real guitar.
+- Phones: the bar's items are 41px wide under 430px, so four items, the music and both arrows fit at 390px.

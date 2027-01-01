@@ -2315,6 +2315,13 @@ input[type=range]{accent-color:var(--rust);width:140px}.note{font-family:var(--d
 .qz-atb-bar i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(180deg,#fff6b0,#f6c836 50%,#c88a10)}
 .qz-atb.spent{opacity:.35}.qz-atb.spent span::after{content:" · take your time"}
 .qz-atb.used{opacity:.55}.qz-atb.gone{visibility:hidden}
+.qz-atb.held .qz-atb-bar i{filter:saturate(.35) brightness(1.1)}
+.qz-hear-g{text-align:center;font-weight:800;font-size:15px;color:var(--mute);min-height:0}.qz-hear-g:empty{display:none}
+.qz-hear-g.on{animation:hearg 1.6s ease-in-out infinite}@keyframes hearg{50%{opacity:.4}}
+.qz.over .qz-hear-g{display:none}
+.pbar.gamebar .gb-item.on{box-shadow:inset 0 0 0 2px var(--gold)}
+@media (max-width:430px){ .pbar.gamebar .gb-btn.gb-item{width:41px} }
+.qv .qv-play{justify-self:center;align-self:center;margin:2px auto 0}
 .qz .qz-opts>.btn[data-key]::after{content:attr(data-key);position:absolute;right:10px;top:8px;font-size:11px;font-weight:900;opacity:.45}
 @media (hover:none){.qz .qz-opts>.btn[data-key]::after{display:none}}
 .spell.big{transform-origin:center;filter:drop-shadow(0 0 8px currentColor) brightness(1.2);scale:1.7}
@@ -3426,7 +3433,7 @@ function pageAt(id) {
 const IC_TUNER = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6.5 2v6a3.5 3.5 0 0 0 7 0V2M10 11.5V18"/></svg>';
 function buildTop() {
   $('#top').append(h('button', {class: 'brand', type: 'button', 'aria-label': APP.name + ': go to Home', title: 'Home',   // KOA-SESSION PORT: the logo goes Home (and back to the map from a battle)
-    on: {click: () => { const c = state('course', {}); if (APP.home === 'game' && (c.open >= 0 || c.challenge >= 0)) { LIVE = null; c.open = -1; c.challenge = -1; keep('course', c); } page(pageAt(APP.home)); }}},
+    on: {click: () => { const c = state('course', {}); if (APP.home === 'game' && (c.open >= 0 || c.challenge >= 0 || c.daily)) { LIVE = null; c.open = -1; c.challenge = -1; c.daily = false; keep('course', c); } page(pageAt(APP.home)); }}},
     h('span', {class: 'mk', html: MARK, 'aria-hidden': 'true'}), h('b', {}, APP.name)),
     h('nav', {class: 'nav', id: 'nav', 'aria-label': 'Sections'}, TABS.map(id => h('button', {'data-id': id, on: {click: () => { if (id === 'game' && (PAGES[at] || {}).id === 'game' && GAME && GAME.back) GAME.back(); else page(pageAt(id)); }}}, PAGES.find(p => p.id === id).name))),
     h('button', {class: 'icon', id: 'tunerbtn', 'aria-label': 'Tuner', html: IC_TUNER, on: {click: openTuner}}),
@@ -5589,7 +5596,8 @@ function buildQuiz(primary, review, n) {
     const useReview = review.length && out.length >= 3 && Math.random() < 0.2;
     const pool = useReview ? review : primary, tp = pool[rnd(pool.length)], facs = QBANK[tp];
     if (!facs || !facs.length) continue;
-    const Q = facs[rnd(facs.length)]();
+    let Q = facs[rnd(facs.length)]();
+    if (Q && GUITAR.on() && !playAs(Q) && Math.random() < .5) for (let t = 0; t < 4 && !playAs(Q); t++) Q = facs[rnd(facs.length)]() || Q;
     if (!Q || seen.has(Q.key || Q.q)) continue; seen.add(Q.key || Q.q); Q.topic = tp; if (useReview) Q.review = true; out.push(Q);
   }
   return shuffle(out);
@@ -5631,7 +5639,7 @@ function homeHead() {
       h('span', {class: 'h2-ns'}, `World ${nx.mod + 1} · ${ARENAS[Math.min(ARENAS.length - 1, nx.mod)].name}${kind ? ' · ' + KIND_ICON[kind][0] : ''}`),
       h('span', {class: 'h2-bar', 'aria-hidden': 'true'}, h('i', {style: `width:${Math.round(mDone / mod.lessons.length * 100)}%`})),
       h('span', {class: 'h2-play'}, h('i', {'aria-hidden': 'true'}, '▶'), welcome ? 'Start the first battle' : 'Play'))
-    : h('div', {class: 'h2-card h2-next done'}, h('span', {class: 'h2-k'}, 'Every world cleared'), h('b', {class: 'h2-nt'}, 'The quest is won'), h('span', {class: 'h2-ns'}, 'Replay any battle for three stars.'));
+    : h('button', {class: 'h2-card h2-next done', type: 'button', on: {click: goDaily}}, h('span', {class: 'h2-k'}, 'Every world cleared'), h('b', {class: 'h2-nt'}, 'Daily practice'), h('span', {class: 'h2-ns'}, 'What has come due, and the worlds you have crossed'), h('span', {class: 'h2-play'}, h('i', {'aria-hidden': 'true'}, '▶'), 'Play'));
   // the chord of the day, from the Styles families: hear it, or open its style
   const all = []; D.styles.forEach((F, fi) => F.chords.forEach((c, ci) => all.push([fi, ci, c])));
   const [fi, ci, cod] = all[(dn * 37) % all.length];
@@ -5659,7 +5667,7 @@ function homeHead() {
   const worlds = MODULES.filter(m => m.lessons.every(l => got[chapKey(l)])).length, best = store.get('quest.best', 0);
   const pct = Math.round(won / LESSONS.length * 100);
   const progCard = h('div', {class: 'h2-card h2-prog'},
-    h('span', {class: 'h2-k'}, 'Your journey'),
+    h('span', {class: 'h2-k'}, `Your journey · Level ${levelOf()}`),
     h('div', {class: 'h2-ring', style: `--p:${pct}%`, 'aria-label': `${pct}% of the quest`}, h('b', {}, `${pct}%`)),
     h('dl', {class: 'h2-stats'},
       h('div', {}, h('dt', {}, 'Battles won'), h('dd', {}, `${won}/${LESSONS.length}`)),
@@ -6631,11 +6639,44 @@ function arena(mod, sage, {short = false, tall = false, foe: F = null, at = null
   return el;
 }
 const HEARTS = 2;   // two hits and the battle is lost
-// a lesson pays ~350–450: about seven hints, or two heals and a hint; a test-out pays a lot more
+// XP (kept as course.points): earned by right answers, streaks and wins, and never spent (Trevor, 1 Jan 2027: hints are free
+// now the references fit the question, and a battle has one free heal). A lesson pays ~350–450; a test-out a lot more
 const PTS_QUICK = 10;   // KOA-SESSION PORT: a quick cast's bonus
-const HINT_COST = 50, HEAL_COST = 150, PTS_RIGHT = 15, PTS_STREAK = 5, PTS_STREAK_MAX = 20, PTS_WIN = 60, PTS_FLAWLESS = 40, PTS_START = 100, PTS_TESTOUT = 150, PTS_BONUS = 25, PTS_READING = 60;
+const PTS_RIGHT = 15, PTS_STREAK = 5, PTS_STREAK_MAX = 20, PTS_WIN = 60, PTS_FLAWLESS = 40, PTS_START = 0, PTS_TESTOUT = 150, PTS_BONUS = 25, PTS_READING = 60, PTS_DAILY = 80;
 const points = () => store.get('course.points', PTS_START);
-const addPoints = n => store.set('course.points', Math.max(0, points() + n));
+const addPoints = n => store.set('course.points', points() + Math.max(0, n));
+// the player's level: each level takes LEVEL_STEP more XP than the last (level 2 at 300, 3 at 900, 4 at 1800, 5 at 3000…)
+const LEVEL_STEP = 300;
+const levelOf = (x = points()) => Math.floor((1 + Math.sqrt(1 + 8 * x / LEVEL_STEP)) / 2);
+/* Missed questions come back (Trevor, 1 Jan 2027): four questions later in the same battle, then the next day, then a week on.
+   course.due keeps each by its topic and text: {id: {t, q, s, at, n}} (s 0: due in a day, 1: due in a week; n: times missed).
+   The topic's factories are asked again until one gives the same question; if none will, another on that topic stands in. */
+const DUE_DAY = 18 * 36e5, DUE_WEEK = 6 * 864e5;
+const qId = Q => Q.dueId || Q.topic + '|' + (Q.key || Q.q);
+const dueAll = () => store.get('course.due', {});
+function dueMark(Q, ok) { if (!Q || !Q.topic || Q.bonus) return; const D = dueAll(), k = qId(Q), e = D[k];
+  if (!ok) D[k] = {t: Q.topic, q: e ? e.q : Q.key || Q.q, s: 0, at: Date.now() + DUE_DAY, n: (e && e.n || 0) + 1};
+  else if (e && e.at <= Date.now()) { if (e.s >= 1) delete D[k]; else Object.assign(e, {s: 1, at: Date.now() + DUE_WEEK}); }
+  else return;
+  store.set('course.due', D); }
+const missedTwice = Q => { const e = dueAll()[qId(Q)]; return !!e && (e.n || 0) >= 2; };
+function dueNow(topics, n) { const D = dueAll(), now = Date.now(), out = [];
+  for (const k of Object.keys(D).filter(k => D[k].at <= now && QBANK[D[k].t] && (!topics || topics.includes(D[k].t))).sort((a, b) => D[a].at - D[b].at)) {
+    if (out.length >= n) break; const e = D[k], facs = QBANK[e.t]; let Q = null;
+    for (let g = 0; g < 200 && !Q; g++) { const c = facs[rnd(facs.length)](); if (c && (c.key || c.q) === e.q) Q = c; }
+    for (let g = 0; g < 20 && !Q; g++) Q = facs[rnd(facs.length)]();
+    if (Q) { Q.topic = e.t; Q.review = true; Q.dueId = k; out.push(Q); } }
+  return out; }
+/* Daily practice (Trevor, 1 Jan 2027): a short battle of what has come due and the worlds already crossed. It counts for the
+   streak and pays XP; it opens nothing. On the map beside Story, and on Home once every world is cleared. */
+const dailyOpen = () => { const got = courseGot(); return LESSONS.some(l => got[chapKey(l)] && l.topic && QBANK[l.topic]); };
+function dailyOf() { const got = courseGot(), won = LESSONS.filter(l => got[chapKey(l)] && l.topic && QBANK[l.topic]);
+  return {name: 'Daily practice', daily: true, mod: won.length ? won[won.length - 1].mod : 0, topics: [...new Set(won.map(l => l.topic))]}; }
+function goDaily() { const s = state('course', {}); s.daily = true; s.open = -1; s.challenge = -1; keep('course', s); LIVE = null; if (PAGES[at] && PAGES[at].id === 'game') redraw(); else page(pageAt('game'), false, true); }
+// after a lesson's battle: the playing page where what it taught is played (none for the theory lessons)
+const PLAY_PAGES = ['chords', 'scales', 'caged', 'righthand'];
+function playDoor(topic) { const k = (BOOK_FOR[topic] || []).find(k => DOORS[k] && PLAY_PAGES.includes(DOORS[k][1]));
+  return k ? h('button', {class: 'btn qv-play', type: 'button', on: {click: () => { LIVE = null; const s = state('course', {}); s.open = -1; keep('course', s); openDoor(k); }}}, `🎸 Go play it · ${DOORS[k][0]} ›`) : ''; }
 // small pixel sprites from character bitmaps
 function bitSprite(rows, pal, px, cls) {
   const cv = h('canvas', {width: rows[0].length, height: rows.length, class: cls, style: `width:${rows[0].length * px}px;height:${rows.length * px}px`}), g = cv.getContext('2d');
@@ -7200,21 +7241,65 @@ function canCard(mi, shut = () => {}) { const [line, list, [label, id, set]] = C
   return h('section', {class: 'can', 'aria-label': 'What you can do now'}, h('div', {class: 'can-k'}, `World ${mi + 1} cleared · ${MODULES[mi].name}`), h('h3', {}, 'What you can do now'), h('p', {}, line), h('ul', {}, list.map(x => h('li', {}, x))),
     h('button', {class: 'can-try', type: 'button', on: {click: () => { shut(); for (const k in set) keep(k, {...state(k, {}), ...set[k]}); page(pageAt(id)); }}}, label + ' ›')); }
 function openCan(mi) { const close = modal(h('div', {class: 'can-sheet'}, h('button', {class: 'cpop-x', type: 'button', 'aria-label': 'Close', on: {click: () => close()}}, '×'), canCard(mi, () => close()))); }
+/* Answering on the guitar (Trevor, 1 Jan 2027): never required. With the 🎸 on (in the battle's bar), a question whose answers
+   are all notes, or all chords, can be answered by playing one, and tapping still works. A note is heard by the tuner's
+   autocorrelation, held for six blocks (about a quarter of a second); a chord by Create's reader over the second after a strum,
+   choosing only among the qualities the answers have. A chord is matched by its root: the reader can miss a seventh (it heard
+   D7 as D on the recorded guitar), so a question whose answers share a root or a pitch (D, D7, Dm; F♯, G♭) is not played.
+   On a tap-the-neck question a note counts where it is one of the places asked for; any other note only shows what was heard. */
+const NOTE_RE = /^([A-G])([♯♭#b]?)$/, CHORD_RE = /^([A-G])([♯♭#b]?)(m|maj7|m7|7|°|dim|sus2|sus4|5|6|m6|9|add9|m7♭5)?$/;
+const pcOfName = (L, acc) => ({C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11}[L] + (acc === '♯' || acc === '#' ? 1 : acc === '♭' || acc === 'b' ? 11 : 0)) % 12;
+const normQ = q => q === 'dim' ? '°' : q || '';
+function playAs(Q) { if (!Q || Q.bonus) return null; if (Q.tap) return 'note'; if (!Q.opts || !Q.opts.length) return null; const all = Q.opts.map(String);
+  const kind = all.every(o => NOTE_RE.test(o)) ? 'note' : all.every(o => CHORD_RE.test(o)) ? 'chord' : null; if (!kind) return null;
+  const roots = all.map(o => { const m = CHORD_RE.exec(o); return pcOfName(m[1], m[2]); });
+  return new Set(roots).size === roots.length ? kind : null; }
+function heardIs(hd, o, kind) { const m = CHORD_RE.exec(o); return !!m && pcOfName(m[1], m[2]) === (kind === 'note' ? hd.pc : hd.root); }
+function tapAt(T, pc) { for (let s = 0; s < NC; s++) for (let f = 0; f <= (T.frets || 12); f++) if ((OPEN_PC[s] + f) % 12 === pc && T.good(s, f)) return {s, f}; return null; }
+const heardName = hd => hd.pc != null ? SH[hd.pc] : SH[hd.root] + hd.quality;
+const GUITAR = (() => {
+  let stream = null, ctx = null, src = null, proc = null, sink = null, want = null, ring = null, ri = 0, busy = false, idle = 0;
+  let runPc = -1, run = 0, strumAt = 0, lastRms = 0;
+  const on = () => !!store.get('quest.guitar', false);
+  async function open() { if (stream) return true;
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); } catch (e) { stream = null; return false; }
+    ctx = audio(); src = ctx.createMediaStreamSource(stream); proc = ctx.createScriptProcessor(2048, 1, 1); sink = ctx.createGain(); sink.gain.value = 0;
+    ring = new Float32Array(Math.round(ctx.sampleRate * 2.5)); ri = 0;
+    proc.onaudioprocess = e => { const x = e.inputBuffer.getChannelData(0); for (let k = 0; k < x.length; k++) { ring[ri] = x[k]; ri = (ri + 1) % ring.length; } if (want) feed(x); };
+    src.connect(proc); proc.connect(sink); sink.connect(ctx.destination); return true; }
+  function close() { want = null; clearTimeout(idle); if (!stream) return; stream.getTracks().forEach(t => t.stop()); try { src.disconnect(); proc.disconnect(); sink.disconnect(); } catch (e) {} stream = src = proc = sink = null; }
+  const last = n => { const out = new Float32Array(n); for (let k = 0; k < n; k++) out[k] = ring[(ri - n + k + 2 * ring.length) % ring.length]; return out; };
+  // a block is 2048 samples (about 46 ms)
+  function feed(x) { if (!want.alive()) { close(); return; }
+    let e = 0; for (const v of x) e += v * v; const rms = Math.sqrt(e / x.length);
+    if (want.kind === 'note') { const f = rms > .01 ? autoCorrelate(last(4096), ctx.sampleRate) : -1;
+      if (f > 60 && f < 1400) { const pc = (Math.round(69 + 12 * Math.log2(f / 440)) % 12 + 12) % 12; if (pc === runPc) run++; else { runPc = pc; run = 1; } if (run === 6) want.heard({pc}); }
+      else { runPc = -1; run = 0; } }
+    else { if (!strumAt && rms > .02 && rms > lastRms * 2.2) strumAt = performance.now();
+      if (strumAt && !busy && performance.now() - strumAt > 1100) { strumAt = 0; busy = true; const w = want;
+        MemoRead.read(last(Math.round(ctx.sampleRate * 1.4)), ctx.sampleRate, {vocab: w.vocab}).then(r => { busy = false; const c = r && r.chords && r.chords[0]; if (w === want && c) w.heard({root: c.root, quality: c.quality}); }, () => { busy = false; }); } }
+    lastRms = rms; }
+  return {on, close, set(v) { store.set('quest.guitar', !!v); if (!v) close(); },
+    async listen(kind, heard, {vocab = ['', 'm'], alive = () => true} = {}) { clearTimeout(idle); if (!on()) return false;
+      if (!(await open())) { store.set('quest.guitar', false); return false; }
+      want = {kind, heard, vocab, alive}; runPc = -1; run = 0; strumAt = 0; return true; },
+    stop() { want = null; clearTimeout(idle); idle = setTimeout(close, 20000); }};
+})();
 function quizView(v, ch, idx) {
   pageScroll = true;
-  const id = ch.omen ? 'omen' : ch.challenge ? 'challenge:' + ch.mod : chapKey(ch);
-  if (LIVE && LIVE.id === id && !LIVE.done) { v.append(LIVE.el); GAME = LIVE.game; return; }   // back from the book: the same battle, same question
+  const id = ch.omen ? 'omen' : ch.daily ? 'daily' : ch.challenge ? 'challenge:' + ch.mod : chapKey(ch);
+  if (LIVE && LIVE.id === id && !LIVE.done) { v.append(LIVE.el); GAME = LIVE.game; if (LIVE.relisten) LIVE.relisten(); return; }   // back from the book: the same battle, same question
   LIVE = null;
-  STORY_ON = null; { const sid = ch.omen ? null : storyFor(ch, idx); if (sid && !storySeen(sid)) STORY_ON = new Promise(res => setTimeout(() => playStory(sid, res), 60)); }
-  const primary = ch.challenge || ch.omen ? ch.topics : ch.exam ? LESSONS.filter(c => c.topic).map(c => c.topic) : [ch.topic];
+  STORY_ON = null; { const sid = ch.omen || ch.daily ? null : storyFor(ch, idx); if (sid && !storySeen(sid)) STORY_ON = new Promise(res => setTimeout(() => playStory(sid, res), 60)); }
+  const primary = ch.challenge || ch.omen || ch.daily ? ch.topics : ch.exam ? LESSONS.filter(c => c.topic).map(c => c.topic) : [ch.topic];
   const review = (!ch.exam && !ch.challenge && idx > 0 && LESSONS[idx - 1].topic) ? [LESSONS[idx - 1].topic] : [];
-  const back = () => { LIVE = null; const s = state('course', {}); s.open = -1; s.challenge = -1; s.omen = false; if (ch.omen) { omenOver(); return; } keep('course', s); redraw(); const pg = $('#page'); if (pg) pg.scrollTop = 0; };
-  const again = () => { LIVE = null; const s = state('course', {}); if (ch.challenge) s.challenge = ch.mod; else s.open = idx; keep('course', s); redraw(); };
+  const back = () => { LIVE = null; const s = state('course', {}); s.open = -1; s.challenge = -1; s.omen = false; s.daily = false; if (ch.omen) { omenOver(); return; } keep('course', s); redraw(); const pg = $('#page'); if (pg) pg.scrollTop = 0; };
+  const again = () => { LIVE = null; const s = state('course', {}); if (ch.daily) s.daily = true; else if (ch.challenge) s.challenge = ch.mod; else s.open = idx; keep('course', s); redraw(); };
   if (ch.reading) { GAME = {kind: 'reading', name: ch.name, back}; const rw = h('div', {class: 'qz rd'}); v.append(rw); const bar = h('div', {class: 'toolbar'}); rw.append(arena(ch.mod, h('div', {}, heroTile('idle', 96)), {at: placeOfStone(idx)}), bar); readingView(rw, bar, ch); return; }   // KOA-SESSION PORT: .qz.rd, the reading chapters in the battle's style
 
   // ---- the battle: you have HEARTS hearts; the critter has one HP per right answer you need. A right answer is your
   // spell landing (−1 HP); a wrong one is the critter's attack landing on you (−1 heart). Clear its HP to win; run out
-  // of hearts and the battle is lost. Points from right answers (and streaks) buy hints.
+  // of hearts and the battle is lost. Right answers (and streaks) earn XP.
   const wrap = h('div', {class: 'qz', style: 'max-width:720px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px'});   // KOA-SESSION PORT: .qz is the iPad's battle layout
   v.append(wrap);
   let look = ch.omen ? 0 : ch.exam && STORY.form ? HERO_LOOKS.length - 2 : heroLook(); const sage = h('div', {style: 'text-align:center'}, heroTile('idle', 96, look)), stand = pose => sage.replaceChildren(heroTile(pose, 96, look));
@@ -7226,41 +7311,49 @@ function quizView(v, ch, idx) {
   const vis = h('div', {class: 'qz-vis'});
   const opts = h('div', {class: 'qz-opts', style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center'});
   const hintRow = h('div', {style: 'text-align:center;min-height:1.6em'});
+  const hearEl = h('div', {class: 'qz-hear-g', 'aria-live': 'polite'});
   const bookBtn = h('button', {class: 'btn small qz-book', style: 'align-self:center', on: {click: () => showBook(current())}}, '📖 Open the book');
   const fb = h('div', {class: 'qz-fb', 'aria-live': 'polite', style: 'min-height:40px;text-align:center'});
-  const ar = arena(ch.mod, sage, {foe: foeFor(ch, idx), at: ch.challenge || ch.omen ? placeOf(ch.mod, -1) : placeOfStone(idx)});
+  const ar = arena(ch.mod, sage, {foe: foeFor(ch, idx), at: ch.challenge || ch.omen || ch.daily ? placeOf(ch.mod, -1) : placeOfStone(idx)});
   const showPts = (gain = 0) => { GAME_GAIN = gain; drawBar(); };
   hintRow.classList.add('qz-hint');
   /* KOA-SESSION PORT: the quick-cast gauge (after the ATB bars of the SNES role-playing games). It drains while you
      think; answer right before it empties for a critical hit (bonus points, a bigger spell). No penalty when it runs
      out: it is still an open-book battle. Three or more right in a row is a combo. Keys 1–4 answer, Enter goes on. */
   const atb = h('div', {class: 'qz-atb', 'aria-hidden': 'true'}, h('span', {}, 'QUICK'), h('div', {class: 'qz-atb-bar'}, h('i')));
-  let atbT0 = 0, atbDur = 18000;
+  let atbT0 = 0, atbDur = 18000, atbHeld = 0, atbAnim = null;
+  // it stops while you read the reference: from opening it, or turning to another of its charts, until it is closed or you answer
+  const atbHold = () => { if (answered || atbHeld) return; atbHeld = performance.now(); if (atbAnim) atbAnim.pause(); atb.classList.add('held'); };
+  const atbGo = () => { if (!atbHeld) return; atbT0 += performance.now() - atbHeld; atbHeld = 0; atb.classList.remove('held'); if (!answered && atbAnim) atbAnim.play(); };
   /* KOA-SESSION PORT: the quick reference for the question, open on the page under the answers (it was behind a Chart
      icon). Tabs for each chart that bears on this topic; it follows the question's topic as the battle moves on. */
   const refTabs = h('div', {class: 'qz-ref-tabs'}), refBody = h('div', {class: 'qz-ref-body'});
   const refKey = h('button', {class: 'qz-ref-k', type: 'button'}, 'Reference');
-  const refBox = h('section', {class: 'qz-ref', 'aria-label': 'Reference'}, h('div', {class: 'qz-ref-hd', on: {click: e => { if (e.target.closest('.qz-ref-tab')) return; const open = refBox.classList.contains('shut'); store.set('quest.ref', open); refFold(open); if (open) { const low = innerWidth < 760; if (low) refBox.style.scrollMarginTop = ar.offsetHeight + nextBtn.offsetHeight + 34 + 'px'; refBox.scrollIntoView({block: low ? 'start' : 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'}); } }}}, refKey, refTabs), refBody);
+  const refBox = h('section', {class: 'qz-ref', 'aria-label': 'Reference'}, h('div', {class: 'qz-ref-hd', on: {click: e => { if (e.target.closest('.qz-ref-tab')) return; const open = refBox.classList.contains('shut'); store.set('quest.ref', open); refFold(open); if (open) atbHold(); else atbGo(); if (open) { const low = innerWidth < 760; if (low) refBox.style.scrollMarginTop = ar.offsetHeight + nextBtn.offsetHeight + 34 + 'px'; refBox.scrollIntoView({block: low ? 'start' : 'nearest', behavior: REDUCED.matches ? 'auto' : 'smooth'}); } }}}, refKey, refTabs), refBody);
   const refFold = open => { refBox.classList.toggle('shut', !open); refKey.setAttribute('aria-expanded', String(open)); }; refFold(!!store.get('quest.ref', false));
   let refQ = null, refCur = null;
   const refShow = Q => { const ids = refFor(Q); refBox.hidden = !ids.length; if (!ids.length) return;
     if (Q !== refQ) { refQ = Q; refCur = ids[0]; }      // a new question opens on its own chart
     const [t, sub, ...kids] = REFS[refCur]();
-    refTabs.replaceChildren(...ids.map(k => h('button', {type: 'button', class: 'qz-ref-tab', 'aria-pressed': String(k === refCur), on: {click: () => { refCur = k; refShow(Q); }}}, REFS[k]()[0])));
+    refTabs.replaceChildren(...ids.map(k => h('button', {type: 'button', class: 'qz-ref-tab', 'aria-pressed': String(k === refCur), on: {click: () => { refCur = k; refShow(Q); atbHold(); }}}, REFS[k]()[0])));
     refBody.replaceChildren(sub ? h('p', {class: 'qz-ref-sub'}, sub) : '', ...kids); };
-  wrap.append(ar, counter, atb, h('div', {class: 'qz-qrow'}, qh, nextBtn), vis, opts, bookBtn, hintRow, fb, refBox);
+  wrap.append(ar, counter, atb, h('div', {class: 'qz-qrow'}, qh, nextBtn), vis, opts, hearEl, bookBtn, hintRow, fb, refBox);
   const onKey = e => { if (!document.body.contains(wrap)) { removeEventListener('keydown', onKey); return; }
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
     if (!answered && /^[1-6]$/.test(e.key)) { const b = opts.querySelectorAll(':scope > .btn')[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } }
     else if (answered && (e.key === 'Enter' || e.key === ' ')) { const b = onward ? nextBtn : fb.querySelector('.btn.acc'); if (b) { e.preventDefault(); b.click(); } } };
   addEventListener('keydown', onKey);
 
-  const qs = buildQuiz(primary, review, ch.exam ? 16 : 12);
+  const qs = buildQuiz(primary, review, ch.exam ? 16 : ch.daily ? 8 : 12);
+  // what has come due: up to two in a battle (on its own topics, or any world already crossed), up to six in the daily practice
+  if (!ch.omen) { const got = courseGot(), known = [...primary, ...review, ...LESSONS.filter(l => l.topic && got[chapKey(l)]).map(l => l.topic)];
+    dueNow(ch.daily ? null : known, ch.daily ? 6 : 2).forEach((Q, k) => { if (!qs.some(x => qId(x) === qId(Q))) qs[Math.min(qs.length - 1, 1 + k * 2 + rnd(2))] = Q; }); }
+  const lvStart = levelOf();
   // the recall bonus: every chapter past Module 1 ends (once the critter is beaten) with one question pulled back from
   // an EARLIER module. It cannot hurt you — but a right answer banks a turquoise, counted on the map.
   const gems = () => store.get('course.gems', 0);
   let bonusQ = null;
-  if (!ch.exam && !ch.challenge && !ch.omen && ch.mod > 0) {
+  if (!ch.exam && !ch.challenge && !ch.omen && !ch.daily && ch.mod > 0) {
     const early = LESSONS.filter(l => l.topic && l.mod < ch.mod && QBANK[l.topic]);
     if (early.length) { const src = early[rnd(early.length)], facs = QBANK[src.topic];
       for (let g = 0; g < 25 && !bonusQ; g++) { const Q = facs[rnd(facs.length)](); if (Q && !qs.some(x => x.q === Q.q)) bonusQ = Object.assign(Q, {bonus: true, from: src.modName, topic: src.topic}); } } }
@@ -7273,16 +7366,25 @@ function quizView(v, ch, idx) {
   // halfway through the last battle the Obelisk cracks and shows what it always was. The first time, that is a scene
   let formed = false; const turning = () => ch.exam && !!STORY.form && !formed && dealt * 2 >= foeMax;
   const turn = then => { formed = true; const go = () => { look = HERO_LOOKS.length - 1; stand('cast'); sage.classList.add('grow'); setTimeout(() => sage.classList.remove('grow'), 1200); ar.become(PHONE_ACTOR, then); }; if (storySeen('form')) go(); else playStory('form', go); };
-  let hintShown = false, finished = false;
+  let hintShown = false, finished = false, healed = false;
+  const showHint = Q => { hintShown = true; hintRow.replaceChildren(h('span', {class: 'muted', style: 'font-size:14px;font-weight:700'}, '💡 ' + Q.hint)); drawBar(); };
+  // the guitar, when it is on: listen for this question's answer
+  const hearFor = async Q => { GUITAR.stop(); hearEl.textContent = ''; hearEl.classList.remove('on'); const kind = !ch.omen && !finished && GUITAR.on() ? playAs(Q) : null; if (!kind) return;
+    const vocab = Q.opts ? [...new Set(Q.opts.map(o => normQ((CHORD_RE.exec(String(o)) || [])[3])))] : [];
+    const ok = await GUITAR.listen(kind, hd => { if (answered || current() !== Q) return; const o = Q.tap ? tapAt(Q.tap, hd.pc) : Q.opts.find(x => heardIs(hd, String(x), kind));
+      if (o != null) pick(o, Q); else hearEl.textContent = '🎸 ' + heardName(hd); }, {vocab, alive: () => document.body.contains(wrap)});
+    if (!ok) { drawBar(); return; }
+    if (current() === Q && !answered) { hearEl.classList.add('on'); hearEl.textContent = '🎸'; hearEl.title = kind === 'note' ? 'Listening: play the note' : 'Listening: strum the chord'; } };
   const hud = () => ar.hud(LIVES - hits, LIVES, foeMax - dealt, foeMax);
   GAME = {kind: 'battle', name: ch.name, back, hearts: () => LIVES - hits, max: LIVES, items: () => {
     const Q = current(); if (ch.omen) return [];
     return [
       {icon: '📖', label: 'Open book', cost: 0, ok: !finished && !answered && !!Q, title: 'Look the answer up in the book — free, it’s an open-book exam', use: () => showBook(Q)},
-      {icon: '💡', label: 'Hint', cost: HINT_COST, ok: !finished && !answered && !hintShown && !!(Q && Q.hint) && points() >= HINT_COST, title: points() < HINT_COST ? `Earn ${HINT_COST} points to buy a hint` : 'A nudge toward the answer',
-        use: () => { addPoints(-HINT_COST); hintShown = true; hintRow.replaceChildren(h('span', {class: 'muted', style: 'font-size:14px;font-weight:700'}, '💡 ' + Q.hint)); Music.fx('coin'); showPts(-HINT_COST); }},
-      {icon: '🧪', label: 'Heal', cost: HEAL_COST, ok: !finished && hits > 0 && points() >= HEAL_COST, title: hits ? (points() < HEAL_COST ? `Earn ${HEAL_COST} points to heal` : 'Restore a heart') : 'Your hearts are full',
-        use: () => { addPoints(-HEAL_COST); hits--; hud(); Music.fx('coin'); showPts(-HEAL_COST); }}]; }};
+      {icon: '💡', label: 'Hint', cost: 0, ok: !finished && !answered && !hintShown && !!(Q && Q.hint), title: 'A nudge toward the answer', use: () => showHint(Q)},
+      {icon: '🧪', label: 'Heal', cost: 0, ok: !finished && hits > 0 && !healed, title: healed ? 'One heal a battle' : hits ? 'Restore a heart (one a battle)' : 'Your hearts are full',
+        use: () => { healed = true; hits--; hud(); Music.fx('coin'); drawBar(); }},
+      {icon: '🎸', label: 'Guitar', tag: GUITAR.on() ? 'on' : 'off', on: GUITAR.on(), cost: 0, ok: !finished, title: GUITAR.on() ? 'Notes and chords can be played as answers' : 'Answer notes and chords by playing them',
+        use: () => { GUITAR.set(!GUITAR.on()); if (!answered) hearFor(current()); drawBar(); }}]; }};
   function render() {
     answered = false; offer(null); const Q = current(); stand('idle');
     counter.textContent = Q.bonus ? `★ Bonus · a memory from ${Q.from} · worth a turquoise ✦`
@@ -7294,21 +7396,23 @@ function quizView(v, ch, idx) {
     if (Q.tap) opts.replaceChildren(qNeck(Q.tap, (s, f) => pick({s, f}, Q)));
     else opts.replaceChildren(...Q.opts.map(o => h('button', {class: 'btn', style: 'font-size:16px;min-height:52px;padding:8px 18px;white-space:normal;max-width:320px', on: {click: () => pick(o, Q)}}, String(o))));
     { const L = Q.tap ? 0 : Math.max(...Q.opts.map(o => String(o).length)); opts.dataset.n = Q.tap ? '' : Q.opts.length; opts.dataset.fit = Q.tap ? '' : L <= (Q.opts.length === 3 ? 9 : 6) ? 'tiny' : L <= 17 ? 'short' : 'long'; }
-    hintRow.replaceChildren(); hintShown = false; bookBtn.style.visibility = '';
-    atbDur = (Q.tap || Q.listen || Q.pic) ? 26000 : 18000; atbT0 = performance.now(); refShow(Q);   // the quick-cast window: long enough to read and think, not a race (it was 9 s and 14 s)
+    hintRow.replaceChildren(); hintShown = false; bookBtn.style.visibility = ''; if (Q.hint && !Q.bonus && missedTwice(Q)) showHint(Q);
+    atbDur = (Q.tap || Q.listen || Q.pic) ? 26000 : 18000; atbT0 = performance.now(); atbHeld = 0; atb.classList.remove('held'); refShow(Q);   // the quick-cast window: long enough to read and think, not a race (it was 9 s and 14 s)
     const bar = atb.querySelector('i'); atb.classList.remove('spent', 'used', 'gone'); atb.classList.toggle('gone', !!Q.bonus);
     bar.getAnimations().forEach(a => a.cancel());
-    if (!REDUCED.matches) bar.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(0)'}], {duration: atbDur, easing: 'linear', fill: 'forwards'}).finished.then(() => { if (!answered) atb.classList.add('spent'); }, () => {});
+    atbAnim = null; if (!REDUCED.matches) (atbAnim = bar.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(0)'}], {duration: atbDur, easing: 'linear', fill: 'forwards'})).finished.then(() => { if (!answered) atb.classList.add('spent'); }, () => {});
     opts.querySelectorAll(':scope > .btn').forEach((b, k) => k < 6 && b.setAttribute('data-key', k + 1));
-    fb.textContent = ''; drawBar(); }
-  function pick(o, Q) { if (answered) return; answered = true; bookBtn.style.visibility = 'hidden';
+    fb.textContent = ''; drawBar(); hearFor(Q); }
+  function pick(o, Q) { if (answered) return; answered = true; bookBtn.style.visibility = 'hidden'; GUITAR.stop(); hearEl.textContent = ''; hearEl.classList.remove('on');
     const ok = Q.tap ? Q.tap.good(o.s, o.f) : String(o) === String(Q.a);
+    // a miss comes back four questions on (once), then tomorrow and in a week (dueMark)
+    if (!ch.omen && !Q.bonus) { dueMark(Q, ok); if (!ok && !Q.again) qs.splice(Math.min(qs.length, i + 4), 0, {...Q, again: true, review: true, opts: Q.opts && shuffle([...Q.opts])}); }
     // the answers show themselves: at once when right, and once the strike is over when wrong
     const mine = Q.tap ? null : [...opts.children].find(btn => btn.textContent === String(o));
     const reveal = () => { if (Q.tap) opts.firstChild.reveal(o.s, o.f, ok); else [...opts.children].forEach(btn => { btn.disabled = true; if (btn.textContent === String(Q.a)) btn.classList.add('acc'); else if (btn === mine && !ok) btn.style.opacity = '.45'; }); };
     if (ok || Q.bonus) reveal(); else if (Q.tap) opts.firstChild.dataset.done = '1'; else [...opts.children].forEach(btn => { btn.disabled = btn !== mine; });
     hintRow.replaceChildren();
-    let gain = 0; const quick = !Q.bonus && ok && performance.now() - atbT0 < atbDur;
+    let gain = 0; const quick = !Q.bonus && ok && performance.now() - atbT0 - (atbHeld ? performance.now() - atbHeld : 0) < atbDur;
     atb.classList.add('used'); atb.querySelector('i').getAnimations().forEach(a => a.pause());
     if (Q.bonus) { if (ok) { store.set('course.gems', gems() + 1); addPoints(PTS_BONUS); gain = PTS_BONUS; } Music.fx(ok ? 'coin' : 'bump'); }
     else if (ok) { right++; dealt++; const twice = strings && right % (7 - strings) === 0 && dealt < foeMax; if (twice) { dealt++; setTimeout(() => { Music.fx('attack'); pop(ar, 'TWICE!', 60, 'combo'); }, 420); } streak++; bestCombo = Math.max(bestCombo, streak); if (quick) quicks++; gain = ch.omen ? 0 : PTS_RIGHT + Math.min(PTS_STREAK_MAX, PTS_STREAK * (streak - 1)) + (quick ? PTS_QUICK : 0); if (gain) { addPoints(gain); showPts(gain); }
@@ -7329,7 +7433,7 @@ function quizView(v, ch, idx) {
     fb.classList.remove('gm-right', 'gm-wrong'); void fb.offsetWidth; fb.classList.add(ok ? 'gm-right' : 'gm-wrong');
     fb.replaceChildren(
       h('div', {style: `font-weight:800;font-size:16px;color:var(--${ok ? 'sage' : 'rust'})`, html: Q.bonus ? (ok ? '✓ Remembered! <b>+1 turquoise ✦</b>' : `✗ No turquoise this time — it was <b>${Q.a}</b>.`)
-        : ok ? `✓ ${ch.omen ? ['Right! It hardly noticed', 'Right again. Not a scratch', 'Right. It is only getting brighter', 'Right. It opens wide'][Math.min(3, i)] : quick ? 'Critical hit! Quick cast' : 'Right! Your spell hits'}${streak > 2 ? ` · ${streak}-hit combo` : ''}${gain ? ` · <b>+${gain} ◆</b>` : ''}`
+        : ok ? `✓ ${ch.omen ? ['Right! It hardly noticed', 'Right again. Not a scratch', 'Right. It is only getting brighter', 'Right. It opens wide'][Math.min(3, i)] : quick ? 'Critical hit! Quick cast' : 'Right! Your spell hits'}${streak > 2 ? ` · ${streak}-hit combo` : ''}${gain ? ` · <b>+${gain} XP</b>` : ''}`
         : parried === 'held' ? `🛡 Your armour turned it aside — the answer is <b>${Q.a}</b>.` : parried ? `🛡 Parried! No heart lost — the answer is <b>${Q.a}</b>.` : `✗ Ouch — the answer is <b>${Q.a}</b>.${hits < LIVES ? ` ${LIVES - hits} heart${LIVES - hits === 1 ? '' : 's'} left.` : ''}`}),
       Q.why ? h('div', {class: 'lede', style: 'font-size:14px;margin:6px auto 0;max-width:54ch'}, Q.why) : ''); if (!gain) drawBar();
     offer(() => next(Q, over), (Q.bonus || over) && !ch.omen ? 'Result' : 'Next');
@@ -7345,12 +7449,13 @@ function quizView(v, ch, idx) {
     const had = wholeWorld(ch.mod); const best = store.get('course.best', {}); best[id] = Math.max(best[id] || 0, right); store.set('course.best', best);
     // KOA-SESSION PORT: stars — 1 for a win, 2 for a flawless win, 3 for flawless with at least half the spells quick-cast
     const stars = !won ? 0 : hits || blocked ? 1 : quicks * 2 >= right ? 3 : 2;
-    if (won) { const S = store.get('course.stars', {}); if (stars > (S[id] || 0)) { S[id] = stars; store.set('course.stars', S); } }
-    let bonus = 0;
-    if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits || blocked ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
+    if (won && !ch.daily) { const S = store.get('course.stars', {}); if (stars > (S[id] || 0)) { S[id] = stars; store.set('course.stars', S); } }
+    let bonus = 0; GUITAR.close();
+    if (won && ch.daily) { bonus = PTS_DAILY + (hits || blocked ? 0 : PTS_FLAWLESS); addPoints(bonus); showPts(bonus); }
+    else if (won) { if (ch.challenge) MODULES[ch.mod].lessons.filter(l => !l.exam).forEach(l => courseClear(chapKey(l))); else { courseClear(id); walkAnim = {from: idx, to: Math.min(idx + 1, LESSONS.length - 1)}; } bonus = PTS_WIN + (hits || blocked ? 0 : PTS_FLAWLESS) + (ch.challenge ? PTS_TESTOUT : 0); addPoints(bonus); showPts(bonus); }
     const day = won ? questWin() : null;   // KOA-SESSION PORT: Quest streaks
     const ending = won && ch.exam && !storySeen('end') ? () => playStory(['dawn', 'end']) : () => {};
-    if (!won) Music.fx('lose'); else if (REDUCED.matches) { Music.fx('win'); setTimeout(ending, 2200); } else { Music.fx('coin'); setTimeout(() => { if (document.body.contains(wrap)) victoryScene({mod: ch.mod, foe: ar.foe, at: ch.challenge ? placeOf(ch.mod, -1) : placeOfStone(idx), xp: xp + bonus, stars, title: hits || blocked ? 'Victory!' : 'Flawless victory!'}, ending); }, 1150); }
+    if (!won) Music.fx('lose'); else if (REDUCED.matches) { Music.fx('win'); setTimeout(ending, 2200); } else { Music.fx('coin'); setTimeout(() => { if (document.body.contains(wrap)) victoryScene({mod: ch.mod, foe: ar.foe, at: ch.challenge || ch.daily ? placeOf(ch.mod, -1) : placeOfStone(idx), xp: xp + bonus, stars, title: hits || blocked ? 'Victory!' : 'Flawless victory!'}, ending); }, 1150); }
     finished = true; if (LIVE) LIVE.done = true; if (!bonus) drawBar();
     stand(won ? 'cast' : 'hurt'); ar.beaten(won); counter.textContent = ''; hintRow.replaceChildren();
     qh.textContent = won ? (hits || blocked ? 'Victory!' : 'Flawless victory!') : 'Defeated…'; opts.replaceChildren(); vis.replaceChildren(); wrap.classList.remove('has-vis', 'is-tap'); bookBtn.remove();
@@ -7362,9 +7467,10 @@ function quizView(v, ch, idx) {
       won && !had && wholeWorld(ch.mod) && typeof CAN !== 'undefined' && CAN[ch.mod] ? canCard(ch.mod) : '',
       h('div', {class: 'qv-grid'}, stat(right, right === 1 ? 'spell landed' : 'spells landed'), stat(hits, hits === 1 ? 'hit taken' : 'hits taken'), stat(quicks, quicks === 1 ? 'quick cast' : 'quick casts'), stat(bestCombo, 'best combo'), parries ? stat(parries, parries === 1 ? 'parry' : 'parries') : ''),
       h('div', {class: 'qv-say', html: won
-        ? `<b>+${bonus} ◆</b> · ${ch.challenge ? `all of ${MODULES[ch.mod].name} is open, and everything it unlocks` : 'the next stone is open'}.${stars < 3 ? ` <span class="qv-tip">${stars === 1 ? 'Win without a hit for 2 stars.' : 'Answer quickly too for 3 stars.'}</span>` : ''}`
+        ? `<b>+${bonus} XP</b>${levelOf() > lvStart ? ` · <b>Level ${levelOf()}!</b>` : ''} · ${ch.daily ? 'today’s practice is done' : ch.challenge ? `all of ${MODULES[ch.mod].name} is open, and everything it unlocks` : 'the next stone is open'}.${stars < 3 ? ` <span class="qv-tip">${stars === 1 ? 'Win without a hit for 2 stars.' : 'Answer quickly too for 3 stars.'}</span>` : ''}`
         : `${ar.foe.boss ? ar.foe.name.replace(/^The /, 'The ') : 'The ' + ar.foe.name.toLowerCase()} got you after ${right} hit${right === 1 ? '' : 's'}. Read the explanations and try again.`}),
       day && day.first ? h('div', {class: 'qz-day'}, h('span', {class: 'qc-flame', html: FLAME}), h('b', {}, `${day.n}-day streak`), day.gems ? h('span', {}, `${day.mile} days in a row · +${day.gems} turquoise ✦`) : h('span', {}, 'Today counts')) : '',
+      won && ch.topic ? playDoor(ch.topic) : '',
       h('div', {class: 'qv-btns'},
         h('button', {class: 'btn', on: {click: again}}, 'Try again'),
         h('button', {class: 'btn' + (won && questNextAt() >= 0 ? '' : ' acc'), on: {click: back}}, 'Back to the map'),
@@ -7372,7 +7478,7 @@ function quizView(v, ch, idx) {
   render();
   // a scene playing over the first question: its quick-cast window starts when the scene ends
   if (STORY_ON) STORY_ON.then(() => { if (!answered && document.body.contains(wrap)) render(); });
-  LIVE = {id, el: wrap, game: GAME, done: false};
+  LIVE = {id, el: wrap, game: GAME, done: false, relisten: () => { if (!answered && !finished) hearFor(current()); }};
 }
 
 /*@core:hero*/
@@ -7511,17 +7617,17 @@ function victoryScene({mod, foe = null, at = null, xp = 0, stars = 0, title = 'V
   if (REDUCED.matches) { done(); return; }
   const M = MODULES[mod], got = courseGot(), all = M.lessons.length, n = M.lessons.filter(l => got[chapKey(l)]).length, whole = n === all, from = Math.max(0, n - 1), to = points();
   const st = arena(mod, h('div', {}, heroTile('cast', 96)), {tall: true, foe: foe || LUTHIER, at, blight: 0}); if (foe && foe.boss !== 'final' && foe.kind !== 'luthier') { st.put(foe, true); st.querySelector('.foe').classList.add('freed'); } else st.querySelector('.arena-foe').style.display = 'none';
-  const num = h('b', {}, '+0'), sum = h('span', {}, `◆ ${to - xp}`), fill = h('i', {style: `width:${from / all * 100}%`}), foot = h('div', {class: 'vs-foot'}, next ? '' : 'Tap to go on'), timers = [], later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const num = h('b', {}, '+0'), sum = h('span', {}, `Level ${levelOf(to - xp)}`), fill = h('i', {style: `width:${from / all * 100}%`}), foot = h('div', {class: 'vs-foot'}, next ? '' : 'Tap to go on'), timers = [], later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const box = h('div', {class: 'vs-box'}, h('div', {class: 'vs-title', 'aria-label': title}, [...title].map((c, i) => h('i', {'aria-hidden': 'true', style: `animation-delay:${i * 55}ms`}, c === ' ' ? '\u00a0' : c))),
     h('div', {class: 'vs-stage'}, st), stars ? h('div', {class: 'vs-stars', 'aria-label': `${stars} of 3 stars`}, [1, 2, 3].map(k => h('i', {class: k <= stars ? 'on' : '', style: `animation-delay:${500 + k * 230}ms`}, '★'))) : '',
     h('div', {class: 'vs-xp'}, num, h('em', {}, 'XP'), sum), h('div', {class: 'vs-bar'}, h('div', {class: 'vs-track', role: 'img', 'aria-label': `${n} of ${all} battles won in this world`}, fill), h('span', {}, whole ? `World ${mod + 1} cleared!` : `World ${mod + 1} · ${n} of ${all}`)), foot);
   const ov = h('div', {class: 'vs-ov' + (whole ? ' whole' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title}, h('div', {class: 'vs-rays', 'aria-hidden': 'true'}), box);
-  let raf = 0, ended = false; const settle = () => { cancelAnimationFrame(raf); num.textContent = '+' + xp; sum.textContent = `◆ ${to}`; fill.style.width = n / all * 100 + '%'; };
+  let raf = 0, ended = false; const settle = () => { cancelAnimationFrame(raf); num.textContent = '+' + xp; sum.textContent = `Level ${levelOf(to)}`; fill.style.width = n / all * 100 + '%'; };
   const close = after => { if (ended) return; ended = true; timers.forEach(clearTimeout); cancelAnimationFrame(raf); removeEventListener('keydown', key, true); ov.classList.add('out'); setTimeout(() => ov.remove(), 260); after(); };
   const key = e => { if (!ov.isConnected) { removeEventListener('keydown', key, true); return; } if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); e.stopPropagation(); if (!next) close(done); else if (e.key === 'Escape') close(done); else close(next); } };
   if (next) foot.append(h('button', {class: 'btn', type: 'button', on: {click: () => close(done)}}, 'Stay here'), h('button', {class: 'btn acc', type: 'button', on: {click: () => close(next)}}, 'Next battle →')); else ov.addEventListener('click', () => close(done));
   addEventListener('keydown', key, true); document.body.append(ov); Music.stinger(whole);
-  later(() => { const t0 = performance.now(), D = whole ? 1900 : 1300; let last = 0; fill.style.width = n / all * 100 + '%'; const go = now => { const u = Math.min(1, (now - t0) / D), e = 1 - (1 - u) ** 2; num.textContent = '+' + Math.round(xp * e); sum.textContent = `◆ ${to - xp + Math.round(xp * e)}`; if (now - last > 70 && u < 1) { last = now; Music.fx('tick'); } if (u < 1) raf = requestAnimationFrame(go); else { settle(); num.classList.add('pop'); } }; raf = requestAnimationFrame(go); }, 1250);
+  later(() => { const t0 = performance.now(), D = whole ? 1900 : 1300; let last = 0; fill.style.width = n / all * 100 + '%'; const go = now => { const u = Math.min(1, (now - t0) / D), e = 1 - (1 - u) ** 2; num.textContent = '+' + Math.round(xp * e); sum.textContent = `Level ${levelOf(to - xp + Math.round(xp * e))}`; if (now - last > 70 && u < 1) { last = now; Music.fx('tick'); } if (u < 1) raf = requestAnimationFrame(go); else { settle(); num.classList.add('pop'); } }; raf = requestAnimationFrame(go); }, 1250);
   if (!next) later(() => close(done), whole ? 5600 : 4600); }
 /* On to the next battle by way of the map: a flash, the world map, and he walks from the stone just won to the one it opened.
    A tap goes straight there. */
@@ -7682,6 +7788,7 @@ function questPanel() {
   const head = h('div', {class: 'w-head'},
     h('div', {class: 'wh-t'}, h('b', {}, 'The Quest'), h('span', {}, mi === fogMod ? `World ${mi + 1} · beyond the clouds` : `World ${mi + 1} · ${A.name}${DEV ? ' · developer mode' : ''}`)),
     tiles,
+    dailyOpen() ? h('button', {class: 'wh-map wh-story', type: 'button', on: {click: goDaily}}, '☀ Daily') : '',
     h('button', {class: 'wh-map wh-story', type: 'button', on: {click: openStoryList}}, '📜 Story'),
     h('button', {class: 'wh-map', type: 'button', on: {click: () => openWorldMap()}}, h('span', {'aria-hidden': 'true', html: MAP_ICON}), 'World map'));
   const frame = h('section', {class: 'w-frame qp', 'aria-label': 'Your quest'}, head);
@@ -8016,6 +8123,7 @@ PAGES.push({id: 'game', no: '🎮', name: 'Home', blurb: 'the course · a world 
   if (s.omen) quizView(v, OMEN, -2);
   else if (s.challenge >= 0 && s.challenge < MODULES.length) quizView(v, challengeOf(s.challenge), -1);
   else if (s.open >= 0 && s.open < LESSONS.length) quizView(v, LESSONS[s.open], s.open);
+  else if (s.daily && dailyOpen()) quizView(v, dailyOf(), -1);
   else roadView(v);
 }});
 
@@ -8151,7 +8259,7 @@ console.assert(SONGS.final.tune.slice(0, 8).join() === SONGS.meadow.tune.slice(0
 const Music = (() => {
   const VOL = .5;
   let on = store.get('course.music2', true), playing = null, ctx = null, master = null, echo = null, noise = null, pulse = {}, timer = 0, nextT = 0, step = 0, duckUntil = 0;
-  const inLesson = () => { const c = state('course', {open: -1}); return !!c.omen || (c.open >= 0 && c.open < LESSONS.length) || (c.challenge >= 0 && c.challenge < MODULES.length); };
+  const inLesson = () => { const c = state('course', {open: -1}); return !!c.omen || !!c.daily || (c.open >= 0 && c.open < LESSONS.length) || (c.challenge >= 0 && c.challenge < MODULES.length); };
   const themeOf = w => ARENAS[Math.max(0, Math.min(ARENAS.length - 1, w))].scene;
   const fightOf = (ch, idx) => ({final: 'final', world: 'boss'})[foeFor(ch, idx).boss] || 'battle';
   // in a battle, by who is fought; on the map, the world on show; a reading lesson is no battle and keeps its world's theme
@@ -8159,6 +8267,7 @@ const Music = (() => {
     if (c.omen) return fightOf(LESSONS[LESSONS.length - 1], LESSONS.length - 1);
     if (c.challenge >= 0 && c.challenge < MODULES.length) return fightOf(challengeOf(c.challenge), -1);
     if (c.open >= 0 && c.open < LESSONS.length) { const L = LESSONS[c.open]; return L.reading ? themeOf(L.mod) : fightOf(L, c.open); }
+    if (c.daily) return 'battle';
     const {curMod} = questWhere(); return themeOf(HOME_W == null || HOME_AT !== curMod ? curMod : HOME_W); };
   function wave(duty) {   // an NES-style pulse wave of the given duty cycle, built from its Fourier series
     if (pulse[duty]) return pulse[duty];
@@ -8419,7 +8528,7 @@ function drawGameBar(bar) {
     chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
   const G = GAME || {kind: 'road'}, cleared = courseGot(), done = LESSONS.filter(l => cleared[chapKey(l)]).length;
   const gain = GAME_GAIN; GAME_GAIN = 0;
-  const pts = h('div', {class: 'gb-stat gb-pts', title: 'Points — earned by right answers, streaks and wins; spent on items'}, h('b', {}, '◆ ' + points()), gain ? h('span', {class: 'pts-gain' + (gain < 0 ? ' neg' : '')}, (gain > 0 ? '+' : '') + gain) : '', h('small', {}, 'points'));
+  const pts = h('div', {class: 'gb-stat gb-pts', title: `XP — earned by right answers, streaks and wins · level ${levelOf()}`}, h('b', {}, 'Lv ' + levelOf()), gain ? h('span', {class: 'pts-gain' + (gain < 0 ? ' neg' : '')}, (gain > 0 ? '+' : '') + gain) : '', h('small', {}, points() + ' XP'));
   const gems = h('div', {class: 'gb-stat', title: 'Turquoise — won from recall bonus questions'}, h('b', {style: 'color:var(--teal)'}, '✦ ' + store.get('course.gems', 0)), h('small', {}, 'turquoise'));
   const left = [], mid = [], right = [];
   if (G.kind === 'road') {
@@ -8431,8 +8540,8 @@ function drawGameBar(bar) {
     left.push(h('button', {class: 'gb-btn gb-back', on: {click: G.back}}, '← Map'));
     mid.push(h('div', {class: 'gb-prog'}, h('div', {class: 'gb-prog-t'}, h('b', {}, G.name)),
       G.hearts ? h('div', {class: 'gb-hearts', 'aria-label': `${G.hearts()} of ${G.max} hearts`}, Array.from({length: G.max}, (_, k) => heartSprite(k < G.hearts(), false))) : ''));
-    (G.items ? G.items() : []).forEach(it => right.push(h('button', {class: 'gb-btn gb-item', disabled: !it.ok, title: it.title || '',
-      on: {click: () => { if (it.ok) it.use(); }}}, it.icon, h('small', {}, `${it.label} · ${it.cost ? it.cost + '◆' : 'free'}`), h('em', {}, it.label.replace('Open b', 'B')))));
+    (G.items ? G.items() : []).forEach(it => right.push(h('button', {class: 'gb-btn gb-item' + (it.on ? ' on' : ''), disabled: !it.ok, title: it.title || '', 'aria-pressed': it.tag ? String(!!it.on) : null,
+      on: {click: () => { if (it.ok) it.use(); }}}, it.icon, h('small', {}, it.tag ? `${it.label} · ${it.tag}` : it.label), h('em', {}, it.label.replace('Open b', 'B')))));
   }
   const music = musicToggle(); music.classList.add('gb-music');
   bar.append(h('button', {class: 'arrow', 'aria-label': 'previous page', html: IC.chevL, on: {click: () => page(at - 1, true)}}),
